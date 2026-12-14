@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="icon" href="./favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#0D3B66">
+<title>Учебные игры · Сагидуллина Надежда Юрьевна</title>
+<meta name="description" content="Учебные игры-викторины в стиле маджонг: ЕМЦ для 5–11 классов по 6 предметам и Информатика для 2–11 классов с выбором класса.">
+<link rel="canonical" href="https://sn208824-maker.github.io/igry/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:site_name" content="Учебные игры">
+<meta property="og:url" content="https://sn208824-maker.github.io/igry/">
+<meta property="og:title" content="Учебные игры">
+<meta property="og:description" content="Маджонг-викторины для учеников: ЕМЦ 5–11 классы по 6 предметам и Информатика 2–11 классы с выбором класса.">
+<meta property="og:image" content="https://sn208824-maker.github.io/igry/media/og-cover.jpg">
+<meta property="og:image:secure_url" content="https://sn208824-maker.github.io/igry/media/og-cover.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Учебные игры: ЕМЦ Маджонг и Информатика Маджонг-баттл">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Учебные игры">
+<meta name="twitter:description" content="Маджонг-викторины для учеников: ЕМЦ 5–11 классы и Информатика 2–11 классы.">
+<meta name="twitter:image" content="https://sn208824-maker.github.io/igry/media/og-cover.jpg">
+<style>
+:root{--sap:#0D3B66;--sap2:#082a4a;--teal:#0E8A8A;--teal2:#0b6e6e;--gold:#D4A017;--cream:#FDF8EE;--ink:#1c2b3a}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{min-height:100vh;font-family:"Segoe UI",Roboto,"Noto Sans",Arial,sans-serif;color:var(--ink);
+  background:radial-gradient(circle at 10% 0%,rgba(14,138,138,.35),transparent 45%),radial-gradient(circle at 95% 100%,rgba(212,160,23,.28),transparent 45%),linear-gradient(165deg,var(--sap) 0%,#0a3158 60%,var(--sap2) 100%);
+  display:flex;flex-direction:column;align-items:center;
+  padding:max(18px,env(safe-area-inset-top)) 14px max(22px,env(safe-area-inset-bottom))}
+.orn{width:100%;max-width:980px;height:26px;background-repeat:repeat-x;background-position:center;background-size:auto 26px;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='80' height='28' viewBox='0 0 80 28'><g fill='none' stroke='%23D4A017' stroke-width='2.4' stroke-linecap='round'><path d='M40 26C40 14 30 12 26 6c-2-3 1-5 3-3 2 2 1 6-3 7-6 1-12-2-16-6'/><path d='M40 26C40 14 50 12 54 6c2-3-1-5-3-3-2 2-1 6 3 7 6 1 12-2 16-6'/><path d='M36 26c-8 0-14-4-14-9'/><path d='M44 26c8 0 14-4 14-9'/><circle cx='40' cy='24' r='2' fill='%23D4A017'/></g></svg>")}
+header{text-align:center;max-width:900px;margin:6px 0 22px;color:#fff}
+.logo{font-size:clamp(40px,10vw,60px);line-height:1;filter:drop-shadow(0 4px 10px rgba(0,0,0,.35))}
+h1{margin:10px 0 8px;font-size:clamp(30px,7vw,48px);color:#f6d57a;text-shadow:0 2px 10px rgba(0,0,0,.35);letter-spacing:.3px}
+header p{margin:0 auto;max-width:620px;font-size:clamp(15px,3.6vw,19px);line-height:1.45;opacity:.94}
+#games{width:100%;max-width:980px;display:grid;grid-template-columns:1fr;gap:20px}
+@media (min-width:760px){#games{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.card{display:flex;flex-direction:column;background:var(--cream);border-radius:24px;overflow:hidden;
+  border:3px solid var(--gold);box-shadow:0 16px 38px rgba(0,0,0,.35)}
+.shot{display:block;position:relative;background:var(--sap)}
+.shot img{display:block;width:100%;height:auto;aspect-ratio:16/10;object-fit:cover}
+.body{padding:16px 18px 20px;display:flex;flex-direction:column;flex:1}
+.tag{align-self:flex-start;font-size:13px;font-weight:800;padding:5px 12px;border-radius:999px;background:#e2f3f1;color:var(--teal2);margin-bottom:10px}
+h2{margin:0 0 8px;font-size:clamp(21px,4.6vw,26px);line-height:1.25;color:var(--sap)}
+.body p{margin:0 0 12px;font-size:16px;line-height:1.5;color:#33414f}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 16px;padding:0;list-style:none}
+.chips li{font-size:13px;font-weight:700;color:var(--sap);background:#fff;border:1.5px solid #ecd9a4;border-radius:10px;padding:4px 9px}
+.play{margin-top:auto;display:block;text-align:center;text-decoration:none;padding:16px 20px;border-radius:16px;font-size:21px;font-weight:800;color:#fff;
+  background:linear-gradient(135deg,var(--teal),#12a3a3 60%,var(--sap));box-shadow:0 8px 18px rgba(14,138,138,.35);transition:transform .15s}
+.play:hover,.play:focus-visible{transform:translateY(-2px);filter:brightness(1.06);outline:3px solid var(--gold);outline-offset:2px}
+.play:active{transform:scale(.985)}
+.soon{width:100%;max-width:980px;margin-top:18px;text-align:center;color:#f6d57a;font-weight:700;font-size:15px;opacity:.9}
+footer.author{margin-top:22px;width:100%;max-width:980px;background:rgba(253,248,238,.96);border:2px solid var(--gold);border-radius:18px;
+  padding:14px 16px;display:flex;flex-wrap:wrap;gap:8px 20px;align-items:center;justify-content:center;text-align:center;font-size:15px;font-weight:700;color:#4a5663}
+footer.author .a-name{color:var(--ink)}
+footer.author .a-name b{color:var(--teal2)}
+footer.author a{color:var(--teal2);font-weight:800;text-decoration:none;border-bottom:1.5px dashed currentColor}
+</style>
+</head>
+<body>
+<div class="orn" aria-hidden="true"></div>
+<header>
+  <div class="logo" aria-hidden="true">🀄</div>
+  <h1>Учебные игры</h1>
+  <p>Выберите игру и нажмите «Играть». Игры открываются на телефоне, планшете и компьютере и работают без установки.</p>
+</header>
+
+<!-- Чтобы добавить новую игру: скопируйте блок <article class="card"> и заполните ссылку, картинку, название и описание. -->
+<main id="games">
+  <article class="card">
+    <a class="shot" href="./emc-mahjong/" aria-label="Играть: ЕМЦ Маджонг">
+      <img src="./media/emc-mahjong.jpg" width="1024" height="640" alt="Стартовый экран игры «ЕМЦ Маджонг: Баттл двух команд»">
+    </a>
+    <div class="body">
+      <span class="tag">5–11 классы · 6 предметов</span>
+      <h2>ЕМЦ Маджонг: Баттл двух команд</h2>
+      <p>Викторина для 5–11 классов по 6 предметам: математика, физика, химия, биология, информатика, география. Две темы оформления, режимы битвы и соло.</p>
+      <ul class="chips"><li>🌸 Неоновый Сеул · Дорама</li><li>✨ Научный 3D Pixar · Орнамент</li><li>⚔️ Баттл</li><li>👤 Соло</li></ul>
+      <a class="play" href="./emc-mahjong/">▶ Играть</a>
+    </div>
+  </article>
+
+  <article class="card">
+    <a class="shot" href="./informatika-mahjong/" aria-label="Играть: Информатика Маджонг-баттл">
+      <img src="./media/informatika-mahjong.jpg" width="1024" height="640" alt="Стартовый экран игры «Информатика · Маджонг-баттл» с выбором класса">
+    </a>
+    <div class="body">
+      <span class="tag">2–11 классы · выбор класса</span>
+      <h2>Информатика · Маджонг-баттл</h2>
+      <p>Маджонг-викторина для 2–11 классов с выбором класса: «Цифровая грамотность» для 2–4 классов и «Информатика» для 5–11 классов. Одиночная игра и баттл двух команд.</p>
+      <ul class="chips"><li>🎓 Классы 2–11</li><li>🎲 Все классы</li><li>⚔️ Баттл</li><li>👤 Соло</li></ul>
+      <a class="play" href="./informatika-mahjong/">▶ Играть</a>
+    </div>
+  </article>
+</main>
+
+<div class="soon">Скоро здесь появятся новые игры 🌟</div>
+<div class="orn" aria-hidden="true" style="margin-top:18px"></div>
+
+<footer class="author">
+  <span class="a-name">✍️ Автор: <b>Сагидуллина Надежда Юрьевна</b></span>
+  <span>💬 Заказать игру в WhatsApp: <a href="https://wa.me/77760221292" target="_blank" rel="noopener">+7 776 022 12 92</a></span>
+  <span>📸 Instagram: <a href="https://www.instagram.com/skaibynadezhda/" target="_blank" rel="noopener">@skaibynadezhda</a></span>
+</footer>
+</body>
+</html>
