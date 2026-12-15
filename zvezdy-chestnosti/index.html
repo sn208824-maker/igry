@@ -484,6 +484,34 @@ html,body{background:#06142b}
 @media (max-width:760px) and (max-aspect-ratio:11/10){.back-to-games{position:static;align-self:center;margin:.8vmin 0}}
 .back-to-games:hover,.back-to-games:focus-visible{background:#0E8A8A}
 @media print{.back-to-games{display:none!important}}
+
+/* исправление меню на узких экранах в вертикальном положении */
+@media (max-width:700px) and (orientation:portrait){
+ .menu{grid-template-columns:minmax(0,1fr)!important;gap:1.4vmin;padding:1.6vmin 2.4vmin}
+ .menu .mcol{min-width:0;width:100%}
+ .menu .cls{display:flex;flex-wrap:wrap;justify-content:center;gap:1vmin}
+ .menu #names{flex-wrap:wrap}
+ .menu #names input{min-width:0;width:100%}
+ .menu #go,.menu #fsStart{max-width:100%}
+ .menu .credit{max-width:100%}
+}
+
+/* блок автора */
+.author-foot{flex:0 0 auto;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:.4em .7em;margin:.6vmin 0 0;padding:.35em .9em;border-radius:999px;background:rgba(5,13,51,.66);color:#e8edff;font-size:clamp(11px,1.6vmin,16px);line-height:1.2;max-width:96vw}
+.author-foot .af-name{font-weight:900;color:#ffe08a}
+.author-foot .af-lbl{opacity:.85}
+.af-btn{display:inline-flex;align-items:center;gap:.35em;padding:.28em .75em;border-radius:999px;font-weight:800;color:#fff;text-decoration:none;line-height:1.2;white-space:nowrap;box-shadow:0 3px 10px rgba(0,0,0,.25)}
+.af-btn.ig{background:linear-gradient(135deg,#f58529,#dd2a7b 55%,#8134af)}
+.af-btn.wa{background:linear-gradient(135deg,#25d366,#128c7e)}
+.af-btn:hover,.af-btn:focus-visible{filter:brightness(1.08);outline:2px solid #ffd24a;outline-offset:1px}
+@media (max-width:700px) and (orientation:portrait){
+ #s-start{overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch}
+ .author-foot{border-radius:18px;gap:.35em .5em}
+}
+.cert-author{color:#6b74a8;white-space:nowrap}
+.cert-school:has(.cert-author){font-size:1.3cqw;white-space:nowrap}
+.cert-author a{color:#516099;text-decoration:none}
+@media print{.cert-author a{color:#516099}}
 </style>
 </head>
 <body>
@@ -528,6 +556,12 @@ html,body{background:#06142b}
     <div class="credit">Воспитываем честное поколение · в духе идей «Адал ұрпақ»</div>
    </div>
   </div>
+  <footer class="author-foot">
+   <span class="af-name">Автор: SKAi</span>
+   <span class="af-lbl">Связаться с автором:</span>
+   <a class="af-btn ig" href="https://www.instagram.com/skaibynadezhda/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="1.15em" height="1.15em" aria-hidden="true"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5" fill="none" stroke="#fff" stroke-width="2"/><circle cx="12" cy="12" r="4.3" fill="none" stroke="#fff" stroke-width="2"/><circle cx="17.4" cy="6.6" r="1.3" fill="#fff"/></svg><span>Instagram @skaibynadezhda</span></a>
+   <a class="af-btn wa" href="https://wa.me/77760221292" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="1.15em" height="1.15em" aria-hidden="true"><path fill="#fff" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.4-3c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.5l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.3-.9.9-1 2.1-.2 3.6a10 10 0 0 0 4.4 4.2c1.6.7 2.3.7 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2z"/></svg><span>WhatsApp +7 776 022 12 92</span></a>
+  </footer>
  </section>
  <section id="s-cert" class="screen"></section>
 </div>
@@ -1084,7 +1118,7 @@ function showCert(who){
  '<div class="c-res">Очки: <b>'+s.pts+'</b> из '+s.max+' &nbsp;·&nbsp; Верных ответов: <b>'+s.ok+'</b> из '+s.asked+' &nbsp;·&nbsp; '+stars+'</div>'+
  '<div class="c-text" style="color:#b3101f;font-weight:900;font-size:2.8cqw">'+RANKS[s.stars-1]+'</div>'+
  '<div class="c-foot"><div class="sig">'+esc(date)+'</div><svg class="c-seal" viewBox="-30 -30 60 60"><g fill="#d62839" stroke="#ffd24a" stroke-width="1.5"><circle r="26"/></g><circle r="20" fill="none" stroke="#ffd24a" stroke-width="1.5" stroke-dasharray="2 2"/><use href="#starsym" x="-12" y="-12" width="24" height="24"/></svg><div class="sig">Мэр Зверграда</div></div>'+
- '<div class="cert-school">Антикоррупционное воспитание · в духе идей «Адал ұрпақ»</div></div></div>';
+ '<div class="cert-school">Антикоррупционное воспитание · в духе идей «Адал ұрпақ» · <span class="cert-author">Автор: SKAi · <a href="https://www.instagram.com/skaibynadezhda/" target="_blank" rel="noopener">Instagram @skaibynadezhda</a> · <a href="https://wa.me/77760221292" target="_blank" rel="noopener">WhatsApp +7 776 022 12 92</a></span></div></div></div>';
  $('#s-cert').innerHTML=h;show('s-cert');
  [].forEach.call(document.querySelectorAll('.certbar [data-w]'),function(b){b.onclick=function(){showCert(+b.dataset.w)}});
  $('#bPrint').onclick=function(){window.print()};
