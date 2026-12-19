@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#0D3B66">
+<meta name="robots" content="noindex, nofollow">
+<title>Личный кабинет игр | SKAi</title>
+<style>
+:root{--sap:#0D3B66;--sap2:#082a4a;--teal:#0E8A8A;--teal2:#0b6e6e;--gold:#D4A017;--cream:#FDF8EE;--ink:#1c2b3a}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{min-height:100vh;font-family:"Segoe UI",Roboto,"Noto Sans",Arial,sans-serif;color:var(--ink);
+  background:radial-gradient(circle at 10% 0%,rgba(14,138,138,.35),transparent 45%),radial-gradient(circle at 95% 100%,rgba(212,160,23,.28),transparent 45%),linear-gradient(165deg,var(--sap) 0%,#0a3158 60%,var(--sap2) 100%);
+  display:flex;flex-direction:column;align-items:center;
+  padding:max(18px,env(safe-area-inset-top)) 14px max(28px,env(safe-area-inset-bottom))}
+.orn{width:100%;max-width:1020px;height:26px;background-repeat:repeat-x;background-position:center;background-size:auto 26px;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='80' height='28' viewBox='0 0 80 28'><g fill='none' stroke='%23D4A017' stroke-width='2.4' stroke-linecap='round'><path d='M40 26C40 14 30 12 26 6c-2-3 1-5 3-3 2 2 1 6-3 7-6 1-12-2-16-6'/><path d='M40 26C40 14 50 12 54 6c2-3-1-5-3-3-2 2-1 6 3 7 6 1 12-2 16-6'/><path d='M36 26c-8 0-14-4-14-9'/><path d='M44 26c8 0 14-4 14-9'/><circle cx='40' cy='24' r='2' fill='%23D4A017'/></g></svg>")}
+header{text-align:center;max-width:900px;margin:6px 0 16px;color:#fff}
+.badge{display:inline-block;padding:5px 14px;border-radius:999px;background:rgba(212,160,23,.2);border:1.5px solid var(--gold);color:#f6d57a;font-size:13px;font-weight:800;margin-bottom:8px}
+h1{margin:4px 0 8px;font-size:clamp(28px,6.5vw,44px);color:#f6d57a;text-shadow:0 2px 10px rgba(0,0,0,.35)}
+header p{margin:0 auto;max-width:650px;font-size:clamp(14px,3.5vw,17px);line-height:1.45;opacity:.92}
+.search-wrap{width:100%;max-width:1020px;margin:0 0 18px}
+.search-wrap input{width:100%;padding:13px 16px;border-radius:14px;border:2px solid var(--gold);background:var(--cream);color:var(--ink);font-size:16px;font-weight:600;outline:none;box-shadow:0 8px 22px rgba(0,0,0,.22)}
+.search-wrap input:focus{box-shadow:0 0 0 3px rgba(212,160,23,.45)}
+.sec-title{width:100%;max-width:1020px;margin:6px 0 12px;color:#f6d57a;font-size:clamp(20px,4.5vw,24px);font-weight:800;display:flex;align-items:center;gap:8px}
+.grid{width:100%;max-width:1020px;display:grid;grid-template-columns:1fr;gap:18px;margin-bottom:26px}
+@media (min-width:760px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.card{display:flex;flex-direction:column;background:var(--cream);border-radius:22px;overflow:hidden;border:2.5px solid var(--gold);box-shadow:0 14px 34px rgba(0,0,0,.32)}
+.card.hidden{display:none}
+.shot{display:block;position:relative;background:var(--sap)}
+.shot img{display:block;width:100%;height:auto;aspect-ratio:16/10;object-fit:cover}
+.body{padding:15px 17px 18px;display:flex;flex-direction:column;flex:1}
+.tag{align-self:flex-start;font-size:12.5px;font-weight:800;padding:4px 11px;border-radius:999px;background:#e2f3f1;color:var(--teal2);margin-bottom:8px}
+.tag.new{background:#fff3cd;color:#8a6200;border:1px solid #ecd9a4}
+h2{margin:0 0 7px;font-size:clamp(20px,4.3vw,23px);line-height:1.25;color:var(--sap)}
+.body p{margin:0 0 14px;font-size:15px;line-height:1.48;color:#33414f}
+.actions{margin-top:auto;display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.btn{display:flex;align-items:center;justify-content:center;gap:6px;text-decoration:none;padding:12px 12px;border-radius:14px;font-size:15.5px;font-weight:800;cursor:pointer;border:none;font-family:inherit;transition:transform .12s,filter .12s}
+.btn:active{transform:scale(.98)}
+.btn-open{color:#fff;background:linear-gradient(135deg,var(--teal),#12a3a3 60%,var(--sap));box-shadow:0 6px 14px rgba(14,138,138,.3)}
+.btn-copy{color:var(--sap);background:#fff;border:2px solid var(--gold)}
+.btn-copy.ok{background:#e2f3f1;color:var(--teal2);border-color:var(--teal)}
+.mini-list{width:100%;max-width:1020px;display:grid;grid-template-columns:1fr;gap:12px;margin-bottom:24px}
+@media (min-width:760px){.mini-list{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.mini-card{background:var(--cream);border:2px solid var(--gold);border-radius:18px;padding:14px 16px;display:flex;flex-direction:column;gap:10px;box-shadow:0 10px 24px rgba(0,0,0,.24)}
+.mini-card.hidden{display:none}
+.mini-card h3{margin:0;font-size:18px;color:var(--sap)}
+.mini-card p{margin:0;font-size:14px;line-height:1.45;color:#33414f}
+footer.author{margin-top:10px;width:100%;max-width:1020px;background:rgba(253,248,238,.96);border:2px solid var(--gold);border-radius:18px;
+  padding:13px 16px;display:flex;flex-wrap:wrap;gap:8px 20px;align-items:center;justify-content:center;text-align:center;font-size:14.5px;font-weight:700;color:#4a5663}
+footer.author b{color:var(--teal2)}
+</style>
+</head>
+<body>
+<div class="orn" aria-hidden="true"></div>
+<header>
+  <span class="badge">🔒 Личная страница автора · только для вас</span>
+  <h1>Все интерактивные игры SKAi</h1>
+  <p>Быстрый доступ ко всем вашим играм и проектам. Нажмите «Открыть», чтобы запустить игру, или «Ссылка», чтобы сразу скопировать прямую ссылку для отправки в WhatsApp.</p>
+</header>
+
+<div class="search-wrap">
+  <input id="search" type="search" placeholder="🔎 Быстрый поиск игры по названию или классу...">
+</div>
+
+<div class="sec-title">🎮 Интерактивные игры (7)</div>
+<main class="grid" id="games">
+
+  <article class="card" data-search="тайна новогоднего экспресса квест зимние каникулы 1-6 классы новый год">
+    <a class="shot" href="https://sn208824-maker.github.io/igry/zimniy-kvest-2026/" target="_blank" rel="noopener">
+      <img src="../zimniy-kvest-2026/og-cover.png" alt="Тайна Новогоднего Экспресса">
+    </a>
+    <div class="body">
+      <span class="tag new">Новинка · 1-6 классы · зимние каникулы</span>
+      <h2>Тайна Новогоднего Экспресса</h2>
+      <p>Новогодний квест на 7 станций (уровни 1-3 и 4-6 классы): ребусы, задачки, «Найди пары», загадки с Аяз атой, узоры, шифр, салют и именной диплом PNG.</p>
+      <div class="actions">
+        <a class="btn btn-open" href="https://sn208824-maker.github.io/igry/zimniy-kvest-2026/" target="_blank" rel="noopener">▶ Открыть</a>
+        <button class="btn btn-copy" type="button" data-url="https://sn208824-maker.github.io/igry/zimniy-kvest-2026/">📋 Ссылка</button>
+      </div>
+    </div>
+  </article>
+
+  <article class="card" data-search="звёзды честности звезды честности квест 5-9 классы антикоррупционный зверград">
+    <a class="shot" href="https://sn208824-maker.github.io/igry/zvezdy-chestnosti/" target="_blank" rel="noopener">
+      <img src="../media/zvezdy-chestnosti.jpg" alt="Звёзды честности">
+    </a>
+    <div class="body">
+      <span class="tag">5-9 классы · антикоррупционный квест</span>
+      <h2>Звёзды честности</h2>
+      <p>Квест о честности для 5-9 классов (5 станций Зверграда). Режимы на одного игрока и две команды, грамота для печати.</p>
+      <div class="actions">
+        <a class="btn btn-open" href="https://sn208824-maker.github.io/igry/zvezdy-chestnosti/" target="_blank" rel="noopener">▶ Открыть</a>
+        <button class="btn btn-copy" type="button" data-url="https://sn208824-maker.github.io/igry/zvezdy-chestnosti/">📋 Ссылка</button>
+      </div>
+    </div>
+  </article>
+
+  <article class="card" data-search="квест бродилка недели емц 1-11 классы 7 предметов сказка великой степи академия ранг s">
+    <a class="shot" href="https://emc-quest.apps.grok.bot/" target="_blank" rel="noopener">
+      <img src="../media/emc-quest.jpg" alt="Квест-бродилка недели ЕМЦ">
+    </a>
+    <div class="body">
+      <span class="tag">1-11 классы · 7 предметов ЕМЦ</span>
+      <h2>Квест-бродилка недели ЕМЦ</h2>
+      <p>Квест по 7 предметам недели ЕМЦ с двумя мирами: «Сказка Великой Степи» (1-6 классы) и «Академия ЕМЦ: Ранг S» (7-11 классы).</p>
+      <div class="actions">
+        <a class="btn btn-open" href="https://emc-quest.apps.grok.bot/" target="_blank" rel="noopener">▶ Открыть</a>
+        <button class="btn btn-copy" type="button" data-url="https://emc-quest.apps.grok.bot/">📋 Ссылка</button>
+      </div>
+    </div>
+  </article>
+
+  <article class="card" data-search="образовательные шашки русские шашки информатика цифровая грамотность правописание наречий 1-11">
+    <a class="shot" href="https://sn208824-maker.github.io/shashki-igry/" target="_blank" rel="noopener">
+      <img src="../media/shashki-igry.jpg" alt="Образовательные шашки">
+    </a>
+    <div class="body">
+      <span class="tag">1-11 классы · русские шашки</span>
+      <h2>Образовательные шашки</h2>
+      <p>Русские шашки с вопросами перед ходом: «Информатика и цифровая грамотность» (1-11 классы) и «Правописание наречий».</p>
+      <div class="actions">
+        <a class="btn btn-open" href="https://sn208824-maker.github.io/shashki-igry/" target="_blank" rel="noopener">▶ Открыть</a>
+        <button class="btn btn-copy" type="button" data-url="https://sn208824-maker.github.io/shashki-igry/">📋 Ссылка</button>
+      </div>
+    </div>
+  </article>
+
+  <article class="card" data-search="цифровая бәйге байге 3d скачки 2-11 классы информатика командная">
+    <a class="shot" href="https://sn208824-maker.github.io/cifrovaya-baige/" target="_blank" rel="noopener">
+      <img src="../media/cifrovaya-baige.jpg" alt="Цифровая бәйге">
+    </a>
+    <div class="body">
+      <span class="tag">2-11 классы · командные 3D-скачки</span>
+      <h2>Цифровая бәйге</h2>
+      <p>Командные 3D-скачки знаний по информатике и цифровой грамотности для 2-11 классов с ответами со смартфонов.</p>
+      <div class="actions">
+        <a class="btn btn-open" href="https://sn208824-maker.github.io/cifrovaya-baige/" target="_blank" rel="noopener">▶ Открыть</a>
+        <button class="btn btn-copy" type="button" data-url="https://sn208824-maker.github.io/cifrovaya-baige/">📋 Ссылка</button>
+      </div>
+    </div>
+  </article>
+
+  <article class="card" data-search="информатика маджонг баттл 2-11 классы цифровая грамотность 267 вопросов">
+    <a class="shot" href="https://sn208824-maker.github.io/igry/informatika-mahjong/" target="_blank" rel="noopener">
+      <img src="../media/informatika-mahjong.jpg" alt="Информатика Маджонг-баттл">
+    </a>
+    <div class="body">
+      <span class="tag">2-11 классы · выбор класса</span>
+      <h2>Информатика · Маджонг-баттл</h2>
+      <p>Маджонг-викторина для 2-11 классов («Цифровая грамотность» и «Информатика»), одиночный режим и баттл двух команд.</p>
+      <div class="actions">
+        <a class="btn btn-open" href="https://sn208824-maker.github.io/igry/informatika-mahjong/" target="_blank" rel="noopener">▶ Открыть</a>
+        <button class="btn btn-copy" type="button" data-url="https://sn208824-maker.github.io/igry/informatika-mahjong/">📋 Ссылка</button>
+      </div>
+    </div>
+  </article>
+
+  <article class="card" data-search="емц маджонг баттл двух команд 5-11 классы 6 предметов математика физика химия биология информатика география">
+    <a class="shot" href="https://sn208824-maker.github.io/igry/emc-mahjong/" target="_blank" rel="noopener">
+      <img src="../media/emc-mahjong.jpg" alt="ЕМЦ Маджонг">
+    </a>
+    <div class="body">
+      <span class="tag">5-11 классы · 6 предметов ЕМЦ</span>
+      <h2>ЕМЦ Маджонг: Баттл двух команд</h2>
+      <p>Викторина по 6 предметам ЕМЦ с двумя темами оформления (Неоновый Сеул и Научный 3D Pixar), режимы баттла и соло.</p>
+      <div class="actions">
+        <a class="btn btn-open" href="https://sn208824-maker.github.io/igry/emc-mahjong/" target="_blank" rel="noopener">▶ Открыть</a>
+        <button class="btn btn-copy" type="button" data-url="https://sn208824-maker.github.io/igry/emc-mahjong/">📋 Ссылка</button>
+      </div>
+    </div>
+  </article>
+
+</main>
+
+<div class="sec-title">✨ Интерактивные курсы и демо-экраны (4)</div>
+<section class="mini-list">
+  <div class="mini-card" data-search="озп информатика интерактивный курс конспекты">
+    <h3>📘 Курс ОЗП по информатике</h3>
+    <p>Интерактивные конспекты подготовки к ОЗП (дни курса, слайды, видео, аудио, тренажёры).</p>
+    <div class="actions">
+      <a class="btn btn-open" href="https://sn208824-maker.github.io/ozp-informatika/" target="_blank" rel="noopener">▶ Открыть</a>
+      <button class="btn btn-copy" type="button" data-url="https://sn208824-maker.github.io/ozp-informatika/">📋 Ссылка</button>
+    </div>
+  </div>
+  <div class="mini-card" data-search="демо галактика емц экран">
+    <h3>🌌 Демо: Галактика ЕМЦ</h3>
+    <p>Демонстрационный интерактивный экран недели ЕМЦ в стиле галактики.</p>
+    <div class="actions">
+      <a class="btn btn-open" href="https://sn208824-maker.github.io/igry/demo/emc-galaktika/" target="_blank" rel="noopener">▶ Открыть</a>
+      <button class="btn btn-copy" type="button" data-url="https://sn208824-maker.github.io/igry/demo/emc-galaktika/">📋 Ссылка</button>
+    </div>
+  </div>
+  <div class="mini-card" data-search="демо спираль днк емц экран">
+    <h3>🧬 Демо: Спираль ДНК ЕМЦ</h3>
+    <p>Демонстрационный интерактивный экран недели ЕМЦ со спиралью ДНК.</p>
+    <div class="actions">
+      <a class="btn btn-open" href="https://sn208824-maker.github.io/igry/demo/emc-dnk/" target="_blank" rel="noopener">▶ Открыть</a>
+      <button class="btn btn-copy" type="button" data-url="https://sn208824-maker.github.io/igry/demo/emc-dnk/">📋 Ссылка</button>
+    </div>
+  </div>
+  <div class="mini-card" data-search="демо сеть знаний емц экран">
+    <h3>🕸️ Демо: Сеть знаний ЕМЦ</h3>
+    <p>Демонстрационный интерактивный экран недели ЕМЦ в формате сети знаний.</p>
+    <div class="actions">
+      <a class="btn btn-open" href="https://sn208824-maker.github.io/igry/demo/emc-set/" target="_blank" rel="noopener">▶ Открыть</a>
+      <button class="btn btn-copy" type="button" data-url="https://sn208824-maker.github.io/igry/demo/emc-set/">📋 Ссылка</button>
+    </div>
+  </div>
+</section>
+
+<div class="orn" aria-hidden="true"></div>
+<footer class="author">
+  <span>🔒 Закрытая авторская витрина <b>SKAi</b> · Сагидуллина Надежда Юрьевна</span>
+</footer>
+
+<script>
+document.querySelectorAll('.btn-copy').forEach(btn => {
+  btn.addEventListener('click', async () => {
+    const url = btn.getAttribute('data-url');
+    try {
+      await navigator.clipboard.writeText(url);
+    } catch (e) {
+      const ta = document.createElement('textarea');
+      ta.value = url;
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand('copy');
+      ta.remove();
+    }
+    const orig = btn.textContent;
+    btn.textContent = '✅ Скопировано';
+    btn.classList.add('ok');
+    setTimeout(() => { btn.textContent = orig; btn.classList.remove('ok'); }, 1800);
+  });
+});
+const search = document.getElementById('search');
+search.addEventListener('input', () => {
+  const q = search.value.trim().toLowerCase();
+  document.querySelectorAll('[data-search]').forEach(el => {
+    const hay = (el.getAttribute('data-search') + ' ' + el.textContent).toLowerCase();
+    el.classList.toggle('hidden', q !== '' && !hay.includes(q));
+  });
+});
+</script>
+</body>
+</html>
