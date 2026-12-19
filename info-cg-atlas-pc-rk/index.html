@@ -1,0 +1,848 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Интерактивный атлас: История компьютеров и поколений ЭВМ (1-11 классы РК) | SKAi</title>
+<meta name="description" content="Интерактивный учебный атлас-игра по истории компьютеров и поколениям ЭВМ для 1-11 классов Казахстана. Автор: SKAi | @skaibynadezhda.">
+<meta property="og:title" content="Интерактивный атлас: История компьютеров и поколений ЭВМ (1-11 классы РК)">
+<meta property="og:description" content="10 вех истории компьютеров, сравнение 5 поколений ЭВМ и тренажёр. Автор: SKAi | @skaibynadezhda.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230D3B66'/%3E%3Cpath d='M32 10c4 10 12 14 22 14-6 4-6 12 0 16-10 0-18 4-22 14-4-10-12-14-22-14 6-4 6-12 0-16 10 0 18-4 22-14z' fill='%23D4A017'/%3E%3C/svg%3E">
+<style>
+@font-face{font-family:"Unbounded";src:url("fonts/unbounded.woff") format("woff");font-weight:200 900;font-display:swap}
+@font-face{font-family:"Onest";src:url("fonts/onest.woff") format("woff");font-weight:100 900;font-display:swap}
+:root{
+  --sap:#0D3B66; --sap-d:#07233f; --sap-dd:#04182c; --sap-l:#1a5285;
+  --tur:#0E8A8A; --tur-l:#19adad; --tur-p:#d8f1f0;
+  --gold:#D4A017; --gold-l:#f0c64a; --gold-d:#a87b0b;
+  --cream:#FDF8EE; --cream-2:#f3e8d2; --ink:#0b2540; --muted:#5b6b7d;
+  --ok:#27b37c; --bad:#e0564a;
+  --orn-gold:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='96' viewBox='0 0 96 96'%3E%3Cg fill='none' stroke='%23D4A017' stroke-width='1.6' stroke-linecap='round' opacity='.6'%3E%3Cpath d='M48 48c0-14 6-22 16-22 7 0 10 5 8 10-2 4-7 4-9 1'/%3E%3Cpath d='M48 48c0-14-6-22-16-22-7 0-10 5-8 10 2 4 7 4 9 1'/%3E%3Cpath d='M48 48c0 14 6 22 16 22 7 0 10-5 8-10-2-4-7-4-9-1'/%3E%3Cpath d='M48 48c0 14-6 22-16 22-7 0-10-5-8-10 2-4 7-4 9-1'/%3E%3Cpath d='M48 40v16M40 48h16'/%3E%3Ccircle cx='48' cy='48' r='3'/%3E%3C/g%3E%3C/svg%3E");
+  --orn-line:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='14' viewBox='0 0 120 14'%3E%3Cg fill='none' stroke='%23D4A017' stroke-width='1.4' stroke-linecap='round'%3E%3Cpath d='M0 7h40'/%3E%3Cpath d='M80 7h40'/%3E%3Cpath d='M60 1c-5 0-8 3-8 6s3 6 8 6 8-3 8-6-3-6-8-6z'/%3E%3Cpath d='M44 7c3-5 8-5 10 0-2 5-7 5-10 0zM66 7c2-5 7-5 10 0-3 5-8 5-10 0z'/%3E%3C/g%3E%3C/svg%3E");
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{
+  min-height:100dvh;color:var(--cream);
+  font-family:"Onest",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  background:
+    radial-gradient(1000px 560px at 12% -8%, rgba(26,82,133,.9), transparent 62%),
+    radial-gradient(820px 520px at 105% 8%, rgba(14,138,138,.38), transparent 60%),
+    radial-gradient(700px 420px at 50% 110%, rgba(212,160,23,.16), transparent 65%),
+    linear-gradient(165deg,#0b3359 0%,var(--sap-d) 55%,var(--sap-dd) 100%);
+  background-attachment:fixed;-webkit-tap-highlight-color:transparent;overflow-x:hidden;
+}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.08;background-image:var(--orn-gold);background-size:128px 128px;z-index:0}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
+button:focus-visible,a:focus-visible{outline:3px solid var(--gold-l);outline-offset:3px}
+.hidden{display:none!important}
+img,svg{max-width:100%}
+
+.topbar{position:relative;z-index:6;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px clamp(12px,3vw,30px)}
+.brand{display:flex;align-items:center;gap:10px;min-width:0}
+.brand .mark{flex:none;width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:linear-gradient(145deg,#15508a,#0a2c4d);box-shadow:inset 0 0 0 1.5px rgba(212,160,23,.75),0 6px 16px rgba(0,0,0,.3)}
+.brand .mark svg{width:25px;height:25px}
+.brand b{display:block;font-family:"Unbounded";font-weight:700;font-size:17px;line-height:1.1}
+.brand span{display:block;font-size:12px;color:rgba(253,248,238,.72);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.top-actions{display:flex;gap:8px;align-items:center;flex:none}
+.icon-btn{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;background:rgba(255,255,255,.07);box-shadow:inset 0 0 0 1px rgba(255,255,255,.14);transition:background .2s,transform .15s}
+.icon-btn:hover{background:rgba(255,255,255,.14)}
+.icon-btn:active{transform:scale(.95)}
+.icon-btn svg{width:22px;height:22px}
+.icon-btn .off{display:none}
+.icon-btn[aria-pressed="true"] .on{display:none}
+.icon-btn[aria-pressed="true"] .off{display:block}
+.text-btn{min-height:44px;padding:0 14px;border-radius:12px;display:inline-flex;align-items:center;gap:8px;font-weight:600;font-size:14px;text-decoration:none;color:var(--cream);background:rgba(255,255,255,.07);box-shadow:inset 0 0 0 1px rgba(255,255,255,.14);transition:background .2s;white-space:nowrap}
+.text-btn:hover{background:rgba(255,255,255,.14)}
+.text-btn svg{width:18px;height:18px;flex:none}
+
+main{position:relative;z-index:1;max-width:1240px;margin:0 auto;padding:6px clamp(12px,3vw,30px) 24px}
+
+.hero{position:relative;display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:22px;align-items:center;padding:clamp(18px,3vw,34px);border-radius:26px;overflow:hidden;
+  background:linear-gradient(135deg,rgba(255,255,255,.08),rgba(255,255,255,.03));box-shadow:inset 0 0 0 1px rgba(212,160,23,.35),0 18px 40px rgba(0,0,0,.25)}
+.hero .orn{width:120px;height:14px;background:var(--orn-line) left center/contain no-repeat;margin-bottom:14px}
+.eyebrow{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--gold-l);margin-bottom:8px}
+.hero h1{font-family:"Unbounded";font-weight:800;font-size:clamp(28px,4.4vw,52px);line-height:1.02;margin:0 0 10px;letter-spacing:-.02em}
+.hero h1 em{font-style:normal;color:var(--gold-l)}
+.hero p{margin:0;font-size:clamp(15px,1.4vw,18px);line-height:1.5;color:rgba(253,248,238,.86);max-width:620px}
+.hero-art{width:100%;max-width:420px;justify-self:end}
+.hero-art .pulse{animation:pulse 2.6s ease-in-out infinite}
+@keyframes pulse{0%,100%{opacity:.55}50%{opacity:1}}
+
+.stages{margin-top:18px;padding:14px clamp(12px,2vw,20px);border-radius:20px;background:rgba(4,24,44,.45);box-shadow:inset 0 0 0 1px rgba(255,255,255,.1)}
+.step-title{display:flex;align-items:baseline;gap:10px;margin:0 0 10px;font-family:"Unbounded";font-weight:600;font-size:14px}
+.step-title i{font-style:normal;width:24px;height:24px;border-radius:8px;display:inline-grid;place-items:center;background:var(--gold);color:#2a1d02;font-size:12px}
+.opts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.opt{min-height:58px;padding:9px 10px;border-radius:14px;text-align:left;background:rgba(255,255,255,.06);box-shadow:inset 0 0 0 1px rgba(255,255,255,.14);transition:background .2s,box-shadow .2s,transform .15s}
+.opt:hover{background:rgba(255,255,255,.11)}
+.opt:active{transform:scale(.98)}
+.opt b{display:block;font-weight:700;font-size:15px}
+.opt small{display:block;font-size:12px;color:rgba(253,248,238,.7);margin-top:2px}
+.opt[aria-checked="true"]{background:linear-gradient(135deg,var(--gold-l),var(--gold));color:#2a1d02;box-shadow:0 8px 20px rgba(212,160,23,.35)}
+.opt[aria-checked="true"] small{color:rgba(42,29,2,.75)}
+.stage-note{margin:10px 2px 0;font-size:13.5px;color:rgba(253,248,238,.8)}
+
+.progress{margin-top:14px;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:14px;align-items:center;padding:12px clamp(12px,2vw,20px);border-radius:20px;background:linear-gradient(90deg,rgba(14,138,138,.32),rgba(13,59,102,.35));box-shadow:inset 0 0 0 1px rgba(25,173,173,.45)}
+.progress .lbl{display:flex;align-items:center;gap:10px;font-weight:700;white-space:nowrap}
+.progress .lbl svg{width:26px;height:26px;flex:none}
+.bar{height:14px;border-radius:99px;background:rgba(0,0,0,.3);overflow:hidden;box-shadow:inset 0 0 0 1px rgba(255,255,255,.12)}
+.bar i{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,var(--tur-l),var(--gold-l));transition:width .5s cubic-bezier(.2,.8,.2,1)}
+.progress .cnt{font-family:"Unbounded";font-weight:700;font-size:17px;color:var(--gold-l);white-space:nowrap}
+.progress .rank{grid-column:1/-1;font-size:13px;color:rgba(253,248,238,.82);margin-top:-6px}
+
+.tabs{margin-top:16px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;padding:6px;border-radius:18px;background:rgba(4,24,44,.55);box-shadow:inset 0 0 0 1px rgba(255,255,255,.1)}
+.tab{min-height:50px;border-radius:13px;padding:8px 10px;font-weight:700;font-size:14.5px;display:flex;align-items:center;justify-content:center;gap:8px;color:rgba(253,248,238,.85);transition:background .2s,color .2s}
+.tab svg{width:20px;height:20px;flex:none}
+.tab:hover{background:rgba(255,255,255,.08)}
+.tab[aria-selected="true"]{background:var(--cream);color:var(--sap);box-shadow:0 6px 16px rgba(0,0,0,.25)}
+.panel{margin-top:16px}
+.sec-head{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:0 0 12px}
+.sec-head h2{margin:0;font-family:"Unbounded";font-weight:700;font-size:clamp(18px,2.2vw,26px)}
+.sec-head p{margin:4px 0 0;font-size:14px;color:rgba(253,248,238,.78)}
+
+.atlas{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:18px;align-items:start}
+.map{position:relative;border-radius:24px;padding:22px 12px 14px;overflow:hidden;
+  background:
+    radial-gradient(circle at 20% 20%,rgba(212,160,23,.10),transparent 40%),
+    radial-gradient(circle at 80% 70%,rgba(25,173,173,.14),transparent 45%),
+    linear-gradient(160deg,#0a2f52,#06223d 60%,#04182c);
+  box-shadow:inset 0 0 0 1.5px rgba(212,160,23,.4),0 18px 40px rgba(0,0,0,.3)}
+.map::before{content:"";position:absolute;inset:0;pointer-events:none;background-image:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);background-size:34px 34px}
+.map-compass{position:absolute;top:12px;right:14px;width:46px;height:46px;opacity:.8;pointer-events:none}
+.map-title{position:relative;font-family:"Unbounded";font-weight:600;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--gold-l);margin:0 0 6px 8px}
+.route{position:relative}
+.route svg.lines{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+.route svg.lines path{fill:none;stroke:rgba(240,198,74,.35);stroke-width:4;stroke-dasharray:2 10;stroke-linecap:round}
+.route svg.lines path.done{stroke:var(--gold-l);stroke-width:4;stroke-dasharray:none;opacity:.85}
+.nodes{position:relative;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));grid-template-rows:repeat(2,auto);row-gap:58px;padding:18px 0 6px}
+.node{position:relative;display:flex;flex-direction:column;align-items:center;gap:7px;padding:4px 2px;border-radius:16px;min-width:0;transition:transform .18s}
+.node:hover{transform:translateY(-3px)}
+.node .orb{position:relative;width:clamp(62px,7.2vw,84px);aspect-ratio:1;border-radius:50%;display:grid;place-items:center;
+  background:radial-gradient(circle at 35% 30%,#1d5c94,#0a2c4d 70%);
+  box-shadow:inset 0 0 0 2.5px rgba(212,160,23,.7),0 8px 18px rgba(0,0,0,.4);transition:box-shadow .2s,background .2s}
+.node .orb svg{width:62%;height:62%}
+.node .num{position:absolute;top:-6px;left:-4px;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font-family:"Unbounded";font-weight:700;font-size:11px;background:var(--gold);color:#2a1d02;box-shadow:0 2px 6px rgba(0,0,0,.35)}
+.node .tick{position:absolute;bottom:-4px;right:-4px;width:22px;height:22px;border-radius:50%;display:none;place-items:center;background:var(--ok);box-shadow:0 0 0 2px #06223d}
+.node .tick svg{width:13px;height:13px}
+.node.seen .tick{display:grid}
+.node.seen .orb{box-shadow:inset 0 0 0 2.5px var(--tur-l),0 8px 18px rgba(0,0,0,.4)}
+.node.active .orb{background:radial-gradient(circle at 35% 30%,#f3d37a,var(--gold) 70%);box-shadow:inset 0 0 0 3px #fff4cf,0 0 0 6px rgba(240,198,74,.25),0 10px 22px rgba(0,0,0,.45);animation:bob 1.8s ease-in-out infinite}
+.node.active .orb svg .st{stroke:#2a1d02}
+.node.active .orb svg .fl{fill:#0D3B66}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+.node .cap{font-size:12px;line-height:1.25;text-align:center;font-weight:600;color:rgba(253,248,238,.9);max-width:100%;overflow-wrap:anywhere}
+.node .cap small{display:block;font-weight:700;color:var(--gold-l);font-size:11px;margin-bottom:1px}
+.node:nth-child(6){grid-column:5;grid-row:2}
+.node:nth-child(7){grid-column:4;grid-row:2}
+.node:nth-child(8){grid-column:3;grid-row:2}
+.node:nth-child(9){grid-column:2;grid-row:2}
+.node:nth-child(10){grid-column:1;grid-row:2}
+
+.detail{border-radius:24px;background:var(--cream);color:var(--ink);overflow:hidden;box-shadow:0 18px 40px rgba(0,0,0,.3),inset 0 0 0 1px rgba(212,160,23,.5)}
+.detail .d-top{position:relative;padding:18px 20px 16px;color:var(--cream);background:linear-gradient(135deg,var(--sap),#0a5b6b);overflow:hidden}
+.detail .d-top::after{content:"";position:absolute;right:-20px;top:-20px;width:150px;height:150px;background:var(--orn-gold);background-size:150px 150px;opacity:.5}
+.d-era{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--gold-l);margin-bottom:6px}
+.d-top h3{position:relative;margin:0;font-family:"Unbounded";font-weight:700;font-size:clamp(17px,1.8vw,22px);line-height:1.25;padding-right:76px}
+.d-ico{position:absolute;right:16px;bottom:-26px;width:72px;height:72px;border-radius:20px;display:grid;place-items:center;background:var(--cream);box-shadow:0 8px 18px rgba(0,0,0,.3),inset 0 0 0 2px var(--gold);z-index:2}
+.d-ico svg{width:46px;height:46px}
+.d-body{padding:38px 20px 18px}
+.specs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:14px}
+.spec{padding:9px 10px;border-radius:13px;background:#fff;box-shadow:inset 0 0 0 1px var(--cream-2);min-width:0}
+.spec span{display:block;font-size:11px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--tur)}
+.spec b{display:block;font-size:13.5px;line-height:1.3;margin-top:3px;overflow-wrap:anywhere}
+.d-text{margin:0 0 12px;font-size:15.5px;line-height:1.55}
+.fact{display:flex;gap:10px;padding:12px 14px;border-radius:14px;background:linear-gradient(135deg,#fff6dd,#f8ecc9);box-shadow:inset 0 0 0 1px rgba(212,160,23,.45);font-size:14.5px;line-height:1.45}
+.fact svg{width:22px;height:22px;flex:none;margin-top:1px}
+.fact b{color:var(--gold-d)}
+.d-nav{display:flex;gap:8px;align-items:center;justify-content:space-between;margin-top:14px;flex-wrap:wrap}
+.btn{min-height:44px;padding:0 16px;border-radius:13px;font-weight:700;font-size:14.5px;display:inline-flex;align-items:center;justify-content:center;gap:8px;transition:transform .15s,filter .2s}
+.btn:active{transform:scale(.97)}
+.btn-gold{background:linear-gradient(135deg,var(--gold-l),var(--gold));color:#2a1d02;box-shadow:0 8px 18px rgba(212,160,23,.35)}
+.btn-gold:hover{filter:brightness(1.05)}
+.btn-tur{background:var(--tur);color:#fff}
+.btn-tur:hover{filter:brightness(1.08)}
+.btn-line{background:#fff;color:var(--sap);box-shadow:inset 0 0 0 1.5px rgba(13,59,102,.25)}
+.btn-line:hover{background:var(--cream-2)}
+.btn[disabled]{opacity:.45;cursor:default}
+.d-status{font-size:13px;font-weight:600;color:var(--muted)}
+.d-status.ok{color:#178a5c}
+
+.card-cream{border-radius:24px;background:var(--cream);color:var(--ink);padding:clamp(14px,2vw,24px);box-shadow:0 18px 40px rgba(0,0,0,.3),inset 0 0 0 1px rgba(212,160,23,.5)}
+.gen-hint{margin:0 0 12px;font-size:14.5px;color:var(--muted)}
+.gen-table{width:100%;border-collapse:separate;border-spacing:0 8px}
+.gen-table th{font-family:"Unbounded";font-weight:600;font-size:12px;text-align:left;color:var(--sap);padding:4px 12px}
+.gen-table td{background:#fff;padding:12px;font-size:14px;line-height:1.4;vertical-align:top;border-top:1px solid var(--cream-2);border-bottom:1px solid var(--cream-2)}
+.gen-table td:first-child{border-left:1px solid var(--cream-2);border-radius:14px 0 0 14px}
+.gen-table td:last-child{border-right:1px solid var(--cream-2);border-radius:0 14px 14px 0}
+.gen-table tr.grow{cursor:pointer}
+.gen-table tr.grow:hover td{background:#fffaf0}
+.gen-table tr.open td{background:#fff6dd;border-color:rgba(212,160,23,.5)}
+.gen-badge{display:inline-grid;place-items:center;width:38px;height:38px;border-radius:12px;font-family:"Unbounded";font-weight:700;color:#fff;font-size:16px}
+.g1{background:#8a5a2b}.g2{background:#0E8A8A}.g3{background:#1a5285}.g4{background:#b8860b}.g5{background:#6b3fa0}
+.gen-table tr.grow td:first-child{white-space:nowrap}
+.gen-badge{margin-right:10px;vertical-align:middle}
+.gen-table tr.grow td:first-child>span:last-child{display:inline-block;vertical-align:middle;white-space:normal}
+.gen-name{font-weight:700}
+.gen-years{display:block;font-size:12.5px;color:var(--muted);font-weight:500}
+.gen-more td{background:transparent!important;border:0!important;padding:0 4px 6px!important}
+.gen-more .box{padding:12px 16px;border-radius:14px;background:#fff;box-shadow:inset 0 0 0 1.5px rgba(212,160,23,.45);font-size:14.5px;line-height:1.5}
+.speed-bars{display:grid;gap:8px;margin-top:16px}
+.speed-bars h3{margin:0 0 4px;font-family:"Unbounded";font-weight:600;font-size:14px;color:var(--sap)}
+.srow{display:grid;grid-template-columns:150px minmax(0,1fr);gap:10px;align-items:center;font-size:13.5px}
+.srow .track{height:18px;border-radius:99px;background:var(--cream-2);overflow:hidden}
+.srow .track i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,var(--tur),var(--gold))}
+.srow span b{display:block;font-size:12px;color:var(--muted);font-weight:500}
+
+.trainer{display:grid;grid-template-columns:minmax(0,1fr) 280px;gap:18px;align-items:start}
+.quiz{border-radius:24px;background:var(--cream);color:var(--ink);padding:clamp(16px,2.4vw,28px);box-shadow:0 18px 40px rgba(0,0,0,.3),inset 0 0 0 1px rgba(212,160,23,.5)}
+.q-top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+.q-top .qn{font-family:"Unbounded";font-weight:700;font-size:14px;color:var(--sap)}
+.q-type{font-size:12px;font-weight:700;padding:5px 10px;border-radius:99px;background:var(--tur-p);color:#075e5e}
+.qdots{display:flex;gap:5px;margin-bottom:14px}
+.qdots i{flex:1;height:6px;border-radius:99px;background:var(--cream-2)}
+.qdots i.ok{background:var(--ok)}
+.qdots i.bad{background:var(--bad)}
+.qdots i.cur{background:var(--gold)}
+.quiz h3{margin:0 0 16px;font-family:"Unbounded";font-weight:600;font-size:clamp(17px,2vw,22px);line-height:1.35;color:var(--ink)}
+.answers{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.ans{min-height:58px;padding:12px 14px;border-radius:15px;text-align:left;font-weight:600;font-size:15.5px;background:#fff;color:var(--ink);box-shadow:inset 0 0 0 1.5px rgba(13,59,102,.16);display:flex;align-items:center;gap:10px;transition:background .15s,box-shadow .15s,transform .12s}
+.ans:hover:not([disabled]){background:#fffaf0;box-shadow:inset 0 0 0 1.5px var(--gold)}
+.ans:active:not([disabled]){transform:scale(.985)}
+.ans .k{flex:none;width:28px;height:28px;border-radius:9px;display:grid;place-items:center;font-family:"Unbounded";font-weight:700;font-size:12px;background:var(--sap);color:var(--cream)}
+.ans.right{background:#e3f7ee;box-shadow:inset 0 0 0 2px var(--ok)}
+.ans.wrong{background:#fdeae7;box-shadow:inset 0 0 0 2px var(--bad)}
+.ans[disabled]{cursor:default}
+.chrono{display:grid;gap:9px}
+.chrono .ans{justify-content:space-between}
+.chrono .pos{flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-family:"Unbounded";font-weight:700;font-size:13px;background:var(--cream-2);color:var(--sap)}
+.chrono .ans.picked .pos{background:var(--gold);color:#2a1d02}
+.chrono-actions{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
+.feedback{margin-top:14px;padding:12px 14px;border-radius:14px;font-size:14.5px;line-height:1.45;background:#eef4fa;box-shadow:inset 0 0 0 1px rgba(13,59,102,.12)}
+.feedback.ok{background:#e3f7ee;box-shadow:inset 0 0 0 1px rgba(39,179,124,.5)}
+.feedback.bad{background:#fdeae7;box-shadow:inset 0 0 0 1px rgba(224,86,74,.45)}
+.feedback b{display:block;font-family:"Unbounded";font-size:14px;margin-bottom:3px}
+.q-next{margin-top:12px;width:100%;min-height:50px;font-size:16px}
+.side-card{border-radius:22px;padding:18px;background:rgba(4,24,44,.5);box-shadow:inset 0 0 0 1px rgba(212,160,23,.35)}
+.side-card h3{margin:0 0 12px;font-family:"Unbounded";font-weight:600;font-size:14px;color:rgba(253,248,238,.9)}
+.score-big{font-family:"Unbounded";font-weight:800;font-size:44px;line-height:1;color:var(--gold-l)}
+.score-big small{font-size:16px;color:rgba(253,248,238,.7);font-weight:500}
+.side-row{display:flex;justify-content:space-between;gap:10px;padding:9px 0;border-bottom:1px dashed rgba(255,255,255,.14);font-size:14px}
+.side-row b{color:var(--gold-l)}
+.side-card .btn{width:100%;margin-top:12px}
+.result{text-align:center;padding:10px 0}
+.result .medal{width:96px;height:96px;margin:0 auto 10px}
+.result h3{font-size:clamp(20px,2.6vw,28px)}
+.result .rs{font-family:"Unbounded";font-weight:800;font-size:48px;color:var(--gold-d);margin:4px 0}
+.result p{font-size:15.5px;line-height:1.5;margin:6px auto 14px;max-width:520px}
+.result .res-actions{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.confetti{position:fixed;inset:0;pointer-events:none;z-index:20;width:100vw;height:100vh}
+
+footer{position:relative;z-index:1;text-align:center;padding:18px 12px 26px;font-size:13.5px;color:rgba(253,248,238,.75)}
+footer .orn{display:block;width:120px;height:14px;margin:0 auto 10px;background:var(--orn-line) center/contain no-repeat}
+
+@media (max-width:980px){
+  .atlas{grid-template-columns:1fr}
+  .trainer{grid-template-columns:1fr}
+  .hero{grid-template-columns:1fr}
+  .hero-art{display:none}
+}
+@media (max-width:720px){
+  .opts{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .tabs .tab{font-size:13px;flex-direction:column;gap:3px;padding:7px 4px}
+  .progress{grid-template-columns:minmax(0,1fr) auto;gap:8px 10px}
+  .progress .lbl{grid-column:1/-1}
+  .specs{grid-template-columns:1fr}
+  .answers{grid-template-columns:1fr}
+  .gen-table,.gen-table tbody,.gen-table tr,.gen-table td{display:block;width:100%}
+  .gen-table thead{display:none}
+  .gen-table tr.grow{background:#fff;border-radius:14px;padding:10px 12px;margin-bottom:8px;box-shadow:inset 0 0 0 1px var(--cream-2)}
+  .gen-table tr.grow.open{background:#fff6dd;box-shadow:inset 0 0 0 1.5px rgba(212,160,23,.5)}
+  .gen-table tr.grow td{background:transparent!important;border:0!important;padding:3px 0;border-radius:0!important}
+  .gen-table tr.grow td[data-l]::before{content:attr(data-l) ": ";font-weight:700;color:var(--tur)}
+  .gen-table tr.grow td:first-child{display:flex;align-items:center;gap:10px;margin-bottom:4px}
+  .srow{grid-template-columns:100px minmax(0,1fr)}
+  .nodes{grid-template-columns:1fr;grid-template-rows:none;row-gap:10px;padding:10px 0 4px}
+  .node{flex-direction:row;justify-content:flex-start;gap:14px;padding:6px 8px 6px 10px;text-align:left}
+  .node:nth-child(n){grid-column:auto;grid-row:auto}
+  .node .orb{width:64px;flex:none}
+  .node .cap{text-align:left;font-size:14.5px}
+  .node .cap small{font-size:12px}
+  .node .num{left:auto;right:-6px;top:-4px}
+  .node .tick{right:auto;left:-4px}
+  .map-compass{display:none}
+}
+@media (max-width:420px){
+  .brand span{max-width:150px}
+  .text-btn span{display:none}
+  .text-btn{padding:0 12px;width:44px;justify-content:center}
+}
+@media (prefers-reduced-motion:reduce){
+  *{animation-duration:.001s!important;transition-duration:.001s!important}
+}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <div class="mark" aria-hidden="true"><svg viewBox="0 0 64 64"><path d="M32 10c4 10 12 14 22 14-6 4-6 12 0 16-10 0-18 4-22 14-4-10-12-14-22-14 6-4 6-12 0-16 10 0 18-4 22-14z" fill="#D4A017"/><circle cx="32" cy="32" r="5" fill="#FDF8EE"/></svg></div>
+    <div><b>Атлас компьютеров</b><span>История компьютеров и поколений ЭВМ, 1-11 классы РК</span></div>
+  </div>
+  <div class="top-actions">
+    <a class="text-btn" href="../info-cg-pack-rk/" aria-label="К комплекту игр"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 18l-6-6 6-6"/></svg><span>К комплекту игр</span></a>
+    <button class="icon-btn" id="btn-sound" type="button" aria-pressed="false" aria-label="Звук включён" title="Звук">
+      <svg class="on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg>
+      <svg class="off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="M17 9l5 6M22 9l-5 6"/></svg>
+    </button>
+  </div>
+</header>
+
+<main>
+  <section class="hero" aria-labelledby="hero-title">
+    <div>
+      <div class="orn" aria-hidden="true"></div>
+      <span class="eyebrow">Интерактивный атлас-игра</span>
+      <h1 id="hero-title">История компьютеров <em>и поколений ЭВМ</em></h1>
+      <p>Отправьтесь в путешествие сквозь время: от древних счётов до квантовых компьютеров. Открывайте 10 вех на карте-атласе, сравнивайте 5 поколений ЭВМ и проверьте себя в тренажёре.</p>
+    </div>
+    <svg class="hero-art" viewBox="0 0 420 260" aria-hidden="true">
+      <defs><linearGradient id="hg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f0c64a"/><stop offset="1" stop-color="#D4A017"/></linearGradient></defs>
+      <path d="M20 200 C 90 120, 150 230, 220 140 S 340 60, 400 110" fill="none" stroke="#f0c64a" stroke-width="3" stroke-dasharray="3 9" stroke-linecap="round" opacity=".7"/>
+      <g transform="translate(30 150)"><rect x="0" y="0" width="70" height="52" rx="6" fill="none" stroke="url(#hg)" stroke-width="4"/><path d="M0 17h70M0 35h70" stroke="#f0c64a" stroke-width="2"/><g fill="#FDF8EE"><circle cx="14" cy="17" r="5"/><circle cx="30" cy="17" r="5"/><circle cx="52" cy="35" r="5"/><circle cx="40" cy="0" r="5"/></g></g>
+      <g transform="translate(150 120)"><rect x="0" y="0" width="84" height="62" rx="6" fill="#0a2c4d" stroke="#19adad" stroke-width="3"/><rect x="8" y="8" width="68" height="46" rx="3" fill="#0E8A8A" opacity=".55"/><path d="M24 70h36M42 62v8" stroke="#19adad" stroke-width="4" stroke-linecap="round"/></g>
+      <g transform="translate(300 60)"><rect x="14" y="0" width="40" height="74" rx="9" fill="#0a2c4d" stroke="url(#hg)" stroke-width="3"/><rect x="19" y="8" width="30" height="54" rx="4" fill="#19adad" opacity=".5"/><circle cx="34" cy="68" r="2.5" fill="#FDF8EE"/></g>
+      <g class="pulse" transform="translate(356 160)"><circle cx="22" cy="22" r="20" fill="none" stroke="#f0c64a" stroke-width="2"/><ellipse cx="22" cy="22" rx="20" ry="8" fill="none" stroke="#19adad" stroke-width="2" transform="rotate(60 22 22)"/><ellipse cx="22" cy="22" rx="20" ry="8" fill="none" stroke="#19adad" stroke-width="2" transform="rotate(-60 22 22)"/><circle cx="22" cy="22" r="4" fill="#FDF8EE"/></g>
+    </svg>
+  </section>
+
+  <section class="stages" aria-label="Выбор ступени">
+    <p class="step-title"><i>1</i>Выберите ступень</p>
+    <div class="opts" role="radiogroup" aria-label="Ступень" id="stage-opts">
+      <button class="opt" role="radio" aria-checked="true" data-stage="g14" type="button"><b>1-4 классы</b><small>Цифровая грамотность</small></button>
+      <button class="opt" role="radio" aria-checked="false" data-stage="g56" type="button"><b>5-6 классы</b><small>Информатика</small></button>
+      <button class="opt" role="radio" aria-checked="false" data-stage="g79" type="button"><b>7-9 классы</b><small>Информатика</small></button>
+      <button class="opt" role="radio" aria-checked="false" data-stage="g1011" type="button"><b>10-11 классы</b><small>Информатика ЕМН и ОГН</small></button>
+    </div>
+    <p class="stage-note" id="stage-note"></p>
+  </section>
+
+  <section class="progress" aria-label="Прогресс исследователя">
+    <div class="lbl"><svg viewBox="0 0 24 24" fill="none" stroke="#f0c64a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/></svg>Прогресс исследователя</div>
+    <div class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="10" aria-valuenow="0" id="prog-bar" aria-label="Изучено вех"><i id="prog-fill"></i></div>
+    <div class="cnt" id="prog-cnt">0/10 вех</div>
+    <div class="rank" id="prog-rank">Откройте первую веху на карте-атласе.</div>
+  </section>
+
+  <div class="tabs" role="tablist" aria-label="Разделы атласа">
+    <button class="tab" role="tab" id="tab-map" aria-controls="panel-map" aria-selected="true" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4L3 6v14l6-2 6 2 6-2V4l-6 2z"/><path d="M9 4v14M15 6v14"/></svg>Карта-атлас</button>
+    <button class="tab" role="tab" id="tab-gen" aria-controls="panel-gen" aria-selected="false" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M9 9v11M3 14.5h18"/></svg>5 поколений ЭВМ</button>
+    <button class="tab" role="tab" id="tab-quiz" aria-controls="panel-quiz" aria-selected="false" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.3-1 .9-1 1.7"/><path d="M12 17h.01"/></svg><span>Тренажёр: Угадай поколение и эпоху</span></button>
+  </div>
+
+  <section class="panel" id="panel-map" role="tabpanel" aria-labelledby="tab-map">
+    <div class="sec-head"><div><h2>Карта-атлас: 10 вех истории компьютеров</h2><p>Нажимайте на круглые узлы маршрута, чтобы открыть карточку вехи. Изученная веха отмечается галочкой.</p></div></div>
+    <div class="atlas">
+      <div class="map">
+        <svg class="map-compass" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="21" fill="none" stroke="#f0c64a" stroke-width="1.5" opacity=".7"/><path d="M24 5l4 19-4 19-4-19z" fill="#f0c64a" opacity=".85"/><path d="M5 24l19-4 19 4-19 4z" fill="#19adad" opacity=".8"/></svg>
+        <p class="map-title">Маршрут сквозь время</p>
+        <div class="route" id="route">
+          <svg class="lines" id="lines" aria-hidden="true"></svg>
+          <div class="nodes" id="nodes"></div>
+        </div>
+      </div>
+      <article class="detail" id="detail" aria-live="polite"></article>
+    </div>
+  </section>
+
+  <section class="panel hidden" id="panel-gen" role="tabpanel" aria-labelledby="tab-gen">
+    <div class="sec-head"><div><h2>Сравнение 5 поколений ЭВМ</h2><p>Нажмите на строку поколения, чтобы узнать подробности и примеры машин.</p></div></div>
+    <div class="card-cream">
+      <p class="gen-hint" id="gen-hint"></p>
+      <table class="gen-table" id="gen-table">
+        <thead><tr><th>Поколение</th><th>Элементная база</th><th>Размер</th><th>Скорость</th><th>Ввод и вывод</th></tr></thead>
+        <tbody id="gen-body"></tbody>
+      </table>
+      <div class="speed-bars">
+        <h3>Как росло быстродействие (условная шкала)</h3>
+        <div id="speed-rows"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="panel hidden" id="panel-quiz" role="tabpanel" aria-labelledby="tab-quiz">
+    <div class="sec-head"><div><h2>Тренажёр: Угадай поколение и эпоху</h2><p>12 заданий: определите поколение ЭВМ по описанию, расставьте события по порядку и ответьте на вопросы об устройстве компьютера.</p></div></div>
+    <div class="trainer">
+      <div class="quiz" id="quiz" aria-live="polite"></div>
+      <aside class="side-card">
+        <h3>Счёт исследователя</h3>
+        <div class="score-big"><span id="sc-score">0</span> <small>очков</small></div>
+        <div class="side-row"><span>Ступень</span><b id="sc-stage">1-4 классы</b></div>
+        <div class="side-row"><span>Задание</span><b id="sc-q">1 из 12</b></div>
+        <div class="side-row"><span>Верных ответов</span><b id="sc-ok">0</b></div>
+        <div class="side-row"><span>Серия подряд</span><b id="sc-streak">0</b></div>
+        <div class="side-row"><span>Лучший результат</span><b id="sc-best">0</b></div>
+        <button class="btn btn-line" id="btn-restart" type="button">Начать заново</button>
+      </aside>
+    </div>
+  </section>
+</main>
+
+<footer><span class="orn" aria-hidden="true"></span>Автор: SKAi | @skaibynadezhda</footer>
+<canvas class="confetti hidden" id="confetti" aria-hidden="true"></canvas>
+<script>
+(function(){
+"use strict";
+var S={w:"#f0c64a",c:"#FDF8EE",t:"#19adad"};
+function svgWrap(inner){return '<svg viewBox="0 0 64 64" aria-hidden="true">'+inner+'</svg>';}
+var ICONS=[
+ // 1 абак
+ svgWrap('<rect class="st" x="8" y="10" width="48" height="44" rx="5" fill="none" stroke="'+S.w+'" stroke-width="4"/><path class="st" d="M8 25h48M8 40h48" stroke="'+S.w+'" stroke-width="2.5"/><g class="fl" fill="'+S.c+'"><circle cx="20" cy="25" r="4.5"/><circle cx="32" cy="25" r="4.5"/><circle cx="44" cy="40" r="4.5"/><circle cx="24" cy="40" r="4.5"/><circle cx="38" cy="10" r="4.5"/></g>'),
+ // 2 паскалина
+ svgWrap('<rect class="st" x="7" y="20" width="50" height="32" rx="4" fill="none" stroke="'+S.w+'" stroke-width="4"/><g class="st" fill="none" stroke="'+S.w+'" stroke-width="2.5"><circle cx="18" cy="36" r="6"/><circle cx="32" cy="36" r="6"/><circle cx="46" cy="36" r="6"/></g><g class="fl" fill="'+S.c+'"><rect x="14" y="12" width="8" height="8" rx="2"/><rect x="28" y="12" width="8" height="8" rx="2"/><rect x="42" y="12" width="8" height="8" rx="2"/></g><path class="st" d="M32 30v6" stroke="'+S.c+'" stroke-width="2"/>'),
+ // 3 бэббидж
+ svgWrap('<g class="st" fill="none" stroke="'+S.w+'" stroke-width="3.5"><circle cx="24" cy="34" r="13"/><circle cx="45" cy="20" r="8"/></g><g class="fl" fill="'+S.w+'"><circle cx="24" cy="34" r="4"/><circle cx="45" cy="20" r="2.5"/></g><path class="st" d="M24 17v-5M24 51v5M7 34h-5M41 34h-4M38 24l-4 3M45 8V4M58 20h-4" stroke="'+S.w+'" stroke-width="3.5" stroke-linecap="round"/><path class="st" d="M36 50h20M40 44v12M52 44v12" stroke="'+S.c+'" stroke-width="2.5" stroke-linecap="round"/>'),
+ // 4 лампа
+ svgWrap('<path class="st" d="M22 40c-6-5-8-10-8-16a18 18 0 0 1 36 0c0 6-2 11-8 16z" fill="none" stroke="'+S.w+'" stroke-width="3.5" stroke-linejoin="round"/><path class="st" d="M26 36V22l6-6 6 6v14M22 40h20v8H22z" fill="none" stroke="'+S.c+'" stroke-width="2.5" stroke-linejoin="round"/><path class="st" d="M26 53h12" stroke="'+S.w+'" stroke-width="3" stroke-linecap="round"/>'),
+ // 5 транзистор
+ svgWrap('<circle class="st" cx="32" cy="30" r="18" fill="none" stroke="'+S.w+'" stroke-width="3.5"/><path class="st" d="M26 18v24M26 26l12-8M26 34l12 8" stroke="'+S.c+'" stroke-width="3" stroke-linecap="round"/><path class="st" d="M14 30H6M38 18v-8M38 42v12" stroke="'+S.w+'" stroke-width="3" stroke-linecap="round"/><path class="fl" d="M34 40l5-1-1 5z" fill="'+S.c+'"/>'),
+ // 6 микросхема
+ svgWrap('<rect class="st" x="18" y="18" width="28" height="28" rx="4" fill="none" stroke="'+S.w+'" stroke-width="3.5"/><rect class="fl" x="26" y="26" width="12" height="12" rx="2" fill="'+S.t+'"/><path class="st" d="M24 18v-8M32 18v-8M40 18v-8M24 46v8M32 46v8M40 46v8M18 24h-8M18 32h-8M18 40h-8M46 24h8M46 32h8M46 40h8" stroke="'+S.c+'" stroke-width="2.5" stroke-linecap="round"/>'),
+ // 7 ПК
+ svgWrap('<rect class="st" x="8" y="10" width="48" height="34" rx="4" fill="none" stroke="'+S.w+'" stroke-width="3.5"/><rect class="fl" x="14" y="16" width="36" height="22" rx="2" fill="'+S.t+'" opacity=".7"/><path class="st" d="M26 52h12M32 44v8M14 52h36" stroke="'+S.c+'" stroke-width="3" stroke-linecap="round"/>'),
+ // 8 WWW
+ svgWrap('<circle class="st" cx="32" cy="32" r="22" fill="none" stroke="'+S.w+'" stroke-width="3.5"/><ellipse class="st" cx="32" cy="32" rx="10" ry="22" fill="none" stroke="'+S.c+'" stroke-width="2.5"/><path class="st" d="M10 32h44M14 21h36M14 43h36" stroke="'+S.c+'" stroke-width="2.5"/><circle class="fl" cx="50" cy="16" r="6" fill="'+S.t+'"/>'),
+ // 9 смартфон и облако
+ svgWrap('<rect class="st" x="22" y="16" width="22" height="40" rx="5" fill="none" stroke="'+S.w+'" stroke-width="3.5"/><rect class="fl" x="26" y="22" width="14" height="26" rx="2" fill="'+S.t+'" opacity=".7"/><circle class="fl" cx="33" cy="52" r="1.8" fill="'+S.c+'"/><path class="st" d="M12 20a7 7 0 0 1 13-3 6 6 0 0 1 2 11H13a5 5 0 0 1-1-8z" fill="none" stroke="'+S.c+'" stroke-width="2.5" stroke-linejoin="round"/>'),
+ // 10 квант
+ svgWrap('<circle class="fl" cx="32" cy="32" r="5" fill="'+S.c+'"/><g class="st" fill="none" stroke="'+S.w+'" stroke-width="2.8"><ellipse cx="32" cy="32" rx="24" ry="9"/><ellipse cx="32" cy="32" rx="24" ry="9" transform="rotate(60 32 32)"/><ellipse cx="32" cy="32" rx="24" ry="9" transform="rotate(-60 32 32)"/></g><circle class="fl" cx="56" cy="32" r="3" fill="'+S.t+'"/><circle class="fl" cx="20" cy="11" r="3" fill="'+S.t+'"/>')
+];
+// тёмные варианты значков для светлой карточки
+function darkIcon(s){return s.split(S.w).join("#0D3B66").split(S.c).join("#0E8A8A");}
+
+var STAGES={
+ g14:{name:"1-4 классы",note:"Простые слова и яркие примеры: кто придумал, как выглядел и для чего служил компьютер."},
+ g56:{name:"5-6 классы",note:"Основные понятия: элементная база, поколения ЭВМ, устройства ввода и вывода."},
+ g79:{name:"7-9 классы",note:"Подробнее: архитектура, языки программирования, характеристики поколений."},
+ g1011:{name:"10-11 классы",note:"Углублённо: принципы фон Неймана, микропроцессоры, параллельные, нейроморфные и квантовые вычисления."}
+};
+
+var M=[
+ {era:"Древность",year:"Древний мир",cap:"Абак и счёты",title:"Абак и счёты",
+  base:"Дерево, камешки, косточки",size:"Настольный, размер подноса",speed:"Скорость рук человека",
+  t:{g14:"Люди издавна считали на пальцах, камешках и узелках. Потом придумали абак: дощечку с бороздками или прутьями, по которым передвигали камешки. Позже появились счёты с косточками на спицах.",
+     g56:"Абак - древний счётный прибор. В нём числа изображались положением камешков или косточек на линиях либо спицах. Счёты - разновидность абака, которой пользовались торговцы и бухгалтеры много веков.",
+     g79:"Абак появился в Древнем Вавилоне, Греции и Риме, а затем в Китае (суаньпань), Японии (соробан) и на Руси (русские счёты). Это механическое устройство без автоматики: все действия выполняет человек, а прибор лишь хранит промежуточный результат.",
+     g1011:"Абак - позиционный счётный прибор: значение косточки зависит от разряда (спицы или линии). Он не выполняет вычисления сам, а служит «памятью» и средством записи чисел. Абак относят к домеханическому периоду развития вычислительной техники."},
+  f:{g14:"Слово «калькулятор» произошло от латинского calculus - «камешек».",
+     g56:"Название «калькулятор» связано с латинским словом calculus, что значит «камешек»: древние считали камешками.",
+     g79:"Римский абак был бронзовой пластинкой с прорезями, по которым двигались шарики. В Китае суаньпань имеет по 2 косточки сверху и 5 снизу на каждой спице.",
+     g1011:"Соревнования на соробане в Японии показывают, что опытный счётчик может складывать многозначные числа почти так же быстро, как на калькуляторе, выполняя часть действий «в уме»."}},
+ {era:"1642 год",year:"1642",cap:"«Паскалина»",title:"Механическая «Паскалина» Блеза Паскаля",
+  base:"Металлические шестерёнки",size:"Шкатулка около 36 см в длину",speed:"Сложение двух чисел за несколько секунд",
+  t:{g14:"Французский учёный Блез Паскаль в 1642 году сделал счётную машину из колёсиков с зубчиками. Её назвали «Паскалиной». Она умела складывать и вычитать числа, если крутить колёсики.",
+     g56:"В 1642 году Блез Паскаль создал механическую счётную машину «Паскалину». Внутри неё были шестерёнки. Машина выполняла сложение и вычитание, а перенос в следующий разряд происходил автоматически.",
+     g79:"Блез Паскаль сконструировал «Паскалину» в 1642-1645 годах, чтобы помочь отцу, сборщику налогов. Каждое колесо имело 10 зубцов и соответствовало одному разряду. Когда колесо делало полный оборот, специальный механизм переносил единицу в старший разряд.",
+     g1011:"«Паскалина» - одна из первых механических суммирующих машин. Десятичный перенос выполнялся рычажным механизмом (sautoir). Позже, в 1673 году, Готфрид Лейбниц усовершенствовал идею и создал машину, которая умела также умножать и делить с помощью ступенчатого валика."},
+  f:{g14:"Паскалю было около 19 лет, когда он придумал свою машину для отца.",
+     g56:"Паскаль начал работу над машиной, когда ему было около 19 лет. Сохранилось несколько экземпляров «Паскалины».",
+     g79:"Из-за высокой цены и сложности изготовления «Паскалина» не стала массовой: было сделано около 50 машин.",
+     g1011:"Язык программирования Pascal, созданный Никлаусом Виртом в 1970 году, назван в честь Блеза Паскаля."}},
+ {era:"1830-е годы",year:"1830-е",cap:"Бэббидж и Лавлейс",title:"Аналитическая машина Чарльза Бэббиджа и первый алгоритм Ады Лавлейс",
+  base:"Механические детали, привод от парового двигателя",size:"Размером с комнату (проект)",speed:"Сложение за секунды, умножение за минуты (по проекту)",
+  t:{g14:"Английский учёный Чарльз Бэббидж придумал машину, которая должна была считать по программе, записанной на карточках с дырочками. Ада Лавлейс написала для неё первую программу, поэтому её называют первым программистом.",
+     g56:"В 1830-е годы Чарльз Бэббидж разработал проект аналитической машины. Она состояла из «склада» (памяти), «мельницы» (устройства для вычислений) и устройства управления. Ада Лавлейс составила для неё программу вычислений и описала, как машина может работать.",
+     g79:"Аналитическая машина Бэббиджа имела части, похожие на современный компьютер: память («склад»), арифметическое устройство («мельница»), устройство управления и ввод-вывод на перфокартах. Программа задавала последовательность действий, включая условия и повторения. Ада Лавлейс в 1843 году опубликовала описание машины с примечаниями, где привела алгоритм вычисления чисел Бернулли.",
+     g1011:"Аналитическая машина (проект с 1837 года) - первая программируемая вычислительная машина общего назначения. Перфокарты были заимствованы из ткацкого станка Жаккара. Ада Лавлейс предположила, что машина сможет обрабатывать не только числа, но и любые объекты, представленные символами, например музыку. Машина так и не была построена полностью из-за сложности изготовления деталей."},
+  f:{g14:"Программы тогда записывали на картонных карточках с дырочками.",
+     g56:"Аду Лавлейс считают первым программистом в истории. В её честь назван язык программирования Ada.",
+     g79:"В 1991 году в Лондоне по чертежам Бэббиджа построили его разностную машину № 2, и она работала правильно.",
+     g1011:"Ада Лавлейс была дочерью поэта Джорджа Байрона. Второй вторник октября отмечают как День Ады Лавлейс, посвящённый вкладу женщин в науку и технологии."}},
+ {era:"1945-1946 годы",year:"1945-1946",cap:"1 поколение: лампы",title:"Архитектура фон Неймана и ENIAC (1 поколение, электронные лампы)",
+  base:"Электронные лампы",size:"Комната, около 27-30 тонн",speed:"Около 5000 сложений в секунду",
+  t:{g14:"Первые электронные компьютеры работали на лампах, похожих на большие лампочки. Компьютер ENIAC был огромным и занимал целую комнату. Он считал намного быстрее человека.",
+     g56:"ENIAC (1945-1946) - одна из первых электронных вычислительных машин. Она работала на электронных лампах, весила около 30 тонн и занимала большую комнату. Такие машины относят к 1 поколению ЭВМ. Джон фон Нейман предложил хранить программу в памяти компьютера.",
+     g79:"ENIAC был построен в США в 1945 году и представлен публике в 1946 году. В нём было около 18 000 электронных ламп. Машины 1 поколения работали на электронных лампах, потребляли много энергии и часто выходили из строя. В 1945 году Джон фон Нейман описал принципы построения компьютера: программа и данные хранятся в одной памяти, команды выполняются последовательно.",
+     g1011:"ENIAC программировали переключением кабелей и переключателей, что могло занимать дни. В «Первом черновике отчёта о EDVAC» (1945) фон Нейман изложил архитектуру с хранимой программой: арифметико-логическое устройство, устройство управления, память, устройства ввода и вывода, двоичное представление данных. Первой машиной с хранимой в памяти программой, выполнившей программу, считают «Манчестерскую малютку» (1948). Значительный вклад в программирование ENIAC внесли женщины-программистки, в том числе Джин Бартик и Бетти Холбертон."},
+  f:{g14:"В ENIAC было около 18 000 ламп, и они сильно нагревались.",
+     g56:"Лампы часто перегорали, поэтому обслуживать ENIAC было непросто.",
+     g79:"ENIAC потреблял около 150 кВт электроэнергии. Программированием ENIAC занимались шесть женщин.",
+     g1011:"Советская МЭСМ (1951) под руководством Сергея Лебедева и БЭСМ (1952) также относятся к 1 поколению. БЭСМ выполняла около 8000-10 000 операций в секунду."}},
+ {era:"1950-1960-е годы",year:"1950-1960-е",cap:"2 поколение: транзисторы",title:"2 поколение ЭВМ: транзисторы и языки программирования",
+  base:"Транзисторы",size:"Шкафы, размером с комнату поменьше",speed:"Сотни тысяч операций в секунду",
+  t:{g14:"Лампы заменили маленькими деталями - транзисторами. Компьютеры стали меньше, надёжнее и быстрее. Появились специальные языки, на которых люди писали программы.",
+     g56:"Во 2 поколении ЭВМ электронные лампы заменили транзисторами. Транзистор меньше лампы, почти не греется и реже ломается. Появились языки программирования, например Фортран.",
+     g79:"Транзистор изобрели в 1947 году в лаборатории Bell Labs (Джон Бардин, Уолтер Браттейн и Уильям Шокли). С конца 1950-х годов транзисторы стали основой ЭВМ 2 поколения. Машины стали компактнее и надёжнее, появились языки программирования высокого уровня: Фортран (1957), Кобол, Алгол, а данные хранились на магнитных лентах и дисках.",
+     g1011:"Транзистор - полупроводниковый прибор, который может усиливать сигнал и работать как электронный ключ. Во 2 поколении появились пакетная обработка заданий, первые операционные системы и языки высокого уровня, что отделило программирование от аппаратной части. К этому поколению относят IBM 7090, а также советские машины «Минск-22», БЭСМ-6 (1967, около 1 млн операций в секунду, на транзисторах)." },
+  f:{g14:"Транзистор можно держать на кончике пальца, а лампа была размером с палец.",
+     g56:"За изобретение транзистора учёные получили Нобелевскую премию по физике в 1956 году.",
+     g79:"Название «транзистор» происходит от английских слов transfer (перенос) и resistor (сопротивление).",
+     g1011:"Первый транзисторный компьютер TX-0 был создан в Массачусетском технологическом институте в 1956 году."}},
+ {era:"1960-1970-е годы",year:"1960-1970-е",cap:"3 поколение: микросхемы",title:"3 поколение ЭВМ: интегральные схемы и первые дисплеи",
+  base:"Интегральные схемы (микросхемы)",size:"Шкафы и небольшие мини-ЭВМ",speed:"Миллионы операций в секунду",
+  t:{g14:"Потом много транзисторов научились размещать на одной маленькой пластинке - микросхеме. Компьютеры стали ещё меньше. Появились экраны, на которых можно было видеть результат.",
+     g56:"В 3 поколении основой ЭВМ стали интегральные схемы - микросхемы, на которых размещено много транзисторов. Появились клавиатура и первые дисплеи, а также мини-ЭВМ.",
+     g79:"Интегральную схему создали в 1958-1959 годах Джек Килби и Роберт Нойс. В 3 поколении (с середины 1960-х) микросхемы позволили уменьшить размеры и повысить надёжность ЭВМ. Появились семейства совместимых машин (IBM System/360, 1964), многозадачные операционные системы, клавиатуры и дисплеи.",
+     g1011:"Интегральная схема объединяет транзисторы, резисторы и соединения на одном кристалле полупроводника. В 1965 году Гордон Мур заметил, что число транзисторов на микросхеме примерно удваивается каждые два года (закон Мура). В СССР выпускались машины единой серии ЕС ЭВМ и мини-ЭВМ СМ ЭВМ. Появилось разделение времени, когда один компьютер обслуживал многих пользователей через терминалы."},
+  f:{g14:"На одной микросхеме помещается очень много маленьких транзисторов.",
+     g56:"Микросхемы называют ещё чипами. Они используются почти во всех современных устройствах.",
+     g79:"Джек Килби получил Нобелевскую премию по физике 2000 года за вклад в изобретение интегральной схемы.",
+     g1011:"Компьютер Apollo Guidance Computer на интегральных схемах управлял полётами кораблей «Аполлон» к Луне."}},
+ {era:"1971-1981 годы",year:"1971-1981",cap:"4 поколение: микропроцессор",title:"4 поколение: микропроцессор, Apple II, IBM PC и персональные компьютеры",
+  base:"Большие интегральные схемы, микропроцессор",size:"Настольный, помещается на столе",speed:"Сотни тысяч и миллионы операций в секунду и больше",
+  t:{g14:"В 1971 году придумали микропроцессор - маленькую микросхему, которая умеет выполнять команды. Появились персональные компьютеры, которые можно поставить дома на стол, например Apple II и IBM PC.",
+     g56:"В 1971 году компания Intel выпустила первый микропроцессор Intel 4004. Микропроцессор - это «мозг» компьютера на одной микросхеме. В 4 поколении появились персональные компьютеры: Apple II (1977) и IBM PC (1981).",
+     g79:"Микропроцессор Intel 4004 (1971) содержал около 2300 транзисторов. На основе микропроцессоров появились персональные компьютеры: Altair 8800 (1975), Apple II (1977), IBM PC (1981). Компьютеры 4 поколения стали доступны школам, офисам и семьям. Появились графический интерфейс и компьютерная мышь.",
+     g1011:"4 поколение основано на больших и сверхбольших интегральных схемах (БИС и СБИС). Микропроцессор объединяет на одном кристалле АЛУ, устройство управления и регистры. Архитектура IBM PC стала открытой, что привело к появлению множества совместимых компьютеров. В 1984 году Apple Macintosh популяризировал графический интерфейс и мышь. Развивались компьютерные сети и многопроцессорные системы."},
+  f:{g14:"Персональный компьютер называют так, потому что им пользуется один человек.",
+     g56:"Компанию Apple основали Стив Джобс и Стив Возняк. Apple II стал одним из первых массовых домашних компьютеров.",
+     g79:"Процессор Intel 4004 работал на частоте 740 кГц. Современные процессоры работают в тысячи раз быстрее.",
+     g1011:"В СССР в 1980-е годы в школах появились компьютерные классы, например на базе компьютеров «Агат», «Корвет» и БК-0010. С 1985 года в школах ввели предмет «Основы информатики и вычислительной техники»."}},
+ {era:"1989-1995 годы",year:"1989-1995",cap:"Всемирная паутина",title:"Всемирная паутина (WWW) и эпоха мультимедиа",
+  base:"Микропроцессоры, сетевое оборудование",size:"Настольные и портативные компьютеры",speed:"Сотни миллионов операций в секунду",
+  t:{g14:"Компьютеры научились соединяться друг с другом через интернет. В 1989 году придумали Всемирную паутину - систему сайтов и ссылок. Компьютеры стали показывать картинки, видео и воспроизводить звук.",
+     g56:"В 1989 году Тим Бернерс-Ли предложил Всемирную паутину (WWW) - систему веб-страниц, связанных гиперссылками. В 1990-е годы началась эпоха мультимедиа: компьютеры работали с текстом, графикой, звуком и видео.",
+     g79:"Тим Бернерс-Ли, работая в CERN, в 1989 году предложил проект Всемирной паутины, а в 1990-1991 годах создал первый веб-сервер, браузер и язык HTML. Интернет и WWW - не одно и то же: интернет - это сеть сетей, а WWW - служба, работающая поверх интернета. Появились браузеры Mosaic (1993) и Netscape, операционная система Windows 95, компакт-диски CD-ROM.",
+     g1011:"Основа WWW - три технологии: язык разметки HTML, протокол передачи HTTP и адреса URL (URI). Гипертекст связывает документы ссылками. В 1993 году CERN объявил, что технология WWW будет бесплатной для всех. В Казахстане домен .kz был зарегистрирован в 1994 году. Развитие мультимедиа потребовало роста производительности процессоров, объёма памяти и ёмкости носителей."},
+  f:{g14:"Первый сайт в мире появился в 1991 году.",
+     g56:"Буквы WWW в начале адреса сайта означают Всемирную паутину (World Wide Web).",
+     g79:"Первый веб-сервер работал на компьютере NeXT. На нём была наклейка с просьбой не выключать его, потому что это сервер.",
+     g1011:"Символ @ в адресах электронной почты предложил использовать Рэй Томлинсон в 1971 году."}},
+ {era:"2007-2020-е годы",year:"2007-2020-е",cap:"Смартфоны и облака",title:"Смартфоны, облачные вычисления и суперкомпьютеры",
+  base:"Многоядерные процессоры, сверхбольшие интегральные схемы",size:"От смартфона в кармане до залов суперкомпьютеров",speed:"Миллиарды операций в секунду на устройстве, суперкомпьютеры - квинтиллионы",
+  t:{g14:"Появились смартфоны - маленькие компьютеры, которые помещаются в кармане. Файлы можно хранить в облаке, то есть на далёких компьютерах в интернете. Суперкомпьютеры - самые мощные компьютеры, они помогают предсказывать погоду.",
+     g56:"Смартфон - это компьютер в кармане с сенсорным экраном, камерой и доступом в интернет. Облачные вычисления позволяют хранить данные и запускать программы на удалённых серверах. Суперкомпьютеры решают очень сложные задачи, например моделируют климат.",
+     g79:"В 2007 году появился iPhone, после чего смартфоны с сенсорным экраном стали массовыми. Облачные вычисления (например, сервисы хранения файлов и онлайн-документы) переносят хранение и обработку данных на серверы дата-центров. Суперкомпьютеры состоят из тысяч процессоров и графических ускорителей и выполняют параллельные вычисления.",
+     g1011:"Смартфон объединяет многоядерный процессор, графический ускоритель, датчики и модули связи. Облачные вычисления предоставляют инфраструктуру, платформы и программное обеспечение как услугу (IaaS, PaaS, SaaS) с оплатой по использованию. Производительность суперкомпьютеров измеряют во флопсах (операциях с плавающей точкой в секунду). В 2022 году суперкомпьютер Frontier достиг производительности более 1 экзафлопса (10^18 операций в секунду). Современные процессоры содержат миллиарды транзисторов."},
+  f:{g14:"Современный смартфон мощнее компьютеров, которые когда-то занимали целую комнату.",
+     g56:"«Облако» - это не облака в небе, а множество мощных компьютеров в специальных зданиях - дата-центрах.",
+     g79:"Мощность смартфона сегодня во много раз выше, чем у бортового компьютера корабля «Аполлон».",
+     g1011:"Графические процессоры (GPU) выполняют тысячи операций параллельно, поэтому их широко используют для научных расчётов и обучения нейросетей."}},
+ {era:"Настоящее и будущее",year:"Сегодня и завтра",cap:"5 поколение",title:"5 поколение, нейроморфные и квантовые компьютеры",
+  base:"Нейроморфные чипы, кубиты, искусственный интеллект",size:"От чипа до криогенных установок",speed:"Квантовые и параллельные вычисления для особых задач",
+  t:{g14:"Учёные создают компьютеры будущего. Одни учатся думать похоже на мозг человека, их называют нейроморфными. Другие, квантовые, используют удивительные законы физики и смогут решать очень трудные задачи.",
+     g56:"К 5 поколению относят компьютеры, которые работают с искусственным интеллектом, понимают речь и изображения. Нейроморфные компьютеры устроены похоже на нервную систему. Квантовые компьютеры используют кубиты вместо обычных битов.",
+     g79:"Идею 5 поколения ЭВМ связывают с японским проектом 1980-х годов: компьютеры для обработки знаний, логического вывода и общения с человеком на естественном языке. Сегодня развиваются нейроморфные процессоры, которые имитируют работу нейронов, и квантовые компьютеры, где кубит может находиться в сочетании состояний 0 и 1 (суперпозиция).",
+     g1011:"Проект компьютеров 5 поколения (Япония, 1982-1992) ставил целью создание систем искусственного интеллекта на основе логического программирования. Нейроморфные чипы (например, Intel Loihi) объединяют вычисления и память по принципу нейронных сетей и очень энергоэффективны. Квантовые вычисления используют суперпозицию, запутанность и интерференцию; для ряда задач (факторизация, моделирование квантовых систем) квантовые алгоритмы обещают преимущество. Современные квантовые процессоры пока подвержены шумам и требуют охлаждения почти до абсолютного нуля."},
+  f:{g14:"Квантовый компьютер совсем не похож на обычный: его охлаждают почти до самой низкой температуры в природе.",
+     g56:"Обычный бит хранит 0 или 1, а кубит может быть в сочетании этих состояний.",
+     g79:"Нейроморфные чипы потребляют очень мало энергии, потому что работают «рывками», как нейроны мозга.",
+     g1011:"Алгоритм Шора (1994) позволяет квантовому компьютеру раскладывать большие числа на множители, что важно для криптографии."}}
+];
+
+var GENS=[
+ {n:"I",name:"1 поколение",years:"1940-е - 1950-е годы",base:"Электронные лампы",size:"Огромные залы, десятки тонн",speed:"Тысячи операций в секунду",io:"Перфокарты, перфоленты, пульт с переключателями",bar:8,
+  more:{g14:"Компьютеры на лампах были огромными и сильно грелись. Пример: ENIAC.",g56:"Ламповые ЭВМ занимали комнаты, потребляли много энергии. Примеры: ENIAC, МЭСМ.",g79:"Программы писали в машинных кодах. Лампы часто перегорали. Примеры: ENIAC, EDSAC, МЭСМ, БЭСМ.",g1011:"Программирование в машинных кодах и на автокодах, память на ртутных линиях задержки и электронно-лучевых трубках. Примеры: ENIAC, EDVAC, UNIVAC I, МЭСМ, «Стрела»."}},
+ {n:"II",name:"2 поколение",years:"конец 1950-х - 1960-е годы",base:"Транзисторы",size:"Шкафы, меньше и надёжнее",speed:"Сотни тысяч операций в секунду",io:"Перфокарты, магнитные ленты, печатающие устройства",bar:22,
+  more:{g14:"Транзисторы сделали компьютеры меньше и надёжнее.",g56:"Появились первые языки программирования. Примеры: IBM 7090, «Минск-22».",g79:"Языки высокого уровня: Фортран, Кобол, Алгол. Появились магнитные ленты и диски. Примеры: IBM 7090, БЭСМ-6.",g1011:"Пакетная обработка, первые операционные системы, полупроводниковая память. Примеры: IBM 7090, PDP-1, БЭСМ-6, «Минск-32»."}},
+ {n:"III",name:"3 поколение",years:"середина 1960-х - 1970-е годы",base:"Интегральные схемы",size:"Шкафы и мини-ЭВМ",speed:"Миллионы операций в секунду",io:"Клавиатура, первые дисплеи, терминалы",bar:45,
+  more:{g14:"Микросхемы объединили много транзисторов, появились экраны.",g56:"Появились мини-ЭВМ, клавиатура и дисплеи. Пример: IBM System/360.",g79:"Семейства совместимых машин, многозадачность, разделение времени. Примеры: IBM System/360, PDP-8, ЕС ЭВМ.",g1011:"Интегральные схемы малой и средней степени интеграции, многозадачные ОС, терминальный доступ. Примеры: IBM System/360, PDP-11, ЕС ЭВМ, СМ ЭВМ."}},
+ {n:"IV",name:"4 поколение",years:"с 1970-х годов",base:"Большие интегральные схемы, микропроцессоры",size:"Настольные, портативные, карманные",speed:"Миллиарды операций в секунду",io:"Клавиатура, мышь, графический интерфейс, сенсорный экран",bar:78,
+  more:{g14:"Появились персональные компьютеры для дома и школы.",g56:"Микропроцессор - главная микросхема компьютера. Примеры: Apple II, IBM PC.",g79:"Персональные компьютеры, сети, графический интерфейс. Примеры: Altair 8800, Apple II, IBM PC, Macintosh.",g1011:"БИС и СБИС, микропроцессорная техника, многопроцессорные системы, глобальные сети и интернет. Примеры: IBM PC, суперкомпьютеры Cray, смартфоны."}},
+ {n:"V",name:"5 поколение",years:"настоящее и будущее",base:"Нейроморфные чипы, квантовые технологии, искусственный интеллект",size:"От чипа до распределённых облачных систем",speed:"Массовый параллелизм, ускорение особых задач",io:"Речь, жесты, изображения, естественный язык",bar:100,
+  more:{g14:"Компьютеры учатся понимать речь, узнавать картинки и думать похоже на человека.",g56:"Компьютеры с искусственным интеллектом, нейроморфные и квантовые компьютеры.",g79:"Обработка знаний, распознавание речи и образов, нейроморфные и квантовые вычисления.",g1011:"Проект 5 поколения (Япония, 1982), системы искусственного интеллекта, нейроморфные процессоры, квантовые и оптические вычисления."}}
+];
+
+// Тренажёр: type 'mc' или 'ord'
+var Q={
+g14:[
+ {t:"mc",k:"Поколение",q:"Первые электронные компьютеры работали на электронных лампах. Какое это поколение ЭВМ?",a:["1 поколение","2 поколение","3 поколение","4 поколение"],c:0,e:"Ламповые компьютеры, например ENIAC, относят к 1 поколению."},
+ {t:"mc",k:"Поколение",q:"Компьютеры стали меньше, когда лампы заменили транзисторами. Какое это поколение?",a:["3 поколение","2 поколение","1 поколение","5 поколение"],c:1,e:"Транзисторы - основа 2 поколения ЭВМ."},
+ {t:"mc",k:"Поколение",q:"Много транзисторов поместили на одну микросхему. Какое это поколение?",a:["2 поколение","4 поколение","3 поколение","1 поколение"],c:2,e:"Интегральные схемы (микросхемы) - основа 3 поколения."},
+ {t:"mc",k:"Поколение",q:"Появился микропроцессор и персональные компьютеры. Какое это поколение?",a:["4 поколение","1 поколение","2 поколение","3 поколение"],c:0,e:"Микропроцессоры и персональные компьютеры - 4 поколение."},
+ {t:"mc",k:"Поколение",q:"Компьютеры будущего с искусственным интеллектом и квантовые компьютеры относят к...",a:["2 поколению","3 поколению","5 поколению","1 поколению"],c:2,e:"5 поколение - компьютеры настоящего и будущего, искусственный интеллект."},
+ {t:"ord",k:"Хронология",q:"Расставьте по порядку: от самого древнего к самому новому.",a:["Счёты","«Паскалина»","ENIAC","Смартфон"],e:"Сначала были счёты, потом «Паскалина» (1642), затем ENIAC (1946), а смартфоны появились в наше время."},
+ {t:"mc",k:"Эпоха",q:"Кто написал первую программу для машины Бэббиджа?",a:["Ада Лавлейс","Блез Паскаль","Тим Бернерс-Ли","Исаак Ньютон"],c:0,e:"Аду Лавлейс называют первым программистом."},
+ {t:"mc",k:"Эпоха",q:"Как называлась счётная машина Блеза Паскаля?",a:["Абак","«Паскалина»","ENIAC","Apple II"],c:1,e:"Машину Паскаля 1642 года назвали «Паскалиной»."},
+ {t:"mc",k:"Эпоха",q:"Что такое Всемирная паутина (WWW)?",a:["Система сайтов и ссылок в интернете","Паутина паука","Компьютерная мышь","Счётная доска"],c:0,e:"WWW - это система веб-страниц, связанных ссылками."},
+ {t:"mc",k:"Устройство",q:"Какая часть компьютера называется его «мозгом»?",a:["Монитор","Процессор","Клавиатура","Колонки"],c:1,e:"Процессор выполняет команды и обрабатывает данные."},
+ {t:"ord",k:"Хронология",q:"Расставьте компьютеры по порядку появления.",a:["Компьютер на лампах","Компьютер на транзисторах","Компьютер на микросхемах","Персональный компьютер"],e:"Сначала лампы (1 поколение), потом транзисторы (2), микросхемы (3) и персональные компьютеры (4 поколение)."},
+ {t:"mc",k:"Эпоха",q:"Где хранят файлы, когда говорят «сохранить в облако»?",a:["На удалённых компьютерах в интернете","На облаке в небе","В принтере","На бумаге"],c:0,e:"Облако - это удалённые серверы, доступные через интернет."}
+],
+g56:[
+ {t:"mc",k:"Поколение",q:"Элементная база - электронные лампы, скорость - тысячи операций в секунду. Какое это поколение ЭВМ?",a:["1 поколение","2 поколение","3 поколение","4 поколение"],c:0,e:"Электронные лампы - признак 1 поколения."},
+ {t:"mc",k:"Поколение",q:"Основной элемент - транзистор, появились языки программирования. Какое это поколение?",a:["1 поколение","2 поколение","3 поколение","5 поколение"],c:1,e:"2 поколение построено на транзисторах."},
+ {t:"mc",k:"Поколение",q:"Элементная база - интегральные схемы, появились первые дисплеи. Какое это поколение?",a:["2 поколение","4 поколение","3 поколение","1 поколение"],c:2,e:"Интегральные схемы и первые дисплеи - 3 поколение."},
+ {t:"mc",k:"Поколение",q:"Основной элемент - микропроцессор, появились персональные компьютеры IBM PC. Какое это поколение?",a:["3 поколение","4 поколение","5 поколение","2 поколение"],c:1,e:"Микропроцессор появился в 1971 году, это начало 4 поколения."},
+ {t:"mc",k:"Поколение",q:"Компьютеры понимают речь и изображения, развиваются квантовые вычисления. Какое это поколение?",a:["4 поколение","3 поколение","5 поколение","2 поколение"],c:2,e:"5 поколение связывают с искусственным интеллектом и новыми технологиями."},
+ {t:"ord",k:"Хронология",q:"Расставьте события по порядку, начиная с самого раннего.",a:["«Паскалина» Паскаля","Аналитическая машина Бэббиджа","ENIAC","Первый микропроцессор Intel 4004"],e:"1642 год, затем 1830-е годы, затем 1945-1946 годы, затем 1971 год."},
+ {t:"mc",k:"Эпоха",q:"Как называлась память в аналитической машине Бэббиджа?",a:["«Склад»","«Мельница»","«Амбар»","«Полка»"],c:0,e:"Память Бэббидж называл «складом», а вычислительное устройство - «мельницей»."},
+ {t:"mc",k:"Архитектура",q:"Кто предложил хранить программу в памяти компьютера?",a:["Джон фон Нейман","Блез Паскаль","Стив Джобс","Тим Бернерс-Ли"],c:0,e:"Джон фон Нейман описал принцип хранимой программы в 1945 году."},
+ {t:"mc",k:"Эпоха",q:"Кто предложил идею Всемирной паутины в 1989 году?",a:["Тим Бернерс-Ли","Ада Лавлейс","Чарльз Бэббидж","Билл Гейтс"],c:0,e:"Тим Бернерс-Ли работал в CERN и предложил проект WWW."},
+ {t:"mc",k:"Устройство",q:"Какое устройство относится к устройствам ввода?",a:["Клавиатура","Монитор","Принтер","Колонки"],c:0,e:"Клавиатура вводит данные в компьютер, а монитор, принтер и колонки выводят."},
+ {t:"ord",k:"Хронология",q:"Расставьте элементные базы поколений по порядку.",a:["Электронные лампы","Транзисторы","Интегральные схемы","Микропроцессоры"],e:"Поколения сменялись так: лампы, транзисторы, интегральные схемы, микропроцессоры."},
+ {t:"mc",k:"Эпоха",q:"Что такое облачные вычисления?",a:["Хранение и обработка данных на удалённых серверах","Наблюдение за облаками","Рисование на планшете","Печать документов"],c:0,e:"Облачные сервисы работают на серверах дата-центров через интернет."}
+],
+g79:[
+ {t:"mc",k:"Поколение",q:"Машина занимает зал, содержит около 18 000 электронных ламп, программируется переключателями и кабелями. Поколение?",a:["1 поколение","2 поколение","3 поколение","4 поколение"],c:0,e:"Это ENIAC, представитель 1 поколения."},
+ {t:"mc",k:"Поколение",q:"ЭВМ на полупроводниковых транзисторах, программы на Фортране, данные на магнитных лентах. Поколение?",a:["1 поколение","2 поколение","3 поколение","4 поколение"],c:1,e:"Транзисторы и языки высокого уровня характерны для 2 поколения."},
+ {t:"mc",k:"Поколение",q:"Семейство совместимых машин на интегральных схемах, многозадачная ОС, терминалы с дисплеями. Поколение?",a:["2 поколение","3 поколение","4 поколение","5 поколение"],c:1,e:"IBM System/360 (1964) - пример 3 поколения."},
+ {t:"mc",k:"Поколение",q:"Компьютер на базе микропроцессора, графический интерфейс, мышь, предназначен для одного пользователя. Поколение?",a:["3 поколение","4 поколение","5 поколение","2 поколение"],c:1,e:"Персональные компьютеры на микропроцессорах - 4 поколение."},
+ {t:"mc",k:"Поколение",q:"Система обрабатывает знания, ведёт логический вывод и общается с человеком на естественном языке. Поколение?",a:["4 поколение","5 поколение","3 поколение","1 поколение"],c:1,e:"Эти цели ставил проект компьютеров 5 поколения."},
+ {t:"ord",k:"Хронология",q:"Расставьте события в хронологическом порядке.",a:["Изобретение транзистора","Создание интегральной схемы","Выпуск микропроцессора Intel 4004","Появление IBM PC"],e:"1947 год, 1958-1959 годы, 1971 год, 1981 год."},
+ {t:"mc",k:"Архитектура",q:"Какой принцип архитектуры фон Неймана означает, что команды и данные находятся в одной памяти?",a:["Принцип хранимой программы","Принцип двоичного кодирования","Принцип параллелизма","Принцип модульности"],c:0,e:"По принципу хранимой программы команды хранятся в памяти вместе с данными."},
+ {t:"mc",k:"Архитектура",q:"Какое устройство выполняет арифметические и логические операции?",a:["АЛУ","Устройство ввода","Внешняя память","Монитор"],c:0,e:"АЛУ - арифметико-логическое устройство процессора."},
+ {t:"mc",k:"Эпоха",q:"Что из перечисленного НЕ является основой Всемирной паутины?",a:["HTML","HTTP","URL","Bluetooth"],c:3,e:"WWW основана на HTML, HTTP и URL. Bluetooth - технология беспроводной связи на коротких расстояниях."},
+ {t:"mc",k:"Архитектура",q:"Какая часть аналитической машины Бэббиджа соответствует процессору?",a:["«Мельница»","«Склад»","Перфокарта","Печатающее устройство"],c:0,e:"«Мельница» выполняла вычисления, как процессор."},
+ {t:"ord",k:"Хронология",q:"Расставьте устройства по порядку появления.",a:["Абак","«Паскалина»","Apple II","iPhone"],e:"Древность, 1642 год, 1977 год, 2007 год."},
+ {t:"mc",k:"Эпоха",q:"В каких единицах измеряют производительность суперкомпьютеров?",a:["Флопсы","Байты","Пиксели","Герцы"],c:0,e:"Флопс - число операций с плавающей точкой в секунду."}
+],
+g1011:[
+ {t:"mc",k:"Поколение",q:"Память на ртутных линиях задержки, программирование в машинных кодах, элементная база - вакуумные лампы. Поколение?",a:["1 поколение","2 поколение","3 поколение","4 поколение"],c:0,e:"Все признаки указывают на 1 поколение ЭВМ."},
+ {t:"mc",k:"Поколение",q:"Полупроводниковая элементная база из дискретных транзисторов, пакетная обработка заданий, около 1 млн операций в секунду (БЭСМ-6). Поколение?",a:["1 поколение","2 поколение","3 поколение","4 поколение"],c:1,e:"БЭСМ-6 построена на транзисторах и относится ко 2 поколению."},
+ {t:"mc",k:"Поколение",q:"Интегральные схемы малой и средней степени интеграции, разделение времени, семейство ЕС ЭВМ. Поколение?",a:["2 поколение","3 поколение","4 поколение","5 поколение"],c:1,e:"ЕС ЭВМ и разделение времени - признаки 3 поколения."},
+ {t:"mc",k:"Поколение",q:"Сверхбольшие интегральные схемы, микропроцессорная техника, открытая архитектура, многопроцессорные системы. Поколение?",a:["3 поколение","4 поколение","5 поколение","2 поколение"],c:1,e:"СБИС и микропроцессоры - основа 4 поколения."},
+ {t:"mc",k:"Поколение",q:"Логическое программирование, обработка знаний, нейроморфные и квантовые вычислители. Поколение?",a:["4 поколение","5 поколение","3 поколение","2 поколение"],c:1,e:"Это направления развития 5 поколения."},
+ {t:"ord",k:"Хронология",q:"Расставьте события в хронологическом порядке.",a:["«Первый черновик отчёта о EDVAC»","Запуск первого веб-сервера","Первый iPhone","Достижение экзафлопсной производительности суперкомпьютером"],e:"1945 год, 1990-1991 годы, 2007 год, 2022 год."},
+ {t:"mc",k:"Архитектура",q:"Какой принцип НЕ относится к принципам фон Неймана?",a:["Квантовая суперпозиция команд","Двоичное кодирование","Адресность памяти","Последовательное выполнение команд"],c:0,e:"Квантовая суперпозиция относится к квантовым вычислениям, а не к классической архитектуре фон Неймана."},
+ {t:"mc",k:"Архитектура",q:"Как называется узкое место, когда процессор ждёт данные из памяти из-за общей шины?",a:["Узкое место фон Неймана","Закон Мура","Тактовая частота","Кэш-промах"],c:0,e:"Общая шина для команд и данных ограничивает скорость обмена между процессором и памятью."},
+ {t:"mc",k:"Эпоха",q:"Какое свойство кубита позволяет ему находиться в сочетании состояний 0 и 1?",a:["Суперпозиция","Мультиплексирование","Конвейеризация","Виртуализация"],c:0,e:"Суперпозиция - квантовое состояние, сочетающее 0 и 1 с определёнными амплитудами."},
+ {t:"mc",k:"Архитектура",q:"Какая особенность отличает нейроморфные чипы от классических процессоров?",a:["Объединение вычислений и памяти по принципу нейронных сетей","Использование электронных ламп","Работа только с перфокартами","Отсутствие транзисторов"],c:0,e:"Нейроморфные чипы имитируют нейроны и синапсы, совмещая хранение и обработку."},
+ {t:"ord",k:"Хронология",q:"Расставьте языки и технологии по порядку появления.",a:["Фортран","Язык Pascal","Язык HTML","Домен .kz"],e:"1957 год, 1970 год, 1990-1991 годы, 1994 год."},
+ {t:"mc",k:"Эпоха",q:"Что означает модель SaaS в облачных вычислениях?",a:["Программное обеспечение как услуга","Сервер как устройство","Система автоматического сохранения","Сеть абонентского доступа"],c:0,e:"SaaS (Software as a Service) - программы, доступные через интернет как услуга."}
+]
+};
+var $=function(id){return document.getElementById(id);};
+var stage="g14", current=0, seen={};
+var LS="skai_atlas_pc_";
+function lsGet(k){try{return localStorage.getItem(LS+k);}catch(e){return null;}}
+function lsSet(k,v){try{localStorage.setItem(LS+k,v);}catch(e){}}
+
+/* Звук */
+var soundOn=lsGet("sound")!=="off", actx=null;
+function ac(){if(!actx){try{actx=new (window.AudioContext||window.webkitAudioContext)();}catch(e){}}if(actx&&actx.state==="suspended"){actx.resume();}return actx;}
+function tone(f,t0,d,type,vol){var c=ac();if(!c)return;var o=c.createOscillator(),g=c.createGain();o.type=type||"sine";o.frequency.value=f;var t=c.currentTime+t0;g.gain.setValueAtTime(0.0001,t);g.gain.exponentialRampToValueAtTime(vol||0.18,t+0.015);g.gain.exponentialRampToValueAtTime(0.0001,t+d);o.connect(g);g.connect(c.destination);o.start(t);o.stop(t+d+0.05);}
+function snd(kind){if(!soundOn)return;try{
+ if(kind==="click"){tone(660,0,0.09,"triangle",0.12);}
+ else if(kind==="open"){tone(520,0,0.12,"sine",0.14);tone(780,0.08,0.16,"sine",0.14);}
+ else if(kind==="ok"){tone(660,0,0.12,"triangle",0.16);tone(880,0.1,0.18,"triangle",0.16);}
+ else if(kind==="bad"){tone(220,0,0.22,"sawtooth",0.08);tone(170,0.12,0.25,"sawtooth",0.08);}
+ else if(kind==="win"){[523,659,784,1047].forEach(function(f,i){tone(f,i*0.12,0.3,"triangle",0.16);});}
+}catch(e){}}
+function updSound(){var b=$("btn-sound");b.setAttribute("aria-pressed",soundOn?"false":"true");b.setAttribute("aria-label",soundOn?"Звук включён":"Звук выключен");}
+$("btn-sound").addEventListener("click",function(){soundOn=!soundOn;lsSet("sound",soundOn?"on":"off");updSound();if(soundOn)snd("click");});
+updSound();
+
+/* Ступени */
+function setStage(s,silent){
+ stage=s;
+ document.querySelectorAll("#stage-opts .opt").forEach(function(b){b.setAttribute("aria-checked",b.dataset.stage===s?"true":"false");});
+ $("stage-note").textContent=STAGES[s].note;
+ $("sc-stage").textContent=STAGES[s].name;
+ lsSet("stage",s);
+ renderDetail();renderGens();resetQuiz();
+ if(!silent)snd("click");
+}
+document.querySelectorAll("#stage-opts .opt").forEach(function(b){b.addEventListener("click",function(){setStage(b.dataset.stage);});});
+
+/* Вкладки */
+var TABS=[["tab-map","panel-map"],["tab-gen","panel-gen"],["tab-quiz","panel-quiz"]];
+function showTab(id){
+ TABS.forEach(function(p){var on=p[0]===id;$(p[0]).setAttribute("aria-selected",on?"true":"false");$(p[1]).classList.toggle("hidden",!on);});
+ if(id==="tab-map")drawLines();
+}
+TABS.forEach(function(p){$(p[0]).addEventListener("click",function(){showTab(p[0]);snd("click");});});
+
+/* Карта */
+function renderNodes(){
+ var box=$("nodes");box.innerHTML="";
+ M.forEach(function(m,i){
+  var b=document.createElement("button");b.type="button";b.className="node";b.dataset.i=i;
+  b.setAttribute("aria-label","Веха "+(i+1)+": "+m.title);
+  b.innerHTML='<span class="orb">'+ICONS[i]+'<span class="num">'+(i+1)+'</span><span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span></span><span class="cap"><small>'+m.year+'</small>'+m.cap+'</span>';
+  b.addEventListener("click",function(){openNode(i,true);});
+  box.appendChild(b);
+ });
+}
+function openNode(i,user){
+ current=i;
+ var isNew=!seen[i];seen[i]=1;saveSeen();
+ document.querySelectorAll(".node").forEach(function(n,k){n.classList.toggle("active",k===i);n.classList.toggle("seen",!!seen[k]);n.setAttribute("aria-current",k===i?"true":"false");});
+ renderDetail();updProgress(isNew&&user);
+ drawLines();
+ if(user){snd(isNew?"open":"click");
+  if(window.innerWidth<=980){var d=$("detail");var r=d.getBoundingClientRect();if(r.top<0||r.top>window.innerHeight*0.6){d.scrollIntoView({behavior:"smooth",block:"start"});}}
+ }
+}
+function saveSeen(){lsSet("seen",JSON.stringify(Object.keys(seen)));}
+function loadSeen(){try{var a=JSON.parse(lsGet("seen")||"[]");a.forEach(function(k){seen[+k]=1;});}catch(e){}}
+function updProgress(celebrate){
+ var n=Object.keys(seen).length;
+ $("prog-fill").style.width=(n*10)+"%";
+ $("prog-cnt").textContent=n+"/10 вех";
+ $("prog-bar").setAttribute("aria-valuenow",n);
+ var r=n===0?"Откройте первую веху на карте-атласе.":n<4?"Хорошее начало! Вы стали юным исследователем.":n<7?"Вы уже опытный путешественник во времени.":n<10?"Почти готово! Осталось вех: "+(10-n)+".":"Все 10 вех изучены! Вы хранитель истории компьютеров. Проверьте себя в тренажёре.";
+ $("prog-rank").textContent=r;
+ if(celebrate&&n===10){snd("win");confetti();}
+}
+function renderDetail(){
+ var m=M[current],i=current;
+ var cnt=Object.keys(seen).length;
+ $("detail").innerHTML=
+ '<div class="d-top"><span class="d-era">Веха '+(i+1)+' из 10 · '+m.era+'</span><h3>'+m.title+'</h3><div class="d-ico">'+darkIcon(ICONS[i])+'</div></div>'+
+ '<div class="d-body"><div class="specs">'+
+ '<div class="spec"><span>Элементная база</span><b>'+m.base+'</b></div>'+
+ '<div class="spec"><span>Габариты</span><b>'+m.size+'</b></div>'+
+ '<div class="spec"><span>Быстродействие</span><b>'+m.speed+'</b></div></div>'+
+ '<p class="d-text">'+m.t[stage]+'</p>'+
+ '<div class="fact"><svg viewBox="0 0 24 24" fill="#D4A017" aria-hidden="true"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.2l-6.1 3.4 1.4-6.8L2.2 9.1l6.9-.8z"/></svg><div><b>Интересный факт. </b>'+m.f[stage]+'</div></div>'+
+ '<div class="d-nav"><button class="btn btn-line" id="d-prev" type="button"'+(i===0?" disabled":"")+'>Назад</button>'+
+ '<span class="d-status'+(seen[i]?" ok":"")+'">'+(seen[i]?"Веха изучена":"Нажмите на узел, чтобы изучить")+' · '+cnt+'/10</span>'+
+ '<button class="btn btn-gold" id="d-next" type="button">'+(i===9?(cnt===10?"К тренажёру":"К первой вехе"):"Следующая веха")+'</button></div></div>';
+ $("d-prev").addEventListener("click",function(){if(current>0)openNode(current-1,true);});
+ $("d-next").addEventListener("click",function(){
+  if(current<9){openNode(current+1,true);}
+  else if(Object.keys(seen).length===10){showTab("tab-quiz");snd("click");$("panel-quiz").scrollIntoView({behavior:"smooth",block:"start"});}
+  else{openNode(0,true);}
+ });
+}
+function drawLines(){
+ var route=$("route"),svg=$("lines"),nodes=document.querySelectorAll(".node");
+ if(!nodes.length||route.clientWidth===0)return;
+ var rr=route.getBoundingClientRect();
+ var pts=Array.prototype.map.call(nodes,function(n){var o=n.querySelector(".orb").getBoundingClientRect();return {x:o.left-rr.left+o.width/2,y:o.top-rr.top+o.height/2};});
+ svg.setAttribute("viewBox","0 0 "+rr.width+" "+rr.height);
+ var d="M"+pts[0].x+" "+pts[0].y;
+ for(var i=1;i<pts.length;i++){
+  var a=pts[i-1],b=pts[i];
+  if(Math.abs(a.y-b.y)<5){d+=" L"+b.x+" "+b.y;}
+  else if(Math.abs(a.x-b.x)<5){d+=" L"+b.x+" "+b.y;}
+  else{var mx=(a.x+b.x)/2+ (a.x>b.x?70:-70);d+=" C"+mx+" "+a.y+" "+mx+" "+b.y+" "+b.x+" "+b.y;}
+ }
+ var done="";
+ // пройденный путь: отрезки между изученными соседними вехами
+ var dd="";
+ for(var j=1;j<pts.length;j++){if(seen[j-1]&&seen[j]){dd+="M"+pts[j-1].x+" "+pts[j-1].y+" L"+pts[j].x+" "+pts[j].y+" ";}}
+ svg.innerHTML='<path d="'+d+'"/><path class="done" d="'+dd+'"/>';
+}
+window.addEventListener("resize",drawLines);
+if(document.fonts&&document.fonts.ready){document.fonts.ready.then(drawLines);}
+
+/* Поколения */
+var genOpen=-1;
+var GEN_HINT={g14:"В таблице 5 строк - 5 поколений. Каждое новое поколение делало компьютеры меньше и быстрее.",g56:"Поколения ЭВМ различают по элементной базе: лампы, транзисторы, интегральные схемы, микропроцессоры.",g79:"Смена поколений связана со сменой элементной базы, что меняло размеры, скорость и способы ввода и вывода.",g1011:"Границы поколений условны: развитие шло непрерывно, а 5 поколение объединяет несколько перспективных направлений."};
+function renderGens(){
+ $("gen-hint").textContent=GEN_HINT[stage];
+ var tb=$("gen-body");tb.innerHTML="";
+ GENS.forEach(function(g,i){
+  var tr=document.createElement("tr");tr.className="grow"+(genOpen===i?" open":"");tr.tabIndex=0;tr.setAttribute("role","button");tr.setAttribute("aria-expanded",genOpen===i?"true":"false");
+  tr.innerHTML='<td><span class="gen-badge g'+(i+1)+'">'+g.n+'</span><span><span class="gen-name">'+g.name+'</span><span class="gen-years">'+g.years+'</span></span></td>'+
+   '<td data-l="Элементная база">'+g.base+'</td><td data-l="Размер">'+g.size+'</td><td data-l="Скорость">'+g.speed+'</td><td data-l="Ввод и вывод">'+g.io+'</td>';
+  function toggle(){genOpen=genOpen===i?-1:i;snd("click");renderGens();}
+  tr.addEventListener("click",toggle);
+  tr.addEventListener("keydown",function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();toggle();}});
+  tb.appendChild(tr);
+  if(genOpen===i){var mr=document.createElement("tr");mr.className="gen-more";mr.innerHTML='<td colspan="5"><div class="box"><b>'+g.name+' ('+g.years+').</b> '+g.more[stage]+'</div></td>';tb.appendChild(mr);}
+ });
+ var sr=$("speed-rows");sr.innerHTML="";
+ GENS.forEach(function(g){var d=document.createElement("div");d.className="srow";d.innerHTML='<span>'+g.name+'<b>'+g.speed+'</b></span><div class="track"><i style="width:'+g.bar+'%"></i></div>';sr.appendChild(d);});
+}
+
+/* Тренажёр */
+var qi=0,score=0,okCount=0,streak=0,results=[],answered=false,order=[],best={};
+function loadBest(){try{best=JSON.parse(lsGet("best")||"{}");}catch(e){best={};}}
+function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}return a;}
+function resetQuiz(){qi=0;score=0;okCount=0;streak=0;results=[];answered=false;renderQuiz();}
+function updScore(){
+ $("sc-score").textContent=score;$("sc-ok").textContent=okCount;$("sc-streak").textContent=streak;
+ $("sc-q").textContent=Math.min(qi+1,12)+" из 12";
+ $("sc-best").textContent=(best[stage]||0);
+}
+function dots(){var s='<div class="qdots">';for(var i=0;i<12;i++){var c=results[i]===undefined?(i===qi?"cur":""):(results[i]?"ok":"bad");s+='<i class="'+c+'"></i>';}return s+'</div>';}
+function renderQuiz(){
+ var list=Q[stage],q=list[qi],box=$("quiz");answered=false;
+ updScore();
+ var h='<div class="q-top"><span class="qn">Задание '+(qi+1)+' из 12</span><span class="q-type">'+q.k+'</span></div>'+dots()+'<h3>'+q.q+'</h3>';
+ if(q.t==="mc"){
+  var idx=shuffle([0,1,2,3].slice(0,q.a.length));
+  h+='<div class="answers" id="answers">';
+  idx.forEach(function(k,n){h+='<button class="ans" type="button" data-k="'+k+'"><span class="k">'+["А","Б","В","Г"][n]+'</span><span>'+q.a[k]+'</span></button>';});
+  h+='</div>';
+ }else{
+  order=[];
+  var sh=shuffle(q.a.map(function(_,k){return k;}));
+  if(sh.every(function(v,n){return v===n;})){sh.reverse();}
+  h+='<div class="chrono" id="answers">';
+  sh.forEach(function(k){h+='<button class="ans" type="button" data-k="'+k+'"><span>'+q.a[k]+'</span><span class="pos"></span></button>';});
+  h+='</div><div class="chrono-actions"><button class="btn btn-line" id="ord-reset" type="button">Сбросить порядок</button><button class="btn btn-tur" id="ord-check" type="button" disabled>Проверить</button></div>';
+ }
+ h+='<div id="fb"></div>';
+ box.innerHTML=h;
+ if(q.t==="mc"){
+  box.querySelectorAll(".ans").forEach(function(b){b.addEventListener("click",function(){
+   if(answered)return;answered=true;
+   var k=+b.dataset.k,ok=k===q.c;
+   box.querySelectorAll(".ans").forEach(function(x){x.disabled=true;if(+x.dataset.k===q.c)x.classList.add("right");});
+   if(!ok)b.classList.add("wrong");
+   finish(ok);
+  });});
+ }else{
+  var btns=box.querySelectorAll(".ans");
+  btns.forEach(function(b){b.addEventListener("click",function(){
+   if(answered)return;var k=+b.dataset.k,p=order.indexOf(k);
+   if(p>=0){order.splice(p,1);}else{order.push(k);}
+   btns.forEach(function(x){var pp=order.indexOf(+x.dataset.k);x.classList.toggle("picked",pp>=0);x.querySelector(".pos").textContent=pp>=0?(pp+1):"";});
+   $("ord-check").disabled=order.length!==q.a.length;snd("click");
+  });});
+  $("ord-reset").addEventListener("click",function(){if(answered)return;order=[];btns.forEach(function(x){x.classList.remove("picked");x.querySelector(".pos").textContent="";});$("ord-check").disabled=true;});
+  $("ord-check").addEventListener("click",function(){
+   if(answered||order.length!==q.a.length)return;answered=true;
+   var ok=order.every(function(v,n){return v===n;});
+   btns.forEach(function(x){x.disabled=true;var k=+x.dataset.k;x.querySelector(".pos").textContent=(k+1);x.classList.add(order.indexOf(k)===k?"right":"wrong");});
+   $("ord-check").disabled=true;$("ord-reset").disabled=true;
+   finish(ok,true);
+  });
+ }
+}
+function finish(ok,isOrd){
+ var q=Q[stage][qi];results[qi]=ok;
+ if(ok){streak++;score+=10+(streak>=3?5:0);okCount++;snd("ok");}else{streak=0;snd("bad");}
+ updScore();
+ var extra=isOrd?" Верный порядок показан цифрами на карточках.":"";
+ $("fb").innerHTML='<div class="feedback '+(ok?"ok":"bad")+'"><b>'+(ok?"Верно! "+(streak>=3?"Серия "+streak+" подряд, бонус +5.":"+10 очков."):"Пока неверно.")+'</b>'+q.e+extra+'</div>'+
+  '<button class="btn btn-gold q-next" id="q-next" type="button">'+(qi===11?"Показать результат":"Следующее задание")+'</button>';
+ document.querySelectorAll(".qdots i").forEach(function(d,i){d.className=results[i]===undefined?(i===qi?"cur":""):(results[i]?"ok":"bad");});
+ $("q-next").addEventListener("click",function(){if(qi===11){showResult();}else{qi++;renderQuiz();snd("click");}});
+ $("q-next").focus({preventScroll:true});
+}
+function showResult(){
+ qi=12;
+ if(score>(best[stage]||0)){best[stage]=score;lsSet("best",JSON.stringify(best));}
+ updScore();$("sc-q").textContent="12 из 12";
+ var title,txt,col;
+ if(okCount>=11){title="Блестяще! Вы знаток истории компьютеров";txt="Вы уверенно различаете поколения ЭВМ и эпохи. Попробуйте пройти тренажёр на более старшей ступени.";col="#D4A017";}
+ else if(okCount>=8){title="Отличный результат!";txt="Вы хорошо знаете историю компьютеров. Повторите вехи, где были ошибки, и попробуйте ещё раз.";col="#0E8A8A";}
+ else if(okCount>=5){title="Хорошая попытка!";txt="Пройдите карту-атлас и таблицу поколений ещё раз, а потом вернитесь в тренажёр.";col="#1a5285";}
+ else{title="Пора в экспедицию по атласу!";txt="Откройте 10 вех на карте-атласе и изучите таблицу 5 поколений, затем попробуйте снова.";col="#8a5a2b";}
+ $("quiz").innerHTML='<div class="result"><svg class="medal" viewBox="0 0 96 96" aria-hidden="true"><path d="M30 8h14l8 30H38z" fill="#0E8A8A"/><path d="M66 8H52l-8 30h14z" fill="#0D3B66"/><circle cx="48" cy="60" r="26" fill="'+col+'" stroke="#f0c64a" stroke-width="4"/><path d="M48 45l4.4 9.3 10.1 1.2-7.5 6.9 2 10-9-5-9 5 2-10-7.5-6.9 10.1-1.2z" fill="#FDF8EE"/></svg>'+
+ '<h3>'+title+'</h3><div class="rs">'+score+'</div><p>Верных ответов: <b>'+okCount+' из 12</b>. Ступень: '+STAGES[stage].name+'. '+txt+'</p>'+
+ '<div class="res-actions"><button class="btn btn-gold" id="res-again" type="button">Пройти ещё раз</button><button class="btn btn-line" id="res-map" type="button">Вернуться к карте-атласу</button></div>'+
+ '<p style="margin-top:14px;font-size:13px;opacity:.7">Автор: SKAi | @skaibynadezhda</p></div>';
+ if(okCount>=8){snd("win");confetti();}else{snd("open");}
+ $("res-again").addEventListener("click",function(){resetQuiz();snd("click");});
+ $("res-map").addEventListener("click",function(){showTab("tab-map");snd("click");});
+}
+$("btn-restart").addEventListener("click",function(){qi=0;resetQuiz();snd("click");});
+
+/* Конфетти */
+function confetti(){
+ if(window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches)return;
+ var c=$("confetti");c.classList.remove("hidden");var ctx=c.getContext("2d");
+ c.width=window.innerWidth;c.height=window.innerHeight;
+ var cols=["#D4A017","#f0c64a","#0E8A8A","#19adad","#FDF8EE","#3f8fd6"],P=[];
+ for(var i=0;i<120;i++){P.push({x:Math.random()*c.width,y:-20-Math.random()*c.height*0.5,vx:(Math.random()-0.5)*3,vy:2+Math.random()*4,s:5+Math.random()*6,r:Math.random()*6,vr:(Math.random()-0.5)*0.3,c:cols[i%cols.length]});}
+ var start=performance.now();
+ function frame(t){ctx.clearRect(0,0,c.width,c.height);P.forEach(function(p){p.x+=p.vx;p.y+=p.vy;p.r+=p.vr;ctx.save();ctx.translate(p.x,p.y);ctx.rotate(p.r);ctx.fillStyle=p.c;ctx.fillRect(-p.s/2,-p.s/2,p.s,p.s*0.6);ctx.restore();});
+  if(t-start<3200){requestAnimationFrame(frame);}else{ctx.clearRect(0,0,c.width,c.height);c.classList.add("hidden");}}
+ requestAnimationFrame(frame);
+}
+
+/* Старт */
+loadSeen();loadBest();renderNodes();
+var savedStage=lsGet("stage");if(savedStage&&STAGES[savedStage])stage=savedStage;
+// первая веха показывается, но засчитывается только после нажатия
+document.querySelectorAll(".node").forEach(function(n,k){n.classList.toggle("seen",!!seen[k]);n.classList.toggle("active",k===0);});
+setStage(stage,true);updProgress(false);drawLines();
+setTimeout(drawLines,400);
+})();
+</script>
+</body>
+</html>
