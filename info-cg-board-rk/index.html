@@ -1,0 +1,1611 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0D3B66">
+<title>Код-Маршрут: настольная игра по информатике, 1-11 классы РК</title>
+<meta name="description" content="Командная настольная игра-бродилка с анимированным кубиком по информатике и цифровой грамотности для 1-11 классов РК. Автор: SKAi | @skaibynadezhda.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230D3B66'/%3E%3Cpath d='M32 10c4 10 12 14 22 14-6 4-6 12 0 16-10 0-18 4-22 14-4-10-12-14-22-14 6-4 6-12 0-16 10 0 18-4 22-14z' fill='%23D4A017'/%3E%3C/svg%3E">
+<style>
+@font-face{font-family:"Unbounded";src:url("fonts/unbounded.woff") format("woff");font-weight:200 900;font-display:swap}
+@font-face{font-family:"Onest";src:url("fonts/onest.woff") format("woff");font-weight:100 900;font-display:swap}
+:root{
+  --sap:#0D3B66; --sap-d:#07233f; --sap-dd:#04182c; --sap-l:#1a5285;
+  --tur:#0E8A8A; --tur-l:#19adad; --tur-p:#d8f1f0;
+  --gold:#D4A017; --gold-l:#f2c952; --gold-d:#a87b0b;
+  --cream:#FDF8EE; --cream-2:#f4e9d3; --ink:#0b2540; --muted:#56697d;
+  --ok:#21a870; --bad:#dc5247; --boost:#129c8e; --tele:#7d56d9; --x2:#d49712;
+  --c0:#3894e8; --c1:#15b097; --c2:#e8ab1e; --c3:#e5627f;
+  --orn-gold:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='96' viewBox='0 0 96 96'%3E%3Cg fill='none' stroke='%23D4A017' stroke-width='1.5' stroke-linecap='round' opacity='.58'%3E%3Cpath d='M48 48c0-14 6-22 16-22 7 0 10 5 8 10-2 4-7 4-9 1'/%3E%3Cpath d='M48 48c0-14-6-22-16-22-7 0-10 5-8 10 2 4 7 4 9 1'/%3E%3Cpath d='M48 48c0 14 6 22 16 22 7 0 10-5 8-10-2-4-7-4-9-1'/%3E%3Cpath d='M48 48c0 14-6 22-16 22-7 0-10-5-8-10 2-4 7-4 9-1'/%3E%3Cpath d='M48 40v16M40 48h16'/%3E%3Ccircle cx='48' cy='48' r='3'/%3E%3C/g%3E%3C/svg%3E");
+  --orn-line:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='14' viewBox='0 0 120 14'%3E%3Cg fill='none' stroke='%23D4A017' stroke-width='1.4' stroke-linecap='round'%3E%3Cpath d='M0 7h40M80 7h40'/%3E%3Cpath d='M60 1c-5 0-8 3-8 6s3 6 8 6 8-3 8-6-3-6-8-6z'/%3E%3Cpath d='M44 7c3-5 8-5 10 0-2 5-7 5-10 0zM66 7c2-5 7-5 10 0-3 5-8 5-10 0z'/%3E%3C/g%3E%3C/svg%3E");
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;max-width:100%}
+body{
+  min-height:100dvh; color:var(--cream);
+  font-family:"Onest",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  background:
+    radial-gradient(980px 560px at 10% -6%, rgba(26,82,133,.92), transparent 62%),
+    radial-gradient(840px 500px at 104% 6%, rgba(14,138,138,.4), transparent 60%),
+    radial-gradient(720px 440px at 50% 108%, rgba(212,160,23,.18), transparent 66%),
+    linear-gradient(165deg,#0b3359 0%,var(--sap-d) 55%,var(--sap-dd) 100%);
+  background-attachment:fixed;
+  -webkit-tap-highlight-color:transparent;
+  overflow-x:hidden;
+  display:flex; flex-direction:column;
+}
+body::before{
+  content:""; position:fixed; inset:0; pointer-events:none; opacity:.075;
+  background-image:var(--orn-gold); background-size:128px 128px; z-index:0;
+}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none}
+button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--gold-l);outline-offset:2px}
+a{color:inherit;text-decoration:none}
+.hidden{display:none!important}
+
+/* Шапка */
+.topbar{
+  position:relative; z-index:10;
+  display:flex; align-items:center; justify-content:space-between; gap:8px; gap:10px;
+  padding:10px clamp(12px,2.6vw,28px);
+  border-bottom:1px solid rgba(212,160,23,.24);
+  background:rgba(4,24,44,.52);
+  backdrop-filter:blur(8px);
+}
+.brand{display:flex;align-items:center;gap:10px;min-width:0}
+.brand-mark{
+  width:38px; height:38px; flex:none; border-radius:12px;
+  background:linear-gradient(145deg,var(--gold-l),var(--gold-d));
+  color:var(--sap-dd); display:grid; place-items:center;
+  box-shadow:0 6px 16px rgba(212,160,23,.32), inset 0 1px 0 rgba(255,255,255,.55);
+}
+.brand-text{min-width:0}
+.brand-title{
+  font-family:"Unbounded",sans-serif; font-weight:700;
+  font-size:clamp(14px,1.7vw,19px); letter-spacing:-.01em;
+  white-space:nowrap; overflow:hidden; text-overflow:ellipsis;
+}
+.brand-sub{font-size:12px;color:rgba(253,248,238,.74);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.top-actions{display:flex;align-items:center;gap:7px;flex-wrap:wrap;justify-content:flex-end}
+.chip-btn{
+  display:inline-flex; align-items:center; gap:6px;
+  padding:7px 12px; border-radius:999px; font-size:13px; font-weight:600;
+  background:rgba(253,248,238,.09); color:var(--cream);
+  border:1px solid rgba(212,160,23,.32);
+  transition:transform .16s ease, background .16s ease, border-color .16s ease;
+  white-space:nowrap;
+}
+.chip-btn:hover{background:rgba(253,248,238,.17);border-color:var(--gold-l);transform:translateY(-1px)}
+.chip-btn.gold{
+  background:linear-gradient(135deg,rgba(212,160,23,.24),rgba(14,138,138,.22));
+  border-color:rgba(242,201,82,.55); color:#fff4d0;
+}
+.chip-btn.icon-only{padding:7px 10px}
+
+/* Основной контейнер */
+main{
+  position:relative; z-index:2; flex:1;
+  width:min(1320px,100%); margin:0 auto;
+  padding:clamp(12px,2vw,20px) clamp(10px,2.2vw,24px) 18px;
+}
+
+/* Стартовый экран */
+.start-wrap{
+  max-width:960px; margin:6px auto 0;
+  background:linear-gradient(165deg,rgba(13,59,102,.86),rgba(7,35,63,.92));
+  border:1.5px solid rgba(212,160,23,.42);
+  border-radius:26px; padding:clamp(18px,3vw,32px);
+  box-shadow:0 28px 60px rgba(0,0,0,.38);
+  position:relative; overflow:hidden;
+}
+.start-wrap::before{
+  content:""; position:absolute; left:0; right:0; top:0; height:24px;
+  background:var(--orn-line) center/auto 12px repeat-x; opacity:.58; pointer-events:none;
+}
+.hero-badge{
+  display:inline-flex; align-items:center; gap:7px; margin-top:8px;
+  padding:5px 12px; border-radius:999px; font-size:12px; font-weight:700;
+  background:rgba(14,138,138,.28); color:#b9f5f0; border:1px solid rgba(25,173,173,.48);
+}
+.hero-h1{
+  margin:10px 0 8px; font-family:"Unbounded",sans-serif; font-weight:800;
+  font-size:clamp(22px,3.6vw,34px); line-height:1.15;
+  background:linear-gradient(120deg,#fffdf6 15%,#f7d675 88%);
+  -webkit-background-clip:text; background-clip:text; color:transparent;
+}
+.hero-lead{margin:0 0 20px;color:rgba(253,248,238,.86);font-size:clamp(14px,1.5vw,16px);line-height:1.5;max-width:760px}
+.setup-grid{display:grid;grid-template-columns:1.15fr 1fr;gap:18px}
+.setup-card{
+  background:rgba(4,24,44,.48); border:1px solid rgba(253,248,238,.14);
+  border-radius:18px; padding:16px;
+}
+.setup-label{
+  font-family:"Unbounded",sans-serif; font-size:13px; font-weight:700;
+  color:var(--gold-l); margin:0 0 11px; letter-spacing:.01em;
+}
+.grade-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.opt-btn{
+  text-align:left; padding:11px 12px; border-radius:14px;
+  background:rgba(253,248,238,.06); border:1.5px solid rgba(253,248,238,.14);
+  transition:all .16s ease;
+}
+.opt-btn:hover{background:rgba(253,248,238,.12);border-color:rgba(242,201,82,.55)}
+.opt-btn.active{
+  background:linear-gradient(135deg,rgba(14,138,138,.45),rgba(212,160,23,.22));
+  border-color:var(--gold-l);
+  box-shadow:0 8px 20px rgba(0,0,0,.22), inset 0 0 0 1px rgba(255,255,255,.15);
+}
+.opt-btn .t{font-family:"Unbounded",sans-serif;font-size:13px;font-weight:700;color:#fff}
+.opt-btn .d{font-size:12px;color:rgba(253,248,238,.74);margin-top:3px;line-height:1.3}
+
+.mode-row{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-bottom:12px}
+.team-inputs{display:grid;gap:8px}
+.team-inp-row{
+  display:flex; align-items:center; gap:9px;
+  background:rgba(253,248,238,.06); border:1px solid rgba(253,248,238,.14);
+  border-radius:12px; padding:6px 10px;
+}
+.token-pill{
+  width:28px; height:28px; flex:none; border-radius:9px;
+  display:grid; place-items:center; font-family:"Unbounded",sans-serif;
+  font-weight:800; font-size:12px; color:#061a2e;
+  box-shadow:0 3px 10px rgba(0,0,0,.28), inset 0 1px 0 rgba(255,255,255,.55);
+}
+.team-inp-row input{
+  flex:1; min-width:0; border:0; background:transparent;
+  color:#fff; font-size:14px; font-weight:600; padding:4px 2px;
+}
+.team-inp-row input:disabled{opacity:.75}
+.start-footer{
+  margin-top:18px; display:flex; align-items:center; justify-content:space-between;
+  gap:12px; flex-wrap:wrap;
+}
+.mini-legend{display:flex;flex-wrap:wrap;gap:8px;font-size:12px;color:rgba(253,248,238,.82)}
+.mini-tag{
+  display:inline-flex;align-items:center;gap:5px;padding:4px 9px;border-radius:999px;
+  background:rgba(253,248,238,.08);border:1px solid rgba(253,248,238,.14);
+}
+.primary-btn{
+  display:inline-flex; align-items:center; justify-content:center; gap:9px;
+  padding:13px 26px; border-radius:16px;
+  font-family:"Unbounded",sans-serif; font-weight:700; font-size:15px;
+  color:var(--sap-dd);
+  background:linear-gradient(135deg,#f8d86b,var(--gold));
+  box-shadow:0 12px 28px rgba(212,160,23,.38), inset 0 1px 0 rgba(255,255,255,.65);
+  transition:transform .16s ease, box-shadow .16s ease, filter .16s ease;
+}
+.primary-btn:hover:not(:disabled){transform:translateY(-2px);filter:brightness(1.04);box-shadow:0 16px 32px rgba(212,160,23,.48)}
+.primary-btn:active:not(:disabled){transform:translateY(0)}
+.primary-btn:disabled{opacity:.55;cursor:not-allowed;filter:grayscale(.2)}
+
+/* Игровой экран */
+.game-layout{
+  display:grid;
+  grid-template-columns:minmax(0,1fr) 320px;
+  gap:16px; align-items:start;
+}
+.board-shell{
+  position:relative;
+  background:linear-gradient(160deg,rgba(13,59,102,.84),rgba(5,28,50,.92));
+  border:1.5px solid rgba(212,160,23,.42);
+  border-radius:24px; padding:14px;
+  box-shadow:0 24px 54px rgba(0,0,0,.35);
+}
+.board-head{
+  display:flex; align-items:center; justify-content:space-between; gap:10px;
+  flex-wrap:wrap; margin-bottom:10px;
+}
+.turn-banner{
+  display:inline-flex; align-items:center; gap:9px;
+  padding:7px 14px; border-radius:999px;
+  background:rgba(4,24,44,.65); border:1.5px solid var(--tc,var(--gold-l));
+  font-weight:700; font-size:14px;
+  box-shadow:0 6px 18px rgba(0,0,0,.22);
+}
+.turn-dot{width:14px;height:14px;border-radius:50%;background:var(--tc,var(--gold-l));box-shadow:0 0 10px var(--tc,var(--gold-l))}
+.stage-pill{
+  font-size:12px; font-weight:700; color:#f7df94;
+  padding:6px 11px; border-radius:999px;
+  background:rgba(212,160,23,.16); border:1px solid rgba(212,160,23,.38);
+}
+
+/* Поле-змейка */
+.board-stage{
+  position:relative; width:100%;
+  border-radius:18px; padding:8px;
+  background:radial-gradient(circle at 50% 45%, rgba(14,138,138,.18), rgba(4,20,38,.72));
+  border:1px solid rgba(253,248,238,.12);
+}
+.board-svg{
+  position:absolute; inset:0; width:100%; height:100%;
+  pointer-events:none; z-index:1;
+}
+.board-grid{
+  position:relative; z-index:2;
+  display:grid;
+  grid-template-columns:repeat(6,minmax(0,1fr));
+  gap:8px;
+}
+.cell{
+  position:relative;
+  min-height:86px; border-radius:14px; padding:7px 7px 6px;
+  display:flex; flex-direction:column; justify-content:space-between;
+  background:linear-gradient(160deg,rgba(253,248,238,.96),rgba(244,233,211,.94));
+  color:var(--ink);
+  border:2px solid rgba(13,59,102,.18);
+  box-shadow:0 5px 12px rgba(3,15,28,.26), inset 0 1px 0 rgba(255,255,255,.8);
+  transition:transform .2s ease, box-shadow .2s ease, border-color .2s ease;
+  overflow:hidden;
+}
+.cell.highlight{
+  border-color:var(--gold-l);
+  box-shadow:0 0 0 3px rgba(242,201,82,.45), 0 8px 20px rgba(212,160,23,.35);
+  transform:translateY(-2px);
+}
+.cell-top{display:flex;align-items:center;justify-content:space-between;gap:4px}
+.cell-num{
+  font-family:"Unbounded",sans-serif; font-weight:800; font-size:13px;
+  color:var(--sap); line-height:1;
+}
+.cell-dir{font-size:11px;font-weight:800;color:rgba(13,59,102,.38);line-height:1}
+.cell-mid{
+  display:flex; align-items:center; gap:5px;
+  font-size:11px; font-weight:700; line-height:1.15;
+  margin-top:3px;
+}
+.cell-ico{
+  width:20px; height:20px; flex:none; border-radius:6px;
+  display:grid; place-items:center; font-size:12px; font-weight:800;
+}
+.cell-lbl{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+
+/* Типы клеток */
+.cell.type-start{
+  background:linear-gradient(145deg,#0E8A8A,#0D3B66);
+  color:#fff; border-color:var(--gold-l);
+}
+.cell.type-start .cell-num,.cell.type-start .cell-dir{color:#fff}
+.cell.type-start .cell-ico{background:rgba(255,255,255,.2);color:#fff}
+
+.cell.type-finish{
+  background:linear-gradient(145deg,#f5cc53,#c98d0b);
+  color:var(--sap-dd); border-color:#fff5cc;
+  box-shadow:0 0 22px rgba(212,160,23,.48);
+}
+.cell.type-finish .cell-num{color:var(--sap-dd)}
+.cell.type-finish .cell-ico{background:rgba(13,59,102,.15);color:var(--sap-dd)}
+
+.cell.type-boost{
+  background:linear-gradient(155deg,#e3fbf7,#c2f0e8);
+  border-color:#159a8b;
+}
+.cell.type-boost .cell-ico{background:#0E8A8A;color:#fff}
+.cell.type-boost .cell-lbl{color:#085d5d}
+
+.cell.type-bug{
+  background:linear-gradient(155deg,#fff0ee,#ffd9d4);
+  border-color:#d85a4f;
+}
+.cell.type-bug .cell-ico{background:#dc5247;color:#fff}
+.cell.type-bug .cell-lbl{color:#8f251d}
+
+.cell.type-x2{
+  background:linear-gradient(155deg,#fff9e3,#f9e5a2);
+  border-color:#d49712;
+}
+.cell.type-x2 .cell-ico{background:#d49712;color:#fff}
+.cell.type-x2 .cell-lbl{color:#7c5404}
+
+.cell.type-tele{
+  background:linear-gradient(155deg,#f2ecff,#dfd3ff);
+  border-color:#7d56d9;
+}
+.cell.type-tele .cell-ico{background:#6b44c9;color:#fff}
+.cell.type-tele .cell-lbl{color:#452694}
+
+.cell.type-normal .cell-ico{background:rgba(13,59,102,.1);color:var(--sap)}
+.cell.type-normal .cell-lbl{color:var(--muted)}
+
+/* Слой фишек и искр */
+.tokens-layer{position:absolute;inset:0;pointer-events:none;z-index:5}
+.spark-canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:6}
+.pawn{
+  position:absolute; width:28px; height:28px;
+  margin-left:-14px; margin-top:-14px;
+  border-radius:50%;
+  display:grid; place-items:center;
+  font-family:"Unbounded",sans-serif; font-weight:800; font-size:11px;
+  color:#061a2e;
+  border:2.5px solid #fff;
+  box-shadow:0 6px 14px rgba(0,0,0,.45), inset 0 1px 0 rgba(255,255,255,.7);
+  transition:left .26s cubic-bezier(.34,1.35,.64,1), top .26s cubic-bezier(.34,1.35,.64,1), transform .2s ease;
+  will-change:left,top,transform;
+}
+.pawn.active-pawn{
+  box-shadow:0 0 0 3px rgba(242,201,82,.85), 0 8px 18px rgba(0,0,0,.5);
+  z-index:8;
+}
+.pawn.hop{animation:pawnHop .25s ease}
+@keyframes pawnHop{
+  0%{transform:scale(1) translateY(0)}
+  50%{transform:scale(1.24) translateY(-10px)}
+  100%{transform:scale(1) translateY(0)}
+}
+
+/* Правая панель управления */
+.side-panel{display:grid;gap:12px}
+.panel-box{
+  background:linear-gradient(165deg,rgba(13,59,102,.86),rgba(5,28,50,.92));
+  border:1.5px solid rgba(212,160,23,.36);
+  border-radius:20px; padding:14px;
+  box-shadow:0 18px 40px rgba(0,0,0,.28);
+}
+.dice-box{display:flex;align-items:center;gap:14px}
+.dice-scene{
+  width:68px; height:68px; flex:none;
+  perspective:260px; display:grid; place-items:center;
+}
+.cube{
+  width:56px; height:56px; position:relative;
+  transform-style:preserve-3d;
+  transform:rotateX(-18deg) rotateY(22deg);
+  transition:transform .62s cubic-bezier(.22,1.18,.36,1);
+}
+.cube.rolling{
+  animation:cubeSpin .55s linear infinite;
+}
+@keyframes cubeSpin{
+  0%{transform:rotateX(0deg) rotateY(0deg) rotateZ(0deg)}
+  50%{transform:rotateX(220deg) rotateY(180deg) rotateZ(90deg)}
+  100%{transform:rotateX(360deg) rotateY(360deg) rotateZ(180deg)}
+}
+.face{
+  position:absolute; inset:0; border-radius:12px;
+  background:linear-gradient(145deg,#fffef9,#f2e4c2);
+  border:2px solid var(--gold);
+  box-shadow:inset 0 0 10px rgba(13,59,102,.14);
+  display:grid; grid-template-columns:repeat(3,1fr); grid-template-rows:repeat(3,1fr);
+  padding:7px; gap:2px; backface-visibility:hidden;
+}
+.pip{
+  width:9px; height:9px; border-radius:50%;
+  background:var(--sap); align-self:center; justify-self:center;
+  box-shadow:inset 0 1px 2px rgba(0,0,0,.35);
+}
+.face-1{transform:rotateY(0deg) translateZ(28px)}
+.face-2{transform:rotateY(90deg) translateZ(28px)}
+.face-3{transform:rotateX(-90deg) translateZ(28px)}
+.face-4{transform:rotateX(90deg) translateZ(28px)}
+.face-5{transform:rotateY(-90deg) translateZ(28px)}
+.face-6{transform:rotateY(180deg) translateZ(28px)}
+.dice-ctl{flex:1;min-width:0}
+.dice-btn{width:100%;padding:12px 14px;font-size:14px;border-radius:14px}
+.dice-hint{font-size:12px;color:rgba(253,248,238,.74);margin-top:7px;line-height:1.35}
+
+.sec-title{
+  font-family:"Unbounded",sans-serif; font-size:12px; font-weight:700;
+  color:var(--gold-l); margin:0 0 9px; letter-spacing:.02em;
+  display:flex; align-items:center; justify-content:space-between;
+}
+.teams-list{display:grid;gap:7px}
+.team-card{
+  display:flex; align-items:center; gap:9px;
+  padding:8px 10px; border-radius:13px;
+  background:rgba(4,24,44,.52); border:1.5px solid rgba(253,248,238,.12);
+  transition:all .18s ease;
+}
+.team-card.active{
+  background:rgba(253,248,238,.12);
+  border-color:var(--tc,var(--gold-l));
+  box-shadow:0 6px 16px rgba(0,0,0,.22);
+}
+.team-card .meta{flex:1;min-width:0}
+.team-card .nm{font-weight:700;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.team-card .st{font-size:11.5px;color:rgba(253,248,238,.72);margin-top:1px}
+.team-card .pos-badge{
+  font-family:"Unbounded",sans-serif; font-weight:700; font-size:13px;
+  padding:4px 8px; border-radius:9px;
+  background:rgba(212,160,23,.18); color:#fae08e;
+  border:1px solid rgba(212,160,23,.36);
+}
+.log-box{
+  font-size:13px; line-height:1.42; color:rgba(253,248,238,.9);
+  min-height:42px;
+  padding:9px 11px; border-radius:12px;
+  background:rgba(4,24,44,.56); border:1px solid rgba(253,248,238,.1);
+}
+.legend-list{display:grid;gap:6px;font-size:12px;color:rgba(253,248,238,.82)}
+.legend-item{display:flex;align-items:center;gap:8px}
+.legend-dot{
+  width:20px;height:20px;flex:none;border-radius:6px;
+  display:grid;place-items:center;font-size:11px;font-weight:800;color:#fff;
+}
+
+/* Модальные окна */
+.overlay{
+  position:fixed; inset:0; z-index:40;
+  display:grid; place-items:center; padding:14px;
+  background:rgba(3,15,28,.72); backdrop-filter:blur(7px);
+  animation:fadeIn .18s ease;
+}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+.modal{
+  position:relative; width:min(660px,100%); max-height:calc(100dvh - 28px);
+  overflow:auto; border-radius:24px; padding:clamp(18px,3vw,28px);
+  background:linear-gradient(170deg,#fffdf8,#f7edd9); color:var(--ink);
+  box-shadow:0 36px 76px rgba(0,0,0,.52), inset 0 0 0 2px rgba(212,160,23,.6);
+}
+.modal::before{
+  content:""; position:absolute; left:0; right:0; top:0; height:26px;
+  background:var(--orn-line) center/auto 12px repeat-x; opacity:.55; pointer-events:none;
+}
+.q-head{
+  display:flex; align-items:center; justify-content:space-between; gap:8px;
+  flex-wrap:wrap; margin:8px 0 12px;
+}
+.q-pill{
+  display:inline-flex; align-items:center; gap:7px;
+  padding:5px 12px; border-radius:999px; font-size:13px; font-weight:700;
+  background:#fff; border:1.5px solid rgba(13,59,102,.15);
+}
+.q-pill .dot{width:12px;height:12px;border-radius:50%;background:var(--tc,var(--sap))}
+.q-special{
+  padding:5px 11px; border-radius:999px; font-size:12px; font-weight:700; color:#fff;
+  background:var(--sap);
+}
+.q-text{
+  font-family:"Unbounded",sans-serif; font-weight:700;
+  font-size:clamp(16px,2.2vw,20px); line-height:1.38; margin:0 0 16px; color:var(--sap-d);
+}
+.answers{display:grid;gap:9px}
+.ans-btn{
+  width:100%; text-align:left;
+  display:flex; align-items:flex-start; gap:11px;
+  padding:12px 14px; border-radius:15px;
+  background:#fff; color:var(--ink);
+  border:2px solid rgba(13,59,102,.15);
+  font-size:15px; font-weight:600; line-height:1.35;
+  transition:all .15s ease;
+}
+.ans-btn:hover:not(:disabled){border-color:var(--tur);background:#f1fbfa;transform:translateX(2px)}
+.ans-key{
+  width:26px; height:26px; flex:none; border-radius:8px;
+  background:rgba(13,59,102,.1); color:var(--sap);
+  font-family:"Unbounded",sans-serif; font-size:12px; font-weight:700;
+  display:grid; place-items:center;
+}
+.ans-btn.correct{border-color:var(--ok);background:#e3f9ef;color:#0c5134}
+.ans-btn.correct .ans-key{background:var(--ok);color:#fff}
+.ans-btn.wrong{border-color:var(--bad);background:#fdeceb;color:#7a1c15}
+.ans-btn.wrong .ans-key{background:var(--bad);color:#fff}
+.ans-btn:disabled{cursor:default}
+
+.q-feedback{
+  margin-top:14px; padding:13px 15px; border-radius:15px;
+  border:1.5px solid rgba(13,59,102,.15); background:#fff;
+}
+.q-feedback.ok{border-color:var(--ok);background:#ebfbf4}
+.q-feedback.bad{border-color:var(--bad);background:#fff1f0}
+.q-fb-title{font-family:"Unbounded",sans-serif;font-weight:700;font-size:14px;margin-bottom:5px}
+.q-fb-exp{font-size:14px;line-height:1.45;color:var(--ink)}
+.q-next-row{margin-top:14px;display:flex;justify-content:flex-end}
+
+/* Экран победы */
+.win-trophy{
+  width:68px; height:68px; margin:10px auto 12px; border-radius:20px;
+  background:linear-gradient(145deg,#f8d86b,var(--gold-d));
+  color:var(--sap-dd); display:grid; place-items:center;
+  box-shadow:0 12px 26px rgba(212,160,23,.4);
+}
+.win-title{
+  text-align:center; font-family:"Unbounded",sans-serif;
+  font-size:clamp(20px,3vw,28px); margin:0 0 6px; color:var(--sap-d);
+}
+.win-sub{text-align:center;color:var(--muted);font-size:15px;margin:0 0 18px}
+.stats-table{
+  width:100%; border-collapse:collapse; margin-bottom:18px;
+  background:#fff; border-radius:14px; overflow:hidden;
+  border:1.5px solid rgba(13,59,102,.12);
+}
+.stats-table th,.stats-table td{
+  padding:10px 12px; text-align:left; font-size:13.5px;
+  border-bottom:1px solid rgba(13,59,102,.08);
+}
+.stats-table th{background:rgba(13,59,102,.06);color:var(--sap);font-weight:700}
+.stats-table tr:last-child td{border-bottom:0}
+.win-actions{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.sec-btn{
+  padding:12px 20px; border-radius:14px; font-family:"Unbounded",sans-serif;
+  font-size:13px; font-weight:700;
+  background:rgba(13,59,102,.1); color:var(--sap);
+  border:1.5px solid rgba(13,59,102,.2);
+}
+.sec-btn:hover{background:rgba(13,59,102,.16)}
+
+/* Подвал */
+.site-footer{
+  position:relative; z-index:2;
+  text-align:center; padding:10px 14px 16px;
+  font-size:12.5px; color:rgba(253,248,238,.68);
+}
+.site-footer b{color:var(--gold-l)}
+
+/* Адаптив */
+@media (max-width:1040px){
+  .game-layout{grid-template-columns:1fr}
+  .side-panel{grid-template-columns:1fr 1fr;align-items:start}
+  .dice-panel{grid-column:1 / -1}
+}
+@media (max-width:740px){
+  .setup-grid{grid-template-columns:1fr}
+  .side-panel{grid-template-columns:1fr}
+  .board-grid{grid-template-columns:repeat(5,minmax(0,1fr));gap:5px}
+  .board-shell{padding:10px;border-radius:18px}
+  .board-stage{padding:5px}
+  .cell{min-height:66px;padding:5px 5px 4px;border-radius:11px}
+  .cell-num{font-size:11px}
+  .cell-mid{gap:3px;font-size:9.5px}
+  .cell-ico{width:16px;height:16px;font-size:10px;border-radius:5px}
+  .pawn{width:22px;height:22px;margin-left:-11px;margin-top:-11px;font-size:9.5px;border-width:2px}
+  .topbar{padding:8px 10px;flex-wrap:wrap;row-gap:6px}
+  .brand-sub{display:none}
+  .chip-btn{padding:6px 9px;font-size:12px}
+  .dice-scene{width:58px;height:58px}
+  .cube{width:48px;height:48px}
+  .face-1{transform:rotateY(0deg) translateZ(24px)}
+  .face-2{transform:rotateY(90deg) translateZ(24px)}
+  .face-3{transform:rotateX(-90deg) translateZ(24px)}
+  .face-4{transform:rotateX(90deg) translateZ(24px)}
+  .face-5{transform:rotateY(-90deg) translateZ(24px)}
+  .face-6{transform:rotateY(180deg) translateZ(24px)}
+  .pip{width:7px;height:7px}
+}
+@media (max-width:420px){
+  .grade-grid{grid-template-columns:1fr}
+  .cell{min-height:58px;padding:4px}
+  .cell-lbl{display:none}
+  .cell-mid{justify-content:center}
+  .cell-ico{width:20px;height:20px;font-size:11px}
+}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="brand">
+    <div class="brand-mark" aria-hidden="true">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="3" y="3" width="18" height="18" rx="4"/>
+        <circle cx="8.5" cy="8.5" r="1.3" fill="currentColor"/>
+        <circle cx="15.5" cy="8.5" r="1.3" fill="currentColor"/>
+        <circle cx="12" cy="12" r="1.3" fill="currentColor"/>
+        <circle cx="8.5" cy="15.5" r="1.3" fill="currentColor"/>
+        <circle cx="15.5" cy="15.5" r="1.3" fill="currentColor"/>
+      </svg>
+    </div>
+    <div class="brand-text">
+      <div class="brand-title">Код-Маршрут</div>
+      <div class="brand-sub">Информатика и цифровая грамотность, 1-11 классы РК</div>
+    </div>
+  </div>
+  <nav class="top-actions" aria-label="Навигация">
+    <a class="chip-btn gold" href="../info-cg-pack-rk/">К комплекту игр</a>
+    <button type="button" class="chip-btn" id="btnRules">Правила</button>
+    <button type="button" class="chip-btn icon-only" id="btnSound" aria-pressed="true" title="Включить или отключить звук">Звук: вкл</button>
+    <button type="button" class="chip-btn hidden" id="btnHome">Настройки</button>
+  </nav>
+</header>
+
+<main>
+  <!-- Стартовый экран -->
+  <section id="screenStart" class="start-wrap" aria-label="Настройка партии">
+    <div class="hero-badge">Командная бродилка с кубиком | Программа РК</div>
+    <h1 class="hero-h1">Код-Маршрут: 30 клеток до «Мастера кода»</h1>
+    <p class="hero-lead">Бросайте анимированный кубик, проходите змейку-маршрут, отвечайте на вопросы по информатике и цифровой грамотности, ловите ускорения, мосты-телепорты и двойные броски!</p>
+
+    <div class="setup-grid">
+      <div class="setup-card">
+        <h2 class="setup-label">1. Выберите ступень (программа РК)</h2>
+        <div class="grade-grid" id="gradeChoices"></div>
+      </div>
+
+      <div class="setup-card">
+        <h2 class="setup-label">2. Команды и фишки</h2>
+        <div class="mode-row" id="modeChoices"></div>
+        <div class="team-inputs" id="teamInputs"></div>
+      </div>
+    </div>
+
+    <div class="start-footer">
+      <div class="mini-legend">
+        <span class="mini-tag">⚡ Ускорение +2</span>
+        <span class="mini-tag">🐞 Баг -2</span>
+        <span class="mini-tag">★ Бонус x2</span>
+        <span class="mini-tag">🌀 Телепорт-мост</span>
+      </div>
+      <button type="button" class="primary-btn" id="btnStartGame">Начать маршрут</button>
+    </div>
+  </section>
+
+  <!-- Игровой экран -->
+  <section id="screenGame" class="game-layout hidden" aria-label="Игровое поле">
+    <div class="board-shell">
+      <div class="board-head">
+        <div class="turn-banner" id="turnBanner">
+          <span class="turn-dot" id="turnDot"></span>
+          <span id="turnText">Ход команды</span>
+        </div>
+        <div class="stage-pill" id="stagePill">1-4 классы</div>
+      </div>
+
+      <div class="board-stage" id="boardStage">
+        <svg class="board-svg" id="boardSvg" aria-hidden="true"></svg>
+        <div class="board-grid" id="boardGrid"></div>
+        <div class="tokens-layer" id="tokensLayer"></div>
+        <canvas class="spark-canvas" id="sparkCanvas"></canvas>
+      </div>
+    </div>
+
+    <aside class="side-panel">
+      <div class="panel-box dice-panel">
+        <div class="sec-title">
+          <span>Кубик хода</span>
+          <span id="diceValueText">Готов к броску</span>
+        </div>
+        <div class="dice-box">
+          <div class="dice-scene" aria-hidden="true">
+            <div class="cube" id="diceCube">
+              <div class="face face-1"><span class="pip" style="grid-area:2/2"></span></div>
+              <div class="face face-2"><span class="pip" style="grid-area:1/1"></span><span class="pip" style="grid-area:3/3"></span></div>
+              <div class="face face-3"><span class="pip" style="grid-area:1/1"></span><span class="pip" style="grid-area:2/2"></span><span class="pip" style="grid-area:3/3"></span></div>
+              <div class="face face-4"><span class="pip" style="grid-area:1/1"></span><span class="pip" style="grid-area:1/3"></span><span class="pip" style="grid-area:3/1"></span><span class="pip" style="grid-area:3/3"></span></div>
+              <div class="face face-5"><span class="pip" style="grid-area:1/1"></span><span class="pip" style="grid-area:1/3"></span><span class="pip" style="grid-area:2/2"></span><span class="pip" style="grid-area:3/1"></span><span class="pip" style="grid-area:3/3"></span></div>
+              <div class="face face-6"><span class="pip" style="grid-area:1/1"></span><span class="pip" style="grid-area:1/3"></span><span class="pip" style="grid-area:2/1"></span><span class="pip" style="grid-area:2/3"></span><span class="pip" style="grid-area:3/1"></span><span class="pip" style="grid-area:3/3"></span></div>
+            </div>
+          </div>
+          <div class="dice-ctl">
+            <button type="button" class="primary-btn dice-btn" id="btnRoll">Бросить кубик</button>
+            <div class="dice-hint">Нажмите кнопку или клавишу Пробел.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel-box">
+        <div class="sec-title">
+          <span>Команды на маршруте</span>
+          <span id="qCounter">Вопросов: 24</span>
+        </div>
+        <div class="teams-list" id="teamsList"></div>
+      </div>
+
+      <div class="panel-box">
+        <div class="sec-title"><span>Журнал хода</span></div>
+        <div class="log-box" id="logBox">Бросайте кубик, чтобы начать движение к клетке 30!</div>
+      </div>
+
+      <div class="panel-box">
+        <div class="sec-title"><span>Спецклетки маршрута</span></div>
+        <div class="legend-list">
+          <div class="legend-item"><span class="legend-dot" style="background:#0E8A8A">⚡</span><span>Ускорение: верный ответ даёт +2 клетки вперёд.</span></div>
+          <div class="legend-item"><span class="legend-dot" style="background:#dc5247">🐞</span><span>Баг: ошибка откатывает на -2 клетки назад.</span></div>
+          <div class="legend-item"><span class="legend-dot" style="background:#d49712">★</span><span>Бонус x2: верный ответ даёт ещё один бросок.</span></div>
+          <div class="legend-item"><span class="legend-dot" style="background:#6b44c9">🌀</span><span>Телепорт: верный ответ переносит по мосту вперёд.</span></div>
+        </div>
+      </div>
+    </aside>
+  </section>
+</main>
+
+<footer class="site-footer">
+  Автор: <b>SKAi | @skaibynadezhda</b> | Код-Маршрут (1-11 классы РК)
+</footer>
+
+<!-- Модальное окно вопроса -->
+<div class="overlay hidden" id="modalQuestion" role="dialog" aria-modal="true" aria-labelledby="qText">
+  <div class="modal">
+    <div class="q-head">
+      <div class="q-pill" id="qTeamPill"><span class="dot" id="qTeamDot"></span><span id="qTeamName">Команда</span></div>
+      <div class="q-special" id="qCellBadge">Клетка 5</div>
+    </div>
+    <h2 class="q-text" id="qText">Вопрос</h2>
+    <div class="answers" id="qAnswers"></div>
+    <div class="q-feedback hidden" id="qFeedback">
+      <div class="q-fb-title" id="qFbTitle">Верно!</div>
+      <div class="q-fb-exp" id="qFbExp"></div>
+    </div>
+    <div class="q-next-row hidden" id="qNextRow">
+      <button type="button" class="primary-btn" id="btnContinue">Продолжить</button>
+    </div>
+  </div>
+</div>
+
+<!-- Модальное окно правил -->
+<div class="overlay hidden" id="modalRules" role="dialog" aria-modal="true" aria-labelledby="rulesTitle">
+  <div class="modal">
+    <h2 class="q-text" id="rulesTitle" style="margin-top:10px">Правила игры «Код-Маршрут»</h2>
+    <p style="line-height:1.5;font-size:15px;margin:0 0 12px">Цель игры: первым довести свою фишку от клетки 1 («Старт») до клетки 30 («Мастер кода»).</p>
+    <ul style="margin:0 0 16px;padding-left:20px;line-height:1.55;font-size:14.5px">
+      <li>В свой ход команда нажимает «Бросить кубик» (или Пробел), фишка шагает вперёд на 1-6 клеток.</li>
+      <li>После остановки открывается вопрос по выбранной ступени РК (выбор ответа мышью, тапом или клавишами 1-4).</li>
+      <li><b>Обычная клетка:</b> верный ответ закрепляет фишку, ошибка возвращает на 1 клетку назад.</li>
+      <li><b>Ускорение (+2):</b> верный ответ продвигает фишку ещё на 2 клетки вперёд.</li>
+      <li><b>Баг (-2):</b> ошибка откатывает фишку на 2 клетки назад.</li>
+      <li><b>Бонус x2:</b> при верном ответе команда сразу получает дополнительный бросок.</li>
+      <li><b>Телепорт:</b> верный ответ переносит фишку по золотому мосту вперёд (9-&gt;13, 16-&gt;21, 23-&gt;28).</li>
+      <li>В режиме «1 игрок против Робота-ИИ» робот ходит автоматически.</li>
+    </ul>
+    <div style="display:flex;justify-content:flex-end">
+      <button type="button" class="primary-btn" id="btnCloseRules">Понятно</button>
+    </div>
+  </div>
+</div>
+
+<!-- Модальное окно победы -->
+<div class="overlay hidden" id="modalWin" role="dialog" aria-modal="true" aria-labelledby="winTitle">
+  <div class="modal">
+    <div class="win-trophy" aria-hidden="true">
+      <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/>
+        <path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/>
+        <path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/>
+        <path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/>
+      </svg>
+    </div>
+    <h2 class="win-title" id="winTitle">Победа!</h2>
+    <p class="win-sub" id="winSub">Команда покорила клетку 30 «Мастер кода»!</p>
+    <table class="stats-table">
+      <thead>
+        <tr><th>Команда</th><th>Клетка</th><th>Верно / Всего</th><th>Точность</th></tr>
+      </thead>
+      <tbody id="winStatsBody"></tbody>
+    </table>
+    <div class="win-actions">
+      <button type="button" class="primary-btn" id="btnReplay">Новая партия</button>
+      <button type="button" class="sec-btn" id="btnBackSetup">Сменить настройки</button>
+    </div>
+  </div>
+</div>
+
+<script>
+(() => {
+  "use strict";
+
+  const GRADES = [
+    { id: "g14", title: "1-4 классы", desc: "Цифровая грамотность, Scratch, безопасность" },
+    { id: "g56", title: "5-6 классы", desc: "Информатика: 3D, Python, бит/байт, сети" },
+    { id: "g79", title: "7-9 классы", desc: "Системы счисления, логика, БД, Python" },
+    { id: "g1011", title: "10-11 классы", desc: "ИИ, SQL, веб, сети, криптография и ЭЦП" }
+  ];
+
+  const MODES = [
+    { id: "2", label: "2 команды", desc: "Классическая дуэль" },
+    { id: "3", label: "3 команды", desc: "Командная гонка" },
+    { id: "4", label: "4 команды", desc: "Большой класс" },
+    { id: "ai", label: "1 игрок + Робот-ИИ", desc: "Соло против ИИ" }
+  ];
+
+  const TEAM_COLORS = ["#3894e8", "#15b097", "#e8ab1e", "#e5627f"];
+  const TEAM_DEFAULTS = ["Байты", "Пиксели", "Алгоритмы", "Кванты"];
+
+  const CELLS = Array.from({ length: 30 }, (_, idx) => {
+    const n = idx + 1;
+    if (n === 1) return { n, type: "start", icon: "▶", label: "Старт" };
+    if (n === 30) return { n, type: "finish", icon: "🏆", label: "Мастер кода" };
+    if ([4, 11, 19, 25].includes(n)) return { n, type: "boost", icon: "⚡", label: "Ускорение +2" };
+    if ([6, 14, 22, 27].includes(n)) return { n, type: "bug", icon: "🐞", label: "Баг -2" };
+    if ([8, 17, 24].includes(n)) return { n, type: "x2", icon: "★", label: "Бонус x2" };
+    if (n === 9) return { n, type: "tele", to: 13, icon: "🌀", label: "Мост -> 13" };
+    if (n === 16) return { n, type: "tele", to: 21, icon: "🌀", label: "Мост -> 21" };
+    if (n === 23) return { n, type: "tele", to: 28, icon: "🌀", label: "Мост -> 28" };
+    return { n, type: "normal", icon: "?", label: "Вопрос" };
+  });
+
+  const QUESTIONS = {
+    g14: [
+      { q: "Какое устройство выводит изображение и текст на экран?", o: ["Монитор", "Клавиатура", "Микрофон", "Мышь"], a: 0, e: "Монитор нужен для вывода визуальной информации пользователю." },
+      { q: "Какая клавиша ставит пробел между словами при наборе текста?", o: ["Enter", "Space (Пробел)", "Shift", "Esc"], a: 1, e: "Самая длинная клавиша внизу клавиатуры (Пробел) разделяет слова." },
+      { q: "Что нужно делать с незнакомыми ссылками в сообщениях?", o: ["Сразу нажать", "Переслать всем друзьям", "Не открывать и показать взрослым", "Сохранить как пароль"], a: 2, e: "Подозрительные ссылки могут вести на опасные сайты." },
+      { q: "Как называется персонаж, которым мы управляем в среде Scratch?", o: ["Спрайт", "Файл", "Пиксель", "Папка"], a: 0, e: "В Scratch исполнителей на сцене называют спрайтами." },
+      { q: "Какое устройство помогает вводить звук и голос в компьютер?", o: ["Принтер", "Микрофон", "Колонки", "Монитор"], a: 1, e: "Микрофон записывает звук и передаёт его в компьютер." },
+      { q: "Для чего нужна папка на компьютере?", o: ["Чтобы ускорить интернет", "Чтобы удобно хранить и группировать файлы", "Чтобы заряжать ноутбук", "Чтобы печатать рисунки"], a: 1, e: "Папки помогают навести порядок в документах, фото и проектах." },
+      { q: "Какая клавиша удаляет символ слева от курсора?", o: ["Backspace", "Caps Lock", "Tab", "Shift"], a: 0, e: "Клавиша Backspace стирает букву или знак слева от курсора." },
+      { q: "Что такое алгоритм?", o: ["Название монитора", "Чёткий порядок шагов для решения задачи", "Компьютерная мышь", "Имя программы для рисования"], a: 1, e: "Алгоритм задаёт понятную последовательность действий от начала к результату." },
+      { q: "Какой инструмент в графическом редакторе Paint закрашивает замкнутую область одним цветом?", o: ["Ластик", "Заливка", "Лупа", "Текст"], a: 1, e: "Инструмент «Заливка» (ведёрко) быстро заполняет замкнутый контур." },
+      { q: "Сколько минут подряд безопасно работать за компьютером ученику начальной школы без перерыва для глаз?", o: ["15-20 минут", "2 часа", "4 часа", "Целый день"], a: 0, e: "Каждые 15-20 минут нужно делать короткую гимнастику для глаз." },
+      { q: "Какой пароль считается самым надёжным?", o: ["123456", "Своё имя", "Сочетание букв, цифр и символов", "Дата рождения"], a: 2, e: "Сложный пароль из разных символов намного труднее подобрать." },
+      { q: "Какой блок в Scratch запускает скрипт по нажатию зелёного флажка?", o: ["Когда спрайт нажат", "Когда флажок нажат", "Повторить 10 раз", "Идти 10 шагов"], a: 1, e: "Блок «Когда флажок нажат» из раздела «События» запускает программу." },
+      { q: "Что делает блок «Повторить 10 раз» в Scratch?", o: ["Удаляет спрайта", "Выполняет команды внутри 10 раз подряд", "Выключает звук", "Меняет имя файла"], a: 1, e: "Это цикл: он повторяет вложенные команды указанное число раз." },
+      { q: "Как называется отдельная страница электронной презентации?", o: ["Слайд", "Пиксель", "Кабель", "Байт"], a: 0, e: "Презентация состоит из последовательных страниц, которые называются слайдами." },
+      { q: "Какое устройство переносит текст и картинки с компьютера на бумагу?", o: ["Сканер", "Принтер", "Веб-камера", "Наушники"], a: 1, e: "Принтер печатает документы и изображения на бумажных листах." },
+      { q: "Какой датчик помогает учебному роботу «видеть» препятствие впереди?", o: ["Ультразвуковой датчик расстояния", "Динамик", "Кнопка питания", "Колесо"], a: 0, e: "Ультразвуковой датчик измеряет расстояние до объектов перед роботом." },
+      { q: "Что нельзя сообщать незнакомцам в интернете?", o: ["Любимый цвет", "Домашний адрес, телефон и пароли", "Название любимого мультфильма", "Погоду на улице"], a: 1, e: "Личные данные нужно хранить в секрете ради безопасности." },
+      { q: "Какая клавиша переносит текст на новую строку?", o: ["Enter", "Alt", "Ctrl", "Esc"], a: 0, e: "Нажатие Enter завершает абзац и переводит курсор на новую строку." },
+      { q: "Что обозначает кнопка с дискетой во многих программах?", o: ["Удалить документ", "Сохранить файл", "Закрыть экран", "Увеличить шрифт"], a: 1, e: "Значок дискеты традиционно отвечает за сохранение работы." },
+      { q: "Как называют маленькие цветные точки, из которых состоит изображение на экране?", o: ["Спрайты", "Пиксели", "Слайды", "Диски"], a: 1, e: "Любая цифровая картинка на экране складывается из множества пикселей." },
+      { q: "Какая программа лучше всего подходит для создания текста с заголовками и списками?", o: ["Текстовый редактор", "Калькулятор", "Музыкальный плеер", "Часы"], a: 0, e: "Текстовый редактор позволяет набирать, оформлять и сохранять тексты." },
+      { q: "Что делает сочетание клавиш Ctrl + Z в редакторе?", o: ["Печатает файл", "Отменяет последнее действие", "Выключает компьютер", "Открывает браузер"], a: 1, e: "Ctrl + Z быстро возвращает документ на шаг назад." },
+      { q: "Какой элемент робота заставляет его колёса вращаться?", o: ["Мотор", "Датчик цвета", "Экран", "Провод зарядки"], a: 0, e: "Мотор (двигатель) преобразует энергию батареи в движение колёс." },
+      { q: "Что такое браузер?", o: ["Программа для просмотра веб-сайтов", "Вид клавиатуры", "Графический рисунок", "Название папки"], a: 0, e: "Через браузер мы открываем страницы в интернете." }
+    ],
+    g56: [
+      { q: "Сколько битов содержится в одном байте?", o: ["4 бита", "8 битов", "10 битов", "16 битов"], a: 1, e: "1 байт всегда равен 8 битам." },
+      { q: "Какая функция в Python выводит текст или число на экран?", o: ["input()", "print()", "show()", "write()"], a: 1, e: "Функция print() отображает переданные данные в консоли." },
+      { q: "Какая функция в Python считывает данные, введённые пользователем с клавиатуры?", o: ["read()", "get()", "input()", "scan()"], a: 2, e: "input() ожидает ввод с клавиатуры и возвращает строку." },
+      { q: "Какое расширение обычно имеет растровое изображение без потери качества с прозрачным фоном?", o: [".png", ".txt", ".mp3", ".docx"], a: 0, e: "Формат PNG поддерживает прозрачность и сжатие без потерь." },
+      { q: "Чем векторная графика отличается от растровой?", o: ["Состоит только из пикселей", "Строится из геометрических фигур и не теряет чёткость при увеличении", "Бывает только чёрно-белой", "Не открывается на ПК"], a: 1, e: "Векторные объекты задаются формулами, поэтому масштабируются без «лесенок»." },
+      { q: "Сколько байтов в 1 килобайте (по двоичной системе)?", o: ["100", "512", "1000", "1024"], a: 3, e: "1 Кбайт = 2^10 байт = 1024 байта." },
+      { q: "Какой алгоритм называется ветвлением?", o: ["Команды выполняются строго друг за другом", "Выбор действий зависит от выполнения условия", "Команды повторяются бесконечно", "Алгоритм без начала"], a: 1, e: "В ветвлении проверяется условие («если ... то ... иначе ...»)." },
+      { q: "Что такое 3D-моделирование?", o: ["Набор текста в три колонки", "Создание объёмных цифровых объектов в трёх измерениях", "Запись аудио", "Сортировка файлов"], a: 1, e: "3D-модель имеет ширину, высоту и глубину (оси X, Y, Z)." },
+      { q: "Как в Python записать целое число, полученное из строки ввода?", o: ["int(input())", "str(input())", "num(input())", "text(input())"], a: 0, e: "Функция int() преобразует строку цифр в целое число." },
+      { q: "Какое ключевое слово в Python начинает проверку условия?", o: ["for", "if", "def", "print"], a: 1, e: "Конструкция if проверяет истинность логического условия." },
+      { q: "Как в электронных таблицах называется пересечение столбца и строки?", o: ["Лист", "Ячейка", "Формула", "Книга"], a: 1, e: "Каждая ячейка имеет адрес, например A1 или C5." },
+      { q: "С какого знака начинается любая формула в электронной таблице?", o: ["+", ":", "=", "#"], a: 2, e: "Знак «=» сообщает таблице, что дальше записано вычисление." },
+      { q: "Что такое авторское право в цифровой среде?", o: ["Право копировать чужие работы без указания имени", "Защита прав создателя на его текст, фото, музыку и код", "Запрет пользоваться интернетом", "Пароль от почты"], a: 1, e: "При использовании чужих материалов нужно уважать лицензию и указывать автора." },
+      { q: "Какой тип информации мы воспринимаем глазами при чтении схемы?", o: ["Звуковая", "Графическая (визуальная)", "Тактильная", "Вкусовая"], a: 1, e: "Схемы, рисунки и фотографии относятся к графической информации." },
+      { q: "Что такое компьютерный вирус?", o: ["Поломка монитора", "Вредоносная программа, способная размножаться и вредить данным", "Быстрый браузер", "Ошибка в учебнике"], a: 1, e: "Для защиты от вирусов используют антивирус и не запускают подозрительные файлы." },
+      { q: "Какое число получится при переводе двоичного числа 101 в десятичную систему?", o: ["3", "5", "6", "7"], a: 1, e: "1*4 + 0*2 + 1*1 = 5." },
+      { q: "Что делает оператор % в языке Python?", o: ["Вычисляет процент от числа", "Находит остаток от деления", "Возводит в степень", "Умножает строки"], a: 1, e: "Например, 10 % 3 равно 1 (остаток от деления 10 на 3)." },
+      { q: "Какая топология локальной сети соединяет все компьютеры с общим центральным узлом?", o: ["Звезда", "Линия", "Квадрат", "Треугольник"], a: 0, e: "В топологии «звезда» все устройства подключены к центральному коммутатору." },
+      { q: "Как называется минимальная единица измерения информации?", o: ["Байт", "Бит", "Пиксель", "Символ"], a: 1, e: "Бит принимает одно из двух значений: 0 или 1." },
+      { q: "Что хранится в оперативной памяти (ОЗУ) компьютера?", o: ["Только картинки", "Данные и программы, с которыми процессор работает прямо сейчас", "Архив за 10 лет без питания", "Только драйвер принтера"], a: 1, e: "ОЗУ быстрая, но при выключении питания её содержимое очищается." },
+      { q: "Какой цикл в Python удобно использовать, когда известно точное число повторений?", o: ["for", "if", "elif", "return"], a: 0, e: "Цикл for с функцией range() идеально подходит для заданного числа шагов." },
+      { q: "Что делает инструмент «Выдавить / Тянуть» (Push/Pull) в 3D-редакторе?", o: ["Красит фон", "Превращает плоскую фигуру в объёмную", "Удаляет сцену", "Пишет код"], a: 1, e: "Вытягивание плоского контура по третьей оси создаёт 3D-форму." },
+      { q: "Что выведет код Python: print(2 + 3 * 4)?", o: ["20", "14", "24", "9"], a: 1, e: "Сначала выполняется умножение (3*4=12), затем сложение (2+12=14)." },
+      { q: "Для чего в блок-схеме алгоритма используют фигуру ромб?", o: ["Начало и конец", "Ввод и вывод", "Проверка условия", "Вычисление"], a: 2, e: "Ромб обозначает логическое условие с двумя выходами: «Да» и «Нет»." }
+    ],
+    g79: [
+      { q: "Чему равно десятичное число 13 в двоичной системе счисления?", o: ["1011", "1101", "1110", "1001"], a: 1, e: "13 = 8 + 4 + 0 + 1, то есть 1101 в двоичной системе." },
+      { q: "Какой результат даст логическая операция И (AND) для значений ИСТИНА и ЛОЖЬ?", o: ["ИСТИНА", "ЛОЖЬ", "0 и 1 одновременно", "Ошибка"], a: 1, e: "Конъюнкция (И) истинна только тогда, когда оба высказывания истинны." },
+      { q: "Как записать абсолютную ссылку на ячейку B2 в электронной таблице?", o: ["B2", "$B$2", "#B#2", "@B2"], a: 1, e: "Знак $ перед столбцом и строкой фиксирует адрес при копировании формулы." },
+      { q: "Какая функция электронной таблицы вычисляет среднее арифметическое диапазона A1:A10?", o: ["СУММ(A1:A10)", "СРЗНАЧ(A1:A10)", "МАКС(A1:A10)", "СЧЁТ(A1:A10)"], a: 1, e: "Функция СРЗНАЧ находит среднее арифметическое числовых ячеек." },
+      { q: "Что такое первичный ключ (Primary Key) в реляционной базе данных?", o: ["Пароль администратора", "Поле, уникально определяющее каждую запись таблицы", "Заголовок файла", "Любое текстовое поле"], a: 1, e: "Первичный ключ не допускает повторов и пустых значений (например, ID)." },
+      { q: "Как в реляционной базе данных называется строка таблицы?", o: ["Поле", "Запись", "Запрос", "Форма"], a: 1, e: "Столбцы таблицы называют полями, а строки - записями." },
+      { q: "Что выведет код Python: a = [10, 20, 30, 40]; print(a[2])?", o: ["10", "20", "30", "40"], a: 2, e: "Индексация списков в Python начинается с нуля: a[0]=10, a[1]=20, a[2]=30." },
+      { q: "Какой метод добавляет элемент в конец списка в Python?", o: ["add()", "push()", "append()", "insert_end()"], a: 2, e: "Метод list.append(x) дописывает один элемент в конец списка." },
+      { q: "Сколько килобайт содержится в 2 мегабайтах?", o: ["1000 КБ", "1024 КБ", "2000 КБ", "2048 КБ"], a: 3, e: "1 МБ = 1024 КБ, поэтому 2 МБ = 2048 КБ." },
+      { q: "Какое шестнадцатеричное число соответствует десятичному 15?", o: ["E", "F", "10", "A"], a: 1, e: "В 16-ричной системе после 9 идут A(10), B(11), C(12), D(13), E(14), F(15)." },
+      { q: "Что такое фишинг в информационной безопасности?", o: ["Сжатие файлов", "Мошенническая попытка выманить пароли под видом надёжного сервиса", "Ускорение Wi-Fi", "Поиск ошибок в коде"], a: 1, e: "Фишинговые письма и поддельные сайты имитируют банки или почту, чтобы украсть доступ." },
+      { q: "Что делает оператор // в языке Python?", o: ["Обычное деление", "Целочисленное деление", "Комментарий", "Возведение в степень"], a: 1, e: "Например, 17 // 5 равно 3 (дробная часть отбрасывается)." },
+      { q: "Какая логическая операция инвертирует значение (превращает 1 в 0, а 0 в 1)?", o: ["И (AND)", "ИЛИ (OR)", "НЕ (NOT)", "Исключающее ИЛИ"], a: 2, e: "Отрицание (НЕ) меняет истинность высказывания на противоположную." },
+      { q: "Для чего нужна двухфакторная аутентификация (2FA)?", o: ["Чтобы быстрее печатать", "Для дополнительной защиты аккаунта вторым подтверждением (код, приложение)", "Чтобы открыть две вкладки", "Для ускорения видео"], a: 1, e: "Даже если злоумышленник узнает пароль, без второго фактора он не войдёт." },
+      { q: "Какой цикл выполняется, пока заданное условие остаётся истинным?", o: ["while", "def", "import", "break"], a: 0, e: "Цикл while проверяет условие перед каждой итерацией." },
+      { q: "Что вернёт выражение len('Казахстан') в Python?", o: ["8", "9", "10", "7"], a: 1, e: "В слове «Казахстан» ровно 9 букв." },
+      { q: "Какой алгоритм сортировки последовательно сравнивает и меняет местами соседние элементы?", o: ["Бинарный поиск", "Сортировка пузырьком", "Хеширование", "Рекурсия"], a: 1, e: "В пузырьковой сортировке наибольшие элементы «всплывают» к концу массива." },
+      { q: "Сколько бит требуется для кодирования одного символа из алфавита мощностью 32 символа?", o: ["4 бита", "5 бит", "6 бит", "8 бит"], a: 1, e: "По формуле N = 2^i: 32 = 2^5, значит i = 5 бит." },
+      { q: "Какой протокол отвечает за адресацию и доставку пакетов в сети Интернет?", o: ["IP", "HTML", "MP4", "PNG"], a: 0, e: "IP (Internet Protocol) задаёт сетевые адреса узлов и маршрутизацию пакетов." },
+      { q: "Что такое IP-адрес версии IPv4?", o: ["Имя пользователя", "Четыре числа от 0 до 255, разделённые точками", "Шесть букв латиницы", "Номер порта принтера"], a: 1, e: "IPv4 состоит из 32 бит, записываемых как 4 октета, например 192.168.1.1." },
+      { q: "Какое ключевое слово в Python используется для объявления собственной функции?", o: ["func", "def", "create", "lambda_fn"], a: 1, e: "Определение функции начинается с def имя_функции(параметры):." },
+      { q: "Какое условие должно выполняться для работы бинарного поиска в массиве?", o: ["Массив должен быть пустым", "Массив должен быть отсортирован", "Все элементы равны нулю", "Длина массива не больше 5"], a: 1, e: "Бинарный поиск делит отсортированный массив пополам на каждом шаге." },
+      { q: "Что выведет range(1, 5) при преобразовании в список list(range(1, 5))?", o: ["[1, 2, 3, 4, 5]", "[1, 2, 3, 4]", "[0, 1, 2, 3, 4]", "[2, 3, 4, 5]"], a: 1, e: "Правая граница в range() не включается." },
+      { q: "Какая функция электронной таблицы позволяет проверять условие и возвращать один из двух результатов?", o: ["ЕСЛИ", "СУММ", "МИН", "ДЛСТР"], a: 0, e: "Функция ЕСЛИ(условие; значение_если_истина; значение_если_ложь) реализует ветвление." }
+    ],
+    g1011: [
+      { q: "Какой принцип лежит в основе архитектуры фон Неймана?", o: ["Раздельное хранение программ и данных на разных дисках", "Совместное хранение программ и данных в одной памяти", "Работа только в десятичной системе", "Отсутствие процессора"], a: 1, e: "Принцип хранимой программы позволяет хранить код и данные в единой памяти." },
+      { q: "Чему по закону де Моргана равно выражение НЕ (A И B)?", o: ["(НЕ A) И (НЕ B)", "(НЕ A) ИЛИ (НЕ B)", "A ИЛИ B", "A И (НЕ B)"], a: 1, e: "Отрицание конъюнкции равно дизъюнкции отрицаний." },
+      { q: "Какая команда SQL извлекает данные из таблицы базы данных?", o: ["INSERT", "UPDATE", "SELECT", "DELETE"], a: 2, e: "Оператор SELECT выбирает нужные столбцы и строки из таблиц." },
+      { q: "Какое предложение SQL задаёт условие фильтрации строк в запросе SELECT?", o: ["ORDER BY", "WHERE", "GROUP BY", "FROM"], a: 1, e: "WHERE отбирает только те записи, которые удовлетворяют условию." },
+      { q: "Для чего в интернете используется система DNS?", o: ["Для шифрования видео", "Для преобразования доменных имён в IP-адреса", "Для сжатия изображений", "Для компиляции Python"], a: 1, e: "DNS работает как телефонная книга сети, переводя понятные имена в IP-адреса." },
+      { q: "Чем протокол HTTPS отличается от HTTP?", o: ["Не поддерживает картинки", "Передаёт данные в зашифрованном виде через TLS/SSL", "Работает только офлайн", "Используется лишь для почты"], a: 1, e: "HTTPS защищает трафик от перехвата и подмены с помощью шифрования." },
+      { q: "Какой тег HTML5 является семантическим для основной навигации сайта?", o: ["<div>", "<span>", "<nav>", "<br>"], a: 2, e: "Тег <nav> явно обозначает блок навигационных ссылок." },
+      { q: "Какое свойство CSS отвечает за гибкую раскладку элементов вдоль оси (Flexbox)?", o: ["display: flex", "position: static", "float: none", "text-align: left"], a: 0, e: "display: flex включает модель Flexbox для удобного выравнивания элементов." },
+      { q: "Что такое обучение с учителем (Supervised Learning) в машинном обучении?", o: ["Обучение модели на размеченных данных с известными ответами", "Обучение без данных", "Поиск вирусов", "Настройка монитора"], a: 0, e: "Модель учится находить зависимость между признаками и правильными метками." },
+      { q: "Какая структура данных в Python хранит пары «ключ: значение»?", o: ["list (список)", "tuple (кортеж)", "dict (словарь)", "set (множество)"], a: 2, e: "Словарь (dict) обеспечивает быстрый доступ к значению по уникальному ключу." },
+      { q: "Что такое рекурсия в программировании?", o: ["Бесконечный цикл while True", "Вызов функцией самой себя с базовым условием выхода", "Удаление переменной", "Импорт библиотеки"], a: 1, e: "Рекурсивная функция сводит задачу к более простой версии самой себя." },
+      { q: "Для чего в Казахстане используется ЭЦП (электронная цифровая подпись) от НУЦ РК?", o: ["Для ускорения игр", "Для юридически значимого подписания документов и получения услуг на eGov", "Для редактирования фото", "Для создания презентаций"], a: 1, e: "ЭЦП подтверждает подлинность документа и личность подписанта онлайн." },
+      { q: "В чём главная особенность асимметричного шифрования?", o: ["Ключ вообще не используется", "Применяется пара ключей: открытый (публичный) и закрытый (приватный)", "Один короткий пароль для всех", "Шифруются только цифры"], a: 1, e: "Открытый ключ доступен всем, а закрытый хранится в секрете у владельца." },
+      { q: "Сколько уровней включает эталонная сетевая модель OSI?", o: ["4 уровня", "5 уровней", "7 уровней", "10 уровней"], a: 2, e: "Модель OSI состоит из 7 уровней: от физического до прикладного." },
+      { q: "Какая операция SQL объединяет строки из двух таблиц по связанному ключу?", o: ["JOIN", "DROP", "CREATE", "LIMIT"], a: 0, e: "JOIN связывает таблицы (например, INNER JOIN или LEFT JOIN) по общему полю." },
+      { q: "Что означает модель облачных вычислений SaaS?", o: ["Программное обеспечение как услуга (доступ к приложению через браузер)", "Покупка серверного шкафа", "Локальная флешка", "Язык разметки"], a: 0, e: "SaaS (Software as a Service) позволяет работать с сервисами онлайн без установки." },
+      { q: "Что такое блокчейн?", o: ["Тип процессора", "Распределённая цепочка блоков с криптографической защитой от подделки", "Графический формат", "Антивирусная база"], a: 1, e: "Каждый блок содержит хеш предыдущего, что делает изменение истории крайне сложным." },
+      { q: "Какая структура данных в Python автоматически хранит только уникальные элементы?", o: ["list", "set", "str", "int"], a: 1, e: "Множество (set) удаляет дубликаты и поддерживает операции объединения и пересечения." },
+      { q: "Какую задачу решает нормализация реляционной базы данных?", o: ["Увеличивает дублирование данных", "Устраняет избыточность и аномалии при обновлении данных", "Удаляет все ключи", "Превращает таблицу в картинку"], a: 1, e: "Нормализация делает структуру БД чистой, непротиворечивой и удобной для поддержки." },
+      { q: "Что такое краудфандинг в сфере IT-стартапов?", o: ["Коллективный сбор средств от большого числа людей на запуск проекта", "Обязательный банковский кредит", "Тестирование видеокарты", "Обучение нейросети"], a: 0, e: "На краудфандинговых платформах пользователи финансово поддерживают идеи стартапов." },
+      { q: "Что такое искусственная нейронная сеть?", o: ["Кабель между серверами", "Математическая модель из слоёв связанных нейронов, настраивающая веса по данным", "Обычная таблица Excel", "Браузерное расширение"], a: 1, e: "Нейросети применяются для распознавания речи, изображений и генерации текста." },
+      { q: "Какой принцип ООП позволяет дочернему классу перенимать свойства и методы родительского?", o: ["Наследование", "Сортировка", "Компиляция", "Маршрутизация"], a: 0, e: "Наследование помогает повторно использовать код и строить иерархии классов." },
+      { q: "Какую временную сложность имеет бинарный поиск в отсортированном массиве из N элементов?", o: ["O(1)", "O(log N)", "O(N)", "O(N^2)"], a: 1, e: "На каждом шаге область поиска уменьшается вдвое, что даёт логарифмическую сложность." },
+      { q: "Что такое Big Data (большие данные) в информатике?", o: ["Один текстовый файл 10 КБ", "Огромные объёмы разнообразных и быстро растущих данных, требующие спецметодов обработки", "Имя операционной системы", "Формат видео"], a: 1, e: "Big Data характеризуют объёмом, скоростью поступления и разнообразием (3V)." }
+    ]
+  };
+
+  const state = {
+    grade: "g14",
+    mode: "2",
+    teamNames: TEAM_DEFAULTS.slice(),
+    sound: true,
+    teams: [],
+    turn: 0,
+    busy: false,
+    pool: [],
+    activeQuestion: null,
+    pendingExtraRoll: false
+  };
+
+  const $ = (id) => document.getElementById(id);
+  const screenStart = $("screenStart");
+  const screenGame = $("screenGame");
+  const btnHome = $("btnHome");
+  const btnSound = $("btnSound");
+  const btnRules = $("btnRules");
+  const btnCloseRules = $("btnCloseRules");
+  const modalRules = $("modalRules");
+  const modalQuestion = $("modalQuestion");
+  const modalWin = $("modalWin");
+  const gradeChoices = $("gradeChoices");
+  const modeChoices = $("modeChoices");
+  const teamInputs = $("teamInputs");
+  const btnStartGame = $("btnStartGame");
+  const boardStage = $("boardStage");
+  const boardGrid = $("boardGrid");
+  const boardSvg = $("boardSvg");
+  const tokensLayer = $("tokensLayer");
+  const sparkCanvas = $("sparkCanvas");
+  const turnBanner = $("turnBanner");
+  const turnDot = $("turnDot");
+  const turnText = $("turnText");
+  const stagePill = $("stagePill");
+  const diceCube = $("diceCube");
+  const diceValueText = $("diceValueText");
+  const btnRoll = $("btnRoll");
+  const teamsList = $("teamsList");
+  const qCounter = $("qCounter");
+  const logBox = $("logBox");
+
+  let audioCtx = null;
+  function getAudio() {
+    if (!state.sound) return null;
+    if (!audioCtx) {
+      const Ctx = window.AudioContext || window.webkitAudioContext;
+      if (Ctx) audioCtx = new Ctx();
+    }
+    if (audioCtx && audioCtx.state === "suspended") audioCtx.resume().catch(() => {});
+    return audioCtx;
+  }
+  function tone(freq, dur, type, vol, delay) {
+    const ctx = getAudio();
+    if (!ctx) return;
+    const now = ctx.currentTime + (delay || 0);
+    const osc = ctx.createOscillator();
+    const gain = ctx.createGain();
+    osc.type = type || "sine";
+    osc.frequency.setValueAtTime(freq, now);
+    gain.gain.setValueAtTime(0.0001, now);
+    gain.gain.exponentialRampToValueAtTime(vol || 0.12, now + 0.015);
+    gain.gain.exponentialRampToValueAtTime(0.0001, now + dur);
+    osc.connect(gain);
+    gain.connect(ctx.destination);
+    osc.start(now);
+    osc.stop(now + dur + 0.02);
+  }
+  function sfxRoll() {
+    [240, 310, 270, 360, 420].forEach((f, i) => tone(f, 0.06, "triangle", 0.09, i * 0.08));
+  }
+  function sfxStep() { tone(520, 0.07, "sine", 0.09, 0); }
+  function sfxOk() {
+    tone(523.25, 0.14, "triangle", 0.12, 0);
+    tone(659.25, 0.14, "triangle", 0.12, 0.09);
+    tone(783.99, 0.22, "triangle", 0.14, 0.18);
+  }
+  function sfxBad() {
+    tone(260, 0.16, "sawtooth", 0.08, 0);
+    tone(195, 0.24, "sawtooth", 0.08, 0.12);
+  }
+  function sfxTele() {
+    [440, 587, 784, 1046].forEach((f, i) => tone(f, 0.11, "sine", 0.1, i * 0.055));
+  }
+  function sfxWin() {
+    [523.25, 659.25, 783.99, 1046.5, 987.77, 1046.5].forEach((f, i) => tone(f, 0.2, "triangle", 0.14, i * 0.11));
+  }
+
+  const sparks = [];
+  let sparkRaf = 0;
+  function spawnSparks(x, y, count) {
+    const total = count || 24;
+    for (let i = 0; i < total; i++) {
+      const ang = Math.random() * Math.PI * 2;
+      const spd = 1.4 + Math.random() * 3.8;
+      sparks.push({
+        x: x, y: y,
+        vx: Math.cos(ang) * spd,
+        vy: Math.sin(ang) * spd - 1.2,
+        r: 2 + Math.random() * 3.2,
+        life: 1,
+        color: i % 3 === 0 ? "#ffffff" : (i % 3 === 1 ? "#f2c952" : "#19adad")
+      });
+    }
+    if (!sparkRaf) sparkRaf = requestAnimationFrame(tickSparks);
+  }
+  function tickSparks() {
+    const rect = boardStage.getBoundingClientRect();
+    const w = Math.max(1, Math.round(rect.width));
+    const h = Math.max(1, Math.round(rect.height));
+    if (sparkCanvas.width !== w || sparkCanvas.height !== h) {
+      sparkCanvas.width = w;
+      sparkCanvas.height = h;
+    }
+    const ctx = sparkCanvas.getContext("2d");
+    ctx.clearRect(0, 0, sparkCanvas.width, sparkCanvas.height);
+    for (let i = sparks.length - 1; i >= 0; i--) {
+      const p = sparks[i];
+      p.x += p.vx;
+      p.y += p.vy;
+      p.vy += 0.08;
+      p.life -= 0.028;
+      if (p.life <= 0) {
+        sparks.splice(i, 1);
+        continue;
+      }
+      ctx.globalAlpha = p.life;
+      ctx.fillStyle = p.color;
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+      ctx.fill();
+    }
+    ctx.globalAlpha = 1;
+    if (sparks.length) sparkRaf = requestAnimationFrame(tickSparks);
+    else sparkRaf = 0;
+  }
+
+  function shuffle(arr) {
+    const copy = arr.slice();
+    for (let i = copy.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      const tmp = copy[i];
+      copy[i] = copy[j];
+      copy[j] = tmp;
+    }
+    return copy;
+  }
+  function wait(ms) { return new Promise((res) => setTimeout(res, ms)); }
+  function escHtml(str) {
+    return String(str).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+  }
+
+  function renderSetup() {
+    gradeChoices.innerHTML = GRADES.map((g) => (
+      '<button type="button" class="opt-btn ' + (state.grade === g.id ? "active" : "") + '" data-grade="' + g.id + '">' +
+        '<div class="t">' + escHtml(g.title) + '</div>' +
+        '<div class="d">' + escHtml(g.desc) + '</div>' +
+      '</button>'
+    )).join("");
+
+    modeChoices.innerHTML = MODES.map((m) => (
+      '<button type="button" class="opt-btn ' + (state.mode === m.id ? "active" : "") + '" data-mode="' + m.id + '">' +
+        '<div class="t">' + escHtml(m.label) + '</div>' +
+        '<div class="d">' + escHtml(m.desc) + '</div>' +
+      '</button>'
+    )).join("");
+
+    const count = state.mode === "ai" ? 2 : Number(state.mode);
+    let rows = "";
+    for (let i = 0; i < count; i++) {
+      const isAi = state.mode === "ai" && i === 1;
+      const val = isAi ? "Робот-ИИ" : (state.mode === "ai" && i === 0 ? (state.teamNames[0] || "Игрок") : state.teamNames[i]);
+      rows +=
+        '<div class="team-inp-row">' +
+          '<span class="token-pill" style="background:' + TEAM_COLORS[i] + '">' + (isAi ? "ИИ" : (i + 1)) + '</span>' +
+          '<input type="text" maxlength="20" data-tidx="' + i + '" value="' + escHtml(val) + '"' + (isAi ? " disabled" : "") + ' aria-label="Название команды ' + (i + 1) + '">' +
+        '</div>';
+    }
+    teamInputs.innerHTML = rows;
+  }
+
+  gradeChoices.addEventListener("click", (e) => {
+    const btn = e.target.closest("[data-grade]");
+    if (!btn) return;
+    state.grade = btn.dataset.grade;
+    renderSetup();
+  });
+  modeChoices.addEventListener("click", (e) => {
+    const btn = e.target.closest("[data-mode]");
+    if (!btn) return;
+    state.mode = btn.dataset.mode;
+    renderSetup();
+  });
+  teamInputs.addEventListener("input", (e) => {
+    const inp = e.target.closest("input[data-tidx]");
+    if (!inp) return;
+    state.teamNames[Number(inp.dataset.tidx)] = inp.value;
+  });
+
+  function getCols() {
+    return window.innerWidth <= 740 ? 5 : 6;
+  }
+
+  function renderBoard() {
+    const cols = getCols();
+    const rows = Math.ceil(30 / cols);
+    const ordered = [];
+    for (let r = 0; r < rows; r++) {
+      const slice = CELLS.slice(r * cols, (r + 1) * cols);
+      if (r % 2 === 1) slice.reverse();
+      ordered.push.apply(ordered, slice);
+    }
+
+    boardGrid.innerHTML = ordered.map((c) => {
+      const r = Math.floor((c.n - 1) / cols);
+      const isRightRow = r % 2 === 0;
+      const isEndOfRow = c.n % cols === 0;
+      let dir = isEndOfRow ? "↓" : (isRightRow ? "→" : "←");
+      if (c.n === 30) dir = "★";
+      return (
+        '<div class="cell type-' + c.type + '" data-cell="' + c.n + '">' +
+          '<div class="cell-top">' +
+            '<span class="cell-num">' + c.n + '</span>' +
+            '<span class="cell-dir" aria-hidden="true">' + dir + '</span>' +
+          '</div>' +
+          '<div class="cell-mid">' +
+            '<span class="cell-ico" aria-hidden="true">' + c.icon + '</span>' +
+            '<span class="cell-lbl">' + escHtml(c.label) + '</span>' +
+          '</div>' +
+        '</div>'
+      );
+    }).join("");
+
+    requestAnimationFrame(() => {
+      drawBoardPaths();
+      positionPawns();
+    });
+  }
+
+  function getCellCenter(n) {
+    const el = boardGrid.querySelector('[data-cell="' + n + '"]');
+    if (!el) return { x: 0, y: 0, w: 60, h: 60 };
+    const sr = boardStage.getBoundingClientRect();
+    const cr = el.getBoundingClientRect();
+    return {
+      x: cr.left - sr.left + cr.width / 2,
+      y: cr.top - sr.top + cr.height / 2,
+      w: cr.width,
+      h: cr.height
+    };
+  }
+
+  function drawBoardPaths() {
+    const sr = boardStage.getBoundingClientRect();
+    if (!sr.width || !sr.height) return;
+    boardSvg.setAttribute("viewBox", "0 0 " + sr.width + " " + sr.height);
+    let paths = "";
+    const bridges = [[9, 13], [16, 21], [23, 28]];
+    bridges.forEach((pair) => {
+      const p1 = getCellCenter(pair[0]);
+      const p2 = getCellCenter(pair[1]);
+      const mx = (p1.x + p2.x) / 2;
+      const my = Math.min(p1.y, p2.y) - 24;
+      paths += '<path d="M ' + p1.x + ' ' + p1.y + ' Q ' + mx + ' ' + my + ' ' + p2.x + ' ' + p2.y + '" fill="none" stroke="#f2c952" stroke-width="3" stroke-dasharray="6 5" opacity="0.72"/>';
+    });
+    boardSvg.innerHTML = paths;
+  }
+
+  function createPawns() {
+    tokensLayer.innerHTML = state.teams.map((t, i) => (
+      '<div class="pawn" id="pawn-' + i + '" style="background:' + t.color + '" title="' + escHtml(t.name) + '">' + (t.isAi ? "ИИ" : (i + 1)) + '</div>'
+    )).join("");
+  }
+
+  function positionPawns() {
+    const groups = {};
+    state.teams.forEach((t, i) => {
+      if (!groups[t.pos]) groups[t.pos] = [];
+      groups[t.pos].push(i);
+    });
+    Object.keys(groups).forEach((pos) => {
+      const idxs = groups[pos];
+      const c = getCellCenter(Number(pos));
+      const spread = Math.min(c.w, c.h) * 0.22;
+      const offsets = idxs.length === 1
+        ? [[0, 6]]
+        : (idxs.length === 2
+          ? [[-spread, 6], [spread, 6]]
+          : [[-spread, -4], [spread, -4], [-spread, 14], [spread, 14]]);
+      idxs.forEach((ti, k) => {
+        const el = $("pawn-" + ti);
+        if (!el) return;
+        const off = offsets[k] || [0, 0];
+        el.style.left = (c.x + off[0]) + "px";
+        el.style.top = (c.y + off[1]) + "px";
+        el.classList.toggle("active-pawn", ti === state.turn);
+      });
+    });
+  }
+
+  function updateUI() {
+    const active = state.teams[state.turn];
+    turnBanner.style.setProperty("--tc", active.color);
+    turnDot.style.background = active.color;
+    turnText.textContent = active.isAi ? ("Ход: " + active.name + " (думает...)") : ("Ход команды: " + active.name);
+
+    teamsList.innerHTML = state.teams.map((t, i) => (
+      '<div class="team-card ' + (i === state.turn ? "active" : "") + '" style="--tc:' + t.color + '">' +
+        '<span class="token-pill" style="background:' + t.color + '">' + (t.isAi ? "ИИ" : (i + 1)) + '</span>' +
+        '<div class="meta">' +
+          '<div class="nm">' + escHtml(t.name) + '</div>' +
+          '<div class="st">Верно: ' + t.correct + ' из ' + t.asked + '</div>' +
+        '</div>' +
+        '<span class="pos-badge">' + t.pos + '/30</span>' +
+      '</div>'
+    )).join("");
+
+    qCounter.textContent = "В колоде: " + state.pool.length;
+    btnRoll.disabled = state.busy || active.isAi;
+    positionPawns();
+  }
+
+  function setLog(msg) {
+    logBox.textContent = msg;
+  }
+
+  const FACE_ROT = {
+    1: "rotateX(0deg) rotateY(0deg)",
+    2: "rotateX(0deg) rotateY(-90deg)",
+    3: "rotateX(90deg) rotateY(0deg)",
+    4: "rotateX(-90deg) rotateY(0deg)",
+    5: "rotateX(0deg) rotateY(90deg)",
+    6: "rotateX(0deg) rotateY(180deg)"
+  };
+
+  async function rollDiceVisual() {
+    const val = 1 + Math.floor(Math.random() * 6);
+    diceValueText.textContent = "Кубик крутится...";
+    diceCube.classList.add("rolling");
+    sfxRoll();
+    await wait(580);
+    diceCube.classList.remove("rolling");
+    diceCube.style.transform = FACE_ROT[val];
+    diceValueText.textContent = "Выпало: " + val;
+    return val;
+  }
+
+  async function moveTeamSteps(teamIdx, delta) {
+    const team = state.teams[teamIdx];
+    const dir = delta >= 0 ? 1 : -1;
+    const steps = Math.abs(delta);
+    const pawnEl = $("pawn-" + teamIdx);
+    for (let s = 0; s < steps; s++) {
+      const next = Math.max(1, Math.min(30, team.pos + dir));
+      if (next === team.pos) break;
+      team.pos = next;
+      if (pawnEl) {
+        pawnEl.classList.remove("hop");
+        void pawnEl.offsetWidth;
+        pawnEl.classList.add("hop");
+      }
+      sfxStep();
+      updateUI();
+      highlightCell(team.pos);
+      await wait(270);
+    }
+  }
+
+  function highlightCell(n) {
+    boardGrid.querySelectorAll(".cell.highlight").forEach((c) => c.classList.remove("highlight"));
+    const el = boardGrid.querySelector('[data-cell="' + n + '"]');
+    if (el) el.classList.add("highlight");
+  }
+
+  function nextQuestion() {
+    if (!state.pool.length) {
+      state.pool = shuffle(QUESTIONS[state.grade]);
+    }
+    return state.pool.pop();
+  }
+
+  async function takeTurn() {
+    if (state.busy) return;
+    state.busy = true;
+    state.pendingExtraRoll = false;
+    updateUI();
+
+    const team = state.teams[state.turn];
+    const rolled = await rollDiceVisual();
+    setLog(team.name + " бросает кубик: выпало " + rolled + "!");
+    await wait(180);
+
+    await moveTeamSteps(state.turn, rolled);
+    const cell = CELLS[team.pos - 1];
+
+    if (team.isAi) {
+      await handleAiAnswer(team, cell);
+    } else {
+      openQuestionModal(team, cell);
+    }
+  }
+
+  async function handleAiAnswer(team, cell) {
+    const q = nextQuestion();
+    team.asked += 1;
+    setLog("Робот-ИИ остановился на клетке " + cell.n + " (" + cell.label + ") и решает задачу...");
+    await wait(950);
+    const isCorrect = Math.random() < 0.72;
+    if (isCorrect) {
+      team.correct += 1;
+      sfxOk();
+      const c = getCellCenter(team.pos);
+      spawnSparks(c.x, c.y, 26);
+      setLog("Робот-ИИ ответил верно на вопрос «" + q.q.slice(0, 46) + "...»");
+      await wait(650);
+      await applyPostAnswer(true, cell);
+    } else {
+      sfxBad();
+      setLog("Робот-ИИ ошибся на клетке " + cell.n + " и отступает!");
+      await wait(650);
+      await applyPostAnswer(false, cell);
+    }
+  }
+
+  function openQuestionModal(team, cell) {
+    const q = nextQuestion();
+    state.activeQuestion = { q: q, cell: cell, answered: false, correct: false };
+
+    $("qTeamDot").style.background = team.color;
+    $("qTeamName").textContent = team.name;
+
+    const badge = $("qCellBadge");
+    if (cell.type === "boost") {
+      badge.textContent = "Клетка " + cell.n + ": Ускорение (+2 за верный ответ)";
+      badge.style.background = "#0E8A8A";
+    } else if (cell.type === "bug") {
+      badge.textContent = "Клетка " + cell.n + ": Баг (-2 при ошибке)";
+      badge.style.background = "#dc5247";
+    } else if (cell.type === "x2") {
+      badge.textContent = "Клетка " + cell.n + ": Бонус x2 (ещё бросок за верный ответ)";
+      badge.style.background = "#c88d0e";
+    } else if (cell.type === "tele") {
+      badge.textContent = "Клетка " + cell.n + ": Телепорт -> " + cell.to;
+      badge.style.background = "#6b44c9";
+    } else if (cell.type === "finish") {
+      badge.textContent = "Финиш 30: Финальный вопрос «Мастер кода»";
+      badge.style.background = "#b8820a";
+    } else {
+      badge.textContent = "Клетка " + cell.n + ": Вопрос маршрута";
+      badge.style.background = "#0D3B66";
+    }
+
+    $("qText").textContent = q.q;
+    $("qAnswers").innerHTML = q.o.map((opt, idx) => (
+      '<button type="button" class="ans-btn" data-ans="' + idx + '">' +
+        '<span class="ans-key">' + (idx + 1) + '</span>' +
+        '<span>' + escHtml(opt) + '</span>' +
+      '</button>'
+    )).join("");
+
+    $("qFeedback").classList.add("hidden");
+    $("qFeedback").classList.remove("ok", "bad");
+    $("qNextRow").classList.add("hidden");
+    modalQuestion.classList.remove("hidden");
+  }
+
+  function submitAnswer(ansIdx) {
+    const aq = state.activeQuestion;
+    if (!aq || aq.answered) return;
+    aq.answered = true;
+    const team = state.teams[state.turn];
+    team.asked += 1;
+
+    const isCorrect = ansIdx === aq.q.a;
+    aq.correct = isCorrect;
+    if (isCorrect) team.correct += 1;
+
+    const btns = $("qAnswers").querySelectorAll(".ans-btn");
+    btns.forEach((b, i) => {
+      b.disabled = true;
+      if (i === aq.q.a) b.classList.add("correct");
+      else if (i === ansIdx && !isCorrect) b.classList.add("wrong");
+    });
+
+    const fb = $("qFeedback");
+    fb.classList.remove("hidden");
+    fb.classList.add(isCorrect ? "ok" : "bad");
+    $("qFbTitle").textContent = isCorrect ? "Верно! Отличный ход!" : "Неверно, но маршрут продолжается!";
+    $("qFbExp").textContent = aq.q.e;
+    $("qNextRow").classList.remove("hidden");
+
+    if (isCorrect) sfxOk();
+    else sfxBad();
+    updateUI();
+  }
+
+  $("qAnswers").addEventListener("click", (e) => {
+    const btn = e.target.closest("[data-ans]");
+    if (!btn) return;
+    submitAnswer(Number(btn.dataset.ans));
+  });
+
+  $("btnContinue").addEventListener("click", async () => {
+    const aq = state.activeQuestion;
+    if (!aq) return;
+    modalQuestion.classList.add("hidden");
+    state.activeQuestion = null;
+    await applyPostAnswer(aq.correct, aq.cell);
+  });
+
+  async function applyPostAnswer(isCorrect, cell) {
+    const team = state.teams[state.turn];
+    if (isCorrect) {
+      const c = getCellCenter(team.pos);
+      spawnSparks(c.x, c.y, 28);
+
+      if (cell.type === "finish" || team.pos >= 30) {
+        finishGame(team);
+        return;
+      }
+      if (cell.type === "boost") {
+        setLog("⚡ Ускорение! " + team.name + " продвигается ещё на +2 клетки!");
+        sfxTele();
+        await moveTeamSteps(state.turn, 2);
+      } else if (cell.type === "tele" && cell.to) {
+        setLog("🌀 Телепорт! " + team.name + " перелетает по мосту на клетку " + cell.to + "!");
+        sfxTele();
+        team.pos = cell.to;
+        updateUI();
+        highlightCell(team.pos);
+        const dest = getCellCenter(team.pos);
+        spawnSparks(dest.x, dest.y, 34);
+        await wait(450);
+      } else if (cell.type === "x2") {
+        state.pendingExtraRoll = true;
+        setLog("★ Бонус x2! " + team.name + " получает дополнительный бросок кубика!");
+      } else {
+        setLog(team.name + " верно отвечает и закрепляется на клетке " + team.pos + ".");
+      }
+
+      if (team.pos >= 30) {
+        finishGame(team);
+        return;
+      }
+    } else {
+      const back = cell.type === "bug" ? -2 : -1;
+      setLog(team.name + " ошибается и отступает на " + Math.abs(back) + (Math.abs(back) === 2 ? " клетки" : " клетку") + " назад.");
+      await moveTeamSteps(state.turn, back);
+    }
+
+    if (!state.pendingExtraRoll) {
+      state.turn = (state.turn + 1) % state.teams.length;
+    }
+    state.busy = false;
+    updateUI();
+
+    if (state.teams[state.turn].isAi) {
+      await wait(650);
+      takeTurn();
+    }
+  }
+
+  function finishGame(winner) {
+    state.busy = true;
+    sfxWin();
+    const c = getCellCenter(30);
+    spawnSparks(c.x, c.y, 60);
+
+    $("winTitle").textContent = "Побеждает: " + winner.name + "!";
+    $("winSub").textContent = winner.name + " первой достигла клетки 30 и получила звание «Мастер кода»!";
+
+    const sorted = state.teams.slice().sort((a, b) => (b.pos - a.pos) || (b.correct - a.correct));
+    $("winStatsBody").innerHTML = sorted.map((t) => {
+      const pct = t.asked ? Math.round((t.correct / t.asked) * 100) : 0;
+      return (
+        '<tr>' +
+          '<td><span style="display:inline-block;width:10px;height:10px;border-radius:50%;background:' + t.color + ';margin-right:7px"></span><b>' + escHtml(t.name) + '</b></td>' +
+          '<td>' + t.pos + ' / 30</td>' +
+          '<td>' + t.correct + ' / ' + t.asked + '</td>' +
+          '<td>' + pct + '%</td>' +
+        '</tr>'
+      );
+    }).join("");
+
+    modalWin.classList.remove("hidden");
+  }
+
+  function startNewGame() {
+    const count = state.mode === "ai" ? 2 : Number(state.mode);
+    state.teams = [];
+    for (let i = 0; i < count; i++) {
+      const isAi = state.mode === "ai" && i === 1;
+      const rawName = isAi ? "Робот-ИИ" : (state.teamNames[i] || "").trim();
+      state.teams.push({
+        name: rawName || (state.mode === "ai" && i === 0 ? "Игрок" : TEAM_DEFAULTS[i]),
+        color: TEAM_COLORS[i],
+        pos: 1,
+        correct: 0,
+        asked: 0,
+        isAi: isAi
+      });
+    }
+    state.turn = 0;
+    state.busy = false;
+    state.activeQuestion = null;
+    state.pendingExtraRoll = false;
+    state.pool = shuffle(QUESTIONS[state.grade]);
+
+    const gObj = GRADES.find((g) => g.id === state.grade);
+    stagePill.textContent = gObj.title + " | РК";
+    diceValueText.textContent = "Готов к броску";
+    setLog("Партия началась! Первой бросает кубик команда «" + state.teams[0].name + "».");
+
+    screenStart.classList.add("hidden");
+    screenGame.classList.remove("hidden");
+    btnHome.classList.remove("hidden");
+    modalWin.classList.add("hidden");
+    modalQuestion.classList.add("hidden");
+
+    createPawns();
+    renderBoard();
+    highlightCell(1);
+    updateUI();
+  }
+
+  btnStartGame.addEventListener("click", startNewGame);
+  btnRoll.addEventListener("click", takeTurn);
+  $("btnReplay").addEventListener("click", startNewGame);
+  $("btnBackSetup").addEventListener("click", () => {
+    modalWin.classList.add("hidden");
+    screenGame.classList.add("hidden");
+    screenStart.classList.remove("hidden");
+    btnHome.classList.add("hidden");
+    state.busy = false;
+  });
+  btnHome.addEventListener("click", () => {
+    screenGame.classList.add("hidden");
+    screenStart.classList.remove("hidden");
+    btnHome.classList.add("hidden");
+    modalQuestion.classList.add("hidden");
+    modalWin.classList.add("hidden");
+    state.busy = false;
+  });
+
+  btnSound.addEventListener("click", () => {
+    state.sound = !state.sound;
+    btnSound.setAttribute("aria-pressed", String(state.sound));
+    btnSound.textContent = state.sound ? "Звук: вкл" : "Звук: выкл";
+  });
+  btnRules.addEventListener("click", () => modalRules.classList.remove("hidden"));
+  btnCloseRules.addEventListener("click", () => modalRules.classList.add("hidden"));
+  modalRules.addEventListener("click", (e) => {
+    if (e.target === modalRules) modalRules.classList.add("hidden");
+  });
+
+  document.addEventListener("keydown", (e) => {
+    if (e.target && (e.target.tagName === "INPUT" || e.target.tagName === "TEXTAREA")) return;
+    if (!modalRules.classList.contains("hidden")) {
+      if (e.key === "Escape") modalRules.classList.add("hidden");
+      return;
+    }
+    if (!modalQuestion.classList.contains("hidden")) {
+      if (["1", "2", "3", "4"].includes(e.key)) {
+        submitAnswer(Number(e.key) - 1);
+      } else if ((e.key === "Enter" || e.key === " ") && state.activeQuestion && state.activeQuestion.answered) {
+        e.preventDefault();
+        $("btnContinue").click();
+      }
+      return;
+    }
+    if (!screenGame.classList.contains("hidden") && modalWin.classList.contains("hidden")) {
+      if (e.code === "Space" && !btnRoll.disabled) {
+        e.preventDefault();
+        takeTurn();
+      }
+    }
+  });
+
+  let lastCols = getCols();
+  window.addEventListener("resize", () => {
+    if (screenGame.classList.contains("hidden")) return;
+    const cols = getCols();
+    if (cols !== lastCols) {
+      lastCols = cols;
+      renderBoard();
+    } else {
+      drawBoardPaths();
+      positionPawns();
+    }
+  });
+
+  /* Тестовый хук для автоматической проверки победы и состояния */
+  window.__kodMarshrut = { state, finishGame };
+
+  renderSetup();
+})();
+</script>
+</body>
+</html>
