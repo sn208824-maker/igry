@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Именная новогодняя раскраска по фото ребёнка | SKAi</title>
+  <meta name="description" content="Ваш малыш становится главным героем зимней сказки. Именная новогодняя книжка-раскраска по фото ребёнка в PDF формата А4 за 1 день. От 500 ₸. Автор: SKAi | @skaibynadezhda." />
+  <meta name="theme-color" content="#0D3B66" />
+
+  <!-- Open Graph для красивого превью в WhatsApp и Telegram -->
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="ru_RU" />
+  <meta property="og:site_name" content="SKAi | @skaibynadezhda" />
+  <meta property="og:title" content="Именная новогодняя раскраска по фото ребёнка" />
+  <meta property="og:description" content="Ваш ребёнок в новогодней сказке! 6 или 10 зимних сюжетов с сохранением черт лица, готовый PDF А4 за 1 день. От 500 ₸. Заказ по слову РАСКРАСКА." />
+  <meta property="og:url" content="https://sn208824-maker.github.io/igry/raskraska-3d-2027/" />
+
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Nunito:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <!-- Полноэкранный 3D WebGL мир -->
+  <canvas id="world-canvas" aria-label="Интерактивный 3D новогодний мир SKAi"></canvas>
+
+  <!-- Золотой прогресс-бар прокрутки -->
+  <div class="progress-track" aria-hidden="true">
+    <div class="progress-bar" id="progress-bar"></div>
+  </div>
+
+  <!-- Верхняя панель бренда с казахским орнаментом -->
+  <header class="hud-top">
+    <div class="brand-pill">
+      <span class="brand-ornament" aria-hidden="true">
+        <svg viewBox="0 0 28 28" width="22" height="22" fill="none">
+          <path d="M14 2L17.2 8.8L24 12L17.2 15.2L14 22L10.8 15.2L4 12L10.8 8.8L14 2Z" stroke="#D4A017" stroke-width="1.8" fill="rgba(212,160,23,0.22)"/>
+          <circle cx="14" cy="12" r="2.8" fill="#0E8A8A" stroke="#FDF8EE" stroke-width="1.2"/>
+        </svg>
+      </span>
+      <span class="brand-name">SKAi</span>
+      <span class="brand-sep">·</span>
+      <a class="brand-handle" href="https://www.instagram.com/skaibynadezhda/" target="_blank" rel="noopener noreferrer">@skaibynadezhda</a>
+    </div>
+    <div class="scene-counter" id="scene-counter" aria-live="polite">
+      <span class="counter-current" id="counter-current">01</span>
+      <span class="counter-slash">/</span>
+      <span class="counter-total">06</span>
+    </div>
+  </header>
+
+  <!-- Правая навигация по 6 сценам -->
+  <nav class="scene-nav" aria-label="Навигация по сценам">
+    <button class="nav-dot is-active" data-scene="0" aria-label="Сцена 1: Обложка">
+      <span class="nav-label">1. Обложка</span>
+      <span class="nav-circle"></span>
+    </button>
+    <button class="nav-dot" data-scene="1" aria-label="Сцена 2: Как это работает">
+      <span class="nav-label">2. Три шага</span>
+      <span class="nav-circle"></span>
+    </button>
+    <button class="nav-dot" data-scene="2" aria-label="Сцена 3: Что внутри">
+      <span class="nav-label">3. Что внутри</span>
+      <span class="nav-circle"></span>
+    </button>
+    <button class="nav-dot" data-scene="3" aria-label="Сцена 4: Без гаджетов">
+      <span class="nav-label">4. Восторг</span>
+      <span class="nav-circle"></span>
+    </button>
+    <button class="nav-dot" data-scene="4" aria-label="Сцена 5: Тарифы и цены">
+      <span class="nav-label">5. Тарифы</span>
+      <span class="nav-circle"></span>
+    </button>
+    <button class="nav-dot" data-scene="5" aria-label="Сцена 6: Заказать">
+      <span class="nav-label">6. Заказать</span>
+      <span class="nav-circle"></span>
+    </button>
+  </nav>
+
+  <!-- Контейнер карточек сцен поверх 3D-мира -->
+  <main class="hud-stage" aria-live="polite">
+    <!-- Сцена 1 -->
+    <article class="scene-card is-active" data-scene-card="0">
+      <div class="ornament-bar" aria-hidden="true"></div>
+      <div class="card-badge">Новогодняя сказка 2027 · PDF А4</div>
+      <h1 class="card-title">Именная новогодняя раскраска по фото ребёнка</h1>
+      <p class="card-text">Ваш малыш становится главным героем зимней сказки. Готовый PDF формата А4 за 1 день.</p>
+      <div class="chip-row">
+        <span class="chip">От 500 ₸</span>
+        <span class="chip">Готово за 1 день</span>
+        <span class="chip">Печать дома и в копицентре</span>
+      </div>
+      <div class="card-actions-inline">
+        <button class="btn-secondary-mini" type="button" data-jump="4">Смотреть тарифы</button>
+        <a class="btn-gold-mini" href="https://wa.me/77760221292?text=%D0%A0%D0%90%D0%A1%D0%9A%D0%A0%D0%90%D0%A1%D0%9A%D0%90" target="_blank" rel="noopener noreferrer">Заказать</a>
+      </div>
+    </article>
+
+    <!-- Сцена 2 -->
+    <article class="scene-card" data-scene-card="1">
+      <div class="ornament-bar" aria-hidden="true"></div>
+      <div class="card-badge">Шаг за шагом · Быстро и просто</div>
+      <h2 class="card-title">Всего 3 простых шага</h2>
+      <ol class="steps-list">
+        <li><span class="step-num">1</span><span>Вы присылаете 1-2 фото и имя ребёнка.</span></li>
+        <li><span class="step-num">2</span><span>Я создаю новогодние сюжеты с сохранением черт лица.</span></li>
+        <li><span class="step-num">3</span><span>Вы получаете PDF А4 и печатаете дома или в копицентре.</span></li>
+      </ol>
+    </article>
+
+    <!-- Сцена 3 -->
+    <article class="scene-card" data-scene-card="2">
+      <div class="ornament-bar" aria-hidden="true"></div>
+      <div class="card-badge">Наполнение книжки · 3-5 и 6-9 лет</div>
+      <h2 class="card-title">Что внутри именной книжки</h2>
+      <p class="card-text">Обложка «Новогодние приключения [Имя]», 6 или 10 зимних сюжетов (Дед Мороз, санки, снеговик, сани, карнавал), возраст 3-5 и 6-9 лет и финальное поздравление от Деда Мороза.</p>
+      <div class="chip-row">
+        <span class="chip">Обложка с именем</span>
+        <span class="chip">Узнаваемое лицо</span>
+        <span class="chip">Поздравление Деда Мороза</span>
+      </div>
+    </article>
+
+    <!-- Сцена 4 -->
+    <article class="scene-card" data-scene-card="3">
+      <div class="ornament-bar" aria-hidden="true"></div>
+      <div class="card-badge">Творчество на каникулах</div>
+      <h2 class="card-title">Подарок, который займёт ребёнка без телефона</h2>
+      <p class="card-text">Ребёнок с восторгом узнаёт себя на каждой странице, развивает фантазию и с гордостью дарит раскрашенные рисунки бабушке и дедушке.</p>
+      <div class="highlight-note">Отличный подарок под ёлку, на утренник и на зимние каникулы.</div>
+    </article>
+
+    <!-- Сцена 5 -->
+    <article class="scene-card card-pricing" data-scene-card="4">
+      <div class="ornament-bar" aria-hidden="true"></div>
+      <div class="card-badge">Честные цены · Готовность за 1 день</div>
+      <h2 class="card-title">Тарифы и цены</h2>
+      <ul class="price-list">
+        <li class="price-item">
+          <div class="price-info">
+            <span class="price-name">Пробная страница</span>
+            <span class="price-sub">Оценить качество и сходство</span>
+          </div>
+          <span class="price-val">500 ₸</span>
+        </li>
+        <li class="price-item is-hit">
+          <div class="price-info">
+            <span class="price-name">Мини-книжка <span class="hit-badge">Хит!</span></span>
+            <span class="price-sub">6 сюжетов + обложка и поздравление</span>
+          </div>
+          <span class="price-val">2 000 ₸</span>
+        </li>
+        <li class="price-item">
+          <div class="price-info">
+            <span class="price-name">Полная именная книжка</span>
+            <span class="price-sub">10 новогодних сюжетов + обложка и поздравление</span>
+          </div>
+          <span class="price-val">3 500 ₸</span>
+        </li>
+        <li class="price-item">
+          <div class="price-info">
+            <span class="price-name">Семейная книжка</span>
+            <span class="price-sub">Несколько героев в одной сказке</span>
+          </div>
+          <span class="price-val">4 500 ₸</span>
+        </li>
+      </ul>
+    </article>
+
+    <!-- Сцена 6 -->
+    <article class="scene-card card-cta" data-scene-card="5">
+      <div class="ornament-bar" aria-hidden="true"></div>
+      <div class="card-badge">Кодовое слово: РАСКРАСКА</div>
+      <h2 class="card-title">Заказать по слову «РАСКРАСКА»</h2>
+      <p class="card-text">Напишите кодовое слово в WhatsApp или директ Instagram, и уже завтра готовая именная книжка будет у вас!</p>
+      <div class="cta-buttons">
+        <a class="btn-primary-wa" href="https://wa.me/77760221292?text=%D0%A0%D0%90%D0%A1%D0%9A%D0%A0%D0%90%D0%A1%D0%9A%D0%90" target="_blank" rel="noopener noreferrer">
+          Заказать в WhatsApp (слово РАСКРАСКА)
+        </a>
+        <a class="btn-secondary-ig" href="https://www.instagram.com/skaibynadezhda/" target="_blank" rel="noopener noreferrer">
+          Написать в Instagram @skaibynadezhda
+        </a>
+      </div>
+      <div class="cta-footer">
+        <span class="author-sign">Автор: SKAi | @skaibynadezhda</span>
+        <button class="btn-top" type="button" id="btn-to-top">Наверх ↑</button>
+      </div>
+    </article>
+  </main>
+
+  <!-- Подсказка «Листайте вниз» на 1-й сцене -->
+  <div class="scroll-hint" id="scroll-hint" aria-hidden="true">
+    <span class="scroll-hint-text">Листайте вниз</span>
+    <span class="scroll-hint-arrow">↓</span>
+  </div>
+
+  <!-- Дорожка прокрутки (6 сцен) -->
+  <div class="scroll-track" id="scroll-track" aria-hidden="true">
+    <section class="scroll-step" data-step="0"></section>
+    <section class="scroll-step" data-step="1"></section>
+    <section class="scroll-step" data-step="2"></section>
+    <section class="scroll-step" data-step="3"></section>
+    <section class="scroll-step" data-step="4"></section>
+    <section class="scroll-step" data-step="5"></section>
+  </div>
+
+  <script type="module" src="./app.js"></script>
+</body>
+</html>
