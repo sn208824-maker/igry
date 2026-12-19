@@ -1,0 +1,2177 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0D3B66">
+<title>КодоКрафт: Час кода (1-11 классы РК)</title>
+<meta name="description" content="Учебная игра-программирование в стиле Час кода: Minecraft для 1-11 классов по программе РК. 10 уровней, визуальные блоки и код Python, выбор персонажа. Автор: SKAi | @skaibynadezhda.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%230D3B66'/%3E%3Crect x='12' y='12' width='40' height='14' fill='%234da83b'/%3E%3Crect x='12' y='26' width='40' height='26' fill='%238b5a2b'/%3E%3Crect x='18' y='26' width='8' height='8' fill='%234da83b'/%3E%3Crect x='36' y='26' width='10' height='6' fill='%234da83b'/%3E%3Crect x='22' y='36' width='8' height='8' fill='%23D4A017'/%3E%3C/svg%3E">
+<style>
+@font-face{font-family:"Unbounded";src:url("fonts/unbounded.woff") format("woff");font-weight:200 900;font-display:swap}
+@font-face{font-family:"Onest";src:url("fonts/onest.woff") format("woff");font-weight:100 900;font-display:swap}
+:root{
+  --sap:#0D3B66; --sap-d:#07233f; --sap-dd:#04182c; --sap-l:#1a5285;
+  --tur:#0E8A8A; --tur-l:#19adad; --tur-p:#d8f1f0;
+  --gold:#D4A017; --gold-l:#f0c64a; --gold-d:#a87b0b;
+  --cream:#FDF8EE; --cream-2:#f3e8d2; --ink:#0b2540; --muted:#9fb7cc;
+  --mc-green:#4da83b; --mc-green-d:#2f7522;
+  --mc-blue:#2d82d6; --mc-blue-d:#1b5a99;
+  --mc-amber:#d98c1a; --mc-amber-d:#9c600b;
+  --mc-purple:#8b4de8; --mc-purple-d:#5f2ab3;
+  --mc-red:#d9483b; --mc-red-d:#992b21;
+  --card:rgba(10,36,64,.82);
+  --border:rgba(212,160,23,.28);
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;overflow-x:hidden}
+body{
+  min-height:100dvh;
+  color:var(--cream);
+  font-family:"Onest",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  background:
+    radial-gradient(900px 500px at 8% -5%, rgba(26,82,133,.88), transparent 60%),
+    radial-gradient(750px 460px at 100% 10%, rgba(14,138,138,.32), transparent 58%),
+    radial-gradient(600px 380px at 50% 105%, rgba(212,160,23,.14), transparent 65%),
+    linear-gradient(165deg,#0b3359 0%,var(--sap-d) 55%,var(--sap-dd) 100%);
+  background-attachment:fixed;
+  -webkit-tap-highlight-color:transparent;
+  display:flex;
+  flex-direction:column;
+}
+button,select,textarea{font-family:inherit}
+.wrap{width:100%;max-width:1280px;margin:0 auto;padding:12px 16px}
+
+/* Header */
+header.topbar{
+  background:rgba(4,24,44,.86);
+  border-bottom:2px solid var(--border);
+  backdrop-filter:blur(10px);
+  position:sticky;top:0;z-index:40;
+}
+.topbar-in{
+  display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;
+  max-width:1280px;margin:0 auto;padding:10px 16px;
+}
+.brand{display:flex;align-items:center;gap:10px;min-width:0}
+.brand-ico{
+  width:40px;height:40px;border-radius:10px;flex:0 0 auto;
+  background:linear-gradient(180deg,#52b73f 0 36%,#8c5a2b 36% 100%);
+  border:2px solid var(--gold-l);
+  box-shadow:0 3px 0 #04182c, inset 0 2px 0 rgba(255,255,255,.3);
+  position:relative;
+}
+.brand-ico::after{
+  content:"";position:absolute;left:7px;top:14px;width:8px;height:6px;background:#52b73f;
+  box-shadow:14px 0 0 #52b73f, 6px 10px 0 #f0c64a;
+}
+.brand h1{
+  margin:0;font-family:"Unbounded",sans-serif;font-size:clamp(15px,2.2vw,20px);
+  line-height:1.15;color:var(--cream);letter-spacing:-.01em;
+}
+.brand .sub{font-size:12px;color:var(--gold-l);font-weight:600;margin-top:2px}
+.top-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.btn-top{
+  display:inline-flex;align-items:center;gap:6px;
+  min-height:38px;padding:7px 12px;border-radius:10px;
+  border:1.5px solid rgba(253,248,238,.22);
+  background:rgba(13,59,102,.7);color:var(--cream);
+  font-size:13px;font-weight:600;text-decoration:none;cursor:pointer;
+  transition:transform .12s, background .15s, border-color .15s;
+}
+.btn-top:hover{background:rgba(26,82,133,.9);border-color:var(--gold-l);transform:translateY(-1px)}
+.btn-top.gold{background:linear-gradient(180deg,var(--gold-l),var(--gold));color:#1c1402;border-color:#ffe484}
+.btn-top.gold:hover{filter:brightness(1.06)}
+.btn-top.active-unlock{background:rgba(77,168,59,.28);border-color:#6ed15b;color:#d6ffce}
+
+/* Setup strip (Grade + Hero summary) */
+.setup-strip{
+  display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;
+  background:var(--card);border:1.5px solid var(--border);border-radius:14px;
+  padding:10px 14px;margin-bottom:12px;
+}
+.grade-pills{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.grade-pill{
+  padding:7px 12px;min-height:36px;border-radius:9px;border:1.5px solid rgba(253,248,238,.18);
+  background:rgba(4,24,44,.55);color:var(--cream);font-size:13px;font-weight:600;cursor:pointer;
+  transition:all .14s;
+}
+.grade-pill:hover{border-color:var(--tur-l)}
+.grade-pill.active{
+  background:linear-gradient(180deg,var(--tur-l),var(--tur));
+  border-color:#8cf2f0;color:#fff;box-shadow:0 2px 10px rgba(14,138,138,.45);
+}
+.hero-chip{
+  display:flex;align-items:center;gap:8px;padding:5px 11px 5px 6px;
+  border-radius:10px;border:1.5px solid rgba(212,160,23,.4);
+  background:rgba(4,24,44,.65);color:var(--cream);cursor:pointer;font-size:13px;font-weight:600;
+}
+.hero-chip:hover{border-color:var(--gold-l)}
+.hero-chip canvas{width:28px;height:28px;image-rendering:pixelated;border-radius:6px;background:rgba(255,255,255,.08)}
+
+/* Level strip */
+.levels-bar{
+  display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:6px;
+  margin-bottom:12px;
+}
+.lvl-btn{
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  min-height:48px;padding:4px 2px;border-radius:10px;
+  border:1.5px solid rgba(253,248,238,.16);
+  background:rgba(7,35,63,.8);color:var(--cream);cursor:pointer;
+  transition:transform .12s, border-color .15s, background .15s;
+  position:relative;
+}
+.lvl-btn .n{font-family:"Unbounded",sans-serif;font-size:13px;font-weight:700;line-height:1}
+.lvl-btn .st{font-size:10px;letter-spacing:1px;color:var(--gold-l);margin-top:3px;min-height:12px}
+.lvl-btn.unlocked:hover{border-color:var(--gold-l);transform:translateY(-1px)}
+.lvl-btn.current{
+  background:linear-gradient(180deg,#1f669e,#0d3b66);
+  border:2px solid var(--gold-l);
+  box-shadow:0 0 0 2px rgba(240,198,74,.24);
+}
+.lvl-btn.done{border-color:rgba(77,168,59,.7);background:rgba(32,88,45,.55)}
+.lvl-btn.done.current{background:linear-gradient(180deg,#3b8c32,#205921);border-color:var(--gold-l)}
+.lvl-btn.locked{opacity:.48;cursor:not-allowed;background:rgba(4,18,34,.7)}
+.lvl-btn.locked .st{color:#9fb7cc}
+
+/* Main 2-column workspace */
+.workspace{
+  display:grid;
+  grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);
+  gap:14px;
+  align-items:start;
+}
+.panel{
+  background:var(--card);
+  border:1.5px solid var(--border);
+  border-radius:16px;
+  padding:14px;
+  box-shadow:0 12px 30px rgba(0,0,0,.28);
+}
+
+/* Mission card */
+.mission-head{
+  display:flex;align-items:flex-start;justify-content:space-between;gap:10px;flex-wrap:wrap;
+  margin-bottom:8px;
+}
+.biome-tag{
+  display:inline-flex;align-items:center;gap:5px;
+  font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;
+  padding:3px 9px;border-radius:999px;
+  background:rgba(212,160,23,.2);color:var(--gold-l);border:1px solid rgba(212,160,23,.45);
+}
+.mission-title{
+  margin:4px 0 0;font-family:"Unbounded",sans-serif;font-size:clamp(15px,1.9vw,19px);color:var(--cream);
+}
+.mission-desc{margin:6px 0 10px;font-size:14px;line-height:1.45;color:#e8f1f8}
+.goal-row{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+.goal-badges{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.g-pill{
+  font-size:12px;font-weight:700;padding:5px 10px;border-radius:8px;
+  background:rgba(4,24,44,.7);border:1px solid rgba(253,248,238,.18);color:var(--cream);
+}
+.g-pill.met{background:rgba(77,168,59,.28);border-color:#6ed15b;color:#d6ffce}
+.opt-badge{font-size:12px;color:var(--gold-l);font-weight:700}
+
+/* Canvas container */
+.stage-wrap{
+  position:relative;
+  width:100%;
+  max-width:540px;
+  margin:0 auto;
+  aspect-ratio:1/1;
+  border-radius:14px;
+  overflow:hidden;
+  border:3px solid #2b4e70;
+  box-shadow:inset 0 0 0 2px rgba(0,0,0,.35), 0 8px 24px rgba(0,0,0,.35);
+  background:#0a1f33;
+}
+#gameCanvas{
+  width:100%;height:100%;display:block;touch-action:none;
+}
+.status-banner{
+  margin-top:10px;min-height:40px;padding:9px 12px;border-radius:10px;
+  background:rgba(4,24,44,.72);border:1px solid rgba(253,248,238,.15);
+  font-size:13px;font-weight:600;color:#dceaf6;display:flex;align-items:center;gap:8px;
+}
+.status-banner.ok{background:rgba(45,117,34,.35);border-color:#6ed15b;color:#d6ffce}
+.status-banner.err{background:rgba(180,45,35,.32);border-color:#f27d72;color:#ffd6d2}
+.status-banner.hint{background:rgba(212,160,23,.2);border-color:var(--gold-l);color:#fff2c6}
+
+/* Execution controls */
+.exec-bar{
+  display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:10px;
+}
+.btn-exec{
+  min-height:44px;padding:10px 14px;border-radius:11px;border:none;cursor:pointer;
+  font-size:14px;font-weight:700;display:inline-flex;align-items:center;justify-content:center;gap:6px;
+  transition:transform .1s, filter .15s;
+}
+.btn-exec:active{transform:translateY(2px)}
+.btn-exec:disabled{opacity:.5;cursor:not-allowed;transform:none}
+.btn-run{
+  flex:1 1 130px;
+  background:linear-gradient(180deg,#5cc247,#3b8e2b);color:#fff;
+  box-shadow:0 4px 0 #235919;
+}
+.btn-run:hover:not(:disabled){filter:brightness(1.08)}
+.btn-step{
+  background:linear-gradient(180deg,#25a6a6,#0e7a7a);color:#fff;
+  box-shadow:0 4px 0 #074c4c;
+}
+.btn-reset{
+  background:linear-gradient(180deg,#395b7d,#1e3b59);color:#fff;
+  box-shadow:0 4px 0 #0f2136;
+}
+.btn-hint{
+  background:linear-gradient(180deg,var(--gold-l),var(--gold));color:#211702;
+  box-shadow:0 4px 0 var(--gold-d);
+}
+.btn-speed{
+  min-height:44px;padding:8px 11px;border-radius:11px;
+  border:1.5px solid rgba(253,248,238,.22);background:rgba(4,24,44,.6);
+  color:var(--cream);font-size:13px;font-weight:700;cursor:pointer;
+}
+
+/* Right panel: Mode tabs, Palette, Program */
+.mode-head{
+  display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;
+  margin-bottom:10px;
+}
+.mode-tabs{
+  display:inline-flex;background:rgba(4,24,44,.75);padding:4px;border-radius:11px;
+  border:1px solid rgba(253,248,238,.16);gap:4px;
+}
+.mode-tab{
+  min-height:36px;padding:6px 13px;border-radius:8px;border:none;cursor:pointer;
+  background:transparent;color:var(--muted);font-size:13px;font-weight:700;transition:all .14s;
+}
+.mode-tab.active{background:var(--gold);color:#1f1502}
+.cmd-counter{font-size:13px;font-weight:700;color:var(--gold-l)}
+
+/* Command palette */
+.palette-title{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);margin:0 0 7px}
+.palette{
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin-bottom:12px;
+}
+.cmd-btn{
+  min-height:44px;padding:9px 10px;border-radius:10px;border:none;cursor:pointer;
+  color:#fff;font-size:13px;font-weight:700;text-align:left;
+  display:flex;align-items:center;gap:8px;
+  transition:transform .1s, filter .15s;
+}
+.cmd-btn:hover{filter:brightness(1.09)}
+.cmd-btn:active{transform:translateY(2px)}
+.cmd-btn .ic{
+  width:24px;height:24px;border-radius:6px;background:rgba(0,0,0,.22);
+  display:inline-flex;align-items:center;justify-content:center;font-size:14px;flex:0 0 auto;
+}
+.c-move{background:linear-gradient(180deg,#56b842,#398a29);box-shadow:0 3px 0 #235919}
+.c-turn{background:linear-gradient(180deg,#3993e6,#2067b0);box-shadow:0 3px 0 #134173}
+.c-mine{background:linear-gradient(180deg,#e89f2a,#bd7311);box-shadow:0 3px 0 #7d4a07}
+.c-bridge{background:linear-gradient(180deg,#18a8a8,#0d7878);box-shadow:0 3px 0 #074b4b}
+.c-loop{background:linear-gradient(180deg,#9b5ef0,#6d34c2);box-shadow:0 3px 0 #461d85}
+
+/* Target indicator when inserting into a loop */
+.target-bar{
+  display:none;align-items:center;justify-content:space-between;gap:8px;
+  padding:8px 11px;border-radius:10px;margin-bottom:8px;
+  background:rgba(139,77,232,.25);border:1.5px solid #b588ff;font-size:12px;font-weight:700;color:#efe3ff;
+}
+.target-bar.show{display:flex}
+.target-bar button{
+  padding:5px 10px;border-radius:7px;border:1px solid #d5bcff;background:rgba(255,255,255,.15);
+  color:#fff;font-size:12px;font-weight:700;cursor:pointer;
+}
+
+/* Program list */
+.prog-head{
+  display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:7px;
+}
+.btn-clear{
+  padding:5px 10px;border-radius:8px;border:1px solid rgba(253,248,238,.22);
+  background:rgba(217,72,59,.2);color:#ffd2cd;font-size:12px;font-weight:700;cursor:pointer;
+}
+.btn-clear:hover{background:rgba(217,72,59,.38)}
+.prog-list{
+  min-height:170px;max-height:360px;overflow-y:auto;
+  padding:8px;border-radius:12px;
+  background:rgba(4,20,38,.78);border:1.5px dashed rgba(253,248,238,.2);
+  display:flex;flex-direction:column;gap:6px;
+}
+.prog-empty{
+  margin:auto;text-align:center;color:var(--muted);font-size:13px;padding:24px 10px;line-height:1.5;
+}
+.prog-item{
+  display:flex;align-items:center;justify-content:space-between;gap:6px;
+  padding:7px 9px;border-radius:9px;color:#fff;font-size:13px;font-weight:700;
+  border:1.5px solid transparent;transition:transform .12s, box-shadow .12s;
+}
+.prog-item.running{
+  border-color:#fff275;box-shadow:0 0 0 3px rgba(240,198,74,.45);transform:scale(1.01);
+}
+.prog-item .lbl{display:flex;align-items:center;gap:7px;min-width:0}
+.prog-item .idx{
+  width:20px;height:20px;border-radius:6px;background:rgba(0,0,0,.28);
+  display:inline-flex;align-items:center;justify-content:center;font-size:11px;flex:0 0 auto;
+}
+.item-ctrls{display:flex;align-items:center;gap:4px;flex:0 0 auto}
+.mini-btn{
+  width:28px;height:28px;border-radius:7px;border:none;cursor:pointer;
+  background:rgba(0,0,0,.28);color:#fff;font-size:13px;font-weight:700;
+  display:inline-flex;align-items:center;justify-content:center;
+}
+.mini-btn:hover{background:rgba(0,0,0,.48)}
+
+/* Loop container block */
+.loop-box{
+  border-radius:10px;padding:8px;
+  background:rgba(109,52,194,.35);border:1.5px solid #9e6df0;
+  display:flex;flex-direction:column;gap:6px;
+}
+.loop-box.selected{border-color:#ffe484;box-shadow:0 0 0 2px rgba(240,198,74,.4)}
+.loop-top{display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap}
+.loop-title{display:flex;align-items:center;gap:6px;font-size:13px;font-weight:700;color:#f3e8ff}
+.loop-count{
+  display:inline-flex;align-items:center;gap:4px;background:rgba(0,0,0,.32);
+  padding:2px 4px;border-radius:7px;
+}
+.loop-count button{
+  width:24px;height:24px;border:none;border-radius:5px;background:rgba(255,255,255,.16);
+  color:#fff;font-weight:800;cursor:pointer;
+}
+.loop-count span{min-width:18px;text-align:center;font-size:13px;color:var(--gold-l)}
+.loop-body{
+  margin-left:12px;padding-left:8px;border-left:2px solid rgba(255,255,255,.25);
+  display:flex;flex-direction:column;gap:5px;min-height:28px;
+}
+.loop-add-btn{
+  align-self:flex-start;padding:5px 10px;border-radius:7px;border:1px dashed #d3b8ff;
+  background:rgba(139,77,232,.25);color:#f3e8ff;font-size:12px;font-weight:700;cursor:pointer;
+}
+.loop-add-btn.active{background:#f0c64a;color:#211702;border-style:solid;border-color:#fff2b2}
+
+/* Python preview & editor */
+.py-preview{
+  margin-top:10px;padding:10px;border-radius:11px;
+  background:#051526;border:1px solid rgba(25,173,173,.4);
+}
+.py-preview-head{
+  display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px;
+  font-size:12px;font-weight:700;color:#7de6e6;
+}
+.py-preview pre{
+  margin:0;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  font-size:12.5px;line-height:1.45;color:#d6f5f5;white-space:pre-wrap;
+}
+.code-chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}
+.code-chip{
+  padding:6px 9px;border-radius:8px;border:1px solid rgba(25,173,173,.45);
+  background:rgba(14,138,138,.22);color:#c8f7f7;cursor:pointer;
+  font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12px;font-weight:700;
+}
+.code-chip:hover{background:rgba(14,138,138,.42)}
+#codeEditor{
+  width:100%;min-height:220px;padding:12px;border-radius:11px;
+  background:#041322;color:#e6f7ff;border:1.5px solid rgba(25,173,173,.45);
+  font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  font-size:14px;line-height:1.55;resize:vertical;outline:none;
+}
+#codeEditor:focus{border-color:var(--gold-l)}
+.code-help{
+  margin-top:8px;font-size:12px;line-height:1.45;color:var(--muted);
+  background:rgba(4,20,38,.6);padding:8px 10px;border-radius:9px;
+}
+.code-help code{color:#9ff3f3;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+
+/* Modals */
+.modal-bg{
+  position:fixed;inset:0;z-index:80;background:rgba(3,14,26,.78);backdrop-filter:blur(6px);
+  display:none;align-items:center;justify-content:center;padding:16px;
+}
+.modal-bg.open{display:flex}
+.modal{
+  width:100%;max-width:560px;max-height:92dvh;overflow-y:auto;
+  background:linear-gradient(165deg,#0f3f6d,#07223d);
+  border:2px solid var(--gold);border-radius:18px;padding:20px;
+  box-shadow:0 20px 50px rgba(0,0,0,.55);
+}
+.modal h2{
+  margin:0 0 8px;font-family:"Unbounded",sans-serif;font-size:clamp(17px,2.8vw,22px);color:var(--gold-l);
+}
+.modal p{margin:0 0 14px;font-size:14px;line-height:1.45;color:#e5f1fb}
+.heroes-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-bottom:16px}
+.hero-card{
+  display:flex;align-items:center;gap:10px;padding:10px;border-radius:12px;
+  border:2px solid rgba(253,248,238,.18);background:rgba(4,24,44,.65);
+  color:var(--cream);cursor:pointer;text-align:left;transition:all .14s;
+}
+.hero-card:hover{border-color:var(--tur-l)}
+.hero-card.selected{border-color:var(--gold-l);background:rgba(212,160,23,.18);box-shadow:0 0 0 2px rgba(240,198,74,.25)}
+.hero-card canvas{width:52px;height:52px;image-rendering:pixelated;border-radius:8px;background:rgba(255,255,255,.08);flex:0 0 auto}
+.hero-card b{display:block;font-size:14px;margin-bottom:2px}
+.hero-card span{display:block;font-size:12px;color:var(--muted)}
+.modal-actions{display:flex;gap:10px;flex-wrap:wrap;justify-content:flex-end;margin-top:12px}
+.stars-big{font-size:38px;letter-spacing:6px;color:var(--gold-l);text-align:center;margin:8px 0 10px}
+.win-stats{
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-bottom:14px;
+}
+.win-stat{
+  background:rgba(4,24,44,.65);border:1px solid rgba(253,248,238,.16);
+  border-radius:10px;padding:10px;text-align:center;
+}
+.win-stat b{display:block;font-family:"Unbounded",sans-serif;font-size:18px;color:var(--gold-l)}
+.win-stat span{font-size:12px;color:var(--muted)}
+
+/* Footer */
+footer.site-footer{
+  margin-top:auto;
+  padding:16px;text-align:center;
+  border-top:1px solid var(--border);
+  background:rgba(4,20,38,.78);
+  font-size:13px;color:#d6e5f3;
+}
+footer.site-footer a{color:var(--gold-l);text-decoration:none;font-weight:700}
+footer.site-footer a:hover{text-decoration:underline}
+
+@media (max-width:960px){
+  .workspace{grid-template-columns:1fr}
+  .levels-bar{grid-template-columns:repeat(5,minmax(0,1fr))}
+}
+@media (max-width:520px){
+  .wrap{padding:10px 10px}
+  .topbar-in{padding:8px 10px}
+  .panel{padding:11px}
+  .palette{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+  .cmd-btn{padding:8px 8px;font-size:12.5px}
+  .heroes-grid{grid-template-columns:1fr}
+  .btn-top{padding:6px 9px;font-size:12px}
+}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-in">
+    <div class="brand">
+      <div class="brand-ico" aria-hidden="true"></div>
+      <div>
+        <h1>КодоКрафт: Час кода</h1>
+        <div class="sub">Алгоритмы и Python в мире блоков (1-11 классы РК)</div>
+      </div>
+    </div>
+    <div class="top-actions">
+      <a class="btn-top" href="../info-cg-pack-rk/">← К комплекту игр</a>
+      <button class="btn-top" id="btnHeroOpen" type="button">👤 Герой</button>
+      <button class="btn-top" id="btnTeacherUnlock" type="button" title="Открыть все 10 уровней для показа на уроке">🔓 Открыть все уровни</button>
+      <button class="btn-top" id="btnSound" type="button" aria-pressed="true">🔊 Звук</button>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="setup-strip" aria-label="Ступень обучения и персонаж">
+    <div class="grade-pills" id="gradePills" role="group" aria-label="Выбор ступени">
+      <button class="grade-pill active" data-grade="1-4" type="button">1-4 кл. (Цифр. грамотность)</button>
+      <button class="grade-pill" data-grade="5-6" type="button">5-6 кл. (Циклы)</button>
+      <button class="grade-pill" data-grade="7-9" type="button">7-9 кл. (Блоки / Python)</button>
+      <button class="grade-pill" data-grade="10-11" type="button">10-11 кл. (Python)</button>
+    </div>
+    <button class="hero-chip" id="heroChip" type="button" title="Сменить персонажа">
+      <canvas id="heroMini" width="32" height="32"></canvas>
+      <span id="heroChipName">Стив</span>
+    </button>
+  </section>
+
+  <nav class="levels-bar" id="levelsBar" aria-label="Выбор уровня"></nav>
+
+  <div class="workspace">
+    <!-- Left: Mission + Canvas + Controls -->
+    <section class="panel" aria-label="Игровое поле">
+      <div class="mission-head">
+        <div>
+          <span class="biome-tag" id="biomeTag">Биом: Луг</span>
+          <h2 class="mission-title" id="missionTitle">Уровень 1. Солнечная поляна</h2>
+        </div>
+        <div class="opt-badge" id="optBadge">★★★ за ≤ 3 команд</div>
+      </div>
+      <p class="mission-desc" id="missionDesc"></p>
+      <div class="goal-row">
+        <div class="goal-badges" id="goalBadges"></div>
+      </div>
+
+      <div class="stage-wrap">
+        <canvas id="gameCanvas" aria-label="Блочное поле КодоКрафт"></canvas>
+      </div>
+
+      <div class="status-banner" id="statusBanner" role="status" aria-live="polite">
+        Собери алгоритм справа и нажми «Запустить»!
+      </div>
+
+      <div class="exec-bar">
+        <button class="btn-exec btn-run" id="btnRun" type="button">▶ Запустить</button>
+        <button class="btn-exec btn-step" id="btnStep" type="button">⏭ По шагам</button>
+        <button class="btn-exec btn-reset" id="btnReset" type="button">↺ Сброс</button>
+        <button class="btn-exec btn-hint" id="btnHint" type="button">💡 Подсказка</button>
+        <button class="btn-speed" id="btnSpeed" type="button" title="Скорость выполнения">1x</button>
+      </div>
+    </section>
+
+    <!-- Right: Blocks / Python Workspace -->
+    <section class="panel" aria-label="Редактор алгоритма">
+      <div class="mode-head">
+        <div class="mode-tabs" id="modeTabs" role="tablist">
+          <button class="mode-tab active" data-mode="blocks" role="tab" aria-selected="true" type="button">🧩 Блоки</button>
+          <button class="mode-tab" data-mode="code" role="tab" aria-selected="false" type="button">💻 Код (Python)</button>
+        </div>
+        <div class="cmd-counter" id="cmdCounter">Команд: 0</div>
+      </div>
+
+      <!-- Blocks Mode -->
+      <div id="blocksPane">
+        <p class="palette-title">Команды героя (нажми, чтобы добавить):</p>
+        <div class="palette">
+          <button class="cmd-btn c-move" data-cmd="move" type="button"><span class="ic">⬆</span>Вперёд</button>
+          <button class="cmd-btn c-mine" data-cmd="mine" type="button"><span class="ic">⛏</span>Добыть блок</button>
+          <button class="cmd-btn c-turn" data-cmd="left" type="button"><span class="ic">↰</span>Повернуть влево</button>
+          <button class="cmd-btn c-turn" data-cmd="right" type="button"><span class="ic">↱</span>Повернуть вправо</button>
+          <button class="cmd-btn c-bridge" data-cmd="bridge" type="button"><span class="ic">🪵</span>Поставить мост</button>
+          <button class="cmd-btn c-loop" data-cmd="loop" type="button"><span class="ic">🔁</span>Повторить N раз</button>
+        </div>
+
+        <div class="target-bar" id="targetBar">
+          <span>Команды добавляются внутрь цикла!</span>
+          <button id="btnExitLoopTarget" type="button">Готово (в основной список)</button>
+        </div>
+
+        <div class="prog-head">
+          <span class="palette-title" style="margin:0">Твоя программа:</span>
+          <button class="btn-clear" id="btnClearProg" type="button">Очистить</button>
+        </div>
+
+        <div class="prog-list" id="progList"></div>
+
+        <div class="py-preview" id="pyPreviewBox" hidden>
+          <div class="py-preview-head">
+            <span>Синхронный код Python (10-11 кл.):</span>
+            <button class="code-chip" id="btnToCodeMode" type="button" style="padding:3px 8px;font-size:11px">Редактировать код</button>
+          </div>
+          <pre id="pyPreviewCode"># Добавь блоки выше</pre>
+        </div>
+      </div>
+
+      <!-- Python Code Mode -->
+      <div id="codePane" hidden>
+        <p class="palette-title">Быстрая вставка команд Python:</p>
+        <div class="code-chips" id="codeChips">
+          <button class="code-chip" data-ins="vpered()" type="button">vpered()</button>
+          <button class="code-chip" data-ins="nalevo()" type="button">nalevo()</button>
+          <button class="code-chip" data-ins="napravo()" type="button">napravo()</button>
+          <button class="code-chip" data-ins="dobyt()" type="button">dobyt()</button>
+          <button class="code-chip" data-ins="most()" type="button">most()</button>
+          <button class="code-chip" data-ins="for i in range(3):&#10;    vpered()" type="button">for i in range(3):</button>
+        </div>
+        <div class="prog-head">
+          <span class="palette-title" style="margin:0">Редактор Python:</span>
+          <div style="display:flex;gap:6px">
+            <button class="code-chip" id="btnImportBlocks" type="button" style="padding:4px 8px;font-size:11px">Из блоков</button>
+            <button class="btn-clear" id="btnClearCode" type="button">Очистить</button>
+          </div>
+        </div>
+        <textarea id="codeEditor" spellcheck="false" autocomplete="off" autocapitalize="off" placeholder="# Напиши команды для героя:&#10;vpered()&#10;vpered()&#10;vpered()"></textarea>
+        <div class="code-help">
+          Команды: <code>vpered()</code> / <code>move()</code>, <code>nalevo()</code> / <code>left()</code>, <code>napravo()</code> / <code>right()</code>, <code>dobyt()</code> / <code>mine()</code>, <code>most()</code> / <code>bridge()</code>.<br>
+          Цикл: <code>for i in range(4):</code> и с новой строки с отступом (2 или 4 пробела) нужные команды.
+        </div>
+      </div>
+    </section>
+  </div>
+</main>
+
+<!-- Hero & Welcome Modal -->
+<div class="modal-bg" id="heroModal" role="dialog" aria-modal="true" aria-labelledby="heroModalTitle">
+  <div class="modal">
+    <h2 id="heroModalTitle">Выбери героя КодоКрафта</h2>
+    <p>Программируй персонажа командами и алгоритмами, пройди 10 уровней от солнечной поляны до портала в Край! Персонажа можно сменить в любой момент.</p>
+    <div class="heroes-grid" id="heroesGrid"></div>
+    <div class="modal-actions">
+      <button class="btn-exec btn-run" id="btnStartPlay" type="button" style="flex:0 0 auto;min-width:190px">Начать игру!</button>
+    </div>
+  </div>
+</div>
+
+<!-- Level Complete Modal -->
+<div class="modal-bg" id="winModal" role="dialog" aria-modal="true" aria-labelledby="winModalTitle">
+  <div class="modal" style="text-align:center">
+    <h2 id="winModalTitle">Уровень пройден!</h2>
+    <div class="stars-big" id="winStars">★★★</div>
+    <p id="winText">Отличный алгоритм! Герой справился с заданием.</p>
+    <div class="win-stats">
+      <div class="win-stat"><b id="winCmds">3</b><span>Использовано команд</span></div>
+      <div class="win-stat"><b id="winOpt">3</b><span>Оптимум для 3 звёзд</span></div>
+    </div>
+    <div class="modal-actions" style="justify-content:center">
+      <button class="btn-exec btn-reset" id="btnWinReplay" type="button">↺ Улучшить результат</button>
+      <button class="btn-exec btn-run" id="btnWinNext" type="button" style="flex:0 0 auto;min-width:200px">Следующий уровень →</button>
+    </div>
+  </div>
+</div>
+
+<footer class="site-footer">
+  Автор: SKAi | <a href="https://www.instagram.com/skaibynadezhda/" target="_blank" rel="noopener">Instagram @skaibynadezhda</a> | <a href="https://wa.me/77760221292" target="_blank" rel="noopener">WhatsApp +7 776 022 12 92</a>
+</footer>
+
+<script>
+(function(){
+  "use strict";
+
+  const STORAGE_KEY = "skai_kodokraft_rk_v1";
+
+  const HEROES = [
+    {
+      id: "steve", name: "Стив", role: "Классический строитель",
+      hair: "#4b2e19", skin: "#e0ac84", eyes: "#24478f", shirt: "#1c9ea8", pants: "#384699", pick: "#9fb5c9", accent: "#d4a017"
+    },
+    {
+      id: "alex", name: "Алекс", role: "Быстрый исследователь",
+      hair: "#d96b27", skin: "#f0c3a0", eyes: "#2d7a36", shirt: "#56a838", pants: "#5e4532", pick: "#f0c64a", accent: "#9be564"
+    },
+    {
+      id: "miner", name: "Шахтёр", role: "Мастер горных руд",
+      hair: "#f0c64a", skin: "#d9a077", eyes: "#1b2838", shirt: "#26538d", pants: "#2b3542", pick: "#cbd5e1", accent: "#ffe066", helmet: true
+    },
+    {
+      id: "cyber", name: "Кибер-Исследователь", role: "Алгоритмист SKAi",
+      hair: "#0d3b66", skin: "#e5bc9c", eyes: "#19e6e6", shirt: "#0e8a8a", pants: "#0b2540", pick: "#38e8ff", accent: "#f0c64a", visor: true
+    }
+  ];
+
+  // Directions: 0=North, 1=East, 2=South, 3=West
+  const DR = [-1, 0, 1, 0];
+  const DC = [0, 1, 0, -1];
+
+  const LEVELS = [
+    {
+      id: 1,
+      title: "Солнечная поляна",
+      biome: "Луг",
+      desc: "Самый первый шаг в программировании: проведи героя по прямой на 3 клетки вперёд, чтобы открыть сундук с припасами.",
+      hint: "Добавь 3 команды «Вперёд» подряд и нажми «Запустить».",
+      optimal: 3,
+      start: { r: 3, c: 1, dir: 1 },
+      goals: { reach: "C" },
+      map: [
+        "TT...TT",
+        "T.....T",
+        ".......",
+        "....C..",
+        ".......",
+        "T.....T",
+        "TT...TT"
+      ]
+    },
+    {
+      id: 2,
+      title: "Лесная опушка",
+      biome: "Дубовый лес",
+      desc: "Дойди до середины поляны, поверни налево к дубу, подойди вплотную и добудь 1 блок древесины командой «Добыть блок».",
+      hint: "Вперёд, Вперёд, Повернуть влево, Вперёд, Добыть блок.",
+      optimal: 5,
+      start: { r: 4, c: 1, dir: 1 },
+      goals: { wood: 1 },
+      map: [
+        "#######",
+        "#.....#",
+        "#..T..#",
+        "#.....#",
+        "#...WW#",
+        "#...WW#",
+        "#######"
+      ]
+    },
+    {
+      id: 3,
+      title: "Каменный берег",
+      biome: "Речной берег",
+      desc: "Обойди глубокий водоём по берегу и добудь 2 блока камня (булыжника) для строительства.",
+      hint: "Иди 3 раза Вперёд вверх, поверни направо, пройди 2 раза Вперёд, затем: Добыть, Вперёд, Добыть.",
+      optimal: 9,
+      start: { r: 4, c: 1, dir: 0 },
+      goals: { stone: 2 },
+      map: [
+        "#######",
+        "#...SS#",
+        "#.WW..#",
+        "#.WW..#",
+        "#.WW..#",
+        "#.....#",
+        "#######"
+      ]
+    },
+    {
+      id: 4,
+      title: "Переправа через реку",
+      biome: "Река",
+      desc: "Путь преграждает широкая река. Подойди к воде, построй деревянный мост командой «Поставить мост» и дойди до факела.",
+      hint: "Вперёд, Поставить мост, затем 3 раза Вперёд до факела.",
+      optimal: 5,
+      start: { r: 3, c: 1, dir: 1 },
+      goals: { reach: "F" },
+      map: [
+        "T..W..T",
+        "...W...",
+        "...W...",
+        "...W.F.",
+        "...W...",
+        "...W...",
+        "T..W..T"
+      ]
+    },
+    {
+      id: 5,
+      title: "Пшеничное поле",
+      biome: "Ферма",
+      desc: "Собери весь урожай: 4 снопа пшеницы на прямой грядке. Попробуй использовать цикл «Повторить N раз», чтобы получить 3 звезды!",
+      hint: "Добавь блок «Повторить 4 раз», а внутрь него одну команду «Вперёд» (всего 2 блока!).",
+      optimal: 2,
+      start: { r: 3, c: 1, dir: 1 },
+      goals: { wheat: 4 },
+      map: [
+        "TT...TT",
+        "..WWWW.",
+        ".......",
+        "..HHHH.",
+        ".......",
+        "..WWWW.",
+        "TT...TT"
+      ]
+    },
+    {
+      id: 6,
+      title: "Лесная тропа",
+      biome: "Густой лес",
+      desc: "Пройди извилистую тропу, сруби дерево, преграждающее путь, и открой лесной сундук.",
+      hint: "2 шага вверх, направо, 2 шага вправо, налево, 2 шага вверх, направо, Добыть дерево, 2 шага до сундука.",
+      optimal: 12,
+      start: { r: 5, c: 1, dir: 0 },
+      goals: { wood: 1, reach: "C" },
+      map: [
+        "#######",
+        "###.TC#",
+        "###.###",
+        "#...###",
+        "#.#####",
+        "#.#####",
+        "#######"
+      ]
+    },
+    {
+      id: 7,
+      title: "Горная шахта",
+      biome: "Подземная шахта",
+      desc: "Пройди по коридору шахты, спустись вниз и добудь 3 блока железной руды. Циклы сделают программу короткой!",
+      hint: "Повтори 3 раза [Вперёд], поверни направо, Вперёд, затем Повтори 3 раза [Добыть, Вперёд].",
+      optimal: 7,
+      start: { r: 1, c: 1, dir: 1 },
+      goals: { iron: 3 },
+      map: [
+        "#######",
+        "#pppp##",
+        "####p##",
+        "####I##",
+        "####I##",
+        "####I##",
+        "#######"
+      ]
+    },
+    {
+      id: 8,
+      title: "Лавовое озеро",
+      biome: "Магмовая пещера",
+      desc: "Перекинь 2 прочных моста через раскалённую лаву и добудь золотую руду на противоположном берегу.",
+      hint: "Поставить мост, Вперёд, Вперёд, Поставить мост, Вперёд, Добыть блок.",
+      optimal: 6,
+      start: { r: 3, c: 1, dir: 1 },
+      goals: { gold: 1, bridges: 2 },
+      map: [
+        "#######",
+        "#LLLLL#",
+        "#pLpLp#",
+        "#pLpLG#",
+        "#pLpLp#",
+        "#LLLLL#",
+        "#######"
+      ]
+    },
+    {
+      id: 9,
+      title: "Алмазная пещера",
+      biome: "Глубокая пещера",
+      desc: "Обойди опасных криперов (не подходи к ним вплотную на клетку!), пробей каменную стену и добудь 2 алмаза.",
+      hint: "2 раза Вперёд, налево, 2 раза Вперёд, налево, 2 раза Вперёд, направо, 2 раза Вперёд, направо, Вперёд, затем Повтори 3 раза [Добыть, Вперёд].",
+      optimal: 16,
+      start: { r: 5, c: 1, dir: 1 },
+      goals: { diamond: 2 },
+      map: [
+        "#######",
+        "#ppSDD#",
+        "#pX####",
+        "#ppp###",
+        "##Xp###",
+        "#ppp###",
+        "#######"
+      ]
+    },
+    {
+      id: 10,
+      title: "Портал в Край",
+      biome: "Крепость Края",
+      desc: "Финальная миссия! Добудь обсидиан, обойди криперов, перекинь мост через лаву и войди в светящийся портал!",
+      hint: "Вперёд, Добыть обсидиан, Повтори 3 [Вперёд], налево, Повтори 4 [Вперёд], налево, Повтори 2 [Вперёд], Мост, Повтори 2 [Вперёд].",
+      optimal: 14,
+      start: { r: 5, c: 1, dir: 1 },
+      goals: { obsidian: 1, reach: "P" },
+      map: [
+        "#######",
+        "#PLppp#",
+        "##L#Xp#",
+        "#####p#",
+        "##X##p#",
+        "#ppOpp#",
+        "#######"
+      ]
+    }
+  ];
+
+  const CMD_META = {
+    move:   { label: "Вперёд",           ic: "⬆", cls: "c-move",   py: "vpered()" },
+    left:   { label: "Повернуть влево",  ic: "↰", cls: "c-turn",   py: "nalevo()" },
+    right:  { label: "Повернуть вправо", ic: "↱", cls: "c-turn",   py: "napravo()" },
+    mine:   { label: "Добыть блок",      ic: "⛏", cls: "c-mine",   py: "dobyt()" },
+    bridge: { label: "Поставить мост",   ic: "🪵", cls: "c-bridge", py: "most()" }
+  };
+
+  // Persistent progress
+  function loadProgress(){
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (raw) {
+        const d = JSON.parse(raw);
+        return {
+          unlockedMax: Math.max(1, Math.min(10, Number(d.unlockedMax) || 1)),
+          stars: d.stars && typeof d.stars === "object" ? d.stars : {},
+          hero: HEROES.some(h => h.id === d.hero) ? d.hero : "steve",
+          grade: ["1-4","5-6","7-9","10-11"].includes(d.grade) ? d.grade : "1-4",
+          sound: d.sound !== false,
+          teacherUnlock: Boolean(d.teacherUnlock),
+          welcomed: Boolean(d.welcomed)
+        };
+      }
+    } catch(e){}
+    return { unlockedMax: 1, stars: {}, hero: "steve", grade: "1-4", sound: true, teacherUnlock: false, welcomed: false };
+  }
+  function saveProgress(){
+    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(progress)); } catch(e){}
+  }
+
+  let progress = loadProgress();
+  let currentLevelIdx = 0;
+  let mode = "blocks"; // "blocks" | "code"
+  let speedMult = 1;
+  let nextBlockId = 1;
+  let program = []; // [{id, type, count?, body?: []}]
+  let selectedLoopId = null;
+
+  // Runtime state
+  let grid = [];
+  let hero = { r: 0, c: 0, dir: 1, vx: 0, vy: 0, vdir: 1, swing: 0 };
+  let stats = { wood: 0, stone: 0, wheat: 0, iron: 0, gold: 0, diamond: 0, obsidian: 0, bridges: 0, reached: null };
+  let execQueue = [];
+  let execIdx = 0;
+  let isRunning = false;
+  let stepModePaused = false;
+  let activeBlockId = null;
+  let runTimer = null;
+  let levelWon = false;
+
+  // Visual FX
+  let particles = [];
+  let confetti = [];
+  let shakeTrauma = 0;
+  let animTime = 0;
+
+  // Sound (8-bit Web Audio)
+  let audioCtx = null;
+  function ensureAudio(){
+    if (!progress.sound) return null;
+    if (!audioCtx) {
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if (AC) audioCtx = new AC();
+    }
+    if (audioCtx && audioCtx.state === "suspended") audioCtx.resume().catch(()=>{});
+    return audioCtx;
+  }
+  function playTone(freq, dur, type, vol, freqEnd){
+    const ctx = ensureAudio();
+    if (!ctx) return;
+    const now = ctx.currentTime;
+    const osc = ctx.createOscillator();
+    const gain = ctx.createGain();
+    osc.type = type || "square";
+    osc.frequency.setValueAtTime(freq, now);
+    if (freqEnd) osc.frequency.exponentialRampToValueAtTime(freqEnd, now + dur);
+    gain.gain.setValueAtTime(vol || 0.08, now);
+    gain.gain.exponentialRampToValueAtTime(0.001, now + dur);
+    osc.connect(gain);
+    gain.connect(ctx.destination);
+    osc.start(now);
+    osc.stop(now + dur + 0.02);
+  }
+  function sfxStep(){ playTone(210 + Math.random()*35, 0.06, "triangle", 0.08, 150); }
+  function sfxTurn(){ playTone(320, 0.05, "square", 0.04, 420); }
+  function sfxMine(){
+    playTone(170, 0.09, "square", 0.1, 75);
+    setTimeout(() => playTone(280, 0.07, "triangle", 0.08, 120), 45);
+  }
+  function sfxBridge(){
+    playTone(260, 0.08, "triangle", 0.09, 390);
+    setTimeout(() => playTone(390, 0.08, "triangle", 0.08, 520), 55);
+  }
+  function sfxCollect(){ playTone(580, 0.08, "square", 0.07, 880); }
+  function sfxError(){
+    playTone(190, 0.14, "sawtooth", 0.08, 110);
+    setTimeout(() => playTone(140, 0.18, "sawtooth", 0.08, 85), 110);
+  }
+  function sfxWin(){
+    const notes = [523, 659, 784, 1046];
+    notes.forEach((n, i) => setTimeout(() => playTone(n, 0.16, "square", 0.08, n * 1.02), i * 105));
+  }
+
+  // DOM refs
+  const canvas = document.getElementById("gameCanvas");
+  const ctx = canvas.getContext("2d");
+  const levelsBar = document.getElementById("levelsBar");
+  const biomeTag = document.getElementById("biomeTag");
+  const missionTitle = document.getElementById("missionTitle");
+  const missionDesc = document.getElementById("missionDesc");
+  const optBadge = document.getElementById("optBadge");
+  const goalBadges = document.getElementById("goalBadges");
+  const statusBanner = document.getElementById("statusBanner");
+  const progList = document.getElementById("progList");
+  const cmdCounter = document.getElementById("cmdCounter");
+  const targetBar = document.getElementById("targetBar");
+  const pyPreviewBox = document.getElementById("pyPreviewBox");
+  const pyPreviewCode = document.getElementById("pyPreviewCode");
+  const blocksPane = document.getElementById("blocksPane");
+  const codePane = document.getElementById("codePane");
+  const codeEditor = document.getElementById("codeEditor");
+  const modeTabs = document.getElementById("modeTabs");
+  const btnRun = document.getElementById("btnRun");
+  const btnStep = document.getElementById("btnStep");
+  const btnReset = document.getElementById("btnReset");
+  const btnHint = document.getElementById("btnHint");
+  const btnSpeed = document.getElementById("btnSpeed");
+  const btnSound = document.getElementById("btnSound");
+  const btnTeacherUnlock = document.getElementById("btnTeacherUnlock");
+  const heroModal = document.getElementById("heroModal");
+  const winModal = document.getElementById("winModal");
+  const heroesGrid = document.getElementById("heroesGrid");
+  const heroMini = document.getElementById("heroMini");
+  const heroChipName = document.getElementById("heroChipName");
+
+  function getHeroDef(){ return HEROES.find(h => h.id === progress.hero) || HEROES[0]; }
+
+  function setStatus(text, kind){
+    statusBanner.textContent = text;
+    statusBanner.className = "status-banner" + (kind ? " " + kind : "");
+  }
+
+  // Pixel Hero Renderer (supports 4 directions and pickaxe swing)
+  function drawPixelHero(c2d, heroDef, cx, cy, size, dir, swing){
+    c2d.save();
+    c2d.translate(cx, cy);
+    const u = size / 16;
+
+    // Shadow
+    c2d.fillStyle = "rgba(0,0,0,0.32)";
+    c2d.fillRect(-5.5*u, 5.5*u, 11*u, 2.2*u);
+
+    // Legs / pants
+    c2d.fillStyle = heroDef.pants;
+    c2d.fillRect(-3.5*u, 2.2*u, 3*u, 4*u);
+    c2d.fillRect(0.5*u, 2.2*u, 3*u, 4*u);
+
+    // Torso / shirt
+    c2d.fillStyle = heroDef.shirt;
+    c2d.fillRect(-4*u, -2.5*u, 8*u, 5*u);
+    // Belt accent
+    c2d.fillStyle = heroDef.accent;
+    c2d.fillRect(-4*u, 1.5*u, 8*u, 1*u);
+
+    // Arms
+    c2d.fillStyle = heroDef.shirt;
+    c2d.fillRect(-6*u, -2.2*u, 2*u, 4*u);
+    c2d.fillRect(4*u, -2.2*u, 2*u, 4*u);
+    c2d.fillStyle = heroDef.skin;
+    c2d.fillRect(-6*u, 1.2*u, 2*u, 1.4*u);
+    c2d.fillRect(4*u, 1.2*u, 2*u, 1.4*u);
+
+    // Head
+    c2d.fillStyle = heroDef.skin;
+    c2d.fillRect(-3.8*u, -7.2*u, 7.6*u, 5.2*u);
+
+    // Hair / Helmet
+    c2d.fillStyle = heroDef.hair;
+    if (dir === 0) {
+      // Facing North: back of head
+      c2d.fillRect(-4*u, -7.6*u, 8*u, 5.4*u);
+      if (heroDef.helmet) {
+        c2d.fillStyle = "#f0c64a";
+        c2d.fillRect(-4.2*u, -7.8*u, 8.4*u, 2.8*u);
+      }
+    } else {
+      c2d.fillRect(-4*u, -7.6*u, 8*u, 2.1*u);
+      if (heroDef.helmet) {
+        c2d.fillStyle = "#fff3a3";
+        c2d.fillRect(-1.4*u, -7.2*u, 2.8*u, 1.6*u);
+      }
+      // Face & eyes oriented by direction
+      const eyeShift = dir === 1 ? 1.2*u : (dir === 3 ? -1.2*u : 0);
+      if (heroDef.visor) {
+        c2d.fillStyle = "#082942";
+        c2d.fillRect(-3.2*u + eyeShift*0.4, -5.2*u, 6.4*u, 1.9*u);
+        c2d.fillStyle = heroDef.eyes;
+        c2d.fillRect(-2.6*u + eyeShift*0.5, -4.8*u, 5.2*u, 1.1*u);
+      } else {
+        c2d.fillStyle = "#ffffff";
+        c2d.fillRect(-2.6*u + eyeShift*0.45, -5.1*u, 2*u, 1.3*u);
+        c2d.fillRect(0.6*u + eyeShift*0.45, -5.1*u, 2*u, 1.3*u);
+        c2d.fillStyle = heroDef.eyes;
+        c2d.fillRect(-1.8*u + eyeShift*0.7, -5.1*u, 1.2*u, 1.3*u);
+        c2d.fillRect(1.2*u + eyeShift*0.7, -5.1*u, 1.2*u, 1.3*u);
+      }
+      // Mouth
+      c2d.fillStyle = "#8a5a3c";
+      c2d.fillRect(-1.1*u + eyeShift*0.4, -3.1*u, 2.2*u, 0.7*u);
+    }
+
+    // Direction arrow indicator on ground so orientation is always 100% clear!
+    const ax = DC[dir] * 6.6 * u;
+    const ay = DR[dir] * 6.6 * u;
+    c2d.save();
+    c2d.translate(ax, ay);
+    c2d.rotate((dir - 1) * Math.PI / 2);
+    c2d.fillStyle = "#ffe46b";
+    c2d.strokeStyle = "#1c1402";
+    c2d.lineWidth = Math.max(1, u * 0.5);
+    c2d.beginPath();
+    c2d.moveTo(2.4*u, 0);
+    c2d.lineTo(-1.4*u, -1.9*u);
+    c2d.lineTo(-1.4*u, 1.9*u);
+    c2d.closePath();
+    c2d.fill();
+    c2d.stroke();
+    c2d.restore();
+
+    // Pickaxe in hand (swings on mine/bridge)
+    c2d.save();
+    const handX = dir === 3 ? -5.2*u : 5.2*u;
+    c2d.translate(handX, 0.4*u);
+    const baseAngle = dir === 3 ? -0.6 : 0.6;
+    const swingAngle = swing > 0 ? Math.sin(swing * Math.PI) * (dir === 3 ? -1.4 : 1.4) : 0;
+    c2d.rotate(baseAngle + swingAngle);
+    c2d.fillStyle = "#7a4b21";
+    c2d.fillRect(-0.6*u, -4.5*u, 1.2*u, 5.5*u);
+    c2d.fillStyle = heroDef.pick;
+    c2d.fillRect(-2.6*u, -5.2*u, 5.2*u, 1.5*u);
+    c2d.fillRect(-3.2*u, -4.2*u, 1.2*u, 1.2*u);
+    c2d.fillRect(2*u, -4.2*u, 1.2*u, 1.2*u);
+    c2d.restore();
+
+    c2d.restore();
+  }
+
+  function renderHeroPreview(cv, heroDef){
+    const c2d = cv.getContext("2d");
+    c2d.clearRect(0, 0, cv.width, cv.height);
+    drawPixelHero(c2d, heroDef, cv.width/2, cv.height*0.56, cv.width*0.78, 2, 0);
+  }
+
+  function buildHeroModal(){
+    heroesGrid.innerHTML = "";
+    HEROES.forEach(h => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "hero-card" + (h.id === progress.hero ? " selected" : "");
+      btn.dataset.heroId = h.id;
+      const cv = document.createElement("canvas");
+      cv.width = 56; cv.height = 56;
+      renderHeroPreview(cv, h);
+      const info = document.createElement("div");
+      info.innerHTML = "<b>" + h.name + "</b><span>" + h.role + "</span>";
+      btn.appendChild(cv);
+      btn.appendChild(info);
+      btn.addEventListener("click", () => {
+        progress.hero = h.id;
+        saveProgress();
+        sfxStep();
+        buildHeroModal();
+        updateHeroChip();
+      });
+      heroesGrid.appendChild(btn);
+    });
+  }
+
+  function updateHeroChip(){
+    const h = getHeroDef();
+    heroChipName.textContent = h.name;
+    renderHeroPreview(heroMini, h);
+  }
+
+  // Tile drawing (rich procedural Minecraft pixel art)
+  function drawTile(type, r, c, ts, t){
+    const x = c * ts;
+    const y = r * ts;
+    const p = ts / 8; // 8x8 pixel grid per tile
+    const seed = (r * 31 + c * 17) % 7;
+
+    // Base grass or stone floor
+    const isCave = currentLevelIdx >= 6;
+    if (type === "." || type === "T" || type === "H" || type === "C" || type === "F") {
+      ctx.fillStyle = isCave ? "#475361" : ((r + c) % 2 === 0 ? "#4da83b" : "#459c34");
+      ctx.fillRect(x, y, ts, ts);
+      // subtle pixel speckles
+      ctx.fillStyle = isCave ? "rgba(255,255,255,0.06)" : "rgba(255,255,255,0.09)";
+      ctx.fillRect(x + ((seed % 5)+1)*p, y + ((seed % 4)+1)*p, p, p);
+      ctx.fillStyle = "rgba(0,0,0,0.08)";
+      ctx.fillRect(x + ((seed+2) % 6)*p, y + ((seed+3) % 6)*p, p, p);
+    } else if (type === "p" || type === "S" || type === "I" || type === "G" || type === "D" || type === "O" || type === "X" || type === "P") {
+      ctx.fillStyle = (r + c) % 2 === 0 ? "#4c5663" : "#434d59";
+      ctx.fillRect(x, y, ts, ts);
+      ctx.fillStyle = "rgba(255,255,255,0.06)";
+      ctx.fillRect(x + p, y + p, 2*p, p);
+      ctx.fillRect(x + 5*p, y + 5*p, 2*p, p);
+      ctx.fillStyle = "rgba(0,0,0,0.12)";
+      ctx.fillRect(x + 4*p, y + 2*p, 2*p, p);
+    }
+
+    if (type === "#") {
+      // Bedrock / mountain wall
+      ctx.fillStyle = "#2b3642";
+      ctx.fillRect(x, y, ts, ts);
+      ctx.fillStyle = "#3a4857";
+      ctx.fillRect(x + 0.5*p, y + 0.5*p, 3*p, 3*p);
+      ctx.fillRect(x + 4.5*p, y + 4*p, 3*p, 3*p);
+      ctx.fillStyle = "#1c242e";
+      ctx.fillRect(x + 4*p, y + 0.5*p, 3.5*p, 2.5*p);
+      ctx.fillRect(x + 0.5*p, y + 4.5*p, 3*p, 3*p);
+      ctx.strokeStyle = "rgba(0,0,0,0.35)";
+      ctx.lineWidth = 1;
+      ctx.strokeRect(x + 0.5, y + 0.5, ts - 1, ts - 1);
+    } else if (type === "W") {
+      // Animated water
+      ctx.fillStyle = "#1971c2";
+      ctx.fillRect(x, y, ts, ts);
+      const wave = Math.sin(t * 3 + r + c * 0.7) * p * 0.6;
+      ctx.fillStyle = "#339af0";
+      ctx.fillRect(x + p + wave, y + 2*p, 3*p, p);
+      ctx.fillRect(x + 4*p - wave, y + 5.5*p, 3*p, p);
+      ctx.fillStyle = "rgba(255,255,255,0.22)";
+      ctx.fillRect(x + 2*p + wave, y + 2*p, 1.5*p, 0.5*p);
+    } else if (type === "L") {
+      // Glowing animated lava
+      ctx.fillStyle = "#d9480f";
+      ctx.fillRect(x, y, ts, ts);
+      const glow = 0.5 + 0.5 * Math.sin(t * 4 + r * 1.3 + c);
+      ctx.fillStyle = glow > 0.5 ? "#ff922b" : "#f76707";
+      ctx.fillRect(x + p, y + 1.5*p, 3*p, 2*p);
+      ctx.fillRect(x + 4.2*p, y + 4.5*p, 2.8*p, 2*p);
+      ctx.fillStyle = "#ffe066";
+      ctx.fillRect(x + 2*p, y + 2*p, p, p);
+      ctx.fillRect(x + 5*p, y + 5*p, p, p);
+    } else if (type === "B") {
+      // Oak planks bridge
+      ctx.fillStyle = "#a8743d";
+      ctx.fillRect(x, y, ts, ts);
+      ctx.fillStyle = "#c99357";
+      for (let i = 0; i < 4; i++) {
+        ctx.fillRect(x + 0.4*p, y + (i * 2 + 0.25)*p, ts - 0.8*p, 1.4*p);
+      }
+      ctx.fillStyle = "#6e4720";
+      ctx.fillRect(x + 0.4*p, y, 0.6*p, ts);
+      ctx.fillRect(x + ts - p, y, 0.6*p, ts);
+    } else if (type === "T") {
+      // Oak tree block
+      ctx.fillStyle = "#6b4226";
+      ctx.fillRect(x + 2.5*p, y + 4.5*p, 3*p, 3.2*p);
+      ctx.fillStyle = "#8a5a32";
+      ctx.fillRect(x + 3.2*p, y + 4.5*p, 1.2*p, 3.2*p);
+      ctx.fillStyle = "#2b7a29";
+      ctx.fillRect(x + 0.8*p, y + 0.8*p, 6.4*p, 4.5*p);
+      ctx.fillStyle = "#3fa33c";
+      ctx.fillRect(x + 1.4*p, y + 1.2*p, 4.5*p, 3*p);
+      ctx.fillStyle = "#5cc957";
+      ctx.fillRect(x + 2*p, y + 1.6*p, 2*p, 1.4*p);
+    } else if (type === "S") {
+      // Cobblestone block
+      ctx.fillStyle = "#7a8490";
+      ctx.fillRect(x + 0.5*p, y + 0.5*p, 7*p, 7*p);
+      ctx.fillStyle = "#9aa4b0";
+      ctx.fillRect(x + p, y + p, 2.5*p, 2.2*p);
+      ctx.fillRect(x + 4.2*p, y + 1.5*p, 2.5*p, 2*p);
+      ctx.fillRect(x + 1.2*p, y + 4.2*p, 3*p, 2.3*p);
+      ctx.fillStyle = "#59626e";
+      ctx.fillRect(x + 4.6*p, y + 4.4*p, 2.2*p, 2.2*p);
+    } else if (type === "H") {
+      // Golden wheat
+      for (let i = 0; i < 4; i++) {
+        const bx = x + (1 + i * 1.8) * p;
+        const sway = Math.sin(t * 2.5 + i + c) * p * 0.25;
+        ctx.fillStyle = "#8a9a28";
+        ctx.fillRect(bx, y + 3.5*p, 0.8*p, 3.8*p);
+        ctx.fillStyle = "#f0c64a";
+        ctx.fillRect(bx - 0.2*p + sway, y + 1.5*p, 1.2*p, 2.5*p);
+        ctx.fillStyle = "#fff199";
+        ctx.fillRect(bx + sway, y + 1.6*p, 0.5*p, 1.2*p);
+      }
+    } else if (type === "I" || type === "G" || type === "D" || type === "O") {
+      // Ore / Obsidian block
+      const base = type === "O" ? "#1e1633" : "#67717d";
+      const hi   = type === "O" ? "#3b2963" : "#808b99";
+      const gem  = type === "I" ? "#e0b589" : (type === "G" ? "#ffd43b" : (type === "D" ? "#3bc9db" : "#7950f2"));
+      ctx.fillStyle = base;
+      ctx.fillRect(x + 0.4*p, y + 0.4*p, 7.2*p, 7.2*p);
+      ctx.fillStyle = hi;
+      ctx.fillRect(x + 0.8*p, y + 0.8*p, 3*p, 2*p);
+      ctx.fillRect(x + 4.2*p, y + 4.5*p, 2.8*p, 2.2*p);
+      ctx.fillStyle = gem;
+      ctx.fillRect(x + 1.5*p, y + 1.8*p, 1.6*p, 1.4*p);
+      ctx.fillRect(x + 4.8*p, y + 2*p, 1.5*p, 1.5*p);
+      ctx.fillRect(x + 2.5*p, y + 4.8*p, 1.8*p, 1.4*p);
+      if (type === "D" || type === "G") {
+        ctx.fillStyle = "#ffffff";
+        ctx.fillRect(x + 1.8*p, y + 2*p, 0.5*p, 0.5*p);
+        ctx.fillRect(x + 5*p, y + 2.2*p, 0.5*p, 0.5*p);
+      }
+    } else if (type === "C") {
+      // Treasure Chest
+      ctx.fillStyle = "#8c5319";
+      ctx.fillRect(x + 1*p, y + 1.8*p, 6*p, 5*p);
+      ctx.fillStyle = "#b57028";
+      ctx.fillRect(x + 1.4*p, y + 2.2*p, 5.2*p, 1.8*p);
+      ctx.fillStyle = "#3b230a";
+      ctx.fillRect(x + 1*p, y + 3.9*p, 6*p, 0.6*p);
+      ctx.fillStyle = "#ffe066";
+      ctx.fillRect(x + 3.3*p, y + 3.4*p, 1.4*p, 1.6*p);
+    } else if (type === "F") {
+      // Glowing Torch
+      const flick = Math.sin(t * 9) * 0.3 * p;
+      ctx.fillStyle = "rgba(255,212,59,0.25)";
+      ctx.beginPath();
+      ctx.arc(x + 4*p, y + 3.2*p, 3.2*p + flick, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.fillStyle = "#7a4b21";
+      ctx.fillRect(x + 3.3*p, y + 3.2*p, 1.4*p, 4*p);
+      ctx.fillStyle = "#ff922b";
+      ctx.fillRect(x + 2.8*p, y + 1.5*p, 2.4*p, 2*p);
+      ctx.fillStyle = "#fff3a3";
+      ctx.fillRect(x + 3.3*p, y + 1.8*p, 1.4*p, 1.2*p);
+    } else if (type === "P") {
+      // End Portal with purple swirl
+      ctx.fillStyle = "#2b124c";
+      ctx.fillRect(x + 0.4*p, y + 0.4*p, 7.2*p, 7.2*p);
+      ctx.strokeStyle = "#b197fc";
+      ctx.lineWidth = Math.max(2, p * 0.45);
+      ctx.strokeRect(x + 0.8*p, y + 0.8*p, 6.4*p, 6.4*p);
+      const pulse = 0.6 + 0.4 * Math.sin(t * 5);
+      ctx.fillStyle = "rgba(177, 117, 255, " + (0.45 + pulse * 0.45) + ")";
+      ctx.fillRect(x + 1.6*p, y + 1.6*p, 4.8*p, 4.8*p);
+      ctx.fillStyle = "#f3d9fa";
+      ctx.fillRect(x + 3*p + Math.sin(t*4)*0.6*p, y + 3*p + Math.cos(t*4)*0.6*p, 2*p, 2*p);
+    } else if (type === "X") {
+      // Creeper hazard
+      const bob = Math.sin(t * 4 + c) * 0.3 * p;
+      ctx.fillStyle = "#2f9e44";
+      ctx.fillRect(x + 1.4*p, y + 1.2*p + bob, 5.2*p, 5.6*p);
+      ctx.fillStyle = "#40c057";
+      ctx.fillRect(x + 1.8*p, y + 1.6*p + bob, 2*p, 2*p);
+      ctx.fillStyle = "#111";
+      ctx.fillRect(x + 2.1*p, y + 2.4*p + bob, 1.3*p, 1.3*p);
+      ctx.fillRect(x + 4.6*p, y + 2.4*p + bob, 1.3*p, 1.3*p);
+      ctx.fillRect(x + 3.4*p, y + 3.7*p + bob, 1.2*p, 1.4*p);
+      ctx.fillRect(x + 2.6*p, y + 4.4*p + bob, 2.8*p, 1.2*p);
+      ctx.fillRect(x + 2.6*p, y + 5.2*p + bob, 0.9*p, 1*p);
+      ctx.fillRect(x + 4.5*p, y + 5.2*p + bob, 0.9*p, 1*p);
+    }
+
+    // Subtle grid line
+    ctx.strokeStyle = "rgba(0,0,0,0.12)";
+    ctx.lineWidth = 1;
+    ctx.strokeRect(x, y, ts, ts);
+  }
+
+  function spawnParticles(r, c, color, count){
+    for (let i = 0; i < count; i++) {
+      particles.push({
+        x: c + 0.5, y: r + 0.5,
+        vx: (Math.random() - 0.5) * 4.5,
+        vy: (Math.random() - 0.7) * 4.5,
+        size: 0.08 + Math.random() * 0.1,
+        color,
+        life: 0.45 + Math.random() * 0.35,
+        maxLife: 0.8
+      });
+    }
+  }
+
+  function spawnConfetti(){
+    const cols = ["#f0c64a", "#4da83b", "#19adad", "#ff6b6b", "#b197fc", "#ffffff"];
+    for (let i = 0; i < 42; i++) {
+      confetti.push({
+        x: Math.random() * 7,
+        y: -0.5 - Math.random() * 2,
+        vx: (Math.random() - 0.5) * 1.8,
+        vy: 1.8 + Math.random() * 2.5,
+        rot: Math.random() * 6,
+        vrot: (Math.random() - 0.5) * 8,
+        color: cols[i % cols.length],
+        life: 2.2 + Math.random()
+      });
+    }
+  }
+
+  // Canvas resize & render loop
+  let lastFrame = performance.now();
+  function renderLoop(now){
+    const dt = Math.min(0.05, (now - lastFrame) / 1000);
+    lastFrame = now;
+    animTime += dt;
+
+    // Smooth hero interpolation
+    const lerp = Math.min(1, dt * 16 * speedMult);
+    hero.vx += (hero.c - hero.vx) * lerp;
+    hero.vy += (hero.r - hero.vy) * lerp;
+    if (hero.swing > 0) hero.swing = Math.max(0, hero.swing - dt * 4.5 * speedMult);
+    if (shakeTrauma > 0) shakeTrauma = Math.max(0, shakeTrauma - dt * 2.8);
+
+    const rect = canvas.getBoundingClientRect();
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const targetW = Math.max(200, Math.round(rect.width * dpr));
+    const targetH = Math.max(200, Math.round(rect.height * dpr));
+    if (canvas.width !== targetW || canvas.height !== targetH) {
+      canvas.width = targetW;
+      canvas.height = targetH;
+    }
+
+    ctx.save();
+    ctx.scale(dpr, dpr);
+    const w = rect.width;
+    const h = rect.height;
+    const ts = Math.min(w, h) / 7;
+
+    if (shakeTrauma > 0) {
+      const mag = shakeTrauma * shakeTrauma * 6;
+      ctx.translate(Math.sin(animTime * 55) * mag, Math.cos(animTime * 48) * mag);
+    }
+
+    ctx.clearRect(0, 0, w, h);
+
+    // Draw 7x7 map
+    for (let r = 0; r < 7; r++) {
+      for (let c = 0; c < 7; c++) {
+        drawTile(grid[r][c], r, c, ts, animTime);
+      }
+    }
+
+    // Draw hero
+    drawPixelHero(ctx, getHeroDef(), (hero.vx + 0.5) * ts, (hero.vy + 0.5) * ts, ts * 0.92, hero.dir, hero.swing);
+
+    // Update & draw particles
+    for (let i = particles.length - 1; i >= 0; i--) {
+      const pt = particles[i];
+      pt.x += pt.vx * dt;
+      pt.y += pt.vy * dt;
+      pt.vy += 8 * dt;
+      pt.life -= dt;
+      if (pt.life <= 0) { particles.splice(i, 1); continue; }
+      ctx.globalAlpha = Math.max(0, pt.life / pt.maxLife);
+      ctx.fillStyle = pt.color;
+      ctx.fillRect((pt.x - pt.size/2)*ts, (pt.y - pt.size/2)*ts, pt.size*ts, pt.size*ts);
+    }
+    ctx.globalAlpha = 1;
+
+    // Confetti
+    for (let i = confetti.length - 1; i >= 0; i--) {
+      const cf = confetti[i];
+      cf.x += cf.vx * dt;
+      cf.y += cf.vy * dt;
+      cf.rot += cf.vrot * dt;
+      cf.life -= dt;
+      if (cf.life <= 0) { confetti.splice(i, 1); continue; }
+      ctx.save();
+      ctx.translate(cf.x * ts, cf.y * ts);
+      ctx.rotate(cf.rot);
+      ctx.fillStyle = cf.color;
+      ctx.fillRect(-4, -3, 8, 6);
+      ctx.restore();
+    }
+
+    ctx.restore();
+    requestAnimationFrame(renderLoop);
+  }
+
+  // Goal tracking
+  function renderGoals(){
+    const lv = LEVELS[currentLevelIdx];
+    const g = lv.goals;
+    goalBadges.innerHTML = "";
+    const addPill = (text, met) => {
+      const el = document.createElement("span");
+      el.className = "g-pill" + (met ? " met" : "");
+      el.textContent = (met ? "✓ " : "○ ") + text;
+      goalBadges.appendChild(el);
+    };
+    if (g.wood) addPill("Дерево: " + stats.wood + "/" + g.wood, stats.wood >= g.wood);
+    if (g.stone) addPill("Камень: " + stats.stone + "/" + g.stone, stats.stone >= g.stone);
+    if (g.wheat) addPill("Пшеница: " + stats.wheat + "/" + g.wheat, stats.wheat >= g.wheat);
+    if (g.iron) addPill("Железо: " + stats.iron + "/" + g.iron, stats.iron >= g.iron);
+    if (g.gold) addPill("Золото: " + stats.gold + "/" + g.gold, stats.gold >= g.gold);
+    if (g.diamond) addPill("Алмазы: " + stats.diamond + "/" + g.diamond, stats.diamond >= g.diamond);
+    if (g.obsidian) addPill("Обсидиан: " + stats.obsidian + "/" + g.obsidian, stats.obsidian >= g.obsidian);
+    if (g.bridges) addPill("Мосты: " + stats.bridges + "/" + g.bridges, stats.bridges >= g.bridges);
+    if (g.reach === "C") addPill("Дойти до сундука", stats.reached === "C");
+    if (g.reach === "F") addPill("Дойти до факела", stats.reached === "F");
+    if (g.reach === "P") addPill("Войти в портал", stats.reached === "P");
+  }
+
+  function isGoalMet(){
+    const g = LEVELS[currentLevelIdx].goals;
+    if (g.wood && stats.wood < g.wood) return false;
+    if (g.stone && stats.stone < g.stone) return false;
+    if (g.wheat && stats.wheat < g.wheat) return false;
+    if (g.iron && stats.iron < g.iron) return false;
+    if (g.gold && stats.gold < g.gold) return false;
+    if (g.diamond && stats.diamond < g.diamond) return false;
+    if (g.obsidian && stats.obsidian < g.obsidian) return false;
+    if (g.bridges && stats.bridges < g.bridges) return false;
+    if (g.reach && stats.reached !== g.reach) return false;
+    return true;
+  }
+
+  // Load & reset level state
+  function resetLevelState(keepStatus){
+    stopExecution();
+    const lv = LEVELS[currentLevelIdx];
+    grid = lv.map.map(row => row.split(""));
+    hero = { r: lv.start.r, c: lv.start.c, dir: lv.start.dir, vx: lv.start.c, vy: lv.start.r, vdir: lv.start.dir, swing: 0 };
+    stats = { wood: 0, stone: 0, wheat: 0, iron: 0, gold: 0, diamond: 0, obsidian: 0, bridges: 0, reached: null };
+    levelWon = false;
+    activeBlockId = null;
+    confetti = [];
+    renderGoals();
+    renderProgram();
+    if (!keepStatus) setStatus("Собери алгоритм и нажми «Запустить»!", "");
+  }
+
+  function loadLevel(idx, keepProgram){
+    currentLevelIdx = idx;
+    const lv = LEVELS[idx];
+    biomeTag.textContent = "Биом: " + lv.biome;
+    missionTitle.textContent = "Уровень " + lv.id + ". " + lv.title;
+    missionDesc.textContent = lv.desc;
+    optBadge.textContent = "★★★ за ≤ " + lv.optimal + " команд";
+    if (!keepProgram) {
+      program = [];
+      selectedLoopId = null;
+      codeEditor.value = "";
+    }
+    resetLevelState();
+    renderLevelsBar();
+    updateCounters();
+  }
+
+  // Levels bar
+  function renderLevelsBar(){
+    levelsBar.innerHTML = "";
+    LEVELS.forEach((lv, idx) => {
+      const unlocked = progress.teacherUnlock || lv.id <= progress.unlockedMax;
+      const st = progress.stars[lv.id] || 0;
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "lvl-btn " + (unlocked ? "unlocked" : "locked") + (idx === currentLevelIdx ? " current" : "") + (st > 0 ? " done" : "");
+      btn.disabled = !unlocked;
+      btn.title = "Уровень " + lv.id + ": " + lv.title;
+      btn.innerHTML = '<span class="n">' + lv.id + '</span><span class="st">' + (unlocked ? (st > 0 ? "★".repeat(st) + "☆".repeat(3 - st) : "☆☆☆") : "🔒") + '</span>';
+      btn.addEventListener("click", () => {
+        if (!unlocked) return;
+        sfxStep();
+        loadLevel(idx, false);
+      });
+      levelsBar.appendChild(btn);
+    });
+  }
+
+  // Program block management
+  function countBlocks(list){
+    let n = 0;
+    for (const item of list) {
+      n += 1;
+      if (item.type === "loop" && item.body) n += countBlocks(item.body);
+    }
+    return n;
+  }
+
+  function blocksToPython(list, indent){
+    const pad = "    ".repeat(indent || 0);
+    const lines = [];
+    for (const item of list) {
+      if (item.type === "loop") {
+        lines.push(pad + "for i in range(" + item.count + "):");
+        if (item.body && item.body.length > 0) {
+          lines.push(blocksToPython(item.body, (indent || 0) + 1));
+        } else {
+          lines.push(pad + "    pass");
+        }
+      } else if (CMD_META[item.type]) {
+        lines.push(pad + CMD_META[item.type].py);
+      }
+    }
+    return lines.join("\n");
+  }
+
+  function updateCounters(){
+    const lv = LEVELS[currentLevelIdx];
+    let n = 0;
+    if (mode === "blocks") {
+      n = countBlocks(program);
+      pyPreviewCode.textContent = program.length ? blocksToPython(program, 0) : "# Добавь блоки выше, чтобы увидеть код Python";
+    } else {
+      const lines = codeEditor.value.split("\n").map(l => l.trim()).filter(l => l && !l.startsWith("#"));
+      n = lines.length;
+    }
+    cmdCounter.textContent = "Команд: " + n + " (оптимум ≤ " + lv.optimal + ")";
+    targetBar.classList.toggle("show", selectedLoopId !== null);
+  }
+
+  function findLoopById(id){
+    return program.find(b => b.id === id && b.type === "loop") || null;
+  }
+
+  function addBlock(type){
+    if (isRunning) return;
+    sfxStep();
+    if (type === "loop") {
+      const nb = { id: nextBlockId++, type: "loop", count: 3, body: [] };
+      program.push(nb);
+      selectedLoopId = nb.id;
+    } else {
+      const nb = { id: nextBlockId++, type };
+      const loopTarget = selectedLoopId ? findLoopById(selectedLoopId) : null;
+      if (loopTarget) {
+        loopTarget.body.push(nb);
+      } else {
+        program.push(nb);
+      }
+    }
+    renderProgram();
+    updateCounters();
+  }
+
+  function renderProgram(){
+    progList.innerHTML = "";
+    if (program.length === 0) {
+      progList.innerHTML = '<div class="prog-empty">Программа пока пуста.<br>Нажми на команды выше, чтобы собрать алгоритм для героя.</div>';
+      updateCounters();
+      return;
+    }
+
+    program.forEach((item, idx) => {
+      if (item.type === "loop") {
+        const box = document.createElement("div");
+        box.className = "loop-box" + (selectedLoopId === item.id ? " selected" : "");
+        const top = document.createElement("div");
+        top.className = "loop-top";
+
+        const title = document.createElement("div");
+        title.className = "loop-title";
+        title.innerHTML = '<span>🔁 Повторить</span>';
+
+        const cnt = document.createElement("div");
+        cnt.className = "loop-count";
+        const bMinus = document.createElement("button"); bMinus.type = "button"; bMinus.textContent = "-";
+        const sp = document.createElement("span"); sp.textContent = item.count;
+        const bPlus = document.createElement("button"); bPlus.type = "button"; bPlus.textContent = "+";
+        bMinus.addEventListener("click", () => { if (item.count > 2) { item.count--; renderProgram(); updateCounters(); } });
+        bPlus.addEventListener("click", () => { if (item.count < 6) { item.count++; renderProgram(); updateCounters(); } });
+        cnt.append(bMinus, sp, bPlus);
+        title.appendChild(cnt);
+        const raz = document.createElement("span"); raz.textContent = "раз:";
+        title.appendChild(raz);
+
+        const ctrls = document.createElement("div");
+        ctrls.className = "item-ctrls";
+        const bUp = document.createElement("button"); bUp.type = "button"; bUp.className = "mini-btn"; bUp.textContent = "↑"; bUp.title = "Выше";
+        const bDn = document.createElement("button"); bDn.type = "button"; bDn.className = "mini-btn"; bDn.textContent = "↓"; bDn.title = "Ниже";
+        const bDel = document.createElement("button"); bDel.type = "button"; bDel.className = "mini-btn"; bDel.textContent = "✕"; bDel.title = "Удалить";
+        bUp.addEventListener("click", () => { if (idx > 0) { [program[idx-1], program[idx]] = [program[idx], program[idx-1]]; renderProgram(); } });
+        bDn.addEventListener("click", () => { if (idx < program.length - 1) { [program[idx+1], program[idx]] = [program[idx], program[idx+1]]; renderProgram(); } });
+        bDel.addEventListener("click", () => {
+          if (selectedLoopId === item.id) selectedLoopId = null;
+          program.splice(idx, 1);
+          renderProgram(); updateCounters();
+        });
+        ctrls.append(bUp, bDn, bDel);
+        top.append(title, ctrls);
+        box.appendChild(top);
+
+        const body = document.createElement("div");
+        body.className = "loop-body";
+        item.body.forEach((child, cIdx) => {
+          const meta = CMD_META[child.type];
+          const row = document.createElement("div");
+          row.className = "prog-item " + meta.cls + (activeBlockId === child.id ? " running" : "");
+          row.innerHTML = '<div class="lbl"><span class="idx">' + (cIdx + 1) + '</span><span>' + meta.ic + ' ' + meta.label + '</span></div>';
+          const cc = document.createElement("div");
+          cc.className = "item-ctrls";
+          const cd = document.createElement("button"); cd.type = "button"; cd.className = "mini-btn"; cd.textContent = "✕";
+          cd.addEventListener("click", () => { item.body.splice(cIdx, 1); renderProgram(); updateCounters(); });
+          cc.appendChild(cd);
+          row.appendChild(cc);
+          body.appendChild(row);
+        });
+
+        const addBtn = document.createElement("button");
+        addBtn.type = "button";
+        addBtn.className = "loop-add-btn" + (selectedLoopId === item.id ? " active" : "");
+        addBtn.textContent = selectedLoopId === item.id ? "✓ Добавляю внутрь (нажми команды выше)" : "+ Добавить команды внутрь";
+        addBtn.addEventListener("click", () => {
+          selectedLoopId = (selectedLoopId === item.id) ? null : item.id;
+          renderProgram(); updateCounters();
+        });
+        body.appendChild(addBtn);
+        box.appendChild(body);
+        progList.appendChild(box);
+      } else {
+        const meta = CMD_META[item.type];
+        const row = document.createElement("div");
+        row.className = "prog-item " + meta.cls + (activeBlockId === item.id ? " running" : "");
+        row.innerHTML = '<div class="lbl"><span class="idx">' + (idx + 1) + '</span><span>' + meta.ic + ' ' + meta.label + '</span></div>';
+        const ctrls = document.createElement("div");
+        ctrls.className = "item-ctrls";
+        const bUp = document.createElement("button"); bUp.type = "button"; bUp.className = "mini-btn"; bUp.textContent = "↑"; bUp.title = "Выше";
+        const bDn = document.createElement("button"); bDn.type = "button"; bDn.className = "mini-btn"; bDn.textContent = "↓"; bDn.title = "Ниже";
+        const bDel = document.createElement("button"); bDel.type = "button"; bDel.className = "mini-btn"; bDel.textContent = "✕"; bDel.title = "Удалить";
+        bUp.addEventListener("click", () => { if (idx > 0) { [program[idx-1], program[idx]] = [program[idx], program[idx-1]]; renderProgram(); } });
+        bDn.addEventListener("click", () => { if (idx < program.length - 1) { [program[idx+1], program[idx]] = [program[idx], program[idx+1]]; renderProgram(); } });
+        bDel.addEventListener("click", () => { program.splice(idx, 1); renderProgram(); updateCounters(); });
+        ctrls.append(bUp, bDn, bDel);
+        row.appendChild(ctrls);
+        progList.appendChild(row);
+      }
+    });
+    updateCounters();
+  }
+
+  // Compile Blocks -> Flat execution steps
+  function compileBlocks(list){
+    const steps = [];
+    for (const item of list) {
+      if (item.type === "loop") {
+        for (let k = 0; k < item.count; k++) {
+          steps.push(...compileBlocks(item.body || []));
+        }
+      } else {
+        steps.push({ cmd: item.type, blockId: item.id });
+      }
+    }
+    return steps;
+  }
+
+  // Parse Python Code -> Flat execution steps
+  function parsePythonCode(src){
+    const rawLines = src.replace(/\t/g, "    ").split("\n");
+    const parsed = [];
+    for (let i = 0; i < rawLines.length; i++) {
+      const noComment = rawLines[i].replace(/#.*$/, "");
+      if (!noComment.trim()) continue;
+      const indent = noComment.length - noComment.trimStart().length;
+      parsed.push({ lineNo: i + 1, indent, text: noComment.trim() });
+    }
+    if (parsed.length === 0) return { error: "Редактор кода пуст. Напиши хотя бы одну команду, например vpered()." };
+
+    const cmdMap = {
+      "vpered()": "move", "move()": "move", "forward()": "move",
+      "nalevo()": "left", "left()": "left",
+      "napravo()": "right", "right()": "right",
+      "dobyt()": "mine", "mine()": "mine", "dig()": "mine",
+      "most()": "bridge", "bridge()": "bridge", "build()": "bridge",
+      "pass": null
+    };
+
+    const steps = [];
+    function parseRange(startIdx, endIdx, baseIndent){
+      let i = startIdx;
+      while (i < endIdx) {
+        const ln = parsed[i];
+        if (ln.indent < baseIndent) break;
+        if (ln.indent > baseIndent) {
+          throw new Error("Строка " + ln.lineNo + ": неожиданный отступ.");
+        }
+        const loopMatch = ln.text.match(/^for\s+[a-zA-Z_]\w*\s+in\s+range\(\s*(\d+)\s*\)\s*:$/);
+        if (loopMatch) {
+          const times = Number(loopMatch[1]);
+          if (times < 1 || times > 20) {
+            throw new Error("Строка " + ln.lineNo + ": число повторений должно быть от 1 до 20.");
+          }
+          let j = i + 1;
+          if (j >= endIdx || parsed[j].indent <= baseIndent) {
+            throw new Error("Строка " + ln.lineNo + ": после цикла нужна команда с отступом на следующей строке.");
+          }
+          const childIndent = parsed[j].indent;
+          while (j < endIdx && parsed[j].indent >= childIndent) j++;
+          for (let k = 0; k < times; k++) {
+            parseRange(i + 1, j, childIndent);
+            if (steps.length > 200) throw new Error("Слишком много шагов (больше 200). Проверь циклы.");
+          }
+          i = j;
+        } else {
+          const norm = ln.text.replace(/\s+/g, "").toLowerCase();
+          if (Object.prototype.hasOwnProperty.call(cmdMap, norm)) {
+            if (cmdMap[norm]) steps.push({ cmd: cmdMap[norm], lineNo: ln.lineNo });
+            i++;
+          } else {
+            throw new Error("Строка " + ln.lineNo + ": неизвестная команда «" + ln.text + "».");
+          }
+        }
+      }
+    }
+
+    try {
+      parseRange(0, parsed.length, parsed[0].indent);
+      return { steps, cmdCount: parsed.length };
+    } catch (err) {
+      return { error: err.message };
+    }
+  }
+
+  // Execute one command step
+  function executeSingleStep(step){
+    activeBlockId = step.blockId || null;
+    if (mode === "blocks") renderProgram();
+
+    const nr = hero.r + DR[hero.dir];
+    const nc = hero.c + DC[hero.dir];
+
+    if (step.cmd === "left") {
+      hero.dir = (hero.dir + 3) % 4;
+      sfxTurn();
+      setStatus("Поворот налево.", "");
+      return { ok: true };
+    }
+    if (step.cmd === "right") {
+      hero.dir = (hero.dir + 1) % 4;
+      sfxTurn();
+      setStatus("Поворот направо.", "");
+      return { ok: true };
+    }
+    if (step.cmd === "move") {
+      if (nr < 0 || nr >= 7 || nc < 0 || nc >= 7) {
+        shakeTrauma = 0.6; sfxError();
+        return { ok: false, msg: "Герой упёрся в границу карты!" };
+      }
+      const target = grid[nr][nc];
+      if (target === "W") {
+        shakeTrauma = 0.7; sfxError();
+        return { ok: false, msg: "Впереди вода! Сначала построй мост командой «Поставить мост»." };
+      }
+      if (target === "L") {
+        shakeTrauma = 0.85; sfxError();
+        return { ok: false, msg: "Впереди раскалённая лава! Поставь мост перед шагом." };
+      }
+      if (target === "X") {
+        shakeTrauma = 1.0; sfxError();
+        spawnParticles(nr, nc, "#40c057", 18);
+        return { ok: false, msg: "Осторожно, крипер! Его нужно обойти стороной." };
+      }
+      if ("#TSIGDO".includes(target)) {
+        shakeTrauma = 0.6; sfxError();
+        return { ok: false, msg: "Путь преграждён блоком! Обойди его или используй «Добыть блок»." };
+      }
+      hero.r = nr; hero.c = nc;
+      sfxStep();
+      if (target === "H") {
+        grid[nr][nc] = ".";
+        stats.wheat++;
+        sfxCollect();
+        spawnParticles(nr, nc, "#f0c64a", 12);
+        setStatus("Собран сноп пшеницы!", "ok");
+      } else if (target === "C" || target === "F" || target === "P") {
+        stats.reached = target;
+        sfxCollect();
+        spawnParticles(nr, nc, target === "P" ? "#b197fc" : "#ffe066", 16);
+      } else {
+        setStatus("Шаг вперёд.", "");
+      }
+      renderGoals();
+      return { ok: true };
+    }
+    if (step.cmd === "mine") {
+      hero.swing = 1;
+      if (nr < 0 || nr >= 7 || nc < 0 || nc >= 7) {
+        shakeTrauma = 0.5; sfxError();
+        return { ok: false, msg: "Перед героем нет блока для добычи." };
+      }
+      const target = grid[nr][nc];
+      if (target === "X") {
+        shakeTrauma = 1.0; sfxError();
+        spawnParticles(nr, nc, "#40c057", 18);
+        return { ok: false, msg: "Крипера нельзя добывать киркой! Обойди его." };
+      }
+      const mineMap = {
+        T: { key: "wood",     floor: ".", color: "#8a5a32", name: "древесина" },
+        S: { key: "stone",    floor: "p", color: "#9aa4b0", name: "камень" },
+        H: { key: "wheat",    floor: ".", color: "#f0c64a", name: "пшеница" },
+        I: { key: "iron",     floor: "p", color: "#e0b589", name: "железная руда" },
+        G: { key: "gold",     floor: "p", color: "#ffd43b", name: "золотая руда" },
+        D: { key: "diamond",  floor: "p", color: "#3bc9db", name: "алмаз" },
+        O: { key: "obsidian", floor: "p", color: "#7950f2", name: "обсидиан" }
+      };
+      const info = mineMap[target];
+      if (!info) {
+        shakeTrauma = 0.45; sfxError();
+        return { ok: false, msg: "Перед героем нет ресурса, который можно добыть." };
+      }
+      grid[nr][nc] = info.floor;
+      stats[info.key]++;
+      sfxMine();
+      shakeTrauma = 0.3;
+      spawnParticles(nr, nc, info.color, 16);
+      setStatus("Добыт ресурс: " + info.name + "!", "ok");
+      renderGoals();
+      return { ok: true };
+    }
+    if (step.cmd === "bridge") {
+      hero.swing = 1;
+      if (nr < 0 || nr >= 7 || nc < 0 || nc >= 7) {
+        shakeTrauma = 0.5; sfxError();
+        return { ok: false, msg: "Нельзя поставить мост за пределами карты." };
+      }
+      const target = grid[nr][nc];
+      if (target !== "W" && target !== "L") {
+        shakeTrauma = 0.45; sfxError();
+        return { ok: false, msg: "Мост можно поставить только на воду или лаву прямо перед героем!" };
+      }
+      grid[nr][nc] = "B";
+      stats.bridges++;
+      sfxBridge();
+      spawnParticles(nr, nc, "#c99357", 14);
+      setStatus("Мост построен!", "ok");
+      renderGoals();
+      return { ok: true };
+    }
+    return { ok: true };
+  }
+
+  function stopExecution(){
+    if (runTimer) { clearTimeout(runTimer); runTimer = null; }
+    isRunning = false;
+    stepModePaused = false;
+    btnRun.disabled = false;
+    btnStep.disabled = false;
+  }
+
+  function prepareExecution(){
+    resetLevelState(true);
+    if (mode === "blocks") {
+      const steps = compileBlocks(program);
+      if (steps.length === 0) {
+        setStatus("Сначала добавь команды в программу справа!", "err");
+        sfxError();
+        return null;
+      }
+      return { steps, cmdCount: countBlocks(program) };
+    } else {
+      const res = parsePythonCode(codeEditor.value);
+      if (res.error) {
+        setStatus("Ошибка в коде Python: " + res.error, "err");
+        sfxError();
+        return null;
+      }
+      if (res.steps.length === 0) {
+        setStatus("В коде нет выполняемых команд.", "err");
+        sfxError();
+        return null;
+      }
+      return res;
+    }
+  }
+
+  function handleVictory(cmdCount){
+    stopExecution();
+    levelWon = true;
+    const lv = LEVELS[currentLevelIdx];
+    const stars = cmdCount <= lv.optimal ? 3 : (cmdCount <= lv.optimal + 3 ? 2 : 1);
+    const prev = progress.stars[lv.id] || 0;
+    if (stars > prev) progress.stars[lv.id] = stars;
+    if (lv.id >= progress.unlockedMax && lv.id < 10) {
+      progress.unlockedMax = lv.id + 1;
+    }
+    saveProgress();
+    renderLevelsBar();
+    sfxWin();
+    spawnConfetti();
+    setStatus("Уровень " + lv.id + " пройден! Получено звёзд: " + stars + " из 3.", "ok");
+
+    document.getElementById("winModalTitle").textContent = lv.id === 10 ? "Все 10 уровней пройдены!" : "Уровень " + lv.id + " пройден!";
+    document.getElementById("winStars").textContent = "★".repeat(stars) + "☆".repeat(3 - stars);
+    document.getElementById("winText").textContent = lv.id === 10
+      ? "Поздравляем! Ты прошёл весь курс КодоКрафта и открыл Портал в Край!"
+      : (stars === 3 ? "Идеальный алгоритм! Максимальный результат." : "Отлично! Можно перейти дальше или сократить число команд для 3 звёзд.");
+    document.getElementById("winCmds").textContent = String(cmdCount);
+    document.getElementById("winOpt").textContent = "≤ " + lv.optimal;
+    const nextBtn = document.getElementById("btnWinNext");
+    nextBtn.textContent = lv.id === 10 ? "Начать с 1-го уровня" : "Следующий уровень →";
+    winModal.classList.add("open");
+  }
+
+  let lastCmdCount = 0;
+
+  function runProgram(){
+    if (isRunning) return;
+    const compiled = prepareExecution();
+    if (!compiled) return;
+    execQueue = compiled.steps;
+    execIdx = 0;
+    lastCmdCount = compiled.cmdCount;
+    isRunning = true;
+    stepModePaused = false;
+    btnRun.disabled = true;
+    btnStep.disabled = true;
+
+    function tick(){
+      if (!isRunning) return;
+      if (execIdx >= execQueue.length) {
+        stopExecution();
+        activeBlockId = null;
+        renderProgram();
+        if (isGoalMet()) {
+          handleVictory(lastCmdCount);
+        } else {
+          sfxError();
+          setStatus("Программа завершилась, но цель уровня ещё не выполнена. Дополни алгоритм!", "err");
+        }
+        return;
+      }
+      const res = executeSingleStep(execQueue[execIdx++]);
+      if (!res.ok) {
+        stopExecution();
+        setStatus(res.msg + " Нажми «Сброс» и поправь алгоритм.", "err");
+        return;
+      }
+      if (isGoalMet()) {
+        handleVictory(lastCmdCount);
+        return;
+      }
+      runTimer = setTimeout(tick, Math.round(310 / speedMult));
+    }
+    tick();
+  }
+
+  function stepProgram(){
+    if (isRunning) return;
+    if (!stepModePaused || execIdx === 0 || levelWon) {
+      const compiled = prepareExecution();
+      if (!compiled) return;
+      execQueue = compiled.steps;
+      execIdx = 0;
+      lastCmdCount = compiled.cmdCount;
+      stepModePaused = true;
+    }
+    if (execIdx >= execQueue.length) {
+      stepModePaused = false;
+      activeBlockId = null;
+      renderProgram();
+      if (isGoalMet()) handleVictory(lastCmdCount);
+      else { sfxError(); setStatus("Команды закончились, а цель ещё не достигнута.", "err"); }
+      return;
+    }
+    const res = executeSingleStep(execQueue[execIdx++]);
+    if (!res.ok) {
+      stepModePaused = false;
+      setStatus(res.msg, "err");
+      return;
+    }
+    if (isGoalMet()) {
+      stepModePaused = false;
+      handleVictory(lastCmdCount);
+    }
+  }
+
+  // Grade & Mode switching
+  function setMode(newMode){
+    if (isRunning) return;
+    mode = newMode;
+    Array.from(modeTabs.querySelectorAll(".mode-tab")).forEach(t => {
+      const on = t.dataset.mode === mode;
+      t.classList.toggle("active", on);
+      t.setAttribute("aria-selected", on ? "true" : "false");
+    });
+    blocksPane.hidden = mode !== "blocks";
+    codePane.hidden = mode !== "code";
+    if (mode === "code" && !codeEditor.value.trim() && program.length > 0) {
+      codeEditor.value = blocksToPython(program, 0);
+    }
+    updateCounters();
+  }
+
+  function applyGrade(g){
+    progress.grade = g;
+    saveProgress();
+    Array.from(document.querySelectorAll(".grade-pill")).forEach(p => {
+      p.classList.toggle("active", p.dataset.grade === g);
+    });
+    const showPyPreview = (g === "10-11");
+    pyPreviewBox.hidden = !showPyPreview;
+    if (g === "1-4" || g === "5-6") {
+      setMode("blocks");
+    }
+    updateCounters();
+  }
+
+  // Event listeners
+  document.querySelectorAll(".cmd-btn").forEach(btn => {
+    btn.addEventListener("click", () => addBlock(btn.dataset.cmd));
+  });
+  document.getElementById("btnExitLoopTarget").addEventListener("click", () => {
+    selectedLoopId = null;
+    renderProgram();
+    updateCounters();
+  });
+  document.getElementById("btnClearProg").addEventListener("click", () => {
+    if (isRunning) return;
+    program = [];
+    selectedLoopId = null;
+    resetLevelState();
+  });
+  document.getElementById("btnClearCode").addEventListener("click", () => {
+    if (isRunning) return;
+    codeEditor.value = "";
+    resetLevelState();
+    updateCounters();
+  });
+  document.getElementById("btnImportBlocks").addEventListener("click", () => {
+    codeEditor.value = blocksToPython(program, 0);
+    updateCounters();
+  });
+  document.getElementById("btnToCodeMode").addEventListener("click", () => {
+    codeEditor.value = blocksToPython(program, 0);
+    setMode("code");
+  });
+  document.querySelectorAll("#codeChips .code-chip").forEach(ch => {
+    ch.addEventListener("click", () => {
+      const ins = ch.dataset.ins;
+      const cur = codeEditor.value;
+      codeEditor.value = cur && !cur.endsWith("\n") ? cur + "\n" + ins + "\n" : cur + ins + "\n";
+      codeEditor.focus();
+      updateCounters();
+    });
+  });
+  codeEditor.addEventListener("input", updateCounters);
+
+  modeTabs.querySelectorAll(".mode-tab").forEach(tab => {
+    tab.addEventListener("click", () => setMode(tab.dataset.mode));
+  });
+  document.querySelectorAll(".grade-pill").forEach(pill => {
+    pill.addEventListener("click", () => { sfxStep(); applyGrade(pill.dataset.grade); });
+  });
+
+  btnRun.addEventListener("click", runProgram);
+  btnStep.addEventListener("click", stepProgram);
+  btnReset.addEventListener("click", () => { sfxStep(); resetLevelState(); });
+  btnHint.addEventListener("click", () => {
+    sfxStep();
+    setStatus("Подсказка: " + LEVELS[currentLevelIdx].hint, "hint");
+  });
+  btnSpeed.addEventListener("click", () => {
+    speedMult = speedMult === 1 ? 2 : 1;
+    btnSpeed.textContent = speedMult + "x";
+  });
+
+  function updateSoundBtn(){
+    btnSound.textContent = progress.sound ? "🔊 Звук" : "🔇 Тихо";
+    btnSound.setAttribute("aria-pressed", progress.sound ? "true" : "false");
+  }
+  btnSound.addEventListener("click", () => {
+    progress.sound = !progress.sound;
+    saveProgress();
+    updateSoundBtn();
+    if (progress.sound) sfxStep();
+  });
+
+  function updateTeacherBtn(){
+    btnTeacherUnlock.classList.toggle("active-unlock", progress.teacherUnlock);
+    btnTeacherUnlock.textContent = progress.teacherUnlock ? "🔓 Все уровни открыты" : "🔓 Открыть все уровни";
+  }
+  btnTeacherUnlock.addEventListener("click", () => {
+    progress.teacherUnlock = !progress.teacherUnlock;
+    saveProgress();
+    updateTeacherBtn();
+    renderLevelsBar();
+    setStatus(progress.teacherUnlock ? "Режим учителя: открыты все 10 уровней!" : "Возврат к обычному прохождению по порядку.", "hint");
+  });
+
+  document.getElementById("btnHeroOpen").addEventListener("click", () => {
+    buildHeroModal();
+    heroModal.classList.add("open");
+  });
+  document.getElementById("heroChip").addEventListener("click", () => {
+    buildHeroModal();
+    heroModal.classList.add("open");
+  });
+  document.getElementById("btnStartPlay").addEventListener("click", () => {
+    progress.welcomed = true;
+    saveProgress();
+    heroModal.classList.remove("open");
+    sfxStep();
+  });
+
+  document.getElementById("btnWinReplay").addEventListener("click", () => {
+    winModal.classList.remove("open");
+    resetLevelState();
+  });
+  document.getElementById("btnWinNext").addEventListener("click", () => {
+    winModal.classList.remove("open");
+    const nextIdx = currentLevelIdx < 9 ? currentLevelIdx + 1 : 0;
+    loadLevel(nextIdx, false);
+  });
+
+  // Expose minimal read-only state hook for automated playtest verification
+  window.__KODOKRAFT__ = {
+    getState: () => ({
+      level: currentLevelIdx + 1,
+      hero: { r: hero.r, c: hero.c, dir: hero.dir },
+      stats: Object.assign({}, stats),
+      levelWon,
+      isRunning,
+      mode,
+      heroId: progress.hero,
+      unlockedMax: progress.unlockedMax
+    })
+  };
+
+  // Init
+  updateSoundBtn();
+  updateTeacherBtn();
+  updateHeroChip();
+  buildHeroModal();
+  applyGrade(progress.grade);
+  loadLevel(0, false);
+  if (!progress.welcomed) {
+    heroModal.classList.add("open");
+  }
+  requestAnimationFrame(renderLoop);
+})();
+</script>
+</body>
+</html>
