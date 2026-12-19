@@ -1,0 +1,1453 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0D3B66">
+<title>ИнфоДженга: Информатика и цифровая грамотность, 1-11 классы РК</title>
+<meta name="description" content="Командная учебная игра «ИнфоДженга» по информатике и цифровой грамотности для 1-11 классов Казахстана. Автор: SKAi | @skaibynadezhda.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230D3B66'/%3E%3Cpath d='M32 10c4 10 12 14 22 14-6 4-6 12 0 16-10 0-18 4-22 14-4-10-12-14-22-14 6-4 6-12 0-16 10 0 18-4 22-14z' fill='%23D4A017'/%3E%3C/svg%3E">
+<style>
+@font-face{font-family:"Unbounded";src:url("fonts/unbounded.woff") format("woff");font-weight:200 900;font-display:swap}
+@font-face{font-family:"Onest";src:url("fonts/onest.woff") format("woff");font-weight:100 900;font-display:swap}
+:root{
+  --sap:#0D3B66; --sap-d:#07233f; --sap-dd:#04182c; --sap-l:#1a5285;
+  --tur:#0E8A8A; --tur-l:#19adad; --tur-p:#d8f1f0;
+  --gold:#D4A017; --gold-l:#f0c64a; --gold-d:#a87b0b;
+  --cream:#FDF8EE; --cream-2:#f3e8d2; --ink:#0b2540; --muted:#5b6b7d;
+  --ok:#27b37c; --bad:#e0564a; --danger:#ff7a45;
+  --t0:#3f8fd6; --t1:#16a3a3; --t2:#e0ad22; --t3:#f1e3c3;
+  --orn-gold:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='96' viewBox='0 0 96 96'%3E%3Cg fill='none' stroke='%23D4A017' stroke-width='1.6' stroke-linecap='round' opacity='.6'%3E%3Cpath d='M48 48c0-14 6-22 16-22 7 0 10 5 8 10-2 4-7 4-9 1'/%3E%3Cpath d='M48 48c0-14-6-22-16-22-7 0-10 5-8 10 2 4 7 4 9 1'/%3E%3Cpath d='M48 48c0 14 6 22 16 22 7 0 10-5 8-10-2-4-7-4-9-1'/%3E%3Cpath d='M48 48c0 14-6 22-16 22-7 0-10-5-8-10 2-4 7-4 9-1'/%3E%3Cpath d='M48 40v16M40 48h16'/%3E%3Ccircle cx='48' cy='48' r='3'/%3E%3C/g%3E%3C/svg%3E");
+  --orn-line:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='14' viewBox='0 0 120 14'%3E%3Cg fill='none' stroke='%23D4A017' stroke-width='1.4' stroke-linecap='round'%3E%3Cpath d='M0 7h40'/%3E%3Cpath d='M80 7h40'/%3E%3Cpath d='M60 1c-5 0-8 3-8 6s3 6 8 6 8-3 8-6-3-6-8-6z'/%3E%3Cpath d='M44 7c3-5 8-5 10 0-2 5-7 5-10 0zM66 7c2-5 7-5 10 0-3 5-8 5-10 0z'/%3E%3C/g%3E%3C/svg%3E");
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{
+  min-height:100dvh; color:var(--cream);
+  font-family:"Onest",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  background:
+    radial-gradient(1000px 560px at 12% -8%, rgba(26,82,133,.9), transparent 62%),
+    radial-gradient(820px 520px at 105% 8%, rgba(14,138,138,.38), transparent 60%),
+    radial-gradient(700px 420px at 50% 110%, rgba(212,160,23,.16), transparent 65%),
+    linear-gradient(165deg,#0b3359 0%,var(--sap-d) 55%,var(--sap-dd) 100%);
+  background-attachment:fixed;
+  -webkit-tap-highlight-color:transparent;
+  overflow-x:hidden;
+}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.08;background-image:var(--orn-gold);background-size:128px 128px;z-index:0}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none}
+button:focus-visible,input:focus-visible,canvas:focus-visible{outline:3px solid var(--gold-l);outline-offset:3px}
+.hidden{display:none!important}
+.sr{position:fixed;left:0;top:0;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* Шапка */
+.topbar{position:relative;z-index:6;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px clamp(12px,3vw,30px)}
+.brand{display:flex;align-items:center;gap:10px;min-width:0}
+.brand .mark{flex:none;width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:linear-gradient(145deg,#15508a,#0a2c4d);box-shadow:inset 0 0 0 1.5px rgba(212,160,23,.75),0 6px 16px rgba(0,0,0,.3)}
+.brand .mark svg{width:25px;height:25px}
+.brand b{display:block;font-family:"Unbounded";font-weight:700;font-size:17px;line-height:1.1}
+.brand span{display:block;font-size:12px;color:rgba(253,248,238,.72);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.top-actions{display:flex;gap:8px;align-items:center}
+.icon-btn{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;background:rgba(255,255,255,.07);box-shadow:inset 0 0 0 1px rgba(255,255,255,.14);transition:background .2s,transform .15s}
+.icon-btn:hover{background:rgba(255,255,255,.14)}
+.icon-btn:active{transform:scale(.95)}
+.icon-btn svg{width:22px;height:22px}
+.icon-btn .off{display:none}
+.icon-btn[aria-pressed="true"] .on{display:none}
+.icon-btn[aria-pressed="true"] .off{display:block}
+.text-btn{min-height:44px;padding:0 14px;border-radius:12px;display:inline-flex;align-items:center;gap:8px;font-weight:600;font-size:14px;background:rgba(255,255,255,.07);box-shadow:inset 0 0 0 1px rgba(255,255,255,.14);transition:background .2s}
+.text-btn:hover{background:rgba(255,255,255,.14)}
+.text-btn svg{width:18px;height:18px}
+.text-btn.gold{color:#2a1d02;background:linear-gradient(180deg,#f6d370,#d4a017 65%,#b8870d);box-shadow:inset 0 1px 0 rgba(255,255,255,.5),0 6px 16px rgba(212,160,23,.28)}
+
+main{position:relative;z-index:2}
+
+/* Старт */
+#screen-start{display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.1fr);gap:clamp(18px,4vw,52px);align-items:center;max-width:1240px;margin:0 auto;padding:clamp(6px,2vh,28px) clamp(12px,3vw,30px) 28px}
+.hero .orn{width:120px;height:14px;background:var(--orn-line) left center/contain no-repeat;margin-bottom:14px}
+.hero h1{font-family:"Unbounded";font-weight:800;font-size:clamp(38px,6vw,78px);line-height:.98;margin:0 0 12px;letter-spacing:-.02em;
+  background:linear-gradient(180deg,#fff8e6 8%,#f3d37a 55%,#d4a017 100%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 6px 18px rgba(0,0,0,.35))}
+.hero h2{font-family:"Unbounded";font-weight:500;font-size:clamp(16px,1.9vw,23px);margin:0 0 12px;line-height:1.3}
+.hero p{margin:0 0 18px;max-width:44ch;font-size:clamp(15px,1.25vw,17px);line-height:1.55;color:rgba(253,248,238,.84)}
+.hero-art{width:min(100%,380px);height:auto;display:block;filter:drop-shadow(0 24px 30px rgba(0,0,0,.35))}
+.hero-art .sway{transform-origin:50% 92%;animation:heroSway 5.5s ease-in-out infinite}
+@keyframes heroSway{0%,100%{transform:rotate(-1.1deg)}50%{transform:rotate(1.1deg)}}
+
+.panel{position:relative;background:linear-gradient(180deg,rgba(255,255,255,.085),rgba(255,255,255,.04));border-radius:26px;padding:clamp(16px,2.2vw,28px);
+  box-shadow:0 30px 60px rgba(0,0,0,.35),inset 0 0 0 1px rgba(255,255,255,.12);backdrop-filter:blur(8px)}
+.panel::before{content:"";position:absolute;left:26px;right:26px;top:0;height:3px;border-radius:0 0 4px 4px;background:linear-gradient(90deg,transparent,var(--gold),transparent)}
+.step{margin-bottom:16px}
+.step-title{display:flex;align-items:baseline;gap:10px;margin:0 0 10px;font-family:"Unbounded";font-weight:600;font-size:14px}
+.step-title i{font-style:normal;font-size:12px;color:var(--gold-l);width:22px;height:22px;border-radius:50%;display:inline-grid;place-items:center;box-shadow:inset 0 0 0 1.5px rgba(212,160,23,.7)}
+.opts{display:grid;gap:9px}
+.opts.c4{grid-template-columns:repeat(4,1fr)}
+.opt{position:relative;text-align:left;padding:11px 12px;border-radius:15px;background:rgba(4,24,44,.48);box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.1);transition:transform .15s,background .2s,box-shadow .2s;min-height:60px}
+.opt:hover{transform:translateY(-1px);background:rgba(4,24,44,.68)}
+.opt b{display:block;font-weight:700;font-size:15px;line-height:1.2}
+.opt small{display:block;margin-top:3px;font-size:12.5px;line-height:1.3;color:rgba(253,248,238,.7)}
+.opt[aria-checked="true"]{background:linear-gradient(160deg,#fdf8ee,#f3e7cc);color:var(--sap);box-shadow:0 10px 24px rgba(0,0,0,.28),inset 0 0 0 2px var(--gold)}
+.opt[aria-checked="true"] small{color:#4c5d70}
+.opt[aria-checked="true"]::after{content:"";position:absolute;top:10px;right:10px;width:9px;height:9px;border-radius:50%;background:var(--gold)}
+.names{display:grid;grid-template-columns:repeat(2,1fr);gap:9px}
+.name-field{display:flex;align-items:center;gap:10px;padding:6px 10px 6px 12px;border-radius:14px;background:rgba(4,24,44,.48);box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.1)}
+.name-field .dot{flex:none;width:16px;height:16px;border-radius:5px;box-shadow:inset 0 0 0 1px rgba(0,0,0,.2)}
+.name-field input{flex:1;min-width:0;background:none;border:0;outline:none;font-weight:600;font-size:15px;color:var(--cream);padding:8px 0}
+.name-field input::placeholder{color:rgba(253,248,238,.45)}
+.btn-start{width:100%;margin-top:4px;min-height:58px;padding:15px 20px;border-radius:18px;font-family:"Unbounded";font-weight:700;font-size:clamp(16px,1.5vw,19px);color:#2a1d02;
+  background:linear-gradient(180deg,#f6d370,#d4a017 60%,#b8870d);box-shadow:0 12px 28px rgba(212,160,23,.35),inset 0 1px 0 rgba(255,255,255,.55),inset 0 -3px 0 rgba(120,84,4,.45);transition:transform .15s,filter .2s}
+.btn-start:hover{filter:brightness(1.05);transform:translateY(-1px)}
+.btn-start:active{transform:translateY(1px)}
+.rules-mini{margin:14px 0 0;padding:0;list-style:none;display:grid;gap:6px;font-size:13.5px;line-height:1.4;color:rgba(253,248,238,.8)}
+.rules-mini li{display:flex;gap:9px}
+.rules-mini li::before{content:"";flex:none;width:7px;height:7px;margin-top:6px;background:var(--gold);transform:rotate(45deg)}
+.record-line{margin-top:10px;font-size:13.5px;color:#f3d37a}
+
+/* Игра */
+#screen-game{display:grid;grid-template-columns:minmax(0,1fr) 320px;grid-template-rows:auto minmax(0,1fr);gap:10px 16px;
+  height:calc(100dvh - 64px);max-width:1500px;margin:0 auto;padding:0 clamp(10px,2vw,26px) 12px}
+.turnbar{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.turn-now{display:flex;align-items:center;gap:10px;padding:8px 16px 8px 10px;border-radius:999px;background:rgba(4,24,44,.55);box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.12);font-weight:600}
+.turn-now .dot{width:22px;height:22px;border-radius:7px;box-shadow:0 0 0 3px rgba(255,255,255,.12)}
+.turn-now b{font-family:"Unbounded";font-weight:700;font-size:clamp(14px,1.4vw,17px)}
+.turn-now .stage-tag{font-weight:500;font-size:13px;color:rgba(253,248,238,.7);padding-left:10px;border-left:1px solid rgba(255,255,255,.18)}
+.game-actions{display:flex;gap:8px}
+.stage-wrap{position:relative;min-height:0;border-radius:24px;overflow:hidden;
+  background:radial-gradient(120% 90% at 50% 100%, rgba(212,160,23,.10), transparent 60%), linear-gradient(180deg, rgba(255,255,255,.05), rgba(4,24,44,.35));
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.1), 0 20px 50px rgba(0,0,0,.3)}
+.stage-wrap::before{content:"";position:absolute;left:0;right:0;top:0;height:26px;pointer-events:none;opacity:.55;
+  background:var(--orn-line) center/auto 12px repeat-x}
+#tower{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:manipulation;cursor:default}
+.hint{position:absolute;left:50%;bottom:12px;transform:translateX(-50%);max-width:calc(100% - 24px);padding:8px 14px;border-radius:999px;font-size:13.5px;font-weight:500;
+  background:rgba(4,24,44,.72);box-shadow:inset 0 0 0 1px rgba(255,255,255,.12);color:rgba(253,248,238,.9);text-align:center;pointer-events:none;transition:opacity .3s}
+.toast{position:absolute;left:50%;top:36px;transform:translate(-50%,-8px);padding:9px 16px;border-radius:14px;font-weight:600;font-size:14px;opacity:0;pointer-events:none;
+  background:linear-gradient(160deg,#fdf8ee,#f3e7cc);color:var(--sap);box-shadow:0 12px 26px rgba(0,0,0,.35);transition:opacity .25s,transform .25s;text-align:center;max-width:calc(100% - 24px)}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+
+.side{display:flex;flex-direction:column;gap:10px;min-height:0;overflow:auto}
+.card{position:relative;border-radius:20px;padding:14px 16px;background:linear-gradient(180deg,rgba(255,255,255,.08),rgba(255,255,255,.035));box-shadow:inset 0 0 0 1px rgba(255,255,255,.11)}
+.card h3{margin:0 0 10px;font-family:"Unbounded";font-weight:600;font-size:13px;color:rgba(253,248,238,.85)}
+.stab-row{display:flex;align-items:center;gap:14px}
+.gauge{position:relative;flex:none;width:92px;height:92px}
+.gauge svg{width:100%;height:100%;transform:rotate(-90deg)}
+.gauge .bg{stroke:rgba(255,255,255,.1)}
+.gauge .fg{stroke-linecap:round;transition:stroke-dashoffset .6s cubic-bezier(.2,.8,.2,1),stroke .4s}
+.gauge .val{position:absolute;inset:0;display:grid;place-items:center;font-family:"Unbounded";font-weight:700;font-size:19px}
+.stab-info b{display:block;font-size:15px;margin-bottom:3px}
+.stab-info span{display:block;font-size:13px;line-height:1.35;color:rgba(253,248,238,.72)}
+.teams{display:grid;gap:8px}
+.team{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:10px;padding:9px 12px;border-radius:14px;background:rgba(4,24,44,.45);box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.08);transition:box-shadow .25s,background .25s}
+.team .dot{width:18px;height:18px;border-radius:6px}
+.team .nm{font-weight:700;font-size:15px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.team .sub{font-size:12px;color:rgba(253,248,238,.65);margin-top:1px}
+.team .sc{font-family:"Unbounded";font-weight:700;font-size:17px;color:#f3d37a}
+.team.active{background:rgba(253,248,238,.1);box-shadow:inset 0 0 0 2px var(--tc,var(--gold)),0 8px 20px rgba(0,0,0,.25)}
+.team.lost{opacity:.55}
+.team.lost .nm{text-decoration:line-through}
+.legend{display:grid;gap:6px;font-size:13px;line-height:1.35;color:rgba(253,248,238,.8)}
+.legend div{display:flex;gap:9px;align-items:flex-start}
+.legend i{flex:none;width:14px;height:14px;border-radius:4px;margin-top:2px}
+.side .log{font-size:13px;line-height:1.4;color:rgba(253,248,238,.82);min-height:36px}
+
+/* Модальные окна */
+.overlay{position:fixed;inset:0;z-index:30;display:grid;place-items:center;padding:14px;background:rgba(3,15,28,.66);backdrop-filter:blur(6px);animation:fade .2s ease}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+.modal{position:relative;width:min(680px,100%);max-height:calc(100dvh - 28px);overflow:auto;border-radius:26px;padding:clamp(18px,3vw,30px);
+  background:linear-gradient(170deg,#fffdf7,#f8efdc);color:var(--ink);box-shadow:0 40px 80px rgba(0,0,0,.5),inset 0 0 0 2px rgba(212,160,23,.55)}
+.modal::before{content:"";position:absolute;left:0;right:0;top:0;height:30px;border-radius:26px 26px 0 0;opacity:.5;background:var(--orn-line) center/auto 13px repeat-x;pointer-events:none}
+.q-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:8px 0 12px}
+.q-team{display:inline-flex;align-items:center;gap:8px;font-weight:700;font-size:14px;padding:6px 12px 6px 8px;border-radius:999px;background:#fff;box-shadow:inset 0 0 0 1.5px rgba(13,59,102,.14)}
+.q-team .dot{width:16px;height:16px;border-radius:5px;background:var(--tc)}
+.q-meta{display:flex;gap:8px;flex-wrap:wrap}
+.chip{font-size:12.5px;font-weight:600;padding:5px 10px;border-radius:999px;background:rgba(13,59,102,.08);color:var(--sap)}
+.chip.risk{background:rgba(212,160,23,.18);color:#6e5006}
+.chip.danger{background:rgba(224,86,74,.16);color:#9c2f25}
+.modal h2{font-family:"Unbounded";font-weight:600;font-size:clamp(18px,2.3vw,25px);line-height:1.3;margin:0 0 16px;color:var(--sap)}
+.answers{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.ans{display:flex;align-items:center;gap:12px;text-align:left;min-height:62px;padding:12px 14px;border-radius:16px;background:#fff;color:var(--ink);font-weight:600;font-size:clamp(15px,1.5vw,17px);line-height:1.3;
+  box-shadow:0 2px 0 rgba(13,59,102,.12),inset 0 0 0 1.5px rgba(13,59,102,.14);transition:transform .12s,box-shadow .2s,background .2s}
+.ans:hover:not(:disabled){transform:translateY(-1px);box-shadow:0 6px 14px rgba(13,59,102,.16),inset 0 0 0 2px var(--tur)}
+.ans kbd{flex:none;width:30px;height:30px;border-radius:9px;display:grid;place-items:center;font:700 14px "Unbounded",sans-serif;background:var(--sap);color:var(--cream)}
+.ans.correct{background:#e2f6ec;box-shadow:inset 0 0 0 2.5px var(--ok)}
+.ans.correct kbd{background:var(--ok)}
+.ans.wrong{background:#fdebe8;box-shadow:inset 0 0 0 2.5px var(--bad)}
+.ans.wrong kbd{background:var(--bad)}
+.ans:disabled{cursor:default}
+.feedback{margin-top:14px;padding:12px 14px;border-radius:14px;font-size:15px;line-height:1.45;background:rgba(13,59,102,.06)}
+.feedback b{display:block;font-family:"Unbounded";font-size:15px;margin-bottom:3px}
+.feedback.ok b{color:#137a52}
+.feedback.bad b{color:#a8322a}
+.q-next{margin-top:12px;width:100%;min-height:50px;border-radius:14px;font-weight:700;font-size:16px;color:#2a1d02;background:linear-gradient(180deg,#f6d370,#d4a017 65%,#b8870d);box-shadow:inset 0 1px 0 rgba(255,255,255,.5)}
+
+.modal.dark{background:linear-gradient(170deg,#0e3f6d,#07284a);color:var(--cream);box-shadow:0 40px 80px rgba(0,0,0,.55),inset 0 0 0 2px rgba(212,160,23,.6);text-align:center}
+.modal.dark h2{color:#f6d370;font-size:clamp(24px,3.4vw,36px);margin-top:8px}
+.res-sub{margin:0 0 16px;font-size:16px;line-height:1.45;color:rgba(253,248,238,.85)}
+.rank{list-style:none;margin:0 0 16px;padding:0;display:grid;gap:8px;text-align:left}
+.rank li{display:grid;grid-template-columns:auto auto 1fr auto;align-items:center;gap:12px;padding:10px 14px;border-radius:14px;background:rgba(4,24,44,.45);box-shadow:inset 0 0 0 1px rgba(255,255,255,.1)}
+.rank .pl{font-family:"Unbounded";font-weight:700;width:26px;color:#f3d37a}
+.rank .dot{width:18px;height:18px;border-radius:6px}
+.rank .nm{font-weight:700}
+.rank .sc{font-family:"Unbounded";font-weight:700;color:#f3d37a}
+.rank li.lost{opacity:.6}
+.rank li.lost .nm::after{content:" (уронила башню)";font-weight:500;font-size:13px}
+.rank li.win{box-shadow:inset 0 0 0 2px var(--gold)}
+.res-actions{display:flex;gap:10px;flex-wrap:wrap}
+.res-actions button{flex:1;min-width:160px;min-height:52px;border-radius:14px;font-weight:700;font-size:16px}
+.btn-gold{color:#2a1d02;background:linear-gradient(180deg,#f6d370,#d4a017 65%,#b8870d);box-shadow:inset 0 1px 0 rgba(255,255,255,.5)}
+.btn-ghost{color:var(--cream);background:rgba(255,255,255,.08);box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.2)}
+.rules-list{margin:6px 0 18px;padding:0;list-style:none;display:grid;gap:12px;text-align:left;font-size:15.5px;line-height:1.45}
+.rules-list li{display:flex;gap:12px}
+.rules-list li b{flex:none;font-family:"Unbounded";color:#f3d37a;width:22px}
+
+footer{position:relative;z-index:2;text-align:center;padding:6px 12px 16px;font-size:13px;color:rgba(253,248,238,.65)}
+body.playing footer{display:none}
+
+@media (max-width:980px){
+  #screen-start{grid-template-columns:1fr}
+  .hero-art{width:min(70%,300px);margin:0 auto}
+  .hero{text-align:center}
+  .hero .orn{margin-left:auto;margin-right:auto;background-position:center}
+  .hero p{margin-left:auto;margin-right:auto}
+}
+@media (max-width:860px){
+  #screen-game{grid-template-columns:1fr;grid-template-rows:auto minmax(0,1fr) auto;height:calc(100dvh - 60px);gap:8px}
+  .stage-wrap{min-height:300px}
+  .side{display:flex;flex-direction:column;overflow:visible;gap:8px}
+  .side .stab{display:flex;align-items:center;gap:12px}
+  .side .stab h3{margin:0;white-space:nowrap}
+  .side .stab .stab-row{flex:1;justify-content:flex-end;min-width:0}
+  .side .stab .stab-info{min-width:0}
+  .side .stab .stab-info b{font-size:14px}
+  .side .stab .gauge{width:46px;height:46px}
+  .side .stab .gauge .val{font-size:11px}
+  .side .card{padding:10px 12px;border-radius:16px;min-width:0}
+  .side .stab{flex:0 0 auto}
+  .side .teams-card{min-width:0}
+  .stab-row{gap:10px}
+  .team{padding:6px 8px;gap:7px}
+  .team .nm{font-size:13.5px}
+  .team .sc{font-size:15px}
+  .team .dot{width:14px;height:14px}
+  .side .legend-card{display:none}
+  .teams{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+  .team{min-width:0;grid-template-columns:auto minmax(0,1fr) auto}
+  .team>div{min-width:0}
+  .teams.one{grid-template-columns:1fr}
+  .gauge{width:64px;height:64px}
+  .gauge .val{font-size:14px}
+  .stab-info span{display:none}
+  .topbar{padding:8px 10px}
+  .brand span{display:none}
+  .text-btn span{display:none}
+  .text-btn{padding:0 12px}
+}
+@media (max-width:560px){
+  .opts.c4{grid-template-columns:repeat(2,1fr)}
+  .names{grid-template-columns:1fr}
+  .answers{grid-template-columns:1fr}
+  .turn-now .stage-tag{display:none}
+  .hint{font-size:12.5px;padding:6px 12px}
+  .modal{border-radius:20px}
+}
+@media (prefers-reduced-motion:reduce){
+  *{animation-duration:.001s!important;transition-duration:.001s!important}
+}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <div class="mark" aria-hidden="true"><svg viewBox="0 0 64 64"><path d="M32 10c4 10 12 14 22 14-6 4-6 12 0 16-10 0-18 4-22 14-4-10-12-14-22-14 6-4 6-12 0-16 10 0 18-4 22-14z" fill="#D4A017"/><circle cx="32" cy="32" r="5" fill="#FDF8EE"/></svg></div>
+    <div><b>ИнфоДженга</b><span>Информатика и цифровая грамотность, 1-11 классы РК</span></div>
+  </div>
+  <div class="top-actions">
+    <button class="text-btn" id="btn-rules" type="button" aria-haspopup="dialog"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5z"/><path d="M4 20.5V5.5M8 7h8M8 11h6"/></svg><span>Правила</span></button>
+    <button class="text-btn hidden" id="btn-new" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.34-5.66"/><path d="M20 4v5h-5"/></svg><span>Новая башня</span></button>
+    <button class="icon-btn" id="btn-sound" type="button" aria-pressed="false" aria-label="Звук включён" title="Звук">
+      <svg class="on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg>
+      <svg class="off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="M17 9l5 6M22 9l-5 6"/></svg>
+    </button>
+  </div>
+</header>
+
+<main>
+<section id="screen-start" aria-labelledby="start-title">
+  <div class="hero">
+    <div class="orn" aria-hidden="true"></div>
+    <h1 id="start-title">ИнфоДженга</h1>
+    <h2>Командная башня вопросов по информатике и цифровой грамотности</h2>
+    <p>Вытягивайте бруски из башни и отвечайте на вопросы. Верный ответ переносит брусок наверх, ошибка раскачивает башню. Проигрывает команда, на ходе которой башня рухнула.</p>
+    <svg class="hero-art" viewBox="0 0 380 300" aria-hidden="true">
+      <defs>
+        <linearGradient id="wt" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f3cf86"/><stop offset="1" stop-color="#d9a653"/></linearGradient>
+        <linearGradient id="wl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c68d3c"/><stop offset="1" stop-color="#9c6722"/></linearGradient>
+        <linearGradient id="wr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e0ab58"/><stop offset="1" stop-color="#b67c2c"/></linearGradient>
+        <linearGradient id="bt" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2fb3b0"/><stop offset="1" stop-color="#178a92"/></linearGradient>
+        <linearGradient id="bl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0f4f78"/><stop offset="1" stop-color="#0a3358"/></linearGradient>
+        <linearGradient id="br" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#166a8c"/><stop offset="1" stop-color="#0d4768"/></linearGradient>
+      </defs>
+      <ellipse cx="190" cy="262" rx="150" ry="26" fill="#000" opacity=".28"/>
+      <g class="sway" id="hero-tower"></g>
+    </svg>
+  </div>
+
+  <div class="panel">
+    <div class="step">
+      <p class="step-title"><i>1</i>Выберите ступень</p>
+      <div class="opts c4" role="radiogroup" aria-label="Ступень" id="stage-opts">
+        <button class="opt" role="radio" aria-checked="true" data-stage="g14" type="button"><b>1-4 классы</b><small>Цифровая грамотность</small></button>
+        <button class="opt" role="radio" aria-checked="false" data-stage="g56" type="button"><b>5-6 классы</b><small>Информатика</small></button>
+        <button class="opt" role="radio" aria-checked="false" data-stage="g79" type="button"><b>7-9 классы</b><small>Информатика</small></button>
+        <button class="opt" role="radio" aria-checked="false" data-stage="g1011" type="button"><b>10-11 классы</b><small>Информатика ЕМН и ОГН</small></button>
+      </div>
+    </div>
+    <div class="step">
+      <p class="step-title"><i>2</i>Сколько команд играет</p>
+      <div class="opts c4" role="radiogroup" aria-label="Число команд" id="mode-opts">
+        <button class="opt" role="radio" aria-checked="true" data-mode="2" type="button"><b>2 команды</b><small>Дуэль у доски</small></button>
+        <button class="opt" role="radio" aria-checked="false" data-mode="3" type="button"><b>3 команды</b><small>Турнир класса</small></button>
+        <button class="opt" role="radio" aria-checked="false" data-mode="4" type="button"><b>4 команды</b><small>Большая игра</small></button>
+        <button class="opt" role="radio" aria-checked="false" data-mode="1" type="button"><b>1 игрок</b><small>На рекорд</small></button>
+      </div>
+    </div>
+    <div class="step">
+      <p class="step-title"><i>3</i>Названия команд</p>
+      <div class="names" id="names"></div>
+    </div>
+    <button class="btn-start" id="btn-start" type="button">Построить башню</button>
+    <ul class="rules-mini">
+      <li>Нажмите на брусок ниже верхнего слоя, ответьте на вопрос и перенесите брусок наверх.</li>
+      <li>Нижние и средние опорные бруски дают больше очков, но опасные бруски могут обрушить башню.</li>
+      <li>Ошибка снижает устойчивость на 25%. Кто уронит башню, тот проигрывает.</li>
+    </ul>
+    <div class="record-line" id="record-line"></div>
+  </div>
+</section>
+
+<section id="screen-game" class="hidden" aria-label="Игровое поле">
+  <div class="turnbar">
+    <div class="turn-now" id="turn-now"><span class="dot" id="turn-dot"></span><b id="turn-name">Ход: Сапфир</b><span class="stage-tag" id="turn-stage"></span></div>
+    <div class="game-actions">
+      <button class="text-btn" id="btn-menu" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg><span>Настройки игры</span></button>
+    </div>
+  </div>
+  <div class="stage-wrap" id="stage-wrap">
+    <canvas id="tower" tabindex="0" aria-label="Башня ИнфоДженга. Нажимайте на бруски ниже верхнего слоя."></canvas>
+    <div class="toast" id="toast" role="status"></div>
+    <div class="hint" id="hint">Нажмите на брусок ниже верхнего слоя</div>
+  </div>
+  <aside class="side">
+    <div class="card stab">
+      <h3>Устойчивость башни</h3>
+      <div class="stab-row">
+        <div class="gauge">
+          <svg viewBox="0 0 92 92" aria-hidden="true"><circle class="bg" cx="46" cy="46" r="38" fill="none" stroke-width="9"/><circle class="fg" id="gauge-fg" cx="46" cy="46" r="38" fill="none" stroke-width="9" stroke="#19adad" stroke-dasharray="238.76" stroke-dashoffset="0"/></svg>
+          <div class="val" id="stab-val">100%</div>
+        </div>
+        <div class="stab-info"><b id="stab-word">Башня стоит крепко</b><span id="stab-note">Вытянуто брусков: 0</span></div>
+      </div>
+    </div>
+    <div class="card teams-card">
+      <h3 id="teams-title">Команды</h3>
+      <div class="teams" id="teams"></div>
+    </div>
+    <div class="card legend-card">
+      <h3>Подсказки</h3>
+      <div class="legend">
+        <div><i style="background:#f0c64a"></i><span>Золотая рамка: брусок под курсором, его можно взять.</span></div>
+        <div><i style="background:#ff7a45"></i><span>Оранжевая рамка и метка «Опасный брусок!»: после него слой потеряет опору.</span></div>
+        <div><i style="background:#6b7d90"></i><span>Верхний слой брать нельзя, туда кладут вытянутые бруски.</span></div>
+      </div>
+      <h3 style="margin-top:14px">Последний ход</h3>
+      <div class="log" id="log">Выберите брусок, чтобы начать ход.</div>
+    </div>
+  </aside>
+</section>
+</main>
+<footer>Автор: SKAi | @skaibynadezhda</footer>
+
+<div class="overlay hidden" id="q-overlay" role="dialog" aria-modal="true" aria-labelledby="q-text">
+  <div class="modal" id="q-modal">
+    <div class="q-head">
+      <span class="q-team" id="q-team"><span class="dot"></span><span id="q-team-name"></span></span>
+      <span class="q-meta"><span class="chip" id="q-block"></span><span class="chip risk" id="q-points"></span><span class="chip danger hidden" id="q-danger">Опасный брусок!</span></span>
+    </div>
+    <h2 id="q-text"></h2>
+    <div class="answers" id="answers"></div>
+    <div class="feedback hidden" id="feedback" aria-live="polite"></div>
+    <button class="q-next hidden" id="q-next" type="button">Продолжить</button>
+  </div>
+</div>
+
+<div class="overlay hidden" id="rules-overlay" role="dialog" aria-modal="true" aria-labelledby="rules-title">
+  <div class="modal dark">
+    <h2 id="rules-title">Правила ИнфоДженги</h2>
+    <ol class="rules-list">
+      <li><b>1</b><span>Команда нажимает на любой брусок ниже верхнего слоя и отвечает на вопрос, выбрав вариант или нажав клавишу 1-4.</span></li>
+      <li><b>2</b><span>Верный ответ: брусок переезжает наверх, команда получает 100 очков и бонус за риск этажа. Ошибка: башня вздрагивает, устойчивость падает на 25%.</span></li>
+      <li><b>3</b><span>Если устойчивость упала до нуля или вынут последний опорный брусок слоя, башня рушится. Уронившая команда проигрывает, побеждает лучшая из остальных по очкам.</span></li>
+    </ol>
+    <div class="res-actions"><button class="btn-gold" id="rules-close" type="button">Понятно</button></div>
+    <p style="margin:14px 0 0;font-size:13px;opacity:.7">Автор: SKAi | @skaibynadezhda</p>
+  </div>
+</div>
+
+<div class="overlay hidden" id="res-overlay" role="dialog" aria-modal="true" aria-labelledby="res-title">
+  <div class="modal dark">
+    <h2 id="res-title">Башня рухнула!</h2>
+    <p class="res-sub" id="res-sub"></p>
+    <ol class="rank" id="rank"></ol>
+    <p class="res-sub" id="res-record" style="font-size:14px"></p>
+    <div class="res-actions">
+      <button class="btn-gold" id="res-again" type="button">Новая башня</button>
+      <button class="btn-ghost" id="res-menu" type="button">Настройки игры</button>
+    </div>
+    <p style="margin:14px 0 0;font-size:13px;opacity:.7">Автор: SKAi | @skaibynadezhda</p>
+  </div>
+</div>
+<div class="sr" id="live" aria-live="polite"></div>
+<script>
+"use strict";
+/* ===================== Банк вопросов ===================== */
+const STAGES = {
+  g14: { label: "1-4 классы, цифровая грамотность", short: "1-4 классы", q: [
+    ["Какое устройство показывает текст, картинки и видео?", ["Монитор", "Клавиатура", "Принтер", "Колонки"], 0, "Монитор выводит изображение на экран."],
+    ["С помощью какого устройства набирают текст?", ["Мышь", "Клавиатура", "Сканер", "Наушники"], 1, "Клавиатура нужна для ввода букв, цифр и команд."],
+    ["Какое устройство управляет указателем на экране?", ["Микрофон", "Принтер", "Мышь", "Колонки"], 2, "Мышь перемещает указатель и позволяет щёлкать по объектам."],
+    ["Какое устройство печатает текст и рисунки на бумаге?", ["Принтер", "Монитор", "Сканер", "Системный блок"], 0, "Принтер переносит изображение с компьютера на бумагу."],
+    ["Какое устройство записывает голос и звуки?", ["Колонки", "Микрофон", "Наушники", "Монитор"], 1, "Микрофон превращает звук в цифровую запись."],
+    ["Какое устройство помогает перенести бумажный рисунок в компьютер?", ["Принтер", "Клавиатура", "Сканер", "Мышь"], 2, "Сканер создаёт цифровое изображение с бумаги."],
+    ["Как называется именованная область памяти, где хранятся данные?", ["Папка", "Файл", "Ярлык", "Окно"], 1, "Файл хранит данные и имеет имя и расширение."],
+    ["Где удобно хранить и группировать файлы?", ["В папке", "На экране", "В курсоре", "В корзине"], 0, "Папка помогает упорядочить файлы по темам."],
+    ["Что показывает расширение файла, например .jpg или .txt?", ["Размер файла", "Тип файла", "Дату создания", "Имя автора"], 1, "Расширение подсказывает, какой это файл: рисунок, текст и так далее."],
+    ["Как называется персонаж или объект в Scratch?", ["Скрипт", "Сцена", "Спрайт", "Блок"], 2, "Спрайт - это персонаж или объект, который выполняет команды."],
+    ["Как называется набор соединённых блоков-команд в Scratch?", ["Скрипт", "Спрайт", "Костюм", "Фон"], 0, "Скрипт - это программа из блоков для спрайта."],
+    ["Какой блок Scratch повторяет команды несколько раз?", ["Повторить", "Сказать", "Идти", "Ждать"], 0, "Блок «Повторить» - это цикл, он выполняет команды несколько раз."],
+    ["С какого блока обычно начинается скрипт в Scratch?", ["Когда нажат флажок", "Спрятаться", "Стоп", "Изменить x"], 0, "Скрипт чаще всего запускается блоком «Когда нажат флажок»."],
+    ["Как называется фон, на котором действуют спрайты в Scratch?", ["Сцена", "Скрипт", "Костюм", "Папка"], 0, "Сцена - это место, где разворачивается проект Scratch."],
+    ["Можно ли сообщать незнакомым людям в интернете свой домашний адрес?", ["Да, если попросят вежливо", "Нет, никогда", "Да, если это друг из игры", "Можно только вечером"], 1, "Адрес, телефон и пароль - личные данные, их нельзя сообщать незнакомцам."],
+    ["Какой пароль самый надёжный?", ["12345", "Своё имя", "Длинный набор букв, цифр и знаков", "qwerty"], 2, "Надёжный пароль длинный и содержит разные символы."],
+    ["Незнакомец в сети предлагает встретиться. Что нужно сделать?", ["Пойти на встречу", "Рассказать взрослым", "Отправить свой адрес", "Никому не говорить и пойти"], 1, "О таких сообщениях обязательно рассказывают родителям или учителю."],
+    ["Какой датчик робота измеряет расстояние до предмета?", ["Датчик касания", "Ультразвуковой датчик", "Датчик звука", "Гироскоп"], 1, "Ультразвуковой датчик определяет расстояние до препятствия."],
+    ["Какой датчик помогает роботу ехать по чёрной линии?", ["Датчик цвета", "Микрофон", "Датчик температуры", "Кнопка"], 0, "Датчик цвета отличает чёрную линию от светлого поля."],
+    ["Какое устройство робота выполняет команды и управляет его частями?", ["Контроллер", "Колесо", "Батарейка", "Корпус"], 0, "Контроллер - это «мозг» робота, он выполняет программу."],
+    ["Что нужно сделать после работы за компьютером в классе?", ["Оставить всё включённым", "Корректно завершить работу", "Выдернуть провод", "Выключить монитор рукой"], 1, "Компьютер выключают через меню «Завершение работы»."],
+    ["Сколько минут подряд можно заниматься за компьютером без перерыва в младших классах?", ["15-20 минут", "2 часа", "Весь день", "5 часов"], 0, "После 15-20 минут нужна гимнастика для глаз и перерыв."]
+  ]},
+  g56: { label: "5-6 классы, информатика", short: "5-6 классы", q: [
+    ["Как называются сведения об окружающем мире, которые человек получает и передаёт?", ["Информация", "Программа", "Файл", "Сигнал"], 0, "Информация - это сведения об окружающем мире."],
+    ["С помощью каких органов чувств человек получает большую часть информации?", ["Осязание", "Зрение", "Обоняние", "Вкус"], 1, "Около 90% информации человек получает через зрение."],
+    ["Как называется представление информации с помощью условных знаков?", ["Кодирование", "Удаление", "Сжатие", "Печать"], 0, "Кодирование - это запись информации с помощью кода."],
+    ["Какая система счисления использует только две цифры: 0 и 1?", ["Десятичная", "Двоичная", "Римская", "Восьмеричная"], 1, "Двоичная система использует цифры 0 и 1."],
+    ["Как называется наименьшая единица измерения информации?", ["Байт", "Бит", "Килобайт", "Пиксель"], 1, "Бит - наименьшая единица, он хранит 0 или 1."],
+    ["Сколько бит содержится в одном байте?", ["2", "4", "8", "16"], 2, "Один байт равен 8 битам."],
+    ["Как называется точная последовательность действий для решения задачи?", ["Алгоритм", "Файл", "Рисунок", "Таблица"], 0, "Алгоритм - это точный порядок действий, приводящий к результату."],
+    ["Как называется алгоритм, в котором команды выполняются одна за другой?", ["Линейный", "Циклический", "Разветвляющийся", "Случайный"], 0, "В линейном алгоритме команды идут строго по порядку."],
+    ["Как называется алгоритм, в котором команды повторяются несколько раз?", ["Линейный", "Цикл", "Ветвление", "Программа"], 1, "Цикл - это повторение команд."],
+    ["Как называется выбор одного из путей выполнения в зависимости от условия?", ["Ветвление", "Цикл", "Линейный алгоритм", "Кодирование"], 0, "Ветвление выбирает путь в зависимости от условия."],
+    ["Из чего состоит растровое изображение?", ["Из пикселей", "Из формул", "Из букв", "Из звуков"], 0, "Растровое изображение состоит из точек-пикселей."],
+    ["Как ведёт себя векторное изображение при увеличении?", ["Становится размытым", "Сохраняет чёткость", "Теряет цвет", "Превращается в текст"], 1, "Векторное изображение описано формулами, поэтому масштабируется без потери качества."],
+    ["Какая команда Python выводит текст на экран?", ["input()", "print()", "int()", "len()"], 1, "print() выводит данные на экран."],
+    ["Какая команда Python считывает данные, введённые с клавиатуры?", ["print()", "int()", "input()", "str()"], 2, "input() ждёт ввода с клавиатуры и возвращает строку."],
+    ["Что делает команда int() в Python?", ["Выводит текст", "Превращает значение в целое число", "Удаляет файл", "Рисует круг"], 1, "int() преобразует значение, например строку, в целое число."],
+    ["Что выведет программа: print(2 + 3 * 2)?", ["10", "8", "7", "12"], 1, "Сначала выполняется умножение: 3 * 2 = 6, затем 2 + 6 = 8."],
+    ["Как называется программа для просмотра веб-страниц?", ["Браузер", "Редактор", "Архиватор", "Антивирус"], 0, "Браузер открывает сайты в интернете."],
+    ["Что такое компьютерная сеть?", ["Соединённые между собой компьютеры", "Набор программ", "Папка с файлами", "Один монитор"], 0, "Сеть объединяет компьютеры для обмена данными."],
+    ["Какая сеть объединяет компьютеры по всему миру?", ["Локальная сеть", "Интернет", "Домашняя сеть", "Школьная сеть"], 1, "Интернет - всемирная глобальная сеть."],
+    ["Что защищает авторское право?", ["Произведения автора", "Только пароли", "Скорость интернета", "Размер файла"], 0, "Авторское право защищает тексты, музыку, рисунки, программы и другие произведения."],
+    ["Можно ли выдавать чужую работу из интернета за свою?", ["Да, если никто не узнает", "Нет, нужно указать автора", "Да, если работа красивая", "Можно только картинки"], 1, "При использовании чужих материалов нужно указывать автора и источник."],
+    ["Как называется устройство, которое соединяет домашнюю сеть с интернетом и раздаёт Wi-Fi?", ["Маршрутизатор", "Принтер", "Сканер", "Процессор"], 0, "Маршрутизатор (роутер) передаёт данные между сетью и интернетом."]
+  ]},
+  g79: { label: "7-9 классы, информатика", short: "7-9 классы", q: [
+    ["Сколько байт в одном килобайте?", ["100", "512", "1000", "1024"], 3, "1 Кбайт = 1024 байта."],
+    ["Сколько бит в одном байте?", ["4", "8", "16", "32"], 1, "1 байт = 8 бит."],
+    ["Чему равно двоичное число 101 в десятичной системе?", ["3", "4", "5", "6"], 2, "101 = 1*4 + 0*2 + 1*1 = 5."],
+    ["Как записывается десятичное число 10 в двоичной системе?", ["1010", "1100", "1001", "1110"], 0, "10 = 8 + 2, поэтому 1010."],
+    ["Когда истинно логическое выражение A И B?", ["Когда истинны оба", "Когда истинно хотя бы одно", "Когда оба ложны", "Всегда"], 0, "Операция И истинна только тогда, когда истинны оба операнда."],
+    ["Когда ложно логическое выражение A ИЛИ B?", ["Когда оба ложны", "Когда оба истинны", "Когда A истинно", "Никогда"], 0, "ИЛИ ложно только тогда, когда ложны оба операнда."],
+    ["Что делает логическая операция НЕ?", ["Меняет значение на противоположное", "Складывает значения", "Ничего не меняет", "Умножает значения"], 0, "НЕ превращает истину в ложь, а ложь в истину."],
+    ["Сколько раз выполнится цикл for i in range(5)?", ["4", "5", "6", "1"], 1, "range(5) даёт числа 0, 1, 2, 3, 4, то есть 5 повторений."],
+    ["Какой цикл в Python выполняется, пока условие истинно?", ["for", "while", "if", "def"], 1, "Цикл while повторяется, пока условие истинно."],
+    ["Как в Python создать список?", ["a = (1, 2, 3)", "a = [1, 2, 3]", "a = {1, 2, 3}", "a = <1, 2, 3>"], 1, "Список записывается в квадратных скобках."],
+    ["Какое ключевое слово в Python объявляет функцию?", ["func", "def", "function", "lambda"], 1, "Функцию объявляют словом def."],
+    ["Что возвращает функция len(\"информатика\")?", ["10", "11", "12", "9"], 1, "В слове «информатика» 11 букв."],
+    ["Какая функция Excel складывает числа в диапазоне?", ["СРЗНАЧ", "СУММ", "ЕСЛИ", "МАКС"], 1, "СУММ возвращает сумму чисел диапазона."],
+    ["Какая функция Excel находит среднее арифметическое?", ["СУММ", "СРЗНАЧ", "СЧЁТ", "МИН"], 1, "СРЗНАЧ вычисляет среднее значение."],
+    ["Что делает функция ЕСЛИ в Excel?", ["Проверяет условие и возвращает одно из двух значений", "Сортирует таблицу", "Строит диаграмму", "Удаляет ячейки"], 0, "ЕСЛИ(условие; если_истина; если_ложь) выбирает результат по условию."],
+    ["С какого символа начинается формула в Excel?", ["=", "+", "#", "@"], 0, "Любая формула в Excel начинается со знака равенства."],
+    ["Какой HTML-тег создаёт гиперссылку?", ["<p>", "<a>", "<img>", "<h1>"], 1, "Тег <a> с атрибутом href создаёт ссылку."],
+    ["Какой HTML-тег вставляет изображение?", ["<img>", "<a>", "<br>", "<table>"], 0, "Тег <img> с атрибутом src вставляет картинку."],
+    ["Какой парный тег задаёт абзац в HTML?", ["<p>", "<b>", "<li>", "<div>"], 0, "Тег <p> обозначает абзац."],
+    ["Как называется упорядоченная совокупность данных, хранящихся во внешней памяти?", ["База данных", "Алгоритм", "Браузер", "Пиксель"], 0, "База данных хранит связанные данные в упорядоченном виде."],
+    ["Как в таблице базы данных называется строка с данными об одном объекте?", ["Поле", "Запись", "Ключ", "Столбец"], 1, "Запись - это строка таблицы, поле - это столбец."],
+    ["Какое поле однозначно определяет каждую запись в таблице базы данных?", ["Ключевое поле", "Текстовое поле", "Пустое поле", "Числовое поле"], 0, "Ключевое поле содержит уникальные значения для каждой записи."]
+  ]},
+  g1011: { label: "10-11 классы, информатика", short: "10-11 классы", q: [
+    ["Где в архитектуре фон Неймана хранятся программа и данные?", ["В одной общей памяти", "В разных устройствах", "Только в процессоре", "На мониторе"], 0, "Принцип хранимой программы: команды и данные находятся в одной памяти."],
+    ["Какое устройство выполняет команды программы?", ["Процессор", "Жёсткий диск", "Блок питания", "Клавиатура"], 0, "Процессор выполняет команды и обрабатывает данные."],
+    ["Когда результат операции XOR (исключающее ИЛИ) равен 1?", ["Когда входы различны", "Когда оба входа равны 1", "Когда оба входа равны 0", "Всегда"], 0, "XOR даёт 1, если входы разные: 0 и 1 или 1 и 0."],
+    ["Чему равно выражение НЕ (A И B) по закону де Моргана?", ["НЕ A ИЛИ НЕ B", "НЕ A И НЕ B", "A ИЛИ B", "A И B"], 0, "Отрицание конъюнкции равно дизъюнкции отрицаний."],
+    ["Чему равно выражение НЕ (A ИЛИ B) по закону де Моргана?", ["НЕ A И НЕ B", "НЕ A ИЛИ НЕ B", "A И B", "A ИЛИ НЕ B"], 0, "Отрицание дизъюнкции равно конъюнкции отрицаний."],
+    ["Какой оператор SQL выбирает данные из таблицы?", ["SELECT", "INSERT", "DELETE", "UPDATE"], 0, "SELECT выбирает данные из таблиц."],
+    ["Какое предложение SQL задаёт условие отбора строк?", ["WHERE", "ORDER BY", "GROUP BY", "FROM"], 0, "WHERE оставляет только строки, удовлетворяющие условию."],
+    ["Какой оператор SQL объединяет строки из двух таблиц?", ["JOIN", "GROUP BY", "DROP", "CREATE"], 0, "JOIN соединяет таблицы по связанным столбцам."],
+    ["Для чего используется GROUP BY в SQL?", ["Для группировки строк и подсчёта итогов", "Для удаления таблицы", "Для сортировки по алфавиту", "Для создания базы"], 0, "GROUP BY группирует строки, часто вместе с COUNT, SUM, AVG."],
+    ["Какой протокол обеспечивает защищённую, зашифрованную передачу веб-страниц?", ["HTTP", "HTTPS", "FTP", "SMTP"], 1, "HTTPS шифрует данные между браузером и сервером."],
+    ["Какая служба переводит доменное имя сайта в IP-адрес?", ["DNS", "DHCP", "HTTP", "FTP"], 0, "DNS сопоставляет доменные имена и IP-адреса."],
+    ["Какой протокол автоматически выдаёт устройствам IP-адреса в сети?", ["DHCP", "DNS", "HTTPS", "SSH"], 0, "DHCP-сервер назначает IP-адрес, маску и шлюз автоматически."],
+    ["Сколько бит занимает адрес IPv4?", ["16", "32", "64", "128"], 1, "IPv4-адрес состоит из 32 бит, то есть четырёх чисел от 0 до 255."],
+    ["Как называется уникальный физический адрес сетевого адаптера?", ["MAC-адрес", "IP-адрес", "Домен", "Порт"], 0, "MAC-адрес - аппаратный адрес сетевой карты."],
+    ["Как называется раздел ИИ, в котором компьютер учится на данных, а не по жёстким правилам?", ["Машинное обучение", "Архивация", "Компиляция", "Вёрстка"], 0, "Машинное обучение строит модель на примерах из данных."],
+    ["Как называется обучение модели на данных с известными правильными ответами?", ["Обучение с учителем", "Обучение без учителя", "Случайный поиск", "Сортировка"], 0, "При обучении с учителем модель получает примеры с метками ответов."],
+    ["Как называется вид мошенничества, когда поддельный сайт выманивает пароли?", ["Фишинг", "Архивация", "Кэширование", "Маршрутизация"], 0, "Фишинг - обман ради кражи логинов, паролей и данных карт."],
+    ["Что такое шифрование?", ["Преобразование данных так, чтобы их не прочитал посторонний", "Удаление файлов", "Сжатие видео", "Копирование папок"], 0, "Шифрование делает данные нечитаемыми без ключа."],
+    ["Что подтверждает электронная цифровая подпись (ЭЦП)?", ["Авторство и целостность документа", "Скорость интернета", "Размер файла", "Цвет документа"], 0, "ЭЦП подтверждает, кто подписал документ и что он не был изменён."],
+    ["Чем виртуальная реальность (VR) отличается от дополненной (AR)?", ["VR полностью погружает в искусственный мир", "VR работает только на бумаге", "VR не использует компьютер", "Разницы нет"], 0, "VR создаёт полностью искусственный мир, а AR добавляет цифровые объекты к реальному."],
+    ["Какая технология накладывает цифровые объекты на изображение реального мира через камеру телефона?", ["Дополненная реальность", "Виртуальная реальность", "Облачное хранилище", "Электронная почта"], 0, "Дополненная реальность (AR) совмещает реальный мир и цифровые объекты."],
+    ["Как называется программа, которая находит и обезвреживает вредоносные программы?", ["Антивирус", "Архиватор", "Браузер", "Драйвер"], 0, "Антивирус обнаруживает, блокирует и удаляет вредоносные программы."]
+  ]}
+};
+</script>
+<script>
+"use strict";
+/* ===================== Утилиты ===================== */
+const $ = (s) => document.querySelector(s);
+const $$ = (s) => Array.from(document.querySelectorAll(s));
+const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+const lerp = (a, b, t) => a + (b - a) * t;
+const easeOut = (t) => 1 - Math.pow(1 - t, 3);
+const easeInOut = (t) => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+const REDUCED = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+const LS = {
+  get(k, d) { try { const v = localStorage.getItem(k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } },
+  set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
+};
+function shuffle(a) { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+function escapeHtml(s) { return String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c])); }
+
+/* ===================== Звук (Web Audio) ===================== */
+const Sound = {
+  ctx: null, muted: LS.get("infojenga_muted", false), noiseBuf: null,
+  init() {
+    if (!this.ctx) { try { this.ctx = new (window.AudioContext || window.webkitAudioContext)(); } catch (e) { return; } }
+    if (this.ctx.state === "suspended") this.ctx.resume().catch(() => {});
+  },
+  noise() {
+    if (!this.noiseBuf) {
+      const len = this.ctx.sampleRate * 2, b = this.ctx.createBuffer(1, len, this.ctx.sampleRate), d = b.getChannelData(0);
+      for (let i = 0; i < len; i++) d[i] = Math.random() * 2 - 1;
+      this.noiseBuf = b;
+    }
+    const s = this.ctx.createBufferSource(); s.buffer = this.noiseBuf; s.loop = true; return s;
+  },
+  tone(freq, t0, dur, type, vol, slideTo) {
+    const c = this.ctx, o = c.createOscillator(), g = c.createGain();
+    o.type = type || "sine"; o.frequency.setValueAtTime(freq, t0);
+    if (slideTo) o.frequency.exponentialRampToValueAtTime(slideTo, t0 + dur);
+    g.gain.setValueAtTime(0.0001, t0); g.gain.exponentialRampToValueAtTime(vol, t0 + 0.012); g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+    o.connect(g).connect(c.destination); o.start(t0); o.stop(t0 + dur + 0.05);
+  },
+  knock(vol) {
+    if (!this.ok()) return; const c = this.ctx, t = c.currentTime;
+    const n = this.noise(), f = c.createBiquadFilter(), g = c.createGain();
+    f.type = "bandpass"; f.frequency.value = 1400; f.Q.value = 1.2;
+    g.gain.setValueAtTime(vol || .35, t); g.gain.exponentialRampToValueAtTime(.0001, t + .09);
+    n.connect(f).connect(g).connect(c.destination); n.start(t); n.stop(t + .1);
+    this.tone(210, t, .12, "triangle", (vol || .35) * .8, 120);
+  },
+  slide() {
+    if (!this.ok()) return; const c = this.ctx, t = c.currentTime;
+    const n = this.noise(), f = c.createBiquadFilter(), g = c.createGain();
+    f.type = "bandpass"; f.frequency.setValueAtTime(900, t); f.frequency.linearRampToValueAtTime(2200, t + .45); f.Q.value = 2;
+    g.gain.setValueAtTime(.0001, t); g.gain.linearRampToValueAtTime(.16, t + .08); g.gain.exponentialRampToValueAtTime(.0001, t + .5);
+    n.connect(f).connect(g).connect(c.destination); n.start(t); n.stop(t + .55);
+  },
+  place() { if (!this.ok()) return; const t = this.ctx.currentTime; this.knock(.4); this.tone(330, t + .02, .1, "triangle", .18, 200); },
+  chime() { if (!this.ok()) return; const t = this.ctx.currentTime; [784, 988, 1319].forEach((f, i) => this.tone(f, t + i * .08, .35, "sine", .18)); },
+  creak() {
+    if (!this.ok()) return; const c = this.ctx, t = c.currentTime;
+    const o = c.createOscillator(), g = c.createGain(), lfo = c.createOscillator(), lg = c.createGain();
+    o.type = "sawtooth"; o.frequency.setValueAtTime(150, t); o.frequency.linearRampToValueAtTime(95, t + .6);
+    lfo.frequency.value = 23; lg.gain.value = 18; lfo.connect(lg).connect(o.frequency);
+    const f = c.createBiquadFilter(); f.type = "lowpass"; f.frequency.value = 900;
+    g.gain.setValueAtTime(.0001, t); g.gain.linearRampToValueAtTime(.12, t + .08); g.gain.exponentialRampToValueAtTime(.0001, t + .65);
+    o.connect(f).connect(g).connect(c.destination); o.start(t); lfo.start(t); o.stop(t + .7); lfo.stop(t + .7);
+    this.tone(180, t, .2, "triangle", .25, 90);
+  },
+  crash() {
+    if (!this.ok()) return; const c = this.ctx, t = c.currentTime;
+    const n = this.noise(), f = c.createBiquadFilter(), g = c.createGain();
+    f.type = "lowpass"; f.frequency.setValueAtTime(1800, t); f.frequency.exponentialRampToValueAtTime(120, t + 1.6);
+    g.gain.setValueAtTime(.55, t); g.gain.exponentialRampToValueAtTime(.0001, t + 1.8);
+    n.connect(f).connect(g).connect(c.destination); n.start(t); n.stop(t + 1.9);
+    this.tone(90, t, .9, "sine", .5, 35);
+    for (let i = 0; i < 14; i++) { const tt = t + .05 + Math.random() * 1.2; this.tone(160 + Math.random() * 260, tt, .09, "triangle", .18 * (1 - i / 16), 90); }
+  },
+  fanfare() { if (!this.ok()) return; const t = this.ctx.currentTime; [523, 659, 784, 1047, 784, 1047, 1319].forEach((f, i) => { this.tone(f, t + i * .13, .38, "triangle", .16); this.tone(f / 2, t + i * .13, .38, "sine", .08); }); },
+  ok() { if (this.muted) return false; this.init(); return !!this.ctx; }
+};
+function updateSoundBtn() {
+  const b = $("#btn-sound"); b.setAttribute("aria-pressed", Sound.muted ? "true" : "false");
+  b.setAttribute("aria-label", Sound.muted ? "Звук выключен" : "Звук включён");
+}
+$("#btn-sound").addEventListener("click", () => { Sound.muted = !Sound.muted; LS.set("infojenga_muted", Sound.muted); updateSoundBtn(); if (!Sound.muted) Sound.knock(.3); });
+updateSoundBtn();
+document.addEventListener("visibilitychange", () => { if (document.hidden && Sound.ctx && Sound.ctx.state === "running") Sound.ctx.suspend().catch(() => {}); });
+
+/* ===================== Состояние ===================== */
+const TEAM_COLORS = ["#3f8fd6", "#16a3a3", "#e0ad22", "#f1e3c3"];
+const TEAM_DEFAULT = ["Сапфир", "Бирюза", "Золото", "Крем"];
+const settings = { stage: "g14", mode: 2, names: TEAM_DEFAULT.slice() };
+let G = null; // состояние партии
+
+const LAYERS0 = 12;
+function orient(level) { return level % 2 === 0 ? "x" : "y"; }
+
+function newGame() {
+  const count = settings.mode === 1 ? 1 : settings.mode;
+  const blocks = [], layers = [];
+  let num = 1;
+  for (let l = 0; l < LAYERS0; l++) {
+    const ids = [];
+    for (let s = 0; s < 3; s++) { blocks.push({ id: blocks.length, num: num++, level: l, slot: s, state: "tower" }); ids.push(blocks.length - 1); }
+    layers.push({ level: l, orient: orient(l), slots: ids });
+  }
+  const teams = [];
+  for (let i = 0; i < count; i++) teams.push({ name: (settings.names[i] || "").trim().slice(0, 16) || (settings.mode === 1 ? "Игрок" : TEAM_DEFAULT[i]), color: TEAM_COLORS[i], score: 0, pulled: 0, lost: false });
+  G = {
+    blocks, layers, teams, turn: 0, pulled: 0, penalty: 0, stability: 100,
+    phase: "idle", selected: null, hover: null, question: null,
+    deck: shuffle(STAGES[settings.stage].q.map((_, i) => i)), deckPos: 0,
+    anim: null, particles: [], floats: [], debris: [], dust: [],
+    shake: 0, tiltBoost: 0, collapseT: 0, time: 0, warned: false
+  };
+  recompute();
+  renderSide();
+}
+
+/* ===================== Правила башни ===================== */
+function topLayer() { return G.layers[G.layers.length - 1]; }
+function isTopComplete() { const t = topLayer(); return t.slots.every((x) => x != null); }
+function highestCompleteLevel() { const t = topLayer(); return isTopComplete() ? t.level : t.level - 1; }
+function blockAllowed(b) { return b.state === "tower" && b.level < highestCompleteLevel(); }
+function layerCounts(L) { return L.slots.filter((x) => x != null).length; }
+function layerOf(level) { return G.layers.find((L) => L.level === level); }
+
+// Структурный штраф слоя ниже верхнего
+function layerPenalty(L) {
+  const present = [0, 1, 2].filter((s) => L.slots[s] != null);
+  if (present.length === 3) return 0;
+  if (present.length === 2) return present.includes(1) ? 4 : 9;
+  if (present.length === 1) return present[0] === 1 ? 18 : 45;
+  return 100;
+}
+function layerWeak(L) { // центр тяжести потерян
+  const present = [0, 1, 2].filter((s) => L.slots[s] != null);
+  return present.length === 0 || (present.length === 1 && present[0] !== 1);
+}
+function criticalNow() {
+  const hc = highestCompleteLevel();
+  return G.layers.some((L) => L.level < hc && layerWeak(L));
+}
+function structural() {
+  const hc = highestCompleteLevel();
+  let s = 0;
+  G.layers.forEach((L) => { if (L.level < hc) s += layerPenalty(L); });
+  return s;
+}
+function recompute() {
+  G.stability = clamp(Math.round(100 - structural() - G.penalty), 0, 100);
+}
+// Что будет, если вынуть брусок b
+function simulateRemoval(b) {
+  const L = layerOf(b.level);
+  const slots = L.slots.slice(); slots[b.slot] = null;
+  const present = [0, 1, 2].filter((s) => slots[s] != null);
+  const weak = present.length === 0 || (present.length === 1 && present[0] !== 1);
+  const hcBefore = highestCompleteLevel();
+  // после переноса наверх верх может измениться, но слой b остаётся ниже верхнего завершённого
+  let pen = structural() - layerPenalty(L);
+  const fake = { slots }; pen += layerPenalty(fake);
+  const stab = clamp(Math.round(100 - pen - G.penalty), 0, 100);
+  return { weak, stab, collapse: weak || stab <= 0 };
+}
+function pointsFor(b) {
+  const hc = highestCompleteLevel();
+  const depth = Math.max(0, hc - 1 - b.level); // 0 для слоя прямо под верхним завершённым
+  let p = 100 + depth * 10;
+  if (b.slot === 1) p += 20;
+  const sim = simulateRemoval(b);
+  if (sim.weak || layerCounts(layerOf(b.level)) === 2) p += 30;
+  return p;
+}
+</script>
+<script>
+"use strict";
+/* ===================== Отрисовка башни ===================== */
+const canvas = $("#tower");
+const ctx = canvas.getContext("2d");
+const view = { w: 0, h: 0, dpr: 1, scale: 30, ox: 0, oy: 0, tilt: 0, pivotX: 0, pivotY: 0 };
+const COS = Math.cos(Math.PI / 6), SIN = 0.5;
+function iso(x, y, z) { return [(x - y) * COS, (x + y) * SIN - z]; }
+const BH = 0.6;
+function orientOf(b) { const L = layerOf(b.level); return L ? L.orient : orient(b.level); }
+function blockBox(level, slot, o) {
+  if (o === "x") return { x0: 0, x1: 3, y0: slot, y1: slot + 1, z0: level * BH, z1: (level + 1) * BH };
+  return { x0: slot, x1: slot + 1, y0: 0, y1: 3, z0: level * BH, z1: (level + 1) * BH };
+}
+function resizeCanvas() {
+  const r = canvas.getBoundingClientRect();
+  const dpr = Math.min(window.devicePixelRatio || 1, 2.5);
+  view.w = Math.max(1, r.width); view.h = Math.max(1, r.height); view.dpr = dpr;
+  canvas.width = Math.round(view.w * dpr); canvas.height = Math.round(view.h * dpr);
+  layoutTower();
+}
+function layoutTower() {
+  if (!G) return;
+  const topLevel = G.layers.length - 1;
+  const zTop = (topLevel + 1) * BH;
+  const corners = [];
+  for (const x of [-0.7, 3.7]) for (const y of [-0.7, 3.7]) { corners.push(iso(x, y, -0.45)); corners.push(iso(x, y, zTop + 0.5)); }
+  let minX = Infinity, maxX = -Infinity, minY = Infinity, maxY = -Infinity;
+  corners.forEach(([x, y]) => { minX = Math.min(minX, x); maxX = Math.max(maxX, x); minY = Math.min(minY, y); maxY = Math.max(maxY, y); });
+  const padTop = 58, padBottom = view.h < 520 ? 50 : 72, padX = 20;
+  const sx = (view.w - padX * 2) / (maxX - minX);
+  const sy = (view.h - padTop - padBottom) / (maxY - minY);
+  view.scale = Math.max(8, Math.min(sx, sy, 84));
+  const cx = (minX + maxX) / 2, cy = (minY + maxY) / 2;
+  view.ox = view.w / 2 - cx * view.scale;
+  view.oy = padTop + (view.h - padTop - padBottom) / 2 - cy * view.scale;
+  const p = iso(1.5, 1.5, 0);
+  view.pivotX = view.ox + p[0] * view.scale; view.pivotY = view.oy + p[1] * view.scale;
+}
+function shade(hex, k) {
+  const n = parseInt(hex.slice(1), 16); let r = (n >> 16) & 255, g = (n >> 8) & 255, b = n & 255;
+  if (k >= 0) { r += (255 - r) * k; g += (255 - g) * k; b += (255 - b) * k; } else { r *= 1 + k; g *= 1 + k; b *= 1 + k; }
+  return "rgb(" + Math.round(r) + "," + Math.round(g) + "," + Math.round(b) + ")";
+}
+const WOOD = { top: "#f1cd85", left: "#b67c2f", right: "#d9a24b", edge: "#7d5018", num: "#4f3208", grain: "rgba(122,78,22,.30)" };
+const TEAL = { top: "#33b6b1", left: "#0c3f66", right: "#14698a", edge: "#06263f", num: "#fdf8ee", grain: "rgba(253,248,238,.20)" };
+function paletteFor(level) { return level % 2 === 0 ? WOOD : TEAL; }
+function poly(pts) { ctx.beginPath(); pts.forEach((p, i) => i ? ctx.lineTo(p[0], p[1]) : ctx.moveTo(p[0], p[1])); ctx.closePath(); }
+
+function drawBlock(b, box, o, opts) {
+  opts = opts || {};
+  const P = (x, y, z) => iso(x, y, z);
+  const pal = paletteFor(b.level);
+  const top = [P(box.x0, box.y0, box.z1), P(box.x1, box.y0, box.z1), P(box.x1, box.y1, box.z1), P(box.x0, box.y1, box.z1)];
+  const fx = [P(box.x1, box.y0, box.z1), P(box.x1, box.y1, box.z1), P(box.x1, box.y1, box.z0), P(box.x1, box.y0, box.z0)];
+  const fy = [P(box.x0, box.y1, box.z1), P(box.x1, box.y1, box.z1), P(box.x1, box.y1, box.z0), P(box.x0, box.y1, box.z0)];
+  ctx.save();
+  const al = opts.alpha != null ? opts.alpha : 1;
+  ctx.globalAlpha = al;
+  const lift = opts.highlight ? .14 : 0;
+  let g = ctx.createLinearGradient(0, fx[0][1], 0, fx[2][1]);
+  g.addColorStop(0, shade(pal.left, lift)); g.addColorStop(1, shade(pal.left, -.2 + lift));
+  poly(fx); ctx.fillStyle = g; ctx.fill();
+  g = ctx.createLinearGradient(0, fy[0][1], 0, fy[2][1]);
+  g.addColorStop(0, shade(pal.right, lift)); g.addColorStop(1, shade(pal.right, -.16 + lift));
+  poly(fy); ctx.fillStyle = g; ctx.fill();
+  g = ctx.createLinearGradient(top[3][0], top[3][1], top[1][0], top[1][1]);
+  g.addColorStop(0, shade(pal.top, .16 + lift)); g.addColorStop(1, shade(pal.top, -.05 + lift));
+  poly(top); ctx.fillStyle = g; ctx.fill();
+
+  // текстура
+  ctx.save(); poly(top); ctx.clip();
+  ctx.strokeStyle = pal.grain; ctx.lineWidth = 1 / view.scale;
+  for (let i = 1; i <= 3; i++) {
+    const t = i / 4; let a, c;
+    if (o === "x") { const y = lerp(box.y0, box.y1, t); a = P(box.x0 + .12, y, box.z1); c = P(box.x1 - .12, y + (i % 2 ? .04 : -.04), box.z1); }
+    else { const x = lerp(box.x0, box.x1, t); a = P(x, box.y0 + .12, box.z1); c = P(x + (i % 2 ? .04 : -.04), box.y1 - .12, box.z1); }
+    ctx.beginPath(); ctx.moveTo(a[0], a[1]); ctx.quadraticCurveTo((a[0] + c[0]) / 2 + .03, (a[1] + c[1]) / 2 - .03, c[0], c[1]); ctx.stroke();
+  }
+  ctx.restore();
+
+  // тонкий золотой орнамент на длинной боковой грани
+  ctx.save();
+  const side = o === "x" ? fy : fx;
+  poly(side); ctx.clip();
+  ctx.strokeStyle = "rgba(240,198,74,.6)"; ctx.lineWidth = 1.2 / view.scale;
+  for (let i = 0; i < 3; i++) {
+    const t = (i + .5) / 3;
+    const mx = lerp(side[0][0], side[1][0], t), my = lerp(side[0][1], side[1][1], t) + (side[2][1] - side[1][1]) * .5;
+    const s = .09;
+    ctx.beginPath(); ctx.moveTo(mx, my - s); ctx.quadraticCurveTo(mx + s * 1.3, my - s * .2, mx, my + s); ctx.quadraticCurveTo(mx - s * 1.3, my - s * .2, mx, my - s); ctx.stroke();
+  }
+  ctx.restore();
+
+  ctx.lineJoin = "round";
+  ctx.strokeStyle = pal.edge; ctx.lineWidth = 1.3 / view.scale;
+  poly(top); ctx.stroke(); poly(fx); ctx.stroke(); poly(fy); ctx.stroke();
+  ctx.strokeStyle = "rgba(240,198,74,.5)"; ctx.lineWidth = 1 / view.scale; poly(top); ctx.stroke();
+
+  if (opts.locked) { ctx.fillStyle = "rgba(4,18,34,.34)"; poly(top); ctx.fill(); poly(fx); ctx.fill(); poly(fy); ctx.fill(); }
+
+  const c = P((box.x0 + box.x1) / 2, (box.y0 + box.y1) / 2, box.z1);
+  // номер на длинной видимой боковой грани, без наклона
+  // передний брусок слоя виден длинной гранью, остальные видны торцами на соседней грани
+  const Lb = b.state === "tower" ? layerOf(b.level) : null;
+  let frontSlot = b.slot;
+  if (Lb) { for (let s = 2; s >= 0; s--) { if (Lb.slots[s] != null) { frontSlot = s; break; } } }
+  const useLong = !Lb || b.slot === frontSlot || b.state !== "tower";
+  let fc;
+  if (o === "x") fc = useLong ? P((box.x0 + box.x1) / 2, box.y1, (box.z0 + box.z1) / 2) : P(box.x1, (box.y0 + box.y1) / 2, (box.z0 + box.z1) / 2);
+  else fc = useLong ? P(box.x1, (box.y0 + box.y1) / 2, (box.z0 + box.z1) / 2) : P((box.x0 + box.x1) / 2, box.y1, (box.z0 + box.z1) / 2);
+  const fsK = useLong ? 1 : .78;
+  const fs = clamp(view.scale * .34, 10, 20) * fsK;
+  ctx.save();
+  ctx.font = "800 " + (fs / view.scale) + "px Onest, sans-serif"; ctx.textAlign = "center"; ctx.textBaseline = "middle";
+  const al2 = (opts.alpha != null ? opts.alpha : 1) * (opts.locked ? .6 : 1);
+  ctx.globalAlpha = al2 * .55; ctx.fillStyle = pal === WOOD ? "#5a3a0c" : "#03182b";
+  ctx.fillText(String(b.num), fc[0] + .012, fc[1] + .018);
+  ctx.globalAlpha = al2; ctx.fillStyle = pal === WOOD ? "#fff4dc" : "#fdf8ee";
+  ctx.fillText(String(b.num), fc[0], fc[1]);
+  ctx.restore();
+
+  if (opts.highlight || opts.danger) {
+    const col = opts.danger ? "#ff7a45" : "#ffe08a";
+    ctx.shadowColor = col; ctx.shadowBlur = 16; ctx.strokeStyle = col; ctx.lineWidth = 3.2 / view.scale;
+    poly(top); ctx.stroke(); poly(fx); ctx.stroke(); poly(fy); ctx.stroke();
+    ctx.shadowBlur = 0;
+    ctx.fillStyle = opts.danger ? "rgba(255,122,69,.22)" : "rgba(255,224,138,.18)";
+    poly(top); ctx.fill(); poly(fx); ctx.fill(); poly(fy); ctx.fill();
+  }
+  ctx.restore();
+  return { top, fx, fy, center: c };
+}
+
+function drawPlatform() {
+  const P = (x, y, z) => iso(x, y, z);
+  const m = .6, z0 = -.45, z1 = 0;
+  const top = [P(-m, -m, z1), P(3 + m, -m, z1), P(3 + m, 3 + m, z1), P(-m, 3 + m, z1)];
+  const fx = [P(3 + m, -m, z1), P(3 + m, 3 + m, z1), P(3 + m, 3 + m, z0), P(3 + m, -m, z0)];
+  const fy = [P(-m, 3 + m, z1), P(3 + m, 3 + m, z1), P(3 + m, 3 + m, z0), P(-m, 3 + m, z0)];
+  ctx.save();
+  const sc = P(1.5, 1.5, z0);
+  const rg = ctx.createRadialGradient(sc[0], sc[1] + .35, .2, sc[0], sc[1] + .35, 4.4);
+  rg.addColorStop(0, "rgba(0,0,0,.5)"); rg.addColorStop(1, "rgba(0,0,0,0)");
+  ctx.fillStyle = rg; ctx.beginPath(); ctx.ellipse(sc[0], sc[1] + .35, 4.6, 2.4, 0, 0, Math.PI * 2); ctx.fill();
+  ctx.restore();
+  poly(fx); ctx.fillStyle = "#55300f"; ctx.fill();
+  poly(fy); ctx.fillStyle = "#704218"; ctx.fill();
+  const g = ctx.createLinearGradient(top[3][0], top[3][1], top[1][0], top[1][1]);
+  g.addColorStop(0, "#a86a2c"); g.addColorStop(1, "#864f1d");
+  poly(top); ctx.fillStyle = g; ctx.fill();
+  ctx.save(); poly(top); ctx.clip();
+  const in1 = .24;
+  const inner = [P(-m + in1, -m + in1, z1), P(3 + m - in1, -m + in1, z1), P(3 + m - in1, 3 + m - in1, z1), P(-m + in1, 3 + m - in1, z1)];
+  ctx.strokeStyle = "rgba(240,198,74,.8)"; ctx.lineWidth = 1.6 / view.scale; poly(inner); ctx.stroke();
+  ctx.strokeStyle = "rgba(240,198,74,.4)"; ctx.lineWidth = 1 / view.scale;
+  for (let i = 0; i < 4; i++) {
+    const a = inner[i], b = inner[(i + 1) % 4];
+    for (let k = 1; k < 9; k++) { const t = k / 9; ctx.beginPath(); ctx.arc(lerp(a[0], b[0], t), lerp(a[1], b[1], t), .05, 0, Math.PI * 2); ctx.stroke(); }
+  }
+  ctx.restore();
+  ctx.strokeStyle = "rgba(240,198,74,.65)"; ctx.lineWidth = 1.4 / view.scale; poly(top); ctx.stroke();
+  [fx, fy].forEach((f) => {
+    ctx.save(); poly(f); ctx.clip(); ctx.strokeStyle = "rgba(240,198,74,.55)"; ctx.lineWidth = 1.1 / view.scale;
+    for (let i = 0; i < 6; i++) { const t = (i + .5) / 6; const x = lerp(f[0][0], f[1][0], t), y = (f[0][1] + f[3][1]) / 2; ctx.beginPath(); ctx.moveTo(x - .07, y); ctx.lineTo(x, y - .07); ctx.lineTo(x + .07, y); ctx.lineTo(x, y + .07); ctx.closePath(); ctx.stroke(); }
+    ctx.restore();
+  });
+}
+
+function pointInPoly(px, py, pts) {
+  let inside = false;
+  for (let i = 0, j = pts.length - 1; i < pts.length; j = i++) {
+    const xi = pts[i][0], yi = pts[i][1], xj = pts[j][0], yj = pts[j][1];
+    if ((yi > py) !== (yj > py) && px < (xj - xi) * (py - yi) / (yj - yi) + xi) inside = !inside;
+  }
+  return inside;
+}
+function screenToWorld(sx, sy) {
+  const a = -view.tilt, dx = sx - view.pivotX, dy = sy - view.pivotY;
+  const rx = view.pivotX + dx * Math.cos(a) - dy * Math.sin(a);
+  const ry = view.pivotY + dx * Math.sin(a) + dy * Math.cos(a);
+  return [(rx - view.ox) / view.scale, (ry - view.oy) / view.scale];
+}
+function worldToScreen(x, y) {
+  let sx = view.ox + x * view.scale, sy = view.oy + y * view.scale;
+  const a = view.tilt, dx = sx - view.pivotX, dy = sy - view.pivotY;
+  return [view.pivotX + dx * Math.cos(a) - dy * Math.sin(a), view.pivotY + dx * Math.sin(a) + dy * Math.cos(a)];
+}
+let hitShapes = [];
+function pickBlock(sx, sy) {
+  const [wx, wy] = screenToWorld(sx, sy);
+  for (let i = hitShapes.length - 1; i >= 0; i--) {
+    const h = hitShapes[i];
+    if (pointInPoly(wx, wy, h.top) || pointInPoly(wx, wy, h.fx) || pointInPoly(wx, wy, h.fy)) return h.block;
+  }
+  return null;
+}
+</script>
+<script>
+"use strict";
+/* ===================== Эффекты ===================== */
+function spawnSparks(sx, sy, n, colors) {
+  if (REDUCED) n = Math.ceil(n / 3);
+  for (let i = 0; i < n; i++) {
+    const a = Math.random() * Math.PI * 2, sp = 80 + Math.random() * 260;
+    G.particles.push({ x: sx, y: sy, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp - 80, life: .6 + Math.random() * .6, age: 0, size: 2 + Math.random() * 3.5, color: colors[i % colors.length], star: Math.random() < .4, rot: Math.random() * 6 });
+  }
+}
+function spawnDust(sx, sy, n) {
+  for (let i = 0; i < n; i++) {
+    G.dust.push({ x: sx + (Math.random() - .5) * 120, y: sy + (Math.random() - .5) * 20, vx: (Math.random() - .5) * 90, vy: -20 - Math.random() * 60, r: 14 + Math.random() * 26, age: 0, life: 1.4 + Math.random() * 1.2 });
+  }
+}
+function addFloat(sx, sy, text, color) { G.floats.push({ x: sx, y: sy, text, color, age: 0, life: 1.5 }); }
+function drawStar(x, y, r, rot) {
+  ctx.beginPath();
+  for (let i = 0; i < 8; i++) { const a = rot + i * Math.PI / 4, rr = i % 2 ? r * .42 : r; ctx.lineTo(x + Math.cos(a) * rr, y + Math.sin(a) * rr); }
+  ctx.closePath();
+}
+
+/* ===================== Главный цикл ===================== */
+let lastT = performance.now();
+function frame(now) {
+  const dt = Math.min(.05, (now - lastT) / 1000); lastT = now;
+  if (G && !$("#screen-game").classList.contains("hidden")) { update(dt); render(); }
+  requestAnimationFrame(frame);
+}
+function update(dt) {
+  G.time += dt;
+  updateHint();
+  // покачивание
+  const inst = (100 - G.stability) / 100;
+  const amp = REDUCED ? 0 : (0.0035 + inst * inst * 0.03);
+  const speed = 1.3 + inst * 2.2;
+  G.tiltBoost = Math.max(0, G.tiltBoost - dt * 1.6);
+  view.tilt = Math.sin(G.time * speed) * amp + Math.sin(G.time * 9) * G.tiltBoost * 0.035;
+  if (G.shake > 0) G.shake = Math.max(0, G.shake - dt * 2.2);
+
+  if (G.anim) {
+    const a = G.anim; a.t += dt;
+    if (a.kind === "pull") {
+      if (a.t > .05 && !a.slid) { a.slid = true; Sound.slide(); }
+      if (a.t >= a.dur) { finishPull(); }
+    }
+  }
+  if (G.phase === "collapse") {
+    G.collapseT += dt;
+    stepDebris(dt);
+    if (G.collapseT > (REDUCED ? 1.2 : 2.6) && !G.resultShown) { G.resultShown = true; showResult(); }
+  }
+  G.particles.forEach((p) => { p.age += dt; p.vy += 420 * dt; p.x += p.vx * dt; p.y += p.vy * dt; p.rot += dt * 6; });
+  G.particles = G.particles.filter((p) => p.age < p.life);
+  G.dust.forEach((p) => { p.age += dt; p.x += p.vx * dt; p.y += p.vy * dt; p.r += 22 * dt; });
+  G.dust = G.dust.filter((p) => p.age < p.life);
+  G.floats.forEach((p) => { p.age += dt; p.y -= 38 * dt; });
+  G.floats = G.floats.filter((p) => p.age < p.life);
+}
+
+function render() {
+  ctx.setTransform(view.dpr, 0, 0, view.dpr, 0, 0);
+  ctx.clearRect(0, 0, view.w, view.h);
+  // мягкое свечение за башней
+  const glow = ctx.createRadialGradient(view.w / 2, view.h * .55, 10, view.w / 2, view.h * .55, Math.max(view.w, view.h) * .55);
+  glow.addColorStop(0, "rgba(240,198,74,.10)"); glow.addColorStop(1, "rgba(240,198,74,0)");
+  ctx.fillStyle = glow; ctx.fillRect(0, 0, view.w, view.h);
+
+  ctx.save();
+  if (G.shake > 0 && !REDUCED) { const s = G.shake * 10; ctx.translate((Math.random() - .5) * s, (Math.random() - .5) * s); }
+  ctx.translate(view.pivotX, view.pivotY); ctx.rotate(view.tilt); ctx.translate(-view.pivotX, -view.pivotY);
+  ctx.translate(view.ox, view.oy); ctx.scale(view.scale, view.scale);
+
+  drawPlatform();
+  hitShapes = [];
+  const anim = G.anim;
+  if (G.phase !== "collapse" && G.phase !== "over") {
+    const items = G.blocks.filter((b) => b.state === "tower" && !(anim && anim.block === b));
+    items.sort((a, b) => a.level - b.level || a.slot - b.slot);
+    const hc = highestCompleteLevel();
+    for (const b of items) {
+      const o = orientOf(b);
+      const box = blockBox(b.level, b.slot, o);
+      const allowed = blockAllowed(b);
+      const hov = G.hover === b && G.phase === "idle";
+      const sel = G.selected === b;
+      const danger = (hov || sel) && allowed && simulateRemoval(b).collapse;
+      const shape = drawBlock(b, box, o, { locked: !allowed, highlight: (hov || sel) && allowed && !danger, danger });
+      hitShapes.push({ block: b, top: shape.top, fx: shape.fx, fy: shape.fy, center: shape.center });
+      if (danger) b._dangerCenter = shape.center; else b._dangerCenter = null;
+    }
+    // метка опасного бруска
+    const hb = G.phase === "idle" ? (G.hover || null) : G.selected;
+    if (hb && hb._dangerCenter) drawDangerTag(hb._dangerCenter);
+    if (anim && anim.kind === "pull") drawPullAnim(anim);
+  } else {
+  }
+  ctx.restore();
+  if (G.phase === "collapse" || G.phase === "over") drawDebris();
+
+  // частицы в экранных координатах
+  G.dust.forEach((p) => {
+    const k = 1 - p.age / p.life;
+    const g = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, p.r);
+    g.addColorStop(0, "rgba(240,198,74," + (.38 * k).toFixed(3) + ")"); g.addColorStop(1, "rgba(212,160,23,0)");
+    ctx.fillStyle = g; ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2); ctx.fill();
+  });
+  G.particles.forEach((p) => {
+    const k = 1 - p.age / p.life;
+    ctx.globalAlpha = clamp(k * 1.3, 0, 1); ctx.fillStyle = p.color;
+    if (p.star) { drawStar(p.x, p.y, p.size * 1.8, p.rot); ctx.fill(); } else { ctx.beginPath(); ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2); ctx.fill(); }
+  });
+  ctx.globalAlpha = 1;
+  G.floats.forEach((p) => {
+    const k = p.age / p.life;
+    ctx.globalAlpha = k < .75 ? 1 : 1 - (k - .75) / .25;
+    ctx.font = "800 22px Unbounded, sans-serif"; ctx.textAlign = "center"; ctx.textBaseline = "middle";
+    ctx.lineWidth = 5; ctx.strokeStyle = "rgba(4,24,44,.75)"; ctx.strokeText(p.text, p.x, p.y);
+    ctx.fillStyle = p.color; ctx.fillText(p.text, p.x, p.y);
+  });
+  ctx.globalAlpha = 1;
+}
+
+function drawDangerTag(c) {
+  const [sx, sy] = c;
+  const text = "Опасный брусок!";
+  ctx.save();
+  ctx.font = "700 " + (13 / view.scale) + "px Onest, sans-serif";
+  const w = ctx.measureText(text).width + 18 / view.scale, h = 24 / view.scale;
+  const x = sx - w / 2, y = sy - h - 14 / view.scale;
+  ctx.fillStyle = "#ff7a45"; ctx.shadowColor = "rgba(255,122,69,.8)"; ctx.shadowBlur = 12;
+  ctx.beginPath(); ctx.roundRect(x, y, w, h, 7 / view.scale); ctx.fill();
+  ctx.shadowBlur = 0;
+  ctx.beginPath(); ctx.moveTo(sx - 5 / view.scale, y + h); ctx.lineTo(sx + 5 / view.scale, y + h); ctx.lineTo(sx, y + h + 6 / view.scale); ctx.closePath(); ctx.fill();
+  ctx.fillStyle = "#fff"; ctx.textAlign = "center"; ctx.textBaseline = "middle"; ctx.fillText(text, sx, y + h / 2);
+  ctx.restore();
+}
+
+/* Анимация: брусок выезжает и перелетает наверх */
+function drawPullAnim(a) {
+  const t = clamp(a.t / a.dur, 0, 1);
+  const from = a.from, to = a.to;
+  let box = Object.assign({}, from.box), o = from.o;
+  const dirOut = from.o === "x" ? [0, 1] : [1, 0]; // вытягиваем вдоль короткой стороны? нет: вдоль длинной оси
+  const out = from.o === "x" ? [1, 0] : [0, 1];
+  const slideEnd = .38;
+  if (t < slideEnd) {
+    const k = easeInOut(t / slideEnd) * 3.3;
+    box.x0 += out[0] * k; box.x1 += out[0] * k; box.y0 += out[1] * k; box.y1 += out[1] * k;
+    drawBlock(a.block, box, o, { highlight: true });
+    if (Math.random() < .5) { const c = iso((box.x0 + box.x1) / 2 - out[0] * 1.5, (box.y0 + box.y1) / 2 - out[1] * 1.5, box.z1); const s = worldToScreen(c[0], c[1]); spawnSparks(s[0], s[1], 1, ["#f0c64a", "#fff3c4"]); }
+  } else {
+    const k = easeInOut((t - slideEnd) / (1 - slideEnd));
+    const startBox = Object.assign({}, from.box);
+    startBox.x0 += out[0] * 3.3; startBox.x1 += out[0] * 3.3; startBox.y0 += out[1] * 3.3; startBox.y1 += out[1] * 3.3;
+    // целевая коробка в ориентации верхнего слоя: если ориентация меняется, поворачиваем размеры
+    const tb = to.box;
+    const cx0 = lerp((startBox.x0 + startBox.x1) / 2, (tb.x0 + tb.x1) / 2, k);
+    const cy0 = lerp((startBox.y0 + startBox.y1) / 2, (tb.y0 + tb.y1) / 2, k);
+    const cz0 = lerp(startBox.z0, tb.z0, k) + Math.sin(k * Math.PI) * 1.6;
+    const rot = from.o === to.o ? 0 : Math.sin(k * Math.PI) ; // визуальный поворот через промежуточную форму
+    o = k < .5 ? from.o : to.o;
+    const w = o === "x" ? 3 : 1, d = o === "x" ? 1 : 3;
+    box = { x0: cx0 - w / 2, x1: cx0 + w / 2, y0: cy0 - d / 2, y1: cy0 + d / 2, z0: cz0, z1: cz0 + BH };
+    drawBlock(a.block, box, o, { highlight: true });
+    const c = iso(cx0, cy0, cz0 + BH); const s = worldToScreen(c[0], c[1]);
+    if (Math.random() < .7) spawnSparks(s[0], s[1], 1, ["#f0c64a", "#19adad", "#fff3c4"]);
+  }
+}
+</script>
+<script>
+"use strict";
+/* ===================== Интерфейс ===================== */
+let toastTimer = 0;
+function toast(msg) {
+  const t = $("#toast"); t.textContent = msg; t.classList.add("show");
+  clearTimeout(toastTimer); toastTimer = setTimeout(() => t.classList.remove("show"), 1800);
+}
+function teamLabel(t) { return t.name; }
+function renderSide() {
+  if (!G) return;
+  const team = G.teams[G.turn];
+  $("#turn-name").textContent = G.teams.length === 1 ? "Играет: " + team.name : "Ход: " + team.name;
+  $("#turn-dot").style.background = team.color;
+  $("#turn-stage").textContent = STAGES[settings.stage].label;
+  const st = G.stability;
+  $("#stab-val").textContent = st + "%";
+  const C = 238.76, fg = $("#gauge-fg");
+  fg.setAttribute("stroke-dashoffset", String(C * (1 - st / 100)));
+  fg.setAttribute("stroke", st > 60 ? "#19adad" : st > 30 ? "#f0c64a" : "#ff7a45");
+  $("#stab-word").textContent = st > 75 ? "Башня стоит крепко" : st > 50 ? "Башня покачивается" : st > 25 ? "Башня шатается" : st > 0 ? "Башня на грани!" : "Башня рухнула";
+  $("#stab-note").textContent = "Вытянуто брусков: " + G.pulled;
+  $("#teams-title").textContent = G.teams.length === 1 ? "Игрок" : "Команды";
+  $("#teams").innerHTML = G.teams.map((t, i) => '<div class="team' + (i === G.turn && G.phase !== "over" && G.phase !== "collapse" ? " active" : "") + (t.lost ? " lost" : "") + '" style="--tc:' + t.color + '"><span class="dot" style="background:' + t.color + '"></span><div><div class="nm">' + escapeHtml(t.name) + '</div><div class="sub">Брусков: ' + t.pulled + '</div></div><div class="sc">' + t.score + '</div></div>').join("");
+}
+function setLog(s) { $("#log").textContent = s; $("#live").textContent = s; }
+function updateHint() { if (!G) return; $("#hint").style.opacity = (G.phase === "collapse" || G.phase === "over") ? "0" : "1"; }
+
+/* ===================== Старт ===================== */
+function renderNames() {
+  const count = settings.mode === 1 ? 1 : settings.mode;
+  const box = $("#names"); box.innerHTML = "";
+  for (let i = 0; i < count; i++) {
+    const def = settings.mode === 1 ? "Игрок" : TEAM_DEFAULT[i];
+    const custom = settings.names[i] && settings.names[i] !== TEAM_DEFAULT[i] && !(settings.mode !== 1 && settings.names[i] === "Игрок");
+    const val = custom ? settings.names[i] : def;
+    const d = document.createElement("label"); d.className = "name-field";
+    d.innerHTML = '<span class="dot" style="background:' + TEAM_COLORS[i] + '"></span><input type="text" maxlength="16" aria-label="Название ' + (settings.mode === 1 ? "игрока" : "команды " + (i + 1)) + '" value="' + escapeHtml(val) + '" placeholder="' + def + '">';
+    const inp = d.querySelector("input"); inp.dataset.i = i;
+    inp.addEventListener("input", () => { settings.names[i] = inp.value; });
+    box.appendChild(d);
+  }
+}
+function setupRadio(groupSel, attr, cb) {
+  const btns = $$(groupSel + " .opt");
+  btns.forEach((b) => b.addEventListener("click", () => { btns.forEach((x) => x.setAttribute("aria-checked", "false")); b.setAttribute("aria-checked", "true"); cb(b.dataset[attr]); Sound.knock(.18); }));
+}
+setupRadio("#stage-opts", "stage", (v) => { settings.stage = v; });
+setupRadio("#mode-opts", "mode", (v) => { settings.mode = Number(v); renderNames(); });
+renderNames();
+function pluralBricks(n) { const a = n % 10, b = n % 100; if (a === 1 && b !== 11) return "брусок"; if (a >= 2 && a <= 4 && (b < 12 || b > 14)) return "бруска"; return "брусков"; }
+function showRecordLine() {
+  const r = LS.get("infojenga_record", null);
+  $("#record-line").textContent = r ? "Рекорд одного игрока: " + r.pulled + " " + pluralBricks(r.pulled) + ", " + r.score + " очков (" + r.stage + ")" : "";
+}
+showRecordLine();
+
+function startGame() {
+  Sound.init();
+  // собрать имена из полей
+  $$("#names input").forEach((inp) => { settings.names[Number(inp.dataset.i)] = inp.value; });
+  $("#screen-start").classList.add("hidden");
+  $("#screen-game").classList.remove("hidden");
+  $("#btn-new").classList.remove("hidden");
+  document.body.classList.add("playing");
+  newGame();
+  resizeCanvas();
+  setLog("Выберите брусок, чтобы начать ход.");
+  $("#hint").style.opacity = "1";
+}
+function showStart() {
+  $("#screen-game").classList.add("hidden");
+  $("#screen-start").classList.remove("hidden");
+  $("#btn-new").classList.add("hidden");
+  document.body.classList.remove("playing");
+  closeAll();
+  showRecordLine();
+}
+function restartSame() { closeAll(); newGame(); resizeCanvas(); setLog("Новая башня построена. Выберите брусок."); }
+$("#btn-start").addEventListener("click", startGame);
+$("#btn-new").addEventListener("click", () => { if (confirmNew()) restartSame(); });
+function confirmNew() { return true; }
+$("#btn-menu").addEventListener("click", showStart);
+
+/* Правила */
+const rulesOverlay = $("#rules-overlay");
+let lastFocus = null;
+$("#btn-rules").addEventListener("click", () => { lastFocus = document.activeElement; rulesOverlay.classList.remove("hidden"); $("#rules-close").focus(); });
+$("#rules-close").addEventListener("click", () => { rulesOverlay.classList.add("hidden"); if (lastFocus) lastFocus.focus(); });
+rulesOverlay.addEventListener("click", (e) => { if (e.target === rulesOverlay) rulesOverlay.classList.add("hidden"); });
+function closeAll() { ["#q-overlay", "#res-overlay", "#rules-overlay"].forEach((s) => $(s).classList.add("hidden")); }
+
+/* ===================== Выбор бруска ===================== */
+function canvasPos(e) { const r = canvas.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; }
+canvas.addEventListener("pointermove", (e) => {
+  if (!G || G.phase !== "idle") return;
+  const [x, y] = canvasPos(e);
+  const b = pickBlock(x, y);
+  G.hover = b;
+  canvas.style.cursor = b ? (blockAllowed(b) ? "pointer" : "not-allowed") : "default";
+});
+canvas.addEventListener("pointerleave", () => { if (G) G.hover = null; });
+canvas.addEventListener("pointerdown", (e) => {
+  if (!G || G.phase !== "idle") return;
+  Sound.init();
+  const [x, y] = canvasPos(e);
+  const b = pickBlock(x, y);
+  if (!b) return;
+  if (!blockAllowed(b)) { toast("Верхний слой брать нельзя, туда кладут бруски"); Sound.knock(.2); return; }
+  Sound.knock(.35);
+  G.selected = b; G.hover = b;
+  // открываем вопрос после завершения касания, чтобы «сквозной» клик не попал в кнопку ответа
+  G.phase = "question";
+  setTimeout(() => { if (G && G.selected === b && $("#q-overlay").classList.contains("hidden")) openQuestion(b); }, 60);
+});
+
+/* ===================== Вопрос ===================== */
+function nextQuestion() {
+  if (G.deckPos >= G.deck.length) { G.deck = shuffle(STAGES[settings.stage].q.map((_, i) => i)); G.deckPos = 0; }
+  const q = STAGES[settings.stage].q[G.deck[G.deckPos++]];
+  const order = shuffle([0, 1, 2, 3]);
+  return { text: q[0], opts: order.map((i) => q[1][i]), correct: order.indexOf(q[2]), why: q[3] };
+}
+let qAnswered = false, qTimer = 0;
+function openQuestion(b) {
+  G.phase = "question";
+  qAnswered = false;
+  const q = nextQuestion(); G.question = q;
+  const team = G.teams[G.turn];
+  const sim = simulateRemoval(b);
+  $("#q-team").style.setProperty("--tc", team.color);
+  $("#q-team-name").textContent = team.name;
+  $("#q-block").textContent = "Брусок " + b.num + ", слой " + (b.level + 1);
+  $("#q-points").textContent = "За верный ответ: +" + pointsFor(b);
+  $("#q-danger").classList.toggle("hidden", !sim.collapse);
+  $("#q-text").textContent = q.text;
+  $("#answers").innerHTML = q.opts.map((o, i) => '<button class="ans" type="button" data-i="' + i + '"><kbd>' + (i + 1) + '</kbd><span>' + escapeHtml(o) + '</span></button>').join("");
+  $$("#answers .ans").forEach((btn) => btn.addEventListener("click", () => answer(Number(btn.dataset.i))));
+  $("#feedback").classList.add("hidden");
+  $("#q-next").classList.add("hidden");
+  $("#q-overlay").classList.remove("hidden");
+  setTimeout(() => { const f = $("#answers .ans"); if (f) f.focus(); }, 30);
+}
+function answer(i) {
+  if (qAnswered || !G || G.phase !== "question") return;
+  qAnswered = true;
+  const q = G.question, b = G.selected, team = G.teams[G.turn];
+  const ok = i === q.correct;
+  $$("#answers .ans").forEach((btn, k) => { btn.disabled = true; if (k === q.correct) btn.classList.add("correct"); else if (k === i) btn.classList.add("wrong"); });
+  const fb = $("#feedback"); fb.classList.remove("hidden");
+  if (ok) {
+    Sound.chime();
+    fb.className = "feedback ok";
+    fb.innerHTML = "<b>Верно! +" + pointsFor(b) + " очков</b>" + escapeHtml(q.why);
+    setTimeout(() => resolveCorrect(), REDUCED ? 900 : 1500);
+  } else {
+    Sound.creak();
+    fb.className = "feedback bad";
+    fb.innerHTML = "<b>Неверно. Правильный ответ: " + escapeHtml(q.opts[q.correct]) + "</b>" + escapeHtml(q.why);
+    $("#q-next").classList.remove("hidden"); $("#q-next").focus();
+    resolveWrong();
+    qTimer = setTimeout(() => closeWrong(), 6000);
+  }
+}
+$("#q-next").addEventListener("click", () => { clearTimeout(qTimer); closeWrong(); });
+document.addEventListener("keydown", (e) => {
+  if (!$("#q-overlay").classList.contains("hidden")) {
+    if (!qAnswered && /^[1-4]$/.test(e.key) && !e.repeat) { e.preventDefault(); answer(Number(e.key) - 1); }
+    else if (qAnswered && !$("#q-next").classList.contains("hidden") && (e.key === "Enter" || e.key === " ") && !e.repeat) { e.preventDefault(); clearTimeout(qTimer); closeWrong(); }
+  } else if (e.key === "Escape") { rulesOverlay.classList.add("hidden"); }
+});
+
+function nextTurn() { G.turn = (G.turn + 1) % G.teams.length; }
+
+function resolveCorrect() {
+  $("#q-overlay").classList.add("hidden");
+  const b = G.selected;
+  const pts = pointsFor(b);
+  const team = G.teams[G.turn];
+  // убрать из слоя
+  const L = layerOf(b.level);
+  L.slots[b.slot] = null;
+  // куда кладём
+  let top = topLayer();
+  if (top.slots.every((x) => x != null)) { const lvl = top.level + 1; top = { level: lvl, orient: orient(lvl), slots: [null, null, null] }; G.layers.push(top); }
+  const slot = top.slots.findIndex((x) => x == null);
+  const fromO = L.orient;
+  const anim = { kind: "pull", block: b, t: 0, dur: REDUCED ? .35 : 1.15, from: { box: blockBox(b.level, b.slot, fromO), o: fromO }, to: { box: blockBox(top.level, slot, top.orient), o: top.orient }, target: { level: top.level, slot }, pts, collapsed: false };
+  b.state = "moving";
+  G.anim = anim; G.phase = "anim";
+  team.score += pts; team.pulled++; G.pulled++;
+  G.pendingCollapse = null;
+}
+function finishPull() {
+  const a = G.anim; const b = a.block;
+  b.state = "tower"; b.level = a.target.level; b.slot = a.target.slot;
+  layerOf(b.level).slots[b.slot] = b.id;
+  G.anim = null;
+  Sound.place();
+  layoutTower();
+  const c = iso(1.5, 1.5, (b.level + 1) * BH); const s = worldToScreen(c[0], c[1]);
+  spawnSparks(s[0], s[1], 26, ["#f0c64a", "#fff3c4", "#19adad", "#ffffff"]);
+  addFloat(s[0], s[1] - 20, "+" + a.pts, "#ffe08a");
+  recompute();
+  const team = G.teams[G.turn];
+  if (criticalNow() || G.stability <= 0) {
+    setLog(team.name + ": брусок " + b.num + " вынут, но опора потеряна!");
+    startCollapse();
+    return;
+  }
+  G.tiltBoost = .5;
+  setLog(team.name + ": верно, брусок " + b.num + " перенесён наверх, +" + a.pts + " очков.");
+  nextTurn();
+  G.phase = "idle"; G.selected = null; G.hover = null;
+  renderSide();
+}
+
+let wrongCollapse = false;
+function resolveWrong() {
+  const team = G.teams[G.turn];
+  G.penalty += 25;
+  recompute();
+  G.shake = 1; G.tiltBoost = 1.4;
+  wrongCollapse = G.stability <= 0 || criticalNow();
+  setLog(team.name + ": ошибка, устойчивость башни снизилась до " + G.stability + "%.");
+  renderSide();
+}
+function closeWrong() {
+  if ($("#q-overlay").classList.contains("hidden")) return;
+  $("#q-overlay").classList.add("hidden");
+  if (wrongCollapse) { startCollapse(); return; }
+  nextTurn();
+  G.phase = "idle"; G.selected = null; G.hover = null;
+  renderSide();
+}
+</script>
+<script>
+"use strict";
+/* ===================== Обрушение: 2D-физика ===================== */
+function startCollapse() {
+  closeAll();
+  G.phase = "collapse"; G.collapseT = 0; G.resultShown = false; G.anim = null;
+  const team = G.teams[G.turn]; team.lost = true;
+  const floor = view.h - 14;
+  G.floor = floor;
+  G.debris = [];
+  G.blocks.forEach((b) => {
+    if (b.state !== "tower" && b.state !== "moving") return;
+    b.state = "tower";
+    const o = orientOf(b);
+    const box = blockBox(b.level, b.slot, o);
+    const cs = [];
+    for (const z of [box.z0, box.z1]) for (const [x, y] of [[box.x0, box.y0], [box.x1, box.y0], [box.x1, box.y1], [box.x0, box.y1]]) { const p = iso(x, y, z); cs.push(worldToScreen(p[0], p[1])); }
+    let cx = 0, cy = 0; cs.forEach((p) => { cx += p[0]; cy += p[1]; }); cx /= 8; cy /= 8;
+    const along = o === "x" ? iso(3, 0, 0) : iso(0, 3, 0);
+    const rot = Math.atan2(along[1], along[0]);
+    const len = Math.hypot(along[0], along[1]) * view.scale;
+    const thick = BH * view.scale * .95;
+    const dir = cx < view.w / 2 ? -1 : 1;
+    G.debris.push({ b, x: cx, y: cy, vx: dir * (60 + Math.random() * 220) + (Math.random() - .5) * 80, vy: -120 - Math.random() * 160 + b.level * -6, rot: rot + view.tilt, vr: (Math.random() - .5) * 9, len, thick, pal: paletteFor(b.level), delay: (G.layers.length - b.level) * .035, landed: false });
+  });
+  G.stability = 0;
+  G.shake = 1.4;
+  Sound.crash();
+  const base = worldToScreen(...iso(1.5, 1.5, 0));
+  spawnDust(view.w / 2, Math.min(floor - 20, base[1] + 10), 26);
+  setTimeout(() => spawnDust(view.w / 2, G.floor - 10, 18), 500);
+  setLog(team.name + ": башня рухнула!");
+  renderSide();
+}
+function stepDebris(dt) {
+  const fl = G.floor;
+  const steps = 3, h = dt / steps;
+  for (let s = 0; s < steps; s++) {
+    G.debris.forEach((d) => {
+      if (G.collapseT < d.delay) return;
+      d.vy += 2100 * h; d.x += d.vx * h; d.y += d.vy * h; d.rot += d.vr * h;
+      // половина высоты с учётом поворота
+      const ext = Math.abs(Math.sin(d.rot)) * d.len / 2 + Math.abs(Math.cos(d.rot)) * d.thick / 2;
+      if (d.y + ext > fl) {
+        d.y = fl - ext;
+        if (d.vy > 60) { d.vy = -d.vy * .28; d.vr *= .5; if (!d.landed) { d.landed = true; } } else { d.vy = 0; }
+        d.vx *= .86; d.vr *= .8;
+        // ложимся плашмя
+        const target = Math.round(d.rot / Math.PI) * Math.PI;
+        d.rot = lerp(d.rot, target, .12);
+      }
+      const halfL = d.len / 2;
+      if (d.x - halfL < 4) { d.x = 4 + halfL; d.vx = Math.abs(d.vx) * .4; }
+      if (d.x + halfL > view.w - 4) { d.x = view.w - 4 - halfL; d.vx = -Math.abs(d.vx) * .4; }
+    });
+    // простое расталкивание
+    for (let i = 0; i < G.debris.length; i++) for (let j = i + 1; j < G.debris.length; j++) {
+      const a = G.debris[i], b = G.debris[j];
+      const ra = Math.min(a.len, a.thick * 2.2) / 2, rb = Math.min(b.len, b.thick * 2.2) / 2;
+      const dx = b.x - a.x, dy = b.y - a.y, dist = Math.hypot(dx, dy), min = ra + rb;
+      if (dist > 0 && dist < min) { const push = (min - dist) / 2, nx = dx / dist, ny = dy / dist; a.x -= nx * push; a.y -= ny * push; b.x += nx * push; b.y += ny * push; }
+    }
+  }
+}
+function drawDebris() {
+  // платформа в экранных координатах уже нарисована в мировых, поэтому просто бруски
+  G.debris.forEach((d) => {
+    if (G.collapseT < d.delay) return;
+    const p = d.pal;
+    ctx.save(); ctx.translate(d.x, d.y); ctx.rotate(d.rot);
+    ctx.shadowColor = "rgba(0,0,0,.35)"; ctx.shadowBlur = 10; ctx.shadowOffsetY = 4;
+    const g = ctx.createLinearGradient(0, -d.thick / 2, 0, d.thick / 2);
+    g.addColorStop(0, p.top); g.addColorStop(.45, p.right); g.addColorStop(1, p.left);
+    ctx.fillStyle = g;
+    ctx.beginPath(); ctx.roundRect(-d.len / 2, -d.thick / 2, d.len, d.thick, d.thick * .12); ctx.fill();
+    ctx.shadowBlur = 0; ctx.shadowOffsetY = 0;
+    ctx.strokeStyle = p.edge; ctx.lineWidth = 1.2; ctx.stroke();
+    ctx.strokeStyle = "rgba(240,198,74,.55)"; ctx.lineWidth = 1;
+    ctx.beginPath(); ctx.moveTo(-d.len / 2 + 4, -d.thick / 2 + 3); ctx.lineTo(d.len / 2 - 4, -d.thick / 2 + 3); ctx.stroke();
+    ctx.fillStyle = p.num; ctx.font = "800 " + Math.max(9, d.thick * .55) + "px Onest, sans-serif"; ctx.textAlign = "center"; ctx.textBaseline = "middle";
+    ctx.fillText(String(d.b.num), 0, 1);
+    ctx.restore();
+  });
+}
+
+/* ===================== Итоги ===================== */
+function showResult() {
+  G.phase = "over";
+  const loser = G.teams[G.turn];
+  const title = $("#res-title"), sub = $("#res-sub"), rank = $("#rank"), rec = $("#res-record");
+  rec.textContent = "";
+  title.textContent = "Башня рухнула!";
+  if (G.teams.length === 1) {
+    const me = G.teams[0];
+    const prev = LS.get("infojenga_record", null);
+    const cur = { pulled: me.pulled, score: me.score, stage: STAGES[settings.stage].short };
+    const isRec = !prev || cur.score > prev.score || (cur.score === prev.score && cur.pulled > prev.pulled);
+    if (isRec) LS.set("infojenga_record", cur);
+    sub.textContent = "Вы вытянули " + me.pulled + " " + pluralBricks(me.pulled) + ", набрано очков: " + me.score + ".";
+    rank.innerHTML = '<li class="win"><span class="pl">1</span><span class="dot" style="background:' + me.color + '"></span><span class="nm">' + escapeHtml(me.name) + '</span><span class="sc">' + me.score + '</span></li>';
+    const best = LS.get("infojenga_record", cur);
+    rec.textContent = (isRec ? "Новый рекорд! " : "") + "Лучший результат: " + best.pulled + " " + pluralBricks(best.pulled) + ", " + best.score + " очков (" + best.stage + ").";
+  } else {
+    const others = G.teams.filter((t) => t !== loser);
+    const best = Math.max(...others.map((t) => t.score));
+    const winners = others.filter((t) => t.score === best);
+    sub.textContent = loser.name + " уронила башню и выбывает. " + (winners.length > 1 ? "Побеждают: " : "Побеждает: ") + winners.map((t) => t.name).join(" и ") + " с результатом " + best + " очков.";
+    const sorted = others.slice().sort((a, b) => b.score - a.score).concat([loser]);
+    rank.innerHTML = sorted.map((t, i) => '<li class="' + (t === loser ? "lost" : winners.includes(t) ? "win" : "") + '"><span class="pl">' + (i + 1) + '</span><span class="dot" style="background:' + t.color + '"></span><span class="nm">' + escapeHtml(t.name) + '</span><span class="sc">' + t.score + '</span></li>').join("");
+  }
+  $("#res-overlay").classList.remove("hidden");
+  Sound.fanfare();
+  $("#res-again").focus();
+}
+$("#res-again").addEventListener("click", restartSame);
+$("#res-menu").addEventListener("click", showStart);
+
+/* ===================== Размеры и запуск ===================== */
+window.addEventListener("resize", () => { if (G) resizeCanvas(); });
+if (window.ResizeObserver) new ResizeObserver(() => { if (G && !$("#screen-game").classList.contains("hidden")) resizeCanvas(); }).observe($("#stage-wrap"));
+requestAnimationFrame(frame);
+
+/* Декоративная башня на стартовом экране */
+(function heroTower() {
+  const g = $("#hero-tower"); if (!g) return;
+  let html = "";
+  const P = (x, y, z) => [190 + (x - y) * 30, 200 + (x + y) * 15 - z * 26];
+  const pt = (p) => p[0].toFixed(1) + "," + p[1].toFixed(1);
+  for (let l = 0; l < 7; l++) for (let s = 0; s < 3; s++) {
+    const o = l % 2 === 0 ? "x" : "y";
+    let x0, x1, y0, y1;
+    if (o === "x") { x0 = 0; x1 = 3; y0 = s; y1 = s + 1; } else { x0 = s; x1 = s + 1; y0 = 0; y1 = 3; }
+    const z0 = l * .62, z1 = z0 + .58;
+    const wood = l % 2 === 0;
+    const top = [P(x0, y0, z1), P(x1, y0, z1), P(x1, y1, z1), P(x0, y1, z1)].map(pt).join(" ");
+    const fx = [P(x1, y0, z1), P(x1, y1, z1), P(x1, y1, z0), P(x1, y0, z0)].map(pt).join(" ");
+    const fy = [P(x0, y1, z1), P(x1, y1, z1), P(x1, y1, z0), P(x0, y1, z0)].map(pt).join(" ");
+    html += '<polygon points="' + fx + '" fill="url(#' + (wood ? "wl" : "bl") + ')" stroke="#D4A017" stroke-opacity=".35" stroke-width=".8"/>';
+    html += '<polygon points="' + fy + '" fill="url(#' + (wood ? "wr" : "br") + ')" stroke="#D4A017" stroke-opacity=".35" stroke-width=".8"/>';
+    html += '<polygon points="' + top + '" fill="url(#' + (wood ? "wt" : "bt") + ')" stroke="#D4A017" stroke-opacity=".5" stroke-width=".8"/>';
+  }
+  g.innerHTML = html;
+})();
+
+/* Для проверки в браузере: положение брусков на экране */
+function faceCenter(b) {
+    const o = orientOf(b); const box = blockBox(b.level, b.slot, o);
+    const L = layerOf(b.level); let front = b.slot;
+    if (L) { for (let s = 2; s >= 0; s--) { if (L.slots[s] != null) { front = s; break; } } }
+    const useLong = b.slot === front;
+    let p;
+    if (o === "x") p = useLong ? iso((box.x0 + box.x1) / 2, box.y1, (box.z0 + box.z1) / 2) : iso(box.x1, (box.y0 + box.y1) / 2, (box.z0 + box.z1) / 2);
+    else p = useLong ? iso(box.x1, (box.y0 + box.y1) / 2, (box.z0 + box.z1) / 2) : iso((box.x0 + box.x1) / 2, box.y1, (box.z0 + box.z1) / 2);
+    return worldToScreen(p[0], p[1]);
+  }
+window.InfoJenga = {
+  blocks() {
+    if (!G) return [];
+    const r = canvas.getBoundingClientRect();
+    return hitShapes.map((h) => { const s = worldToScreen(h.center[0], h.center[1]); const fc = faceCenter(h.block); return { num: h.block.num, level: h.block.level, slot: h.block.slot, x: r.left + fc[0], y: r.top + fc[1], allowed: blockAllowed(h.block), danger: blockAllowed(h.block) && simulateRemoval(h.block).collapse }; });
+  },
+  state() { if (!G) return null; return { phase: G.phase, turn: G.turn, stability: G.stability, pulled: G.pulled, teams: G.teams.map((t) => ({ name: t.name, score: t.score, lost: t.lost })), correct: G.question ? G.question.correct : null, highestComplete: highestCompleteLevel(), layers: G.layers.length }; }
+};
+</script>
+</body>
+</html>
