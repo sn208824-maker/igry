@@ -1,0 +1,1018 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0D3B66">
+<title>Интерактивный атлас: История развития искусственного интеллекта, 1-11 классы РК</title>
+<meta name="description" content="Интерактивный атлас-игра «История развития искусственного интеллекта» по информатике для 1-11 классов Казахстана: 10 эпох ИИ, карточки, мини-вопросы и хроно-квиз. Автор: SKAi | @skaibynadezhda.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230D3B66'/%3E%3Cpath d='M32 10c4 10 12 14 22 14-6 4-6 12 0 16-10 0-18 4-22 14-4-10-12-14-22-14 6-4 6-12 0-16 10 0 18-4 22-14z' fill='%23D4A017'/%3E%3C/svg%3E">
+<style>
+@font-face{font-family:"Unbounded";src:url("fonts/unbounded.woff") format("woff");font-weight:200 900;font-display:swap}
+@font-face{font-family:"Onest";src:url("fonts/onest.woff") format("woff");font-weight:100 900;font-display:swap}
+:root{
+  --sap:#0D3B66; --sap-d:#07233f; --sap-dd:#04182c; --sap-l:#1a5285;
+  --tur:#0E8A8A; --tur-l:#19adad; --tur-p:#d8f1f0;
+  --gold:#D4A017; --gold-l:#f0c64a; --gold-d:#a87b0b;
+  --cream:#FDF8EE; --cream-2:#f3e8d2; --ink:#0b2540; --muted:#5b6b7d;
+  --ok:#1f9d6a; --bad:#d8483c;
+  --orn-gold:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='96' viewBox='0 0 96 96'%3E%3Cg fill='none' stroke='%23D4A017' stroke-width='1.6' stroke-linecap='round' opacity='.6'%3E%3Cpath d='M48 48c0-14 6-22 16-22 7 0 10 5 8 10-2 4-7 4-9 1'/%3E%3Cpath d='M48 48c0-14-6-22-16-22-7 0-10 5-8 10 2 4 7 4 9 1'/%3E%3Cpath d='M48 48c0 14 6 22 16 22 7 0 10-5 8-10-2-4-7-4-9-1'/%3E%3Cpath d='M48 48c0 14-6 22-16 22-7 0-10-5-8-10 2-4 7-4 9-1'/%3E%3Cpath d='M48 40v16M40 48h16'/%3E%3Ccircle cx='48' cy='48' r='3'/%3E%3C/g%3E%3C/svg%3E");
+  --orn-sap:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='96' viewBox='0 0 96 96'%3E%3Cg fill='none' stroke='%230D3B66' stroke-width='1.6' stroke-linecap='round' opacity='.5'%3E%3Cpath d='M48 48c0-14 6-22 16-22 7 0 10 5 8 10-2 4-7 4-9 1'/%3E%3Cpath d='M48 48c0-14-6-22-16-22-7 0-10 5-8 10 2 4 7 4 9 1'/%3E%3Cpath d='M48 48c0 14 6 22 16 22 7 0 10-5 8-10-2-4-7-4-9-1'/%3E%3Cpath d='M48 48c0 14-6 22-16 22-7 0-10-5-8-10 2-4 7-4 9-1'/%3E%3Cpath d='M48 40v16M40 48h16'/%3E%3Ccircle cx='48' cy='48' r='3'/%3E%3C/g%3E%3C/svg%3E");
+  --orn-line:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='14' viewBox='0 0 120 14'%3E%3Cg fill='none' stroke='%23D4A017' stroke-width='1.4' stroke-linecap='round'%3E%3Cpath d='M0 7h40'/%3E%3Cpath d='M80 7h40'/%3E%3Cpath d='M60 1c-5 0-8 3-8 6s3 6 8 6 8-3 8-6-3-6-8-6z'/%3E%3Cpath d='M44 7c3-5 8-5 10 0-2 5-7 5-10 0zM66 7c2-5 7-5 10 0-3 5-8 5-10 0z'/%3E%3C/g%3E%3C/svg%3E");
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{
+  min-height:100dvh;color:var(--cream);
+  font-family:"Onest",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  background:
+    radial-gradient(1000px 560px at 12% -8%, rgba(26,82,133,.9), transparent 62%),
+    radial-gradient(820px 520px at 105% 8%, rgba(14,138,138,.38), transparent 60%),
+    radial-gradient(700px 420px at 50% 110%, rgba(212,160,23,.16), transparent 65%),
+    linear-gradient(165deg,#0b3359 0%,var(--sap-d) 55%,var(--sap-dd) 100%);
+  background-attachment:fixed;
+  -webkit-tap-highlight-color:transparent;
+  overflow-x:hidden;
+}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.08;background-image:var(--orn-gold);background-size:128px 128px;z-index:0}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none}
+button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--gold-l);outline-offset:3px}
+.hidden{display:none!important}
+img,svg{max-width:100%}
+h1,h2,h3,h4{font-family:"Unbounded",system-ui,sans-serif;font-weight:600;margin:0}
+
+/* Шапка */
+.topbar{position:relative;z-index:5;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px clamp(14px,3vw,34px);border-bottom:1px solid rgba(212,160,23,.25);background:rgba(4,24,44,.35);backdrop-filter:blur(8px)}
+.brand{display:flex;align-items:center;gap:12px;min-width:0}
+.mark{flex:0 0 auto;width:44px;height:44px;border-radius:13px;display:grid;place-items:center;background:linear-gradient(145deg,#12487c,#07233f);border:1px solid rgba(212,160,23,.55);box-shadow:0 6px 18px rgba(0,0,0,.3)}
+.mark svg{width:28px;height:28px}
+.brand b{display:block;font-family:"Unbounded",sans-serif;font-size:clamp(14px,1.6vw,18px);line-height:1.25}
+.brand span{display:block;font-size:12.5px;opacity:.78;margin-top:2px}
+.top-actions{display:flex;align-items:center;gap:8px;flex:0 0 auto}
+.text-btn,.pack-link{display:inline-flex;align-items:center;gap:7px;padding:9px 13px;border-radius:12px;border:1px solid rgba(253,248,238,.22);background:rgba(253,248,238,.06);font-size:14px;font-weight:600;text-decoration:none;color:var(--cream);transition:background .2s,border-color .2s}
+.text-btn:hover,.pack-link:hover{background:rgba(253,248,238,.13);border-color:rgba(240,198,74,.6)}
+.text-btn svg,.pack-link svg,.icon-btn svg{width:18px;height:18px;flex:0 0 auto}
+.pack-link{border-color:rgba(212,160,23,.6);color:var(--gold-l)}
+.icon-btn{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;border:1px solid rgba(253,248,238,.22);background:rgba(253,248,238,.06)}
+.icon-btn .off{display:none}
+.icon-btn[aria-pressed="true"] .on{display:none}
+.icon-btn[aria-pressed="true"] .off{display:block}
+
+main{position:relative;z-index:1;max-width:1280px;margin:0 auto;padding:22px clamp(12px,3vw,30px) 30px}
+
+/* Герой */
+.hero{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:22px;align-items:stretch;margin-bottom:18px}
+.hero-text{padding:6px 0}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--gold-l);font-weight:700}
+.eyebrow::before{content:"";width:34px;height:14px;background:var(--orn-line) center/contain no-repeat}
+.hero h1{font-size:clamp(24px,3.4vw,40px);line-height:1.15;margin:10px 0 10px}
+.hero h1 em{font-style:normal;color:var(--gold-l)}
+.hero p{margin:0;max-width:640px;font-size:clamp(15px,1.3vw,17px);line-height:1.55;opacity:.9}
+.level-card{position:relative;overflow:hidden;border-radius:20px;padding:16px 18px;background:linear-gradient(160deg,rgba(253,248,238,.1),rgba(253,248,238,.04));border:1px solid rgba(212,160,23,.35)}
+.level-card::after{content:"";position:absolute;right:-30px;top:-30px;width:140px;height:140px;background:var(--orn-gold) center/contain no-repeat;opacity:.25;pointer-events:none}
+.level-title{font-family:"Unbounded",sans-serif;font-size:13px;margin:0 0 10px;color:var(--gold-l);position:relative}
+.levels{display:grid;grid-template-columns:1fr 1fr;gap:8px;position:relative}
+.lvl{text-align:left;padding:10px 12px;border-radius:13px;border:1.5px solid rgba(253,248,238,.18);background:rgba(4,24,44,.35);transition:all .2s}
+.lvl b{display:block;font-size:14.5px}
+.lvl small{display:block;font-size:12px;opacity:.72;margin-top:2px}
+.lvl:hover{border-color:rgba(240,198,74,.55)}
+.lvl[aria-checked="true"]{background:linear-gradient(145deg,var(--gold-l),var(--gold));color:#2a1d02;border-color:var(--gold-l);box-shadow:0 6px 18px rgba(212,160,23,.35)}
+.lvl[aria-checked="true"] small{opacity:.85}
+
+/* Вкладки и прогресс */
+.toolbar{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin-bottom:16px}
+.tabs{display:inline-flex;padding:5px;border-radius:16px;background:rgba(4,24,44,.45);border:1px solid rgba(253,248,238,.14);gap:4px;max-width:100%}
+.tab{padding:10px 16px;border-radius:12px;font-weight:700;font-size:14.5px;opacity:.8;transition:all .2s;white-space:nowrap}
+.tab[aria-selected="true"]{background:linear-gradient(145deg,#16a3a3,var(--tur));color:#fff;opacity:1;box-shadow:0 6px 16px rgba(14,138,138,.4)}
+.progress{flex:1 1 280px;max-width:460px;display:flex;align-items:center;gap:12px;padding:10px 14px;border-radius:16px;background:rgba(253,248,238,.07);border:1px solid rgba(212,160,23,.3)}
+.progress .pl{font-size:13.5px;font-weight:600;white-space:nowrap}
+.progress .pl b{color:var(--gold-l);font-family:"Unbounded",sans-serif}
+.pbar{flex:1;height:12px;border-radius:99px;background:rgba(4,24,44,.6);overflow:hidden;border:1px solid rgba(253,248,238,.12)}
+.pbar i{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,var(--tur-l),var(--gold-l));transition:width .6s cubic-bezier(.2,.8,.2,1)}
+
+/* Атлас: карта */
+.atlas{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,1fr);gap:18px;align-items:start}
+.map{position:relative;border-radius:24px;overflow:hidden;background:
+  radial-gradient(600px 300px at 20% 0%, rgba(255,255,255,.7), transparent 60%),
+  linear-gradient(160deg,#fdf8ee,#f3e8d2);
+  border:2px solid rgba(212,160,23,.6);box-shadow:0 20px 50px rgba(0,0,0,.35), inset 0 0 0 6px rgba(253,248,238,.6), inset 0 0 0 7px rgba(212,160,23,.35);color:var(--ink)}
+.map::before{content:"";position:absolute;inset:0;background-image:var(--orn-sap);background-size:120px 120px;opacity:.07;pointer-events:none}
+.map-head{position:relative;display:flex;justify-content:space-between;align-items:flex-end;gap:10px;padding:20px 24px 4px}
+.map-head h2{font-size:clamp(16px,1.6vw,20px);color:var(--sap)}
+.map-head p{margin:4px 0 0;font-size:13px;color:var(--muted)}
+.compass{flex:0 0 auto;width:54px;height:54px;opacity:.85}
+.map-canvas{position:relative}
+.map-canvas svg.route{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.node{position:absolute;transform:translate(-50%,-50%);width:92px;display:flex;flex-direction:column;align-items:center;gap:5px;padding:0;z-index:2}
+.node .disc{position:relative;width:66px;height:66px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(150deg,#16528a,var(--sap) 60%,var(--sap-d));border:3px solid var(--gold);box-shadow:0 8px 18px rgba(7,35,63,.35), inset 0 0 0 3px rgba(253,248,238,.18);transition:transform .25s,box-shadow .25s}
+.node .disc svg{width:38px;height:38px}
+.node .num{position:absolute;top:-7px;left:-7px;width:24px;height:24px;border-radius:50%;background:var(--gold);color:#2a1d02;font-weight:800;font-size:12.5px;display:grid;place-items:center;border:2px solid var(--cream);font-family:"Unbounded",sans-serif}
+.node .done{position:absolute;right:-6px;bottom:-4px;width:24px;height:24px;border-radius:50%;background:var(--ok);color:#fff;display:none;place-items:center;border:2px solid var(--cream)}
+.node .done svg{width:14px;height:14px}
+.node.studied .done{display:grid}
+.node.studied .disc{background:linear-gradient(150deg,#1bb3a3,var(--tur) 60%,#0a6262)}
+.node .cap{font-size:12px;line-height:1.2;text-align:center;color:var(--sap);font-weight:700;max-width:104px}
+.node .cap small{display:block;font-family:"Unbounded",sans-serif;font-size:11px;color:var(--gold-d);font-weight:600}
+.node:hover .disc{transform:scale(1.08)}
+.node.active .disc{transform:scale(1.12);box-shadow:0 0 0 6px rgba(212,160,23,.3),0 10px 22px rgba(7,35,63,.4)}
+.node.active::before{content:"";position:absolute;top:-6px;left:50%;margin-left:-39px;width:78px;height:78px;border-radius:50%;border:2px dashed var(--tur);animation:spin 14s linear infinite;pointer-events:none}
+@keyframes spin{to{transform:rotate(360deg)}}
+.map-foot{position:relative;display:flex;flex-wrap:wrap;gap:8px 16px;padding:6px 24px 18px;font-size:12.5px;color:var(--muted)}
+.map-foot span{display:inline-flex;align-items:center;gap:6px}
+.map-foot i{width:14px;height:14px;border-radius:50%;border:2px solid var(--gold);background:var(--sap);display:inline-block}
+.map-foot i.s{background:var(--tur)}
+.map-foot i.a{box-shadow:0 0 0 3px rgba(212,160,23,.35)}
+
+/* Карточка эпохи */
+.era-card{position:relative;border-radius:24px;overflow:hidden;background:var(--cream);color:var(--ink);border:1px solid rgba(212,160,23,.5);box-shadow:0 20px 50px rgba(0,0,0,.32);min-height:520px}
+.era-top{position:relative;padding:20px 22px 18px;color:var(--cream);background:linear-gradient(135deg,var(--sap) 0%,#0f4d7e 55%,var(--tur) 130%);overflow:hidden}
+.era-top::after{content:"";position:absolute;right:-40px;bottom:-50px;width:210px;height:210px;background:var(--orn-gold) center/contain no-repeat;opacity:.22}
+.era-meta{display:flex;flex-wrap:wrap;gap:8px;align-items:center;position:relative}
+.chip{display:inline-flex;align-items:center;gap:6px;padding:5px 10px;border-radius:99px;font-size:12.5px;font-weight:700;background:rgba(253,248,238,.14);border:1px solid rgba(253,248,238,.25)}
+.chip.year{background:var(--gold);color:#2a1d02;border-color:var(--gold);font-family:"Unbounded",sans-serif;font-size:12px}
+.chip.ok{background:var(--ok);border-color:var(--ok);color:#fff}
+.era-head{display:flex;gap:16px;align-items:center;margin-top:14px;position:relative}
+.era-icon{flex:0 0 auto;width:78px;height:78px;border-radius:22px;display:grid;place-items:center;background:rgba(4,24,44,.35);border:2px solid var(--gold)}
+.era-icon svg{width:52px;height:52px}
+.era-head h2{font-size:clamp(18px,1.9vw,24px);line-height:1.25}
+.era-sci{margin-top:6px;font-size:14px;opacity:.88}
+.era-body{padding:18px 22px 22px}
+.era-body p.desc{margin:0 0 14px;font-size:16px;line-height:1.6}
+.info-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px}
+.info{border-radius:14px;padding:12px 13px;background:#fff;border:1px solid var(--cream-2)}
+.info h4{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--tur);margin-bottom:6px;font-family:"Onest",sans-serif;font-weight:800}
+.info p{margin:0;font-size:14px;line-height:1.5}
+.info.fact{border-left:4px solid var(--gold)}
+.info.life{border-left:4px solid var(--tur)}
+.term{display:flex;gap:10px;align-items:flex-start;padding:11px 13px;border-radius:14px;background:var(--tur-p);font-size:14px;line-height:1.5;margin-bottom:14px}
+.term b{color:var(--sap)}
+.term svg{flex:0 0 auto;width:20px;height:20px;margin-top:1px;color:var(--tur)}
+.era-actions{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:16px}
+.btn-gold{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:12px 18px;border-radius:14px;font-weight:800;background:linear-gradient(145deg,var(--gold-l),var(--gold));color:#2a1d02;box-shadow:0 8px 18px rgba(212,160,23,.35);transition:transform .15s,filter .2s}
+.btn-gold:hover{filter:brightness(1.05);transform:translateY(-1px)}
+.btn-gold.done{background:linear-gradient(145deg,#35c48c,#1f9d6a);color:#fff;box-shadow:0 8px 18px rgba(31,157,106,.3)}
+.btn-ghost{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:11px 16px;border-radius:14px;font-weight:700;border:1.5px solid rgba(13,59,102,.25);color:var(--sap);background:#fff}
+.btn-ghost:hover{border-color:var(--tur)}
+.btn-ghost svg,.btn-gold svg{width:18px;height:18px}
+.nav-era{margin-left:auto;display:flex;gap:8px}
+.nav-era button{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;border:1.5px solid rgba(13,59,102,.22);background:#fff;color:var(--sap)}
+.nav-era button:disabled{opacity:.35;cursor:default}
+.nav-era svg{width:20px;height:20px}
+.mini{border-radius:18px;padding:14px 16px;background:linear-gradient(160deg,#f7efe0,#f3e8d2);border:1px dashed rgba(168,123,11,.55)}
+.mini h3{font-size:14px;color:var(--sap);margin-bottom:8px;display:flex;gap:8px;align-items:center}
+.mini h3 span.tag{font-family:"Onest",sans-serif;font-size:11.5px;padding:3px 8px;border-radius:99px;background:var(--sap);color:var(--gold-l)}
+.mini .mq{margin:0 0 10px;font-weight:600;font-size:15px;line-height:1.45}
+.opts{display:grid;gap:8px}
+.opt-a{display:flex;align-items:center;gap:10px;text-align:left;padding:10px 12px;border-radius:12px;background:#fff;border:1.5px solid rgba(13,59,102,.16);color:var(--ink);font-size:14.5px;line-height:1.35;transition:border-color .15s,background .15s}
+.opt-a:hover:not(:disabled){border-color:var(--tur)}
+.opt-a .k{flex:0 0 auto;width:26px;height:26px;border-radius:8px;display:grid;place-items:center;background:var(--cream-2);color:var(--sap);font-weight:800;font-size:13px}
+.opt-a.right{background:#e3f6ee;border-color:var(--ok)}
+.opt-a.right .k{background:var(--ok);color:#fff}
+.opt-a.wrong{background:#fbe6e3;border-color:var(--bad)}
+.opt-a.wrong .k{background:var(--bad);color:#fff}
+.opt-a:disabled{cursor:default}
+.fb{margin-top:10px;font-size:14px;line-height:1.5;padding:10px 12px;border-radius:12px}
+.fb.ok{background:#e3f6ee;color:#136142}
+.fb.bad{background:#fbe6e3;color:#8c2a22}
+.era-empty{display:grid;place-items:center;text-align:center;min-height:520px;padding:30px}
+.era-empty svg{width:120px;height:120px;margin-bottom:10px}
+.era-empty h2{color:var(--sap);font-size:20px;margin-bottom:8px}
+.era-empty p{color:var(--muted);max-width:340px;line-height:1.5;margin:0}
+
+/* Квиз */
+.quiz{border-radius:24px;background:var(--cream);color:var(--ink);border:1px solid rgba(212,160,23,.5);box-shadow:0 20px 50px rgba(0,0,0,.32);overflow:hidden}
+.quiz-intro{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:0}
+.qi-text{padding:clamp(20px,3vw,38px)}
+.qi-text h2{color:var(--sap);font-size:clamp(20px,2.4vw,30px);line-height:1.2;margin-bottom:10px}
+.qi-text p{line-height:1.6;margin:0 0 14px;font-size:16px}
+.qi-list{list-style:none;padding:0;margin:0 0 18px;display:grid;gap:8px}
+.qi-list li{display:flex;gap:10px;align-items:flex-start;font-size:15px;line-height:1.45}
+.qi-list i{flex:0 0 auto;width:28px;height:28px;border-radius:9px;display:grid;place-items:center;background:var(--sap);color:var(--gold-l);font-style:normal;font-weight:800;font-size:13px}
+.qi-side{position:relative;padding:clamp(20px,3vw,38px);background:linear-gradient(150deg,var(--sap),#0c4a66 60%,var(--tur));color:var(--cream);overflow:hidden;display:flex;flex-direction:column;justify-content:center;gap:14px}
+.qi-side::after{content:"";position:absolute;right:-50px;bottom:-50px;width:240px;height:240px;background:var(--orn-gold) center/contain no-repeat;opacity:.25}
+.qi-side .best{position:relative;padding:14px 16px;border-radius:16px;background:rgba(4,24,44,.35);border:1px solid rgba(240,198,74,.4)}
+.qi-side .best small{display:block;opacity:.8;font-size:13px}
+.qi-side .best b{font-family:"Unbounded",sans-serif;font-size:26px;color:var(--gold-l)}
+.quiz-play{padding:clamp(16px,2.5vw,30px)}
+.q-top{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-bottom:12px}
+.q-top .qt{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.qtag{font-size:12.5px;font-weight:800;padding:5px 10px;border-radius:99px;background:var(--sap);color:var(--gold-l)}
+.qtag.lvl{background:var(--tur);color:#fff}
+.qscore{font-family:"Unbounded",sans-serif;font-size:15px;color:var(--sap)}
+.qscore b{color:var(--gold-d)}
+.q-steps{display:grid;grid-template-columns:repeat(12,1fr);gap:5px;margin-bottom:18px}
+.q-steps i{height:8px;border-radius:99px;background:var(--cream-2)}
+.q-steps i.ok{background:var(--ok)}
+.q-steps i.bad{background:var(--bad)}
+.q-steps i.cur{background:var(--gold)}
+.quiz-play h2{font-size:clamp(17px,1.9vw,23px);line-height:1.35;color:var(--sap);margin-bottom:6px}
+.q-hint{margin:0 0 14px;color:var(--muted);font-size:14px}
+.q-opts{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.q-opts .opt-a{padding:14px;font-size:15.5px;min-height:58px}
+.order{display:grid;gap:9px;margin-bottom:12px}
+.oitem{display:grid;grid-template-columns:40px minmax(0,1fr) auto;gap:10px;align-items:center;padding:10px 12px;border-radius:14px;background:#fff;border:1.5px solid rgba(13,59,102,.16)}
+.oitem .pos{width:36px;height:36px;border-radius:11px;display:grid;place-items:center;background:var(--sap);color:var(--gold-l);font-weight:800;font-family:"Unbounded",sans-serif;font-size:14px}
+.oitem .ot b{display:block;font-size:15px;line-height:1.3}
+.oitem .ot small{display:block;color:var(--tur);font-weight:700;font-size:13px;margin-top:2px}
+.oitem .mv{display:flex;gap:6px}
+.oitem .mv button{width:40px;height:40px;border-radius:11px;display:grid;place-items:center;background:var(--cream-2);color:var(--sap)}
+.oitem .mv button:disabled{opacity:.3;cursor:default}
+.oitem .mv svg{width:20px;height:20px}
+.oitem.right{border-color:var(--ok);background:#e3f6ee}
+.oitem.wrong{border-color:var(--bad);background:#fbe6e3}
+.q-actions{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:16px}
+.q-actions .btn-gold:disabled{opacity:.45;cursor:default;transform:none}
+.q-fb{margin-top:14px}
+
+/* Итог */
+.result{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:22px;padding:clamp(16px,2.5vw,30px);align-items:center}
+.diploma{position:relative;background:linear-gradient(160deg,#fffdf7,#f8efdc);border:3px solid var(--gold);border-radius:8px;padding:clamp(18px,3vw,34px);text-align:center;box-shadow:inset 0 0 0 5px #fffdf7, inset 0 0 0 6px rgba(13,59,102,.5), 0 16px 36px rgba(0,0,0,.18);overflow:hidden}
+.diploma::before{content:"";position:absolute;inset:0;background-image:var(--orn-sap);background-size:110px 110px;opacity:.05}
+.diploma>*{position:relative}
+.dip-orn{height:16px;background:var(--orn-line) center/auto 100% repeat-x;margin:6px 0 12px;opacity:.9}
+.diploma .dk{font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:var(--tur);font-weight:800}
+.diploma h2{font-size:clamp(24px,3vw,38px);color:var(--sap);margin:6px 0 8px;letter-spacing:.04em}
+.diploma .who{font-size:clamp(17px,2vw,22px);font-weight:800;color:var(--gold-d);font-family:"Unbounded",sans-serif;margin:10px 0;word-break:break-word}
+.diploma p{margin:6px auto;max-width:440px;line-height:1.5;font-size:15px}
+.dip-seal{width:84px;height:84px;margin:12px auto 4px}
+.dip-foot{display:flex;justify-content:space-between;gap:10px;font-size:12.5px;color:var(--muted);margin-top:10px;flex-wrap:wrap}
+.res-side h3{color:var(--sap);font-size:18px;margin-bottom:10px}
+.res-stats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px}
+.stat{padding:12px;border-radius:14px;background:#fff;border:1px solid var(--cream-2)}
+.stat small{display:block;color:var(--muted);font-size:12.5px}
+.stat b{font-family:"Unbounded",sans-serif;font-size:20px;color:var(--sap)}
+.review{max-height:260px;overflow:auto;display:grid;gap:6px;padding-right:4px;margin-bottom:14px}
+.review div{display:flex;gap:8px;font-size:13.5px;line-height:1.4;align-items:flex-start}
+.review i{flex:0 0 auto;width:20px;height:20px;border-radius:50%;display:grid;place-items:center;color:#fff;font-style:normal;font-size:12px;font-weight:800}
+.review i.ok{background:var(--ok)}
+.review i.bad{background:var(--bad)}
+.name-row{display:flex;gap:8px;margin-bottom:12px;flex-wrap:wrap}
+.name-row input{flex:1 1 180px;min-width:0;padding:11px 13px;border-radius:12px;border:1.5px solid rgba(13,59,102,.25);background:#fff;color:var(--ink);font-size:15px}
+.name-row label{flex-basis:100%;font-size:13px;color:var(--muted);font-weight:600}
+
+.toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,20px);z-index:50;padding:12px 18px;border-radius:14px;background:var(--sap-dd);color:var(--cream);border:1px solid var(--gold);font-weight:600;font-size:14.5px;opacity:0;pointer-events:none;transition:all .3s;max-width:calc(100vw - 28px);text-align:center;box-shadow:0 12px 30px rgba(0,0,0,.4)}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+footer{position:relative;z-index:1;text-align:center;padding:18px 14px 26px;font-size:13.5px;opacity:.8;border-top:1px solid rgba(212,160,23,.2)}
+
+@media (max-width:1020px){
+  .atlas{grid-template-columns:1fr}
+  .hero{grid-template-columns:1fr}
+  .quiz-intro,.result{grid-template-columns:1fr}
+}
+@media (max-width:640px){
+  .topbar{padding:10px 12px;flex-wrap:wrap}
+  .brand span{font-size:11.5px}
+  .mark{width:38px;height:38px}
+  .top-actions{width:100%;justify-content:flex-end}
+  .pack-link{margin-right:auto}
+  .tabs{width:100%;display:grid;grid-template-columns:1fr 1fr}
+  .tab{padding:10px 8px;font-size:13px;white-space:normal;line-height:1.25}
+  .progress{max-width:none;width:100%}
+  .map-head{padding:16px 16px 2px}
+  .compass{width:42px;height:42px}
+  .node{width:66px;flex-direction:column;gap:0}
+  .node .disc{width:58px;height:58px}
+  .node .disc svg{width:34px;height:34px}
+  .node .cap{position:absolute;left:72px;top:50%;transform:translateY(-50%);text-align:left;width:calc(100vw - 150px);max-width:250px;font-size:13px;padding:6px 10px;border-radius:12px;background:rgba(253,248,238,.92);box-shadow:0 2px 8px rgba(13,59,102,.08)}
+  .node .cap small{font-size:11.5px}
+  .node.active::before{top:-6px;left:50%;margin-left:-35px;width:70px;height:70px}
+  .map-foot{padding:4px 16px 16px}
+  .era-top,.era-body{padding-left:16px;padding-right:16px}
+  .era-icon{width:62px;height:62px;border-radius:18px}
+  .era-icon svg{width:42px;height:42px}
+  .info-grid{grid-template-columns:1fr}
+  .nav-era{margin-left:0}
+  .q-opts{grid-template-columns:1fr}
+  .oitem{grid-template-columns:32px minmax(0,1fr) auto;padding:9px}
+  .oitem .pos{width:30px;height:30px;font-size:12px}
+  .oitem .mv button{width:38px;height:38px}
+  .levels{grid-template-columns:1fr 1fr}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <div class="mark" aria-hidden="true"><svg viewBox="0 0 64 64"><path d="M32 10c4 10 12 14 22 14-6 4-6 12 0 16-10 0-18 4-22 14-4-10-12-14-22-14 6-4 6-12 0-16 10 0 18-4 22-14z" fill="#D4A017"/><circle cx="32" cy="32" r="5" fill="#FDF8EE"/></svg></div>
+    <div><b>Атлас истории ИИ</b><span>Информатика, 1-11 классы РК</span></div>
+  </div>
+  <div class="top-actions">
+    <a class="pack-link" href="../info-cg-pack-rk/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg><span>К комплекту игр</span></a>
+    <button class="icon-btn" id="btn-sound" type="button" aria-pressed="false" aria-label="Звук включён" title="Звук">
+      <svg class="on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg>
+      <svg class="off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="M17 9l5 6M22 9l-5 6"/></svg>
+    </button>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="hero-text">
+      <span class="eyebrow">Интерактивный атлас-игра</span>
+      <h1>История развития <em>искусственного интеллекта</em></h1>
+      <p>Отправляйтесь в путешествие по десяти эпохам: от вопроса Алана Тьюринга «Может ли машина думать?» до генеративного ИИ и цифровых инициатив Казахстана. Открывайте узлы на карте маршрута, изучайте карточки, отвечайте на мини-вопросы и проверьте себя в хроно-квизе.</p>
+    </div>
+    <div class="level-card">
+      <p class="level-title">Уровень подачи материала</p>
+      <div class="levels" role="radiogroup" aria-label="Уровень подачи" id="levels">
+        <button class="lvl" role="radio" aria-checked="false" data-lvl="g14" type="button"><b>1-4 классы</b><small>Простые слова и примеры</small></button>
+        <button class="lvl" role="radio" aria-checked="true" data-lvl="g56" type="button"><b>5-6 классы</b><small>Первые понятия ИИ</small></button>
+        <button class="lvl" role="radio" aria-checked="false" data-lvl="g79" type="button"><b>7-9 классы</b><small>Алгоритмы и нейросети</small></button>
+        <button class="lvl" role="radio" aria-checked="false" data-lvl="g1011" type="button"><b>10-11 классы</b><small>Архитектуры, наука, этика</small></button>
+      </div>
+    </div>
+  </section>
+
+  <div class="toolbar">
+    <div class="tabs" role="tablist" aria-label="Разделы атласа">
+      <button class="tab" role="tab" id="tab-atlas" aria-selected="true" aria-controls="view-atlas" type="button">Атлас эпох</button>
+      <button class="tab" role="tab" id="tab-quiz" aria-selected="false" aria-controls="view-quiz" type="button">Проверь себя: Хроно-квиз по ИИ</button>
+    </div>
+    <div class="progress" aria-live="polite">
+      <span class="pl">Исследовано: <b id="prog-text">0/10 эпох</b></span>
+      <div class="pbar" role="progressbar" aria-valuemin="0" aria-valuemax="10" aria-valuenow="0" id="prog-bar"><i id="prog-fill"></i></div>
+    </div>
+  </div>
+
+  <section id="view-atlas" role="tabpanel" aria-labelledby="tab-atlas">
+    <div class="atlas">
+      <div class="map">
+        <div class="map-head">
+          <div><h2>Карта маршрута: 10 эпох ИИ</h2><p>Нажмите на узел, чтобы открыть карточку эпохи</p></div>
+          <svg class="compass" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="28" fill="none" stroke="#D4A017" stroke-width="2"/><circle cx="32" cy="32" r="22" fill="none" stroke="#0D3B66" stroke-width="1" stroke-dasharray="2 3"/><path d="M32 8l5 24-5 24-5-24z" fill="#0E8A8A"/><path d="M8 32l24-5 24 5-24 5z" fill="#D4A017"/><circle cx="32" cy="32" r="3" fill="#FDF8EE" stroke="#0D3B66"/></svg>
+        </div>
+        <div class="map-canvas" id="map-canvas">
+          <svg class="route" id="route" aria-hidden="true"></svg>
+        </div>
+        <div class="map-foot">
+          <span><i></i>Эпоха не изучена</span>
+          <span><i class="s"></i>Эпоха изучена</span>
+          <span><i class="a"></i>Открытая эпоха</span>
+        </div>
+      </div>
+      <article class="era-card" id="era-card" aria-live="polite"></article>
+    </div>
+  </section>
+
+  <section id="view-quiz" role="tabpanel" aria-labelledby="tab-quiz" class="hidden">
+    <div class="quiz" id="quiz"></div>
+  </section>
+</main>
+<footer>Автор: SKAi | @skaibynadezhda</footer>
+<div class="toast" id="toast" role="status"></div>
+<script>
+
+"use strict";
+/* ===================== Значки эпох (авторские SVG) ===================== */
+const G = "#f0c64a", C = "#FDF8EE", T = "#7fe0dc";
+const ICONS = [
+  // 1 Тьюринг: лента машины и знак вопроса
+  `<svg viewBox="0 0 64 64" aria-hidden="true"><rect x="6" y="38" width="52" height="16" rx="3" fill="none" stroke="${G}" stroke-width="2.5"/><path d="M19 38v16M32 38v16M45 38v16" stroke="${G}" stroke-width="2"/><path d="M22 46h6M36 46h6" stroke="${T}" stroke-width="2.5" stroke-linecap="round"/><path d="M24 20a8 8 0 1 1 11 7.4c-2 1-3 2.3-3 4.6" fill="none" stroke="${C}" stroke-width="3.2" stroke-linecap="round"/><circle cx="32" cy="36" r="2.2" fill="${C}"/><path d="M12 14l3 3M52 14l-3 3" stroke="${T}" stroke-width="2.5" stroke-linecap="round"/></svg>`,
+  // 2 Дартмут: здание колледжа
+  `<svg viewBox="0 0 64 64" aria-hidden="true"><path d="M8 26L32 12l24 14z" fill="${G}"/><rect x="11" y="28" width="42" height="4" fill="${C}"/><path d="M15 34v16M24 34v16M40 34v16M49 34v16" stroke="${C}" stroke-width="3.5"/><rect x="29" y="36" width="6" height="14" rx="3" fill="${T}"/><rect x="8" y="51" width="48" height="4" rx="1.5" fill="${G}"/><circle cx="32" cy="22" r="2.5" fill="${C}"/></svg>`,
+  // 3 Перцептрон: нейрон
+  `<svg viewBox="0 0 64 64" aria-hidden="true"><path d="M12 14L34 32M12 32h22M12 50L34 32M34 32h18" stroke="${T}" stroke-width="2.5"/><circle cx="12" cy="14" r="5" fill="${G}"/><circle cx="12" cy="32" r="5" fill="${G}"/><circle cx="12" cy="50" r="5" fill="${G}"/><circle cx="34" cy="32" r="10" fill="${C}" stroke="${G}" stroke-width="2.5"/><path d="M30 32h8M34 28v8" stroke="#0D3B66" stroke-width="2.2" stroke-linecap="round"/><circle cx="54" cy="32" r="5.5" fill="${G}"/></svg>`,
+  // 4 ELIZA: диалог
+  `<svg viewBox="0 0 64 64" aria-hidden="true"><path d="M8 12h32a5 5 0 0 1 5 5v13a5 5 0 0 1-5 5H22l-8 7v-7h-6a5 5 0 0 1-5-5V17a5 5 0 0 1 5-5z" transform="translate(2 0)" fill="${C}"/><circle cx="19" cy="23" r="2.3" fill="#0D3B66"/><circle cx="27" cy="23" r="2.3" fill="#0D3B66"/><circle cx="35" cy="23" r="2.3" fill="#0D3B66"/><path d="M30 34h20a5 5 0 0 1 5 5v8a5 5 0 0 1-5 5h-2v6l-7-6h-11a5 5 0 0 1-5-5v-8a5 5 0 0 1 5-5z" fill="${G}"/><path d="M32 43h16M32 47h10" stroke="#0D3B66" stroke-width="2" stroke-linecap="round"/></svg>`,
+  // 5 Экспертные системы и зима: книга правил и снежинка
+  `<svg viewBox="0 0 64 64" aria-hidden="true"><path d="M8 16c8-3 16-3 23 1v34c-7-4-15-4-23-1z" fill="${C}"/><path d="M56 16c-8-3-16-3-23 1v34c7-4 15-4 23-1z" fill="${G}"/><path d="M13 24h12M13 30h12M13 36h9M38 24h12M38 30h12" stroke="#0D3B66" stroke-width="2" stroke-linecap="round" opacity=".6"/><g stroke="${T}" stroke-width="2.4" stroke-linecap="round"><path d="M46 4v16M39 8l14 8M53 8l-14 8"/></g></svg>`,
+  // 6 Deep Blue: шахматный конь
+  `<svg viewBox="0 0 64 64" aria-hidden="true"><path d="M20 52h28l-2-8c-1-6-6-8-6-13 0-3 2-5 2-8l3 2 3-5-8-9c-2-2-4-2-6-1l-3-4-2 4c-8 2-14 8-15 16l6 1 5-4c0 6-6 9-7 15z" fill="${C}" stroke="${G}" stroke-width="2.2" stroke-linejoin="round"/><circle cx="30" cy="20" r="1.8" fill="#0D3B66"/><rect x="16" y="52" width="34" height="5" rx="2" fill="${G}"/></svg>`,
+  // 7 AlexNet: слои глубокой сети
+  `<svg viewBox="0 0 64 64" aria-hidden="true"><g stroke="${T}" stroke-width="1.6" opacity=".9"><path d="M12 20L30 14M12 20l18 12M12 20l18 30M12 44l18-30M12 44L30 26M12 44l18 18M30 14l20 18M30 26l20 6M30 44l20-12M52 32l0 0"/></g><g fill="${G}"><circle cx="12" cy="20" r="4.5"/><circle cx="12" cy="44" r="4.5"/></g><g fill="${C}"><circle cx="30" cy="14" r="4.5"/><circle cx="30" cy="26" r="4.5"/><circle cx="30" cy="38" r="4.5"/><circle cx="30" cy="50" r="4.5"/></g><g fill="${G}"><circle cx="52" cy="26" r="4.5"/><circle cx="52" cy="40" r="4.5"/></g></svg>`,
+  // 8 AlphaGo: доска го
+  `<svg viewBox="0 0 64 64" aria-hidden="true"><rect x="8" y="8" width="48" height="48" rx="4" fill="${G}"/><g stroke="#0D3B66" stroke-width="1.2" opacity=".55"><path d="M18 12v40M28 12v40M38 12v40M48 12v40M12 18h40M12 28h40M12 38h40M12 48h40"/></g><circle cx="28" cy="28" r="6" fill="#07233f"/><circle cx="38" cy="38" r="6" fill="${C}" stroke="#07233f" stroke-width="1.2"/><circle cx="38" cy="28" r="6" fill="${C}" stroke="#07233f" stroke-width="1.2"/><circle cx="28" cy="38" r="6" fill="#07233f"/></svg>`,
+  // 9 Transformer: внимание между словами
+  `<svg viewBox="0 0 64 64" aria-hidden="true"><g fill="${C}"><rect x="6" y="8" width="14" height="8" rx="3"/><rect x="25" y="8" width="14" height="8" rx="3"/><rect x="44" y="8" width="14" height="8" rx="3"/><rect x="6" y="48" width="14" height="8" rx="3"/><rect x="25" y="48" width="14" height="8" rx="3"/><rect x="44" y="48" width="14" height="8" rx="3"/></g><g fill="none" stroke="${G}" stroke-linecap="round"><path d="M32 18c0 12-19 16-19 28" stroke-width="3.4"/><path d="M32 18v28" stroke-width="1.6" opacity=".7"/><path d="M32 18c0 12 19 16 19 28" stroke-width="2.2" opacity=".85"/><path d="M13 18c4 12 30 16 38 28" stroke="${T}" stroke-width="1.6" opacity=".8"/></g></svg>`,
+  // 10 Генеративный ИИ: искра и Казахстан
+  `<svg viewBox="0 0 64 64" aria-hidden="true"><path d="M28 8c3 11 9 17 20 20-11 3-17 9-20 20-3-11-9-17-20-20 11-3 17-9 20-20z" fill="${G}"/><path d="M50 6c1 4 3 6 7 7-4 1-6 3-7 7-1-4-3-6-7-7 4-1 6-3 7-7z" fill="${C}"/><path d="M48 40c1 3.5 2.5 5 6 6-3.5 1-5 2.5-6 6-1-3.5-2.5-5-6-6 3.5-1 5-2.5 6-6z" fill="${T}"/><circle cx="14" cy="50" r="3" fill="${C}"/></svg>`
+];
+const LEVELS = {
+  g14: { label: "1-4 классы", short: "1-4" },
+  g56: { label: "5-6 классы", short: "5-6" },
+  g79: { label: "7-9 классы", short: "7-9" },
+  g1011: { label: "10-11 классы", short: "10-11" }
+};
+
+/* ===================== Эпохи ИИ =====================
+   Поля уровня: d - описание, f - интересный факт, l - пример из жизни,
+   t - ключевое понятие, q - мини-вопрос [текст, [варианты], верный, пояснение] */
+const ERAS = [
+{
+  year: "1950", short: "Тест Тьюринга", title: "Алан Тьюринг и тест Тьюринга", sci: "Алан Тьюринг, английский математик",
+  L: {
+    g14: { d: "В 1950 году английский учёный Алан Тьюринг задал вопрос: «Может ли машина думать?». Он придумал проверку: человек переписывается через экран и не видит, кто ему отвечает, человек или компьютер. Если нельзя понять, кто отвечает, значит компьютер ведёт себя разумно. Эту проверку называют тестом Тьюринга.",
+      f: "Тьюринг был ещё и блестящим математиком. Во время войны он помог расшифровать секретные сообщения.",
+      l: "Когда вы пишете в чат поддержки и не понимаете, отвечает человек или программа, вы почти проходите тест Тьюринга.",
+      t: "Искусственный интеллект: программа, которая выполняет задачи, похожие на работу человеческого ума.",
+      q: ["Что проверяет тест Тьюринга?", ["Умеет ли машина вести беседу как человек", "Как быстро работает компьютер", "Сколько памяти у компьютера"], 0, "Тест проверяет, сможет ли машина так беседовать, чтобы её не отличили от человека."] },
+    g56: { d: "В 1950 году Алан Тьюринг опубликовал статью «Вычислительные машины и разум» и предложил заменить вопрос «Может ли машина думать?» игрой в имитацию. Судья переписывается с двумя собеседниками, человеком и машиной, и пытается понять, кто из них машина. Если судья часто ошибается, машина прошла тест.",
+      f: "Сам Тьюринг предполагал, что к 2000 году машины смогут обманывать судью примерно в 30% случаев при пятиминутной беседе.",
+      l: "Современные чат-боты умеют поддерживать разговор, поэтому тест Тьюринга до сих пор обсуждают на уроках информатики.",
+      t: "Тест Тьюринга: проверка, при которой человек по переписке пытается отличить машину от человека.",
+      q: ["Как Тьюринг предложил проверять, может ли машина думать?", ["С помощью игры в имитацию по переписке", "Измерить скорость процессора", "Посчитать детали компьютера", "Спросить у самой машины"], 0, "Он предложил игру в имитацию: судья по переписке пытается отличить машину от человека."] },
+    g79: { d: "В 1950 году в статье «Вычислительные машины и разум» Алан Тьюринг предложил игру в имитацию, позже названную тестом Тьюринга. Судья общается по тексту с человеком и с машиной и должен определить, кто есть кто. Тьюринг считал, что если машину нельзя надёжно отличить от человека, разумно говорить, что она мыслит.",
+      f: "Тьюринг также высказал идею «обучающейся машины»: вместо того чтобы программировать все знания, можно научить машину, как учат ребёнка.",
+      l: "Голосовые помощники и чат-боты ведут диалог на естественном языке, и иногда их ответы трудно отличить от человеческих.",
+      t: "Игра в имитацию: эксперимент, в котором оценивается не внутреннее устройство машины, а её поведение в диалоге.",
+      q: ["Какую идею Тьюринг высказал вместе с вопросом о мыслящих машинах?", ["Идею обучающейся машины, которая учится подобно ребёнку", "Идею квантового компьютера", "Идею интернета вещей", "Идею облачного хранилища"], 0, "Тьюринг предложил создавать «обучающуюся машину», которая получает знания в процессе обучения."] },
+    g1011: { d: "Статья Алана Тьюринга «Вычислительные машины и разум» (1950) стала одной из отправных точек философии и науки об ИИ. Тьюринг заменил неопределённый вопрос «Может ли машина думать?» операциональной проверкой: игрой в имитацию. Он рассмотрел девять возражений против мыслящих машин, включая теологическое возражение и аргумент леди Лавлейс о том, что машина делает лишь то, что ей приказали.",
+      f: "Аргумент леди Лавлейс Тьюринг опровергал так: машина может удивить своего создателя, ведь последствия программы не всегда очевидны заранее.",
+      l: "Большие языковые модели проходят короткие варианты теста Тьюринга, но учёные спорят, доказывает ли это понимание или только умелую имитацию.",
+      t: "Операциональное определение: понятие задаётся через процедуру проверки, а не через внутреннюю сущность.",
+      q: ["Какое возражение против мыслящих машин рассматривал Тьюринг?", ["Аргумент леди Лавлейс: машина делает лишь то, что ей приказали", "Аргумент о нехватке электроэнергии", "Возражение о дороговизне перфокарт", "Возражение о скорости печати"], 0, "Среди девяти возражений был аргумент леди Лавлейс: машина не может создать ничего нового."] }
+  }
+},
+{
+  year: "1956", short: "Рождение термина", title: "Дартмутская конференция: рождение термина «ИИ»", sci: "Джон Маккарти, Марвин Минский, Клод Шеннон, Натаниэль Рочестер",
+  L: {
+    g14: { d: "Летом 1956 года в Дартмутском колледже в США собрались учёные, чтобы обсудить, как научить машины думать. Учёный Джон Маккарти предложил для этой новой области название «искусственный интеллект». Поэтому 1956 год считают годом рождения науки об искусственном интеллекте.",
+      f: "Встреча длилась несколько недель, и учёные обсуждали, как машина может учиться и пользоваться языком.",
+      l: "Когда учитель говорит «искусственный интеллект», он использует термин, которому уже около 70 лет.",
+      t: "Искусственный интеллект (ИИ): область науки, которая создаёт умные программы.",
+      q: ["Где появилось название «искусственный интеллект»?", ["На Дартмутской конференции в 1956 году", "На уроке в школе", "В компьютерной игре", "В мультфильме"], 0, "Термин «искусственный интеллект» предложили на Дартмутской конференции 1956 года."] },
+    g56: { d: "Летом 1956 года в Дартмутском колледже (США) прошёл научный семинар, который организовали Джон Маккарти, Марвин Минский, Клод Шеннон и Натаниэль Рочестер. В заявке на семинар впервые прозвучал термин «искусственный интеллект». Участники хотели выяснить, как заставить машины использовать язык, решать задачи и учиться.",
+      f: "В Дартмуте показали программу Logic Theorist, которая доказывала теоремы из книги по математической логике.",
+      l: "Разделы в новостях и школьных учебниках называются «Искусственный интеллект» благодаря термину, придуманному в 1956 году.",
+      t: "Дартмутская конференция: встреча учёных 1956 года, с которой связывают рождение ИИ как научной области.",
+      q: ["Кто предложил термин «искусственный интеллект»?", ["Джон Маккарти", "Алан Тьюринг", "Фрэнк Розенблатт", "Гарри Каспаров"], 0, "Термин «искусственный интеллект» предложил американский учёный Джон Маккарти."] },
+    g79: { d: "Дартмутский семинар 1956 года считается моментом рождения искусственного интеллекта как самостоятельной науки. Организаторы Джон Маккарти, Марвин Минский, Натаниэль Рочестер и Клод Шеннон исходили из предположения, что любой аспект обучения или интеллекта можно описать так точно, что машина сможет его воспроизвести.",
+      f: "На семинаре обсуждали нейронные сети, теорию вычислений, абстракции и творчество, то есть темы, актуальные и сегодня.",
+      l: "Современные направления ИИ (обработка языка, обучение, рассуждения) были намечены ещё в заявке Дартмутского семинара.",
+      t: "Дартмутское предположение: гипотеза о том, что интеллект можно точно описать и воспроизвести машиной.",
+      q: ["Из какого предположения исходили организаторы Дартмутского семинара?", ["Любой аспект интеллекта можно описать так точно, что машина его воспроизведёт", "Машины никогда не смогут учиться", "Компьютеры нужны только для расчётов", "Интеллект нельзя изучать научно"], 0, "Они предположили, что каждый аспект обучения и интеллекта можно описать достаточно точно для машины."] },
+    g1011: { d: "Дартмутский летний исследовательский проект по искусственному интеллекту (1956) закрепил название новой дисциплины. В предложении 1955 года организаторы сформулировали смелую гипотезу: «каждый аспект обучения или любая другая черта интеллекта в принципе может быть описана настолько точно, что можно создать машину для её моделирования». Семинар объединил исследователей, работавших над логикой, нейронными сетями и теорией информации.",
+      f: "Программа Logic Theorist Аллена Ньюэлла и Герберта Саймона доказала 38 из 52 теорем второй главы «Principia Mathematica».",
+      l: "Спор между сторонниками символьного ИИ (логика и правила) и нейросетевого подхода начался ещё в 1950-е годы и продолжается в новых формах.",
+      t: "Символьный ИИ: подход, в котором знания записывают символами и правилами логического вывода.",
+      q: ["Какая программа, показанная в Дартмуте, доказывала логические теоремы?", ["Logic Theorist", "ELIZA", "AlexNet", "Deep Blue"], 0, "Logic Theorist Ньюэлла и Саймона доказывала теоремы математической логики."] }
+  }
+},
+{
+  year: "1958", short: "Перцептрон", title: "Перцептрон Фрэнка Розенблатта", sci: "Фрэнк Розенблатт, американский психолог и нейрофизиолог",
+  L: {
+    g14: { d: "В 1958 году учёный Фрэнк Розенблатт создал перцептрон. Это была машина, которая училась узнавать простые картинки, например отличать фигуры друг от друга. Перцептрон работал немного похоже на нервные клетки мозга и считается одним из предков современных нейросетей.",
+      f: "Перцептрон учился на примерах: ему показывали картинки и сообщали, ошибся он или нет.",
+      l: "Когда телефон узнаёт ваше лицо, он использует потомков идеи перцептрона, только гораздо более сложные.",
+      t: "Нейросеть: программа, устроенная из множества простых элементов, соединённых между собой, как нейроны мозга.",
+      q: ["Чему учился перцептрон?", ["Узнавать простые картинки", "Печатать книги", "Играть в футбол"], 0, "Перцептрон учился распознавать простые изображения."] },
+    g56: { d: "В 1958 году Фрэнк Розенблатт представил перцептрон, модель, вдохновлённую работой нейронов мозга. Перцептрон получал сигналы, умножал их на числа-веса и складывал. Если ответ был неверным, веса немного изменялись. Так машина училась на примерах распознавать образы.",
+      f: "Первую версию перцептрона моделировали на компьютере IBM 704, а позже построили устройство «Марк-1» с фотоэлементами.",
+      l: "Распознавание рукописных цифр и лиц в приложениях выросло из идеи обучения на примерах, которую показал перцептрон.",
+      t: "Вес: число, которое показывает, насколько важен входной сигнал для ответа нейрона.",
+      q: ["Как перцептрон учился?", ["Менял веса, когда ошибался", "Запоминал все картинки в виде фотографий", "Получал новые детали", "Никак, он не умел учиться"], 0, "При ошибке перцептрон немного изменял свои веса и так постепенно учился."] },
+    g79: { d: "Перцептрон Розенблатта (1958) стал одной из первых обучающихся моделей искусственной нейронной сети. Входные сигналы умножаются на веса и суммируются, а затем сравниваются с порогом. Правило обучения изменяет веса пропорционально ошибке. Однослойный перцептрон умеет разделять только линейно разделимые классы.",
+      f: "В 1969 году Марвин Минский и Сеймур Пейперт показали ограничения однослойного перцептрона, и интерес к нейросетям на время снизился.",
+      l: "Нейрон в современной нейросети выполняет ту же базовую операцию: взвешенная сумма входов и функция активации.",
+      t: "Линейная разделимость: возможность разделить два класса объектов одной прямой или плоскостью.",
+      q: ["Какое ограничение есть у однослойного перцептрона?", ["Он разделяет только линейно разделимые классы", "Он не умеет складывать числа", "Он работает только с текстом", "Он не использует веса"], 0, "Однослойный перцептрон может решить только линейно разделимые задачи, например не решает задачу «исключающее ИЛИ»."] },
+    g1011: { d: "Перцептрон Фрэнка Розенблатта (1958) формализовал модель искусственного нейрона: взвешенная сумма входов проходит через пороговую функцию активации. Алгоритм обучения перцептрона корректирует веса и смещение при каждой ошибке, а теорема сходимости гарантирует, что при линейной разделимости решение будет найдено за конечное число шагов.",
+      f: "Книга Минского и Пейперта «Перцептроны» (1969) доказала ограниченность однослойных сетей, что стало одной из причин спада интереса к нейросетям.",
+      l: "Многослойные сети с нелинейными функциями активации, обученные обратным распространением ошибки, преодолели ограничения перцептрона.",
+      t: "Функция активации: правило, которое превращает взвешенную сумму входов нейрона в его выходной сигнал.",
+      q: ["Что гарантирует теорема сходимости перцептрона?", ["Если классы линейно разделимы, обучение найдёт решение за конечное число шагов", "Перцептрон решит любую задачу", "Веса всегда равны нулю", "Обучение никогда не закончится"], 0, "Теорема утверждает: при линейной разделимости алгоритм перцептрона сходится за конечное число шагов."] }
+  }
+},
+{
+  year: "1966", short: "Первый чат-бот", title: "ELIZA: первый чат-бот", sci: "Джозеф Вейценбаум, учёный Массачусетского технологического института",
+  L: {
+    g14: { d: "В 1966 году учёный Джозеф Вейценбаум создал программу ELIZA. Она вела беседу, как внимательный собеседник: повторяла слова человека и задавала вопросы. Многие люди начинали думать, что программа их понимает, хотя она лишь следовала простым правилам.",
+      f: "Одна из самых известных ролей ELIZA была роль психолога, который отвечает вопросом на рассказ человека.",
+      l: "Чат-боты в мессенджерах и на сайтах магазинов продолжают дело ELIZA: они отвечают на сообщения людей.",
+      t: "Чат-бот: программа, которая переписывается с человеком.",
+      q: ["Что умела программа ELIZA?", ["Вести беседу с человеком в переписке", "Водить машину", "Рисовать мультфильмы"], 0, "ELIZA была программой для беседы, то есть одним из первых чат-ботов."] },
+    g56: { d: "В 1966 году Джозеф Вейценбаум создал программу ELIZA, один из первых чат-ботов. ELIZA искала в сообщении ключевые слова и отвечала по заранее написанным шаблонам. В режиме «Доктор» она изображала психотерапевта и часто переспрашивала человека его же словами.",
+      f: "Некоторые пользователи так доверяли ELIZA, что рассказывали ей личные переживания.",
+      l: "Простые боты, которые отвечают по шаблонам на ключевые слова, работают похожим образом и сегодня.",
+      t: "Шаблон ответа: заранее заготовленная фраза, которую программа подставляет в зависимости от ключевых слов.",
+      q: ["Как ELIZA выбирала ответ?", ["Искала ключевые слова и применяла шаблоны", "Понимала смысл как человек", "Звонила настоящему психологу", "Выбирала ответ случайно из книг"], 0, "ELIZA находила ключевые слова и отвечала по шаблонам, не понимая смысла."] },
+    g79: { d: "ELIZA (1966) Джозефа Вейценбаума стала одним из первых опытов общения человека с компьютером на естественном языке. Программа работала на сопоставлении с образцом: находила ключевые слова и строила ответ по сценарию. Сам автор был удивлён, насколько легко люди приписывали программе понимание и сочувствие.",
+      f: "Склонность людей видеть понимание там, где есть лишь удачные шаблоны, позже назвали «эффектом ELIZA».",
+      l: "Эффект ELIZA важен и сегодня: пользователи иногда слишком доверяют ответам чат-ботов.",
+      t: "Обработка естественного языка: направление ИИ, которое учит компьютер работать с человеческой речью и текстом.",
+      q: ["Что такое «эффект ELIZA»?", ["Склонность людей приписывать программе понимание и чувства", "Ошибка в работе процессора", "Способ шифрования текста", "Ускорение работы компьютера"], 0, "Эффект ELIZA: люди склонны видеть в ответах программы настоящее понимание."] },
+    g1011: { d: "ELIZA (1966) стала важной вехой обработки естественного языка. Её механизм опирался на правила декомпозиции и сборки: входная фраза сопоставлялась с шаблоном, а ответ формировался по правилу преобразования. Вейценбаум позже критиковал чрезмерную веру в компьютерный «разум» и подчёркивал, что есть решения, которые нельзя передавать машине.",
+      f: "В 1976 году Вейценбаум опубликовал книгу «Возможности вычислительных машин и человеческий разум», где рассуждал о границах применения компьютеров.",
+      l: "Современные диалоговые системы основаны на нейросетях, но вопрос доверия к их ответам, поднятый ELIZA, остаётся актуальным.",
+      t: "Сопоставление с образцом: поиск во входных данных фрагмента, совпадающего с заданным шаблоном.",
+      q: ["На чём был основан механизм ответов ELIZA?", ["На правилах декомпозиции фразы и сборки ответа по шаблону", "На обучении нейросети на миллиардах текстов", "На поиске в интернете", "На распознавании изображений"], 0, "ELIZA разбирала фразу по шаблону и собирала ответ по правилам преобразования."] }
+  }
+},
+{
+  year: "1970-1980-е", short: "Эксперты и зимы", title: "Экспертные системы и «зимы ИИ»", sci: "Эдвард Фейгенбаум, создатели системы MYCIN",
+  L: {
+    g14: { d: "В 1970-1980-е годы появились экспертные системы. В них записывали правила опытных специалистов, например врачей, и компьютер помогал принимать решения по этим правилам. Но компьютеры тогда были слабыми, и надежды не всегда оправдывались. Периоды, когда интерес и деньги на исследования ИИ уменьшались, назвали «зимами ИИ».",
+      f: "Система MYCIN помогала выбирать лекарство при некоторых инфекциях, используя сотни правил.",
+      l: "Подсказки в программах, которые советуют, что делать по правилам «если..., то...», похожи на экспертные системы.",
+      t: "Экспертная система: программа, которая хранит знания специалистов в виде правил.",
+      q: ["Что хранили экспертные системы?", ["Правила опытных специалистов", "Фотографии", "Музыку"], 0, "Экспертные системы хранили знания специалистов в виде правил."] },
+    g56: { d: "В 1970-е и 1980-е годы главной идеей ИИ стали экспертные системы. Знания специалистов записывали правилами вида «если..., то...», а программа делала выводы. В 1980-е годы экспертные системы стали использовать в компаниях. Но они были дорогими, плохо справлялись с новыми ситуациями, и к концу 1980-х наступила вторая «зима ИИ».",
+      f: "Первая «зима ИИ» наступила в 1970-е годы, когда выяснилось, что ранние обещания учёных выполнить трудно.",
+      l: "Системы рекомендаций и проверки заявок по правилам в банках и на сайтах похожи на наследников экспертных систем.",
+      t: "«Зима ИИ»: период спада интереса и финансирования исследований искусственного интеллекта.",
+      q: ["Почему наступали «зимы ИИ»?", ["Ожидания были выше, чем реальные возможности программ", "Компьютеры запретили законом", "Учёные перестали пользоваться электричеством", "Закончились все задачи"], 0, "Когда результаты не оправдывали больших ожиданий, интерес и финансирование снижались."] },
+    g79: { d: "Экспертные системы хранили знания в базе правил «если..., то...» и использовали машину вывода, чтобы получать заключения. Система MYCIN (начало 1970-х) диагностировала бактериальные инфекции и предлагала лечение. В 1980-е годы экспертные системы стали коммерчески успешными, но их поддержка была дорогой, а знания трудно обновлять. Это привело ко второй «зиме ИИ» в конце 1980-х и начале 1990-х годов.",
+      f: "Для экспертных систем создавали специальные рабочие станции, Lisp-машины, спрос на которые резко упал в конце 1980-х.",
+      l: "Правила «если..., то...» используются в настройках умных домов: «если движение после 23:00, то включить свет».",
+      t: "Машина вывода: часть экспертной системы, которая применяет правила к известным фактам и получает новые выводы.",
+      q: ["Из каких основных частей состоит экспертная система?", ["База знаний с правилами и машина вывода", "Видеокарта и монитор", "Клавиатура и мышь", "Только база фотографий"], 0, "Экспертная система включает базу знаний с правилами и машину вывода."] },
+    g1011: { d: "В 1970-1980-е годы доминировал подход, основанный на знаниях: экспертные системы отделяли базу знаний от механизма вывода. MYCIN использовала около 600 правил и коэффициенты уверенности для работы с неполными данными. Коммерческий успех систем вроде XCON сменился кризисом: узкая область применения, высокая стоимость сопровождения и «узкое место» извлечения знаний привели ко второй «зиме ИИ».",
+      f: "Проблему трудоёмкого переноса знаний экспертов в программу назвали «узким местом извлечения знаний».",
+      l: "Современные системы на основе правил применяют в бизнес-процессах, но всё чаще их дополняют моделями машинного обучения.",
+      t: "Коэффициент уверенности: числовая оценка того, насколько можно доверять выводу при неполных данных.",
+      q: ["Что называли «узким местом извлечения знаний»?", ["Трудность переноса знаний экспертов в правила программы", "Медленную работу жёсткого диска", "Нехватку мониторов", "Ошибку в компиляторе"], 0, "Извлечение знаний у экспертов и запись их в виде правил были очень трудоёмкими."] }
+  }
+},
+{
+  year: "1997", short: "Deep Blue", title: "Deep Blue обыгрывает чемпиона мира по шахматам", sci: "Команда IBM: Фэнсюн Сюй, Мюррей Кэмпбелл и другие",
+  L: {
+    g14: { d: "В 1997 году компьютер Deep Blue компании IBM выиграл матч у чемпиона мира по шахматам Гарри Каспарова. Компьютер просчитывал огромное количество ходов за секунду. Это показало, что машина может победить лучшего игрока в очень сложной игре.",
+      f: "Deep Blue мог проверять около 200 миллионов шахматных позиций в секунду.",
+      l: "Шахматные программы на телефоне умеют играть очень сильно, и их история началась с таких компьютеров, как Deep Blue.",
+      t: "Матч: несколько партий подряд, по итогам которых определяют победителя.",
+      q: ["Кого обыграл компьютер Deep Blue в 1997 году?", ["Чемпиона мира по шахматам", "Чемпиона по бегу", "Победителя олимпиады по рисованию"], 0, "Deep Blue выиграл матч у чемпиона мира по шахматам Гарри Каспарова."] },
+    g56: { d: "В мае 1997 года шахматный компьютер Deep Blue компании IBM победил чемпиона мира Гарри Каспарова в матче из шести партий со счётом 3,5 : 2,5. Deep Blue перебирал варианты ходов и оценивал позиции с помощью специальных правил. Победа машины над чемпионом стала событием мирового масштаба.",
+      f: "Годом раньше, в 1996 году, Каспаров выиграл матч у Deep Blue, поэтому в 1997 году компьютер вышел на повторный матч улучшенным.",
+      l: "Шахматные движки сегодня анализируют партии и помогают шахматистам тренироваться.",
+      t: "Перебор вариантов: способ решения, при котором программа рассматривает много возможных ходов и выбирает лучший.",
+      q: ["Каким способом Deep Blue выбирал ходы?", ["Перебирал множество вариантов и оценивал позиции", "Спрашивал подсказку у зрителей", "Бросал кубик", "Копировал ходы соперника"], 0, "Deep Blue перебирал варианты ходов и оценивал позиции по заданным правилам."] },
+    g79: { d: "В 1997 году Deep Blue выиграл повторный матч у Гарри Каспарова. Компьютер сочетал полный перебор вариантов с альфа-бета отсечением и оценочной функцией, а специальные шахматные процессоры позволяли анализировать около 200 миллионов позиций в секунду. Оценочную функцию настраивали вместе с гроссмейстерами.",
+      f: "Знаменитый 44-й ход ладьёй во второй партии 1997 года смутил Каспарова: позже выяснилось, что это был результат выбора хода при сбое.",
+      l: "Алгоритмы поиска по дереву вариантов применяются не только в играх, но и в планировании и оптимизации.",
+      t: "Альфа-бета отсечение: приём, который отбрасывает заведомо невыгодные ветви перебора и ускоряет поиск.",
+      q: ["Какой приём ускорял перебор вариантов в Deep Blue?", ["Альфа-бета отсечение", "Сжатие изображений", "Сортировка пузырьком", "Хеширование паролей"], 0, "Альфа-бета отсечение отбрасывает ветви, которые не могут повлиять на выбор хода."] },
+    g1011: { d: "Победа Deep Blue над Гарри Каспаровым в 1997 году стала символом силы вычислительного перебора и специализированного оборудования. Deep Blue использовал поиск минимакс с альфа-бета отсечением, сложную оценочную функцию с тысячами признаков и параллельные шахматные микросхемы. При этом Deep Blue не обучался в современном смысле: его знания были заложены разработчиками и гроссмейстерами.",
+      f: "Deep Blue был построен на базе суперкомпьютера IBM RS/6000 SP с дополнительными шахматными процессорами.",
+      l: "Позднейшие игровые системы, например AlphaGo, объединили поиск по дереву с обучаемыми нейросетями.",
+      t: "Минимакс: алгоритм выбора хода, при котором игрок максимизирует свою выгоду, предполагая, что соперник старается её минимизировать.",
+      q: ["Чем Deep Blue принципиально отличался от современных обучаемых систем?", ["Его оценочные знания были в основном заложены разработчиками, а не получены обучением на данных", "Он не умел считать варианты", "Он работал без электричества", "Он играл только в шашки"], 0, "Deep Blue опирался на перебор и оценочную функцию, созданную людьми, а не на обучение нейросети."] }
+  }
+},
+{
+  year: "2012", short: "AlexNet", title: "Прорыв глубокого обучения: AlexNet", sci: "Алекс Крижевский, Илья Суцкевер, Джеффри Хинтон",
+  L: {
+    g14: { d: "В 2012 году нейросеть AlexNet научилась узнавать предметы на фотографиях намного лучше других программ. Она состояла из многих слоёв, поэтому такое обучение назвали глубоким. С этого момента нейросети стали быстро развиваться.",
+      f: "AlexNet училась на более чем миллионе картинок и использовала мощные видеокарты для вычислений.",
+      l: "Когда приложение находит на фото кошку, машину или цветок, оно использует глубокое обучение.",
+      t: "Глубокое обучение: обучение нейросетей с большим числом слоёв.",
+      q: ["Почему обучение AlexNet называют глубоким?", ["У нейросети было много слоёв", "Она работала глубоко под землёй", "Она изучала море", "Она была очень тяжёлой"], 0, "Глубоким называют обучение нейросетей, у которых много слоёв."] },
+    g56: { d: "В 2012 году нейросеть AlexNet победила в конкурсе распознавания изображений ImageNet с большим отрывом. Она была свёрточной нейросетью с несколькими слоями и обучалась на графических процессорах (GPU). Этот успех начал эпоху глубокого обучения.",
+      f: "Ошибка AlexNet в конкурсе была около 15%, а у ближайшего соперника около 26%.",
+      l: "Распознавание лиц, поиск по картинкам и камеры, которые замечают объекты на дороге, используют свёрточные нейросети.",
+      t: "Свёрточная нейросеть: нейросеть, которая хорошо находит на изображении края, формы и детали.",
+      q: ["Какое оборудование помогло быстро обучить AlexNet?", ["Графические процессоры (видеокарты)", "Принтер", "Сканер", "Колонки"], 0, "AlexNet обучали на графических процессорах, которые быстро выполняют множество вычислений."] },
+    g79: { d: "В 2012 году свёрточная нейросеть AlexNet выиграла конкурс ImageNet Large Scale Visual Recognition Challenge. Она использовала функцию активации ReLU, приём dropout против переобучения, аугментацию данных и обучение на двух GPU. Результат показал, что глубокие сети, обученные на больших данных, превосходят методы с признаками, созданными вручную.",
+      f: "Архитектура AlexNet содержала 8 обучаемых слоёв: 5 свёрточных и 3 полносвязных.",
+      l: "Глубокое обучение применяется в медицине для анализа снимков, в переводе и в голосовых помощниках.",
+      t: "Переобучение: ситуация, когда модель запоминает обучающие примеры, но плохо работает с новыми данными.",
+      q: ["Какой приём использовала AlexNet против переобучения?", ["Dropout: случайное отключение части нейронов при обучении", "Удаление всех данных", "Отключение видеокарты", "Уменьшение числа картинок до десяти"], 0, "Dropout случайно отключает часть нейронов во время обучения и помогает избежать переобучения."] },
+    g1011: { d: "Победа AlexNet в ILSVRC 2012 считается началом современной революции глубокого обучения. Сеть объединила свёрточные слои, активацию ReLU, dropout, аугментацию данных и эффективную реализацию на GPU. Успех стал возможен благодаря трём факторам: большим размеченным наборам данных, росту вычислительной мощности и улучшенным методам обучения глубоких сетей.",
+      f: "Набор ImageNet, созданный под руководством Фэй-Фэй Ли, содержал миллионы размеченных изображений и стал основой конкурса.",
+      l: "После 2012 года глубокие свёрточные сети стали стандартом компьютерного зрения, а затем идеи глубокого обучения распространились на речь и текст.",
+      t: "Аугментация данных: искусственное увеличение обучающей выборки с помощью преобразований, например поворотов и отражений.",
+      q: ["Какие три фактора сделали возможным прорыв глубокого обучения?", ["Большие данные, мощные вычисления и улучшенные методы обучения", "Быстрый интернет, новые мониторы и мыши", "Дешёвая память, принтеры и сканеры", "Новые языки программирования, браузеры и сайты"], 0, "Прорыв обеспечили большие размеченные данные, вычислительная мощность GPU и улучшенные методы обучения."] }
+  }
+},
+{
+  year: "2016", short: "AlphaGo", title: "AlphaGo и обучение с подкреплением", sci: "Команда DeepMind, матч против Ли Седоля",
+  L: {
+    g14: { d: "В 2016 году программа AlphaGo обыграла одного из сильнейших игроков в го, Ли Седоля, со счётом 4 : 1. Го считается очень сложной игрой, потому что в ней огромное число возможных ходов. AlphaGo училась, играя много партий, в том числе сама с собой.",
+      f: "В игре го на доске 19 на 19 линий, и возможных позиций больше, чем атомов во Вселенной.",
+      l: "Так же, пробуя и получая результат, учатся программы, которые играют в компьютерные игры.",
+      t: "Го: древняя настольная игра, в которой игроки окружают территорию камнями.",
+      q: ["В какую игру играла программа AlphaGo?", ["Го", "Футбол", "Шашки"], 0, "AlphaGo играла в древнюю игру го."] },
+    g56: { d: "В марте 2016 года программа AlphaGo компании DeepMind победила одного из сильнейших игроков в го Ли Седоля со счётом 4 : 1. AlphaGo использовала нейросети и обучение с подкреплением: программа совершала ходы, получала результат победы или поражения и постепенно улучшала игру.",
+      f: "37-й ход AlphaGo во второй партии удивил профессионалов: сначала он показался ошибкой, а потом оказался очень сильным.",
+      l: "Обучение с подкреплением помогает учить роботов ходить и программы играть в игры.",
+      t: "Обучение с подкреплением: способ обучения, при котором программа учится на наградах и штрафах за свои действия.",
+      q: ["Как училась AlphaGo при обучении с подкреплением?", ["Играла партии и улучшала игру по результату победы или поражения", "Читала учебник вслух", "Запоминала только одну партию", "Просила помощи у соперника"], 0, "Программа играла много партий и училась на результате: победа служила наградой."] },
+    g79: { d: "AlphaGo (2016) объединила глубокие нейросети с поиском по дереву методом Монте-Карло. Сеть политики выбирала перспективные ходы, а сеть ценности оценивала позицию. Сначала сети обучали на партиях людей, затем улучшали обучением с подкреплением в играх программы против самой себя. Победа над Ли Седолем показала, что ИИ может освоить игру с огромным пространством вариантов.",
+      f: "Позже версия AlphaGo Zero научилась играть с нуля, только на играх сама с собой, без партий людей, и превзошла прежние версии.",
+      l: "Обучение с подкреплением применяют для управления роботами, настройки рекомендаций и оптимизации энергопотребления.",
+      t: "Поиск по дереву Монте-Карло: метод, который оценивает ходы с помощью множества случайных пробных партий.",
+      q: ["Какие две нейросети использовала AlphaGo?", ["Сеть политики для выбора ходов и сеть ценности для оценки позиции", "Сеть для звука и сеть для видео", "Сеть для печати и сеть для сканирования", "Только одну сеть для перевода"], 0, "Сеть политики предлагала ходы, а сеть ценности оценивала, насколько позиция хороша."] },
+    g1011: { d: "AlphaGo (DeepMind, 2016) стала вехой обучения с подкреплением. Агент выбирает действия по политике, получает вознаграждение и стремится максимизировать суммарную награду. AlphaGo сочетала свёрточные сети политики и ценности с поиском по дереву Монте-Карло. Обучение включало обучение с учителем на партиях экспертов и самостоятельную игру с градиентом политики.",
+      f: "В 2017 году AlphaZero освоила шахматы, сёги и го, начиная с правил и обучаясь только игрой против самой себя.",
+      l: "Методы обучения с подкреплением с обратной связью от человека (RLHF) применяют для настройки больших языковых моделей.",
+      t: "Политика агента: правило, по которому агент выбирает действие в каждом состоянии.",
+      q: ["Какую задачу решает агент в обучении с подкреплением?", ["Найти политику действий, которая максимизирует суммарную награду", "Отсортировать данные по алфавиту", "Сжать файл без потерь", "Нарисовать интерфейс программы"], 0, "Агент учится выбирать действия так, чтобы максимизировать суммарное вознаграждение."] }
+  }
+},
+{
+  year: "2017", short: "Transformer", title: "Архитектура Transformer", sci: "Исследователи Google и Университета Торонто, статья «Внимание: это всё, что нужно»",
+  L: {
+    g14: { d: "В 2017 году учёные придумали новый способ устройства нейросетей, который назвали Transformer. Он умеет смотреть на все слова предложения сразу и понимать, какие слова связаны между собой. Благодаря этой идее появились современные умные помощники, которые пишут тексты и переводят.",
+      f: "Название статьи о Transformer переводится как «Внимание: это всё, что нужно».",
+      l: "Онлайн-переводчики и чат-боты, которые отвечают на вопросы, работают на основе идеи Transformer.",
+      t: "Перевод: передача текста с одного языка на другой.",
+      q: ["Что помогает делать архитектура Transformer?", ["Понимать связь между словами в тексте", "Печатать фотографии", "Заряжать телефон"], 0, "Transformer смотрит на слова текста и определяет, какие из них связаны между собой."] },
+    g56: { d: "В 2017 году исследователи представили архитектуру нейросети Transformer. Её главная идея называется механизмом внимания: модель определяет, на какие слова нужно обратить больше внимания, чтобы понять смысл. Transformer хорошо подходит для перевода и обработки текстов.",
+      f: "Раньше программы часто читали текст слово за словом по порядку, а Transformer обрабатывает слова параллельно.",
+      l: "Переводчики, автодополнение текста и чат-боты используют модели на основе Transformer.",
+      t: "Механизм внимания: способ для модели оценить, какие части текста важны для понимания текущего слова.",
+      q: ["Как называется главная идея Transformer?", ["Механизм внимания", "Механизм печати", "Механизм сжатия", "Механизм охлаждения"], 0, "Главная идея Transformer: механизм внимания, который связывает слова между собой."] },
+    g79: { d: "В 2017 году в статье «Внимание: это всё, что нужно» была представлена архитектура Transformer, основанная на механизме самовнимания. Для каждого слова модель вычисляет, насколько важны для него другие слова последовательности. Отказ от последовательной обработки позволил распараллелить обучение и обучать модели на огромных объёмах текста.",
+      f: "Transformer сначала создавали для машинного перевода, а затем он стал основой моделей для текста, изображений, звука и кода.",
+      l: "Большие языковые модели, такие как современные чат-боты, построены на архитектуре Transformer.",
+      t: "Самовнимание: механизм, при котором элементы одной последовательности оценивают важность друг друга.",
+      q: ["Какое преимущество дал отказ от последовательной обработки текста?", ["Можно обрабатывать слова параллельно и обучать модели быстрее", "Текст стал короче", "Компьютер перестал нуждаться в памяти", "Перевод стал не нужен"], 0, "Параллельная обработка ускорила обучение и позволила использовать очень большие наборы данных."] },
+    g1011: { d: "Архитектура Transformer (Васвани и соавторы, 2017) заменила рекуррентные и свёрточные слои в задачах последовательностей механизмом многоголового внимания. Для каждого токена вычисляются векторы запроса, ключа и значения, а веса внимания получаются через масштабированное скалярное произведение. Позиционное кодирование добавляет информацию о порядке токенов.",
+      f: "На основе Transformer построены модели BERT (2018) и семейство GPT, а позже и мультимодальные модели.",
+      l: "Трансформеры применяются в генерации текста, машинном переводе, анализе белков и распознавании изображений (Vision Transformer).",
+      t: "Токен: единица текста, например слово или его часть, с которой работает языковая модель.",
+      q: ["Какие три вектора используются в механизме внимания Transformer?", ["Запрос, ключ и значение", "Ширина, высота и глубина", "Начало, середина и конец", "Вход, выход и ошибка"], 0, "Внимание вычисляется на основе векторов запроса (query), ключа (key) и значения (value)."] }
+  }
+},
+{
+  year: "2022-2026", short: "Генеративный ИИ", title: "Генеративный ИИ, большие языковые модели и этика ИИ", sci: "Исследовательские команды по всему миру и цифровые инициативы Казахстана",
+  L: {
+    g14: { d: "С 2022 года стали очень популярны программы генеративного ИИ. Они умеют писать рассказы, отвечать на вопросы и создавать картинки по описанию. Такие программы называют большими языковыми моделями, если они работают с текстом. Важно помнить: ИИ может ошибаться, поэтому ответы нужно проверять.",
+      f: "В Казахстане развивают искусственный интеллект: открыт международный центр ИИ Alem.ai, создаются модели, которые понимают казахский язык.",
+      l: "Умные помощники помогают придумать план доклада, но ученик должен сам проверить факты и написать работу честно.",
+      t: "Генеративный ИИ: программы, которые создают новый текст, картинки, музыку или код.",
+      q: ["Что нужно сделать с ответом ИИ?", ["Проверить его, потому что ИИ может ошибаться", "Сразу поверить без проверки", "Удалить и никогда не смотреть"], 0, "ИИ может ошибаться, поэтому его ответы нужно проверять."] },
+    g56: { d: "В конце 2022 года появились общедоступные чат-боты на основе больших языковых моделей, и генеративный ИИ стал массовым. Такие модели обучаются на огромных объёмах текста и предсказывают продолжение. Они помогают писать, переводить и создавать изображения, но могут выдавать неверные сведения. Поэтому важна этика ИИ: честность, безопасность и ответственность.",
+      f: "В 2024 году в Казахстане утвердили Концепцию развития искусственного интеллекта на 2024-2029 годы, а в 2025 году создали Министерство искусственного интеллекта и цифрового развития.",
+      l: "Если использовать ИИ для домашней работы и выдать ответ за свой, это нарушает академическую честность.",
+      t: "Большая языковая модель: нейросеть, обученная на огромном количестве текстов, которая понимает и создаёт текст.",
+      q: ["Что из этого относится к этике ИИ?", ["Проверять ответы ИИ и честно указывать его использование", "Выдавать ответ ИИ за свою работу", "Публиковать чужие личные данные", "Доверять любому ответу без проверки"], 0, "Этика ИИ требует проверять информацию и честно говорить, где использовался ИИ."] },
+    g79: { d: "С 2022 года генеративный ИИ на основе больших языковых моделей стал широко доступен. Модели архитектуры Transformer обучаются предсказывать следующий токен на огромных корпусах текстов, а затем настраиваются следовать инструкциям. Они создают тексты, изображения, звук и код, но могут «галлюцинировать», то есть уверенно сообщать неверные факты. Этика ИИ рассматривает достоверность, авторское право, конфиденциальность и ответственность.",
+      f: "В 2025 году Казахстан принял закон об искусственном интеллекте, а на форуме Digital Bridge 2025 был открыт международный центр ИИ Alem.ai.",
+      l: "Школьники используют ИИ для объяснения темы, но проверяют ответы по учебнику и указывают, где применяли ИИ.",
+      t: "Галлюцинация ИИ: правдоподобно звучащий, но неверный ответ модели.",
+      q: ["Что называют «галлюцинацией» ИИ?", ["Правдоподобный, но неверный ответ модели", "Сбой монитора", "Сон пользователя", "Вирус в компьютере"], 0, "Галлюцинация ИИ: уверенный и правдоподобный, но фактически неверный ответ."] },
+    g1011: { d: "Период 2022-2026 годов отмечен массовым распространением генеративного ИИ. Большие языковые модели на основе Transformer проходят предобучение на огромных корпусах, дообучение на инструкциях и выравнивание с помощью обратной связи от человека (RLHF). Модели стали мультимодальными: работают с текстом, изображениями и звуком. Одновременно обострились вопросы этики: предвзятость данных, авторское право, конфиденциальность, дипфейки и ответственность за решения.",
+      f: "Казахстан утвердил Концепцию развития ИИ на 2024-2029 годы (2024), создал Министерство искусственного интеллекта и цифрового развития (2025), принял закон об ИИ (2025) и развивает языковые модели для казахского языка.",
+      l: "В учёбе важно соблюдать правила использования ИИ: проверять факты, не передавать персональные данные и отмечать вклад ИИ в работу.",
+      t: "RLHF: обучение с подкреплением на основе обратной связи от человека, которое помогает сделать ответы модели полезнее и безопаснее.",
+      q: ["Какова цель выравнивания модели с помощью RLHF?", ["Сделать ответы модели более полезными, честными и безопасными", "Уменьшить размер экрана", "Ускорить работу принтера", "Заменить все языки одним"], 0, "RLHF использует оценки людей, чтобы ответы модели лучше соответствовали запросам и нормам безопасности."] }
+  }
+}
+];
+/* ===================== Хроно-квиз =====================
+   Тип "выбор": [тип, текст, варианты, индекс верного, пояснение]
+   Тип "порядок": ["o", текст, [события по верному порядку], пояснение] */
+const QUIZ = {
+  g14: [
+    ["g", "Какой учёный придумал проверку: может ли машина беседовать как человек?", ["Алан Тьюринг", "Ли Седоль", "Гарри Каспаров"], 0, "Эту проверку придумал Алан Тьюринг в 1950 году."],
+    ["c", "В каком году на Дартмутской конференции появилось название «искусственный интеллект»?", ["1950", "1956", "1997", "2016"], 1, "Термин «искусственный интеллект» появился в 1956 году."],
+    ["g", "Какая программа была одним из первых чат-ботов и вела беседу в переписке?", ["ELIZA", "Deep Blue", "AlexNet"], 0, "ELIZA (1966) считается одним из первых чат-ботов."],
+    ["c", "Как называется машина Розенблатта, которая училась узнавать простые картинки?", ["Перцептрон", "Компас", "Калькулятор", "Принтер"], 0, "Фрэнк Розенблатт создал перцептрон в 1958 году."],
+    ["o", "Расположите события от самого раннего к самому позднему.", ["Тест Тьюринга", "Появление термина «искусственный интеллект»", "Перцептрон Розенблатта", "Программа ELIZA"], "Порядок: 1950, 1956, 1958, 1966."],
+    ["c", "Как называют периоды, когда интерес к исследованиям ИИ уменьшался?", ["Зимы ИИ", "Каникулы ИИ", "Выходные ИИ", "Праздники ИИ"], 0, "Периоды спада интереса к ИИ называют «зимами ИИ»."],
+    ["g", "Какой компьютер в 1997 году выиграл матч у чемпиона мира по шахматам?", ["Deep Blue", "ELIZA", "Перцептрон"], 0, "Deep Blue компании IBM победил Гарри Каспарова в 1997 году."],
+    ["c", "Чему научилась нейросеть AlexNet в 2012 году?", ["Узнавать предметы на фотографиях", "Печь хлеб", "Чинить машины", "Водить автобус"], 0, "AlexNet показала отличный результат в распознавании изображений."],
+    ["o", "Расположите события от самого раннего к самому позднему.", ["Программа ELIZA", "Победа Deep Blue в шахматах", "Прорыв AlexNet", "Победа AlphaGo в го"], "Порядок: 1966, 1997, 2012, 2016."],
+    ["g", "Какая программа в 2016 году победила сильного игрока в го Ли Седоля?", ["AlphaGo", "Deep Blue", "ELIZA"], 0, "AlphaGo компании DeepMind победила Ли Седоля в 2016 году."],
+    ["c", "Какая идея 2017 года помогла нейросетям понимать связь между словами?", ["Transformer", "Телеграф", "Диафильм", "Счёты"], 0, "Архитектура Transformer появилась в 2017 году."],
+    ["c", "Что нужно делать с ответами генеративного ИИ?", ["Проверять их, ведь ИИ может ошибаться", "Всегда верить без проверки", "Никому не рассказывать о проверке", "Переписывать с ошибками"], 0, "Генеративный ИИ может ошибаться, поэтому ответы нужно проверять."]
+  ],
+  g56: [
+    ["g", "Кто в 1950 году предложил игру в имитацию для проверки машин?", ["Алан Тьюринг", "Джон Маккарти", "Фрэнк Розенблатт", "Джозеф Вейценбаум"], 0, "Игру в имитацию, позже названную тестом Тьюринга, предложил Алан Тьюринг."],
+    ["c", "Кто предложил термин «искусственный интеллект»?", ["Джон Маккарти", "Алан Тьюринг", "Гарри Каспаров", "Ли Седоль"], 0, "Термин предложил Джон Маккарти, один из организаторов Дартмутского семинара."],
+    ["c", "Как перцептрон учился распознавать образы?", ["Изменял веса при ошибках", "Печатал картинки", "Записывал звук", "Не учился совсем"], 0, "При ошибке перцептрон корректировал свои веса."],
+    ["g", "Какая программа 1966 года отвечала по шаблонам и изображала психотерапевта?", ["ELIZA", "MYCIN", "AlphaGo", "AlexNet"], 0, "ELIZA в режиме «Доктор» изображала психотерапевта."],
+    ["o", "Расположите события от самого раннего к самому позднему.", ["Тест Тьюринга", "Дартмутская конференция", "Перцептрон", "ELIZA"], "Порядок: 1950, 1956, 1958, 1966."],
+    ["c", "Что хранили экспертные системы 1970-1980-х годов?", ["Правила вида «если..., то...»", "Только музыку", "Только фотографии", "Только пароли"], 0, "Экспертные системы хранили знания специалистов в виде правил."],
+    ["g", "Какой компьютер IBM в 1997 году победил чемпиона мира по шахматам?", ["Deep Blue", "Mark-1", "ENIAC", "AlphaGo"], 0, "Deep Blue победил Гарри Каспарова в матче 1997 года."],
+    ["c", "Какое оборудование помогло обучить нейросеть AlexNet в 2012 году?", ["Графические процессоры", "Перфокарты", "Магнитная лента", "Пишущая машинка"], 0, "AlexNet обучали на графических процессорах (GPU)."],
+    ["o", "Расположите события от самого раннего к самому позднему.", ["Экспертные системы и зимы ИИ", "Deep Blue", "AlexNet", "Архитектура Transformer"], "Порядок: 1970-1980-е, 1997, 2012, 2017."],
+    ["c", "Какой способ обучения помог AlphaGo улучшать игру по результатам партий?", ["Обучение с подкреплением", "Обучение письму", "Обучение чтению вслух", "Обучение рисованию"], 0, "AlphaGo использовала обучение с подкреплением: победа служила наградой."],
+    ["c", "Как называется главная идея архитектуры Transformer?", ["Механизм внимания", "Механизм охлаждения", "Механизм печати", "Механизм часов"], 0, "Transformer основан на механизме внимания."],
+    ["c", "В каком году в Казахстане создали Министерство искусственного интеллекта и цифрового развития?", ["2016", "2022", "2025", "1997"], 2, "Министерство искусственного интеллекта и цифрового развития создано в 2025 году."]
+  ],
+  g79: [
+    ["c", "Как называлась статья Тьюринга 1950 года о мыслящих машинах?", ["«Вычислительные машины и разум»", "«Машины и космос»", "«История шахмат»", "«Языки программирования»"], 0, "Статья Тьюринга называлась «Вычислительные машины и разум» (Computing Machinery and Intelligence)."],
+    ["g", "На какой встрече учёных 1956 года ИИ стал самостоятельной научной областью?", ["Дартмутский семинар", "Конкурс ImageNet", "Матч Deep Blue", "Форум Digital Bridge"], 0, "Дартмутский семинар 1956 года считают рождением ИИ как науки."],
+    ["c", "Какое ограничение есть у однослойного перцептрона?", ["Он решает только линейно разделимые задачи", "Он не использует веса", "Он работает только со звуком", "Он не может складывать"], 0, "Однослойный перцептрон разделяет только линейно разделимые классы."],
+    ["c", "Что называют «эффектом ELIZA»?", ["Склонность людей приписывать программе понимание", "Перегрев процессора", "Ошибку перевода", "Сжатие файла"], 0, "Эффект ELIZA: люди видят понимание там, где есть лишь шаблоны ответов."],
+    ["o", "Расположите события от самого раннего к самому позднему.", ["Перцептрон Розенблатта", "Система MYCIN и экспертные системы", "Победа Deep Blue", "Победа AlphaGo"], "Порядок: 1958, 1970-е, 1997, 2016."],
+    ["c", "Из каких частей состоит экспертная система?", ["База знаний и машина вывода", "Монитор и клавиатура", "Сканер и принтер", "Камера и микрофон"], 0, "Экспертная система включает базу знаний с правилами и машину вывода."],
+    ["c", "Какой приём ускорял перебор ходов в Deep Blue?", ["Альфа-бета отсечение", "Сортировка вставками", "Архивация", "Шифрование"], 0, "Альфа-бета отсечение отбрасывает бесполезные ветви перебора."],
+    ["g", "Какая нейросеть в 2012 году с большим отрывом выиграла конкурс ImageNet?", ["AlexNet", "ELIZA", "MYCIN", "Logic Theorist"], 0, "AlexNet выиграла конкурс ImageNet в 2012 году и начала бум глубокого обучения."],
+    ["o", "Расположите события от самого раннего к самому позднему.", ["Дартмутская конференция", "ELIZA", "AlexNet", "Архитектура Transformer"], "Порядок: 1956, 1966, 2012, 2017."],
+    ["c", "Какие две нейросети использовала AlphaGo?", ["Сеть политики и сеть ценности", "Сеть звука и сеть видео", "Сеть печати и сеть сканирования", "Сеть паролей и сеть файлов"], 0, "Сеть политики выбирала ходы, сеть ценности оценивала позицию."],
+    ["c", "Какое преимущество дал Transformer по сравнению с последовательной обработкой?", ["Параллельная обработка слов", "Уменьшение экрана", "Отказ от электричества", "Запрет на перевод"], 0, "Transformer обрабатывает слова параллельно, что ускоряет обучение."],
+    ["c", "Как называют уверенный, но неверный ответ языковой модели?", ["Галлюцинация ИИ", "Компиляция", "Архивация", "Маршрутизация"], 0, "Такие ошибки называют галлюцинациями ИИ."]
+  ],
+  g1011: [
+    ["c", "Какое возражение против мыслящих машин рассматривал Тьюринг в 1950 году?", ["Аргумент леди Лавлейс", "Аргумент о цене перфокарт", "Аргумент о размере монитора", "Аргумент о скорости печати"], 0, "Аргумент леди Лавлейс: машина делает лишь то, что ей приказали."],
+    ["c", "Какая программа, показанная в Дартмуте, доказывала логические теоремы?", ["Logic Theorist", "ELIZA", "AlexNet", "XCON"], 0, "Logic Theorist Ньюэлла и Саймона доказывала теоремы из «Principia Mathematica»."],
+    ["c", "Что гарантирует теорема сходимости перцептрона?", ["При линейной разделимости решение найдётся за конечное число шагов", "Решение любой задачи", "Нулевые веса после обучения", "Бесконечное обучение"], 0, "Теорема сходимости верна для линейно разделимых данных."],
+    ["g", "Какая программа 1966 года работала на правилах сопоставления с образцом и сборки ответа?", ["ELIZA", "MYCIN", "Deep Blue", "BERT"], 0, "ELIZA Вейценбаума использовала правила декомпозиции и сборки ответа."],
+    ["o", "Расположите события от самого раннего к самому позднему.", ["Статья Тьюринга о вычислительных машинах и разуме", "Книга Минского и Пейперта «Перцептроны»", "Матч Deep Blue с Каспаровым", "Статья о Transformer"], "Порядок: 1950, 1969, 1997, 2017."],
+    ["c", "Что называли «узким местом извлечения знаний» в экспертных системах?", ["Трудность переноса знаний экспертов в правила", "Медленный жёсткий диск", "Нехватку мониторов", "Ошибку компилятора"], 0, "Записывать знания экспертов в виде правил было очень трудоёмко."],
+    ["c", "Чем Deep Blue отличался от современных обучаемых игровых систем?", ["Его знания в основном заложили разработчики, а не обучение на данных", "Он не перебирал варианты", "Он играл только в го", "Он работал без процессора"], 0, "Deep Blue опирался на перебор и оценочную функцию, созданную людьми."],
+    ["c", "Какие факторы сделали возможным прорыв глубокого обучения в 2012 году?", ["Большие данные, GPU и улучшенные методы обучения", "Новые принтеры и сканеры", "Быстрые браузеры и сайты", "Дешёвые мониторы и мыши"], 0, "Прорыв обеспечили большие размеченные данные, вычисления на GPU и новые методы обучения."],
+    ["o", "Расположите события от самого раннего к самому позднему.", ["Победа AlexNet в ImageNet", "Победа AlphaGo над Ли Седолем", "Статья о Transformer", "Массовое распространение генеративного ИИ"], "Порядок: 2012, 2016, 2017, 2022."],
+    ["c", "Какую задачу решает агент в обучении с подкреплением?", ["Найти политику, максимизирующую суммарную награду", "Отсортировать список", "Сжать изображение", "Создать таблицу"], 0, "Агент учится политике действий, которая максимизирует суммарное вознаграждение."],
+    ["c", "Какие векторы используются в механизме внимания Transformer?", ["Запрос, ключ и значение", "Ширина, высота и глубина", "Вход, выход и ошибка", "Адрес, порт и протокол"], 0, "Внимание вычисляется через векторы query, key и value."],
+    ["c", "Какова цель выравнивания языковой модели с помощью RLHF?", ["Сделать ответы полезнее, честнее и безопаснее", "Уменьшить размер шрифта", "Ускорить принтер", "Заменить клавиатуру"], 0, "RLHF использует обратную связь от людей для улучшения ответов модели."]
+  ]
+};
+</script>
+<script>
+/* ===================== Хранилище и звук ===================== */
+const LS = {
+  get(k, d) { try { const v = localStorage.getItem(k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } },
+  set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
+};
+const Sound = {
+  ctx: null, muted: LS.get("skai_atlas_ai_muted", false),
+  init() { if (!this.ctx) { try { this.ctx = new (window.AudioContext || window.webkitAudioContext)(); } catch (e) { return; } } if (this.ctx && this.ctx.state === "suspended") this.ctx.resume().catch(() => {}); },
+  tone(freq, t0, dur, type, vol, slideTo) {
+    const c = this.ctx, o = c.createOscillator(), g = c.createGain();
+    o.type = type || "sine"; o.frequency.setValueAtTime(freq, t0);
+    if (slideTo) o.frequency.exponentialRampToValueAtTime(slideTo, t0 + dur);
+    g.gain.setValueAtTime(0.0001, t0); g.gain.exponentialRampToValueAtTime(vol, t0 + 0.012); g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+    o.connect(g).connect(c.destination); o.start(t0); o.stop(t0 + dur + 0.05);
+  },
+  play(name) {
+    if (this.muted) return; this.init(); if (!this.ctx) return;
+    const t = this.ctx.currentTime;
+    if (name === "click") this.tone(520, t, .08, "triangle", .12);
+    if (name === "open") { this.tone(440, t, .12, "sine", .12); this.tone(660, t + .07, .16, "sine", .1); }
+    if (name === "study") { [523, 659, 784, 1047].forEach((f, i) => this.tone(f, t + i * .08, .22, "triangle", .13)); }
+    if (name === "ok") { this.tone(660, t, .12, "sine", .16); this.tone(880, t + .1, .2, "sine", .16); }
+    if (name === "bad") { this.tone(300, t, .22, "sawtooth", .08, 180); }
+    if (name === "move") this.tone(380, t, .06, "square", .05);
+    if (name === "win") { [523, 659, 784, 1047, 1319].forEach((f, i) => this.tone(f, t + i * .11, .35, "triangle", .14)); }
+  }
+};
+const $ = (s, r) => (r || document).querySelector(s);
+const $$ = (s, r) => Array.from((r || document).querySelectorAll(s));
+function escapeHtml(s) { return String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c])); }
+function shuffle(a) { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+let toastT = null;
+function toast(msg) { const el = $("#toast"); el.textContent = msg; el.classList.add("show"); clearTimeout(toastT); toastT = setTimeout(() => el.classList.remove("show"), 2600); }
+
+/* ===================== Состояние ===================== */
+const state = {
+  level: LS.get("skai_atlas_ai_level", "g56"),
+  studied: LS.get("skai_atlas_ai_studied", []),
+  mini: LS.get("skai_atlas_ai_mini", {}),
+  current: -1,
+  view: "atlas"
+};
+if (!LEVELS[state.level]) state.level = "g56";
+if (!Array.isArray(state.studied)) state.studied = [];
+
+/* ===================== Звук: кнопка ===================== */
+const btnSound = $("#btn-sound");
+function renderSound() { btnSound.setAttribute("aria-pressed", state.mutedSound ? "true" : "false"); btnSound.setAttribute("aria-label", state.mutedSound ? "Звук выключен" : "Звук включён"); }
+state.mutedSound = Sound.muted; renderSound();
+btnSound.addEventListener("click", () => { Sound.muted = !Sound.muted; state.mutedSound = Sound.muted; LS.set("skai_atlas_ai_muted", Sound.muted); renderSound(); if (!Sound.muted) Sound.play("click"); });
+
+/* ===================== Уровни ===================== */
+function renderLevels() { $$(".lvl").forEach((b) => b.setAttribute("aria-checked", b.dataset.lvl === state.level ? "true" : "false")); }
+$$(".lvl").forEach((b) => b.addEventListener("click", () => {
+  if (state.level === b.dataset.lvl) return;
+  state.level = b.dataset.lvl; LS.set("skai_atlas_ai_level", state.level); renderLevels(); Sound.play("click");
+  if (state.current >= 0) renderCard();
+  if (state.view === "quiz") { quiz.phase = "intro"; renderQuiz(); }
+  toast("Уровень подачи: " + LEVELS[state.level].label);
+}));
+renderLevels();
+
+/* ===================== Вкладки ===================== */
+function setView(v) {
+  state.view = v;
+  $("#tab-atlas").setAttribute("aria-selected", v === "atlas" ? "true" : "false");
+  $("#tab-quiz").setAttribute("aria-selected", v === "quiz" ? "true" : "false");
+  $("#view-atlas").classList.toggle("hidden", v !== "atlas");
+  $("#view-quiz").classList.toggle("hidden", v !== "quiz");
+  if (v === "atlas") layoutMap();
+  if (v === "quiz") renderQuiz();
+}
+$("#tab-atlas").addEventListener("click", () => { Sound.play("click"); setView("atlas"); });
+$("#tab-quiz").addEventListener("click", () => { Sound.play("click"); setView("quiz"); });
+
+/* ===================== Карта ===================== */
+const canvas = $("#map-canvas"), route = $("#route");
+ERAS.forEach((e, i) => {
+  const b = document.createElement("button");
+  b.type = "button"; b.className = "node"; b.dataset.i = i;
+  b.innerHTML = '<span class="disc">' + ICONS[i] + '<span class="num">' + (i + 1) + '</span><span class="done"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg></span></span><span class="cap"><small>' + escapeHtml(e.year) + '</small>' + escapeHtml(e.short) + '</span>';
+  b.addEventListener("click", () => openEra(i, true));
+  canvas.appendChild(b);
+});
+function smoothPath(pts) {
+  if (pts.length < 2) return "";
+  let d = "M" + pts[0][0] + " " + pts[0][1];
+  for (let i = 0; i < pts.length - 1; i++) {
+    const p0 = pts[i - 1] || pts[i], p1 = pts[i], p2 = pts[i + 1], p3 = pts[i + 2] || p2;
+    const c1 = [p1[0] + (p2[0] - p0[0]) / 6, p1[1] + (p2[1] - p0[1]) / 6];
+    const c2 = [p2[0] - (p3[0] - p1[0]) / 6, p2[1] - (p3[1] - p1[1]) / 6];
+    d += "C" + c1[0].toFixed(1) + " " + c1[1].toFixed(1) + " " + c2[0].toFixed(1) + " " + c2[1].toFixed(1) + " " + p2[0].toFixed(1) + " " + p2[1].toFixed(1);
+  }
+  return d;
+}
+function layoutMap() {
+  const W = canvas.clientWidth; if (!W) return;
+  const nodes = $$(".node", canvas);
+  const mobile = W < 560;
+  let H, centers = [];
+  if (!mobile) {
+    H = Math.round(Math.max(470, Math.min(560, W * 0.62)));
+    const xs = [0.1, 0.3, 0.5, 0.7, 0.9];
+    for (let i = 0; i < 5; i++) centers.push([xs[i] * W, H * 0.27]);
+    for (let i = 0; i < 5; i++) centers.push([xs[4 - i] * W, H * 0.73]);
+    nodes.forEach((n) => n.classList.remove("flip"));
+  } else {
+    const step = 104; H = step * 10 + 20;
+    for (let i = 0; i < 10; i++) centers.push([50, 20 + step * i + step / 2]);
+  }
+  canvas.style.height = H + "px";
+  nodes.forEach((n, i) => { n.style.left = centers[i][0] + "px"; n.style.top = centers[i][1] + "px"; });
+  const studiedIdx = state.studied;
+  let doneUntil = 0;
+  while (doneUntil < 9 && studiedIdx.includes(doneUntil) && studiedIdx.includes(doneUntil + 1)) doneUntil++;
+  const d = smoothPath(centers);
+  const dDone = doneUntil > 0 ? smoothPath(centers.slice(0, doneUntil + 1)) : "";
+  route.setAttribute("viewBox", "0 0 " + W + " " + H);
+  route.innerHTML = '<path d="' + d + '" fill="none" stroke="#0D3B66" stroke-opacity=".18" stroke-width="16" stroke-linecap="round"/>' +
+    '<path d="' + d + '" fill="none" stroke="#D4A017" stroke-width="6" stroke-linecap="round" stroke-dasharray="2 12"/>' +
+    (dDone ? '<path d="' + dDone + '" fill="none" stroke="#0E8A8A" stroke-width="6" stroke-linecap="round" opacity=".85"/>' : "");
+}
+window.addEventListener("resize", () => { if (state.view === "atlas") layoutMap(); });
+
+function renderNodes() {
+  $$(".node", canvas).forEach((n, i) => {
+    n.classList.toggle("studied", state.studied.includes(i));
+    n.classList.toggle("active", state.current === i);
+    n.setAttribute("aria-label", "Эпоха " + (i + 1) + ": " + ERAS[i].year + ", " + ERAS[i].title + (state.studied.includes(i) ? ", изучена" : ""));
+    n.setAttribute("aria-pressed", state.current === i ? "true" : "false");
+  });
+  const k = state.studied.length;
+  $("#prog-text").textContent = k + "/10 эпох";
+  $("#prog-fill").style.width = (k * 10) + "%";
+  $("#prog-bar").setAttribute("aria-valuenow", k);
+}
+
+/* ===================== Карточка эпохи ===================== */
+const card = $("#era-card");
+const CHECK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>';
+function openEra(i, scroll) {
+  state.current = i; Sound.play("open"); renderCard(); renderNodes(); layoutMap();
+  if (scroll && window.innerWidth <= 1020) card.scrollIntoView({ behavior: "smooth", block: "start" });
+}
+function renderEmpty() {
+  card.innerHTML = '<div class="era-empty"><div><svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="52" fill="#f3e8d2" stroke="#D4A017" stroke-width="3"/><path d="M60 18l10 38-10 46-10-46z" fill="#0E8A8A"/><path d="M18 60l38-10 46 10-46 10z" fill="#D4A017"/><circle cx="60" cy="60" r="6" fill="#FDF8EE" stroke="#0D3B66" stroke-width="2"/></svg><h2>Выберите эпоху на карте</h2><p>Нажмите на любой узел маршрута, чтобы открыть карточку: объяснение, учёные, интересный факт, пример из жизни и мини-вопрос.</p></div></div>';
+}
+function renderCard() {
+  if (state.current < 0) { renderEmpty(); return; }
+  const i = state.current, e = ERAS[i], L = e.L[state.level], studied = state.studied.includes(i);
+  const mkey = state.level + "_" + i, mstate = state.mini[mkey];
+  const letters = ["А", "Б", "В", "Г"];
+  card.innerHTML =
+    '<div class="era-top"><div class="era-meta"><span class="chip year">' + escapeHtml(e.year) + '</span><span class="chip">Эпоха ' + (i + 1) + ' из 10</span><span class="chip">' + escapeHtml(LEVELS[state.level].label) + '</span>' + (studied ? '<span class="chip ok">' + CHECK.replace("<svg", '<svg style="width:14px;height:14px"') + 'Изучена</span>' : "") + '</div>' +
+    '<div class="era-head"><div class="era-icon">' + ICONS[i] + '</div><div><h2>' + escapeHtml(e.title) + '</h2><div class="era-sci">' + escapeHtml(e.sci) + '</div></div></div></div>' +
+    '<div class="era-body"><p class="desc">' + escapeHtml(L.d) + '</p>' +
+    '<div class="info-grid"><div class="info fact"><h4>Интересный факт</h4><p>' + escapeHtml(L.f) + '</p></div><div class="info life"><h4>Пример из жизни</h4><p>' + escapeHtml(L.l) + '</p></div></div>' +
+    '<div class="term"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5z"/><path d="M4 20.5V5.5M8 7h8M8 11h6"/></svg><span><b>Запомните: </b>' + escapeHtml(L.t) + '</span></div>' +
+    '<div class="era-actions"><button class="btn-gold' + (studied ? " done" : "") + '" id="btn-study" type="button">' + (studied ? CHECK + "Изучена" : "Отметить изученной") + '</button>' +
+    '<div class="nav-era"><button type="button" id="prev-era" aria-label="Предыдущая эпоха"' + (i === 0 ? " disabled" : "") + '><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg></button>' +
+    '<button type="button" id="next-era" aria-label="Следующая эпоха"' + (i === 9 ? " disabled" : "") + '><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></button></div></div>' +
+    '<div class="mini"><h3><span class="tag">Мини-вопрос</span>Проверьте эту эпоху</h3><p class="mq">' + escapeHtml(L.q[0]) + '</p><div class="opts" id="mini-opts">' +
+    L.q[1].map((o, k) => '<button class="opt-a" type="button" data-k="' + k + '"><span class="k">' + letters[k] + '</span><span>' + escapeHtml(o) + '</span></button>').join("") +
+    '</div><div id="mini-fb"></div></div></div>';
+  if (mstate) showMini(mstate.k, false);
+  $$("#mini-opts .opt-a", card).forEach((b) => b.addEventListener("click", () => {
+    if (state.mini[mkey]) return;
+    const k = +b.dataset.k; state.mini[mkey] = { k: k }; LS.set("skai_atlas_ai_mini", state.mini); showMini(k, true);
+  }));
+  $("#btn-study", card).addEventListener("click", () => {
+    if (state.studied.includes(i)) { toast("Эта эпоха уже отмечена изученной"); return; }
+    state.studied.push(i); LS.set("skai_atlas_ai_studied", state.studied);
+    Sound.play(state.studied.length === 10 ? "win" : "study");
+    renderCard(); renderNodes(); layoutMap();
+    toast(state.studied.length === 10 ? "Поздравляем! Вы исследовали все 10 эпох атласа" : "Эпоха отмечена изученной. Исследовано: " + state.studied.length + "/10 эпох");
+  });
+  $("#prev-era", card).addEventListener("click", () => { if (i > 0) openEra(i - 1, false); });
+  $("#next-era", card).addEventListener("click", () => { if (i < 9) openEra(i + 1, false); });
+}
+function showMini(k, sound) {
+  const L = ERAS[state.current].L[state.level], right = L.q[2], ok = k === right;
+  $$("#mini-opts .opt-a", card).forEach((b, j) => { b.disabled = true; if (j === right) b.classList.add("right"); else if (j === k) b.classList.add("wrong"); });
+  $("#mini-fb", card).innerHTML = '<div class="fb ' + (ok ? "ok" : "bad") + '"><b>' + (ok ? "Верно! " : "Пока неверно. ") + '</b>' + escapeHtml(L.q[3]) + '</div>';
+  if (sound) Sound.play(ok ? "ok" : "bad");
+}
+
+/* ===================== Хроно-квиз ===================== */
+const quizEl = $("#quiz");
+const quiz = { phase: "intro", idx: 0, score: 0, answers: [], order: [], checked: false, name: LS.get("skai_atlas_ai_name", "") };
+const TYPE_NAME = { g: "Угадай эпоху", c: "Вопрос по ИИ", o: "Расположи по порядку" };
+function bestKey() { return "skai_atlas_ai_best_" + state.level; }
+function quizIntro() {
+  const best = LS.get(bestKey(), null);
+  quizEl.innerHTML = '<div class="quiz-intro"><div class="qi-text"><h2>Проверь себя: Хроно-квиз по ИИ</h2>' +
+    '<p>12 заданий по истории искусственного интеллекта для уровня «' + escapeHtml(LEVELS[state.level].label) + '». За каждый верный ответ вы получаете очки, за быстрый ответ начисляется бонус.</p>' +
+    '<ul class="qi-list"><li><i>1</i><span><b>Угадай эпоху:</b> определите, о какой программе, машине или событии идёт речь.</span></li><li><i>2</i><span><b>Расположи по порядку:</b> расставьте события от самого раннего к самому позднему кнопками со стрелками.</span></li><li><i>3</i><span><b>Вопросы по ИИ:</b> проверьте, как вы поняли идеи каждой эпохи.</span></li></ul>' +
+    '<button class="btn-gold" id="quiz-start" type="button">Начать хроно-квиз</button></div>' +
+    '<div class="qi-side"><div class="best"><small>Лучший результат, ' + escapeHtml(LEVELS[state.level].label) + '</small><b>' + (best == null ? "Пока нет" : best + " очков") + '</b></div>' +
+    '<div class="best"><small>Исследовано в атласе</small><b>' + state.studied.length + '/10 эпох</b></div>' +
+    '<div class="best"><small>Награда</small><b style="font-size:18px">Диплом исследователя</b></div></div></div>';
+  $("#quiz-start").addEventListener("click", startQuiz);
+}
+function startQuiz() { quiz.phase = "play"; quiz.idx = 0; quiz.score = 0; quiz.answers = []; Sound.play("open"); loadTask(); }
+function loadTask() {
+  const t = QUIZ[state.level][quiz.idx];
+  quiz.checked = false; quiz.t0 = Date.now();
+  if (t[0] === "o") {
+    quiz.order = shuffle(t[2].map((s, i) => i));
+    if (quiz.order.every((v, i) => v === i)) quiz.order.reverse();
+  } else {
+    quiz.perm = shuffle(t[2].map((s, i) => i));
+  }
+  renderTask();
+}
+function stepsHtml() {
+  return '<div class="q-steps" aria-hidden="true">' + QUIZ[state.level].map((_, i) => '<i class="' + (i < quiz.answers.length ? (quiz.answers[i].ok ? "ok" : "bad") : (i === quiz.idx ? "cur" : "")) + '"></i>').join("") + '</div>';
+}
+function renderTask() {
+  const t = QUIZ[state.level][quiz.idx], letters = ["А", "Б", "В", "Г"];
+  let body = "";
+  if (t[0] === "o") {
+    body = '<p class="q-hint">Используйте стрелки «вверх» и «вниз», затем нажмите «Проверить порядок».</p><div class="order" id="order"></div><div class="q-actions"><button class="btn-gold" id="check-order" type="button">Проверить порядок</button></div>';
+  } else {
+    body = '<p class="q-hint">Выберите один верный вариант.</p><div class="q-opts" id="q-opts">' + quiz.perm.map((oi, k) => '<button class="opt-a" type="button" data-k="' + oi + '"><span class="k">' + letters[k] + '</span><span>' + escapeHtml(t[2][oi]) + '</span></button>').join("") + '</div>';
+  }
+  quizEl.innerHTML = '<div class="quiz-play"><div class="q-top"><div class="qt"><span class="qtag">Задание ' + (quiz.idx + 1) + ' из 12</span><span class="qtag lvl">' + TYPE_NAME[t[0]] + '</span><span class="qtag lvl">' + escapeHtml(LEVELS[state.level].label) + '</span></div><div class="qscore">Очки: <b id="q-score">' + quiz.score + '</b></div></div>' +
+    stepsHtml() + '<h2>' + escapeHtml(t[1]) + '</h2>' + body + '<div class="q-fb" id="q-fb" aria-live="polite"></div><div class="q-actions hidden" id="after"><button class="btn-gold" id="q-next" type="button">' + (quiz.idx === 11 ? "Показать итог" : "Следующее задание") + '</button></div></div>';
+  if (t[0] === "o") { renderOrder(); $("#check-order").addEventListener("click", checkOrder); }
+  else $$("#q-opts .opt-a").forEach((b) => b.addEventListener("click", () => answerChoice(+b.dataset.k)));
+  $("#q-next").addEventListener("click", nextTask);
+}
+function renderOrder(mark) {
+  const t = QUIZ[state.level][quiz.idx];
+  $("#order").innerHTML = quiz.order.map((oi, pos) => '<div class="oitem' + (mark ? (oi === pos ? " right" : " wrong") : "") + '"><span class="pos">' + (pos + 1) + '</span><div class="ot"><b>' + escapeHtml(t[2][oi]) + '</b>' + (mark ? '<small>Верное место: ' + (oi + 1) + '</small>' : "") + '</div><div class="mv">' +
+    '<button type="button" data-mv="up" data-pos="' + pos + '" aria-label="Переместить выше"' + (pos === 0 || mark ? " disabled" : "") + '><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>' +
+    '<button type="button" data-mv="down" data-pos="' + pos + '" aria-label="Переместить ниже"' + (pos === quiz.order.length - 1 || mark ? " disabled" : "") + '><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M19 12l-7 7-7-7"/></svg></button></div></div>').join("");
+  if (!mark) $$("#order button").forEach((b) => b.addEventListener("click", () => {
+    const p = +b.dataset.pos, q = b.dataset.mv === "up" ? p - 1 : p + 1;
+    [quiz.order[p], quiz.order[q]] = [quiz.order[q], quiz.order[p]]; Sound.play("move"); renderOrder();
+    const again = $('#order button[data-pos="' + q + '"][data-mv="' + b.dataset.mv + '"]'); if (again && !again.disabled) again.focus();
+  }));
+}
+function bonus() { return (Date.now() - quiz.t0) <= 20000 ? 5 : 0; }
+function finishTask(ok, pts, explain) {
+  quiz.checked = true; quiz.answers.push({ ok: ok, pts: pts, text: QUIZ[state.level][quiz.idx][1] }); quiz.score += pts;
+  $("#q-score").textContent = quiz.score;
+  $("#q-fb").innerHTML = '<div class="fb ' + (ok ? "ok" : "bad") + '"><b>' + (ok ? "Верно! +" + pts + " очков. " : (pts > 0 ? "Частично верно. +" + pts + " очков. " : "Неверно. ")) + '</b>' + escapeHtml(explain) + '</div>';
+  $("#after").classList.remove("hidden");
+  Sound.play(ok ? "ok" : "bad");
+  $(".q-steps").outerHTML = stepsHtml();
+}
+function answerChoice(k) {
+  if (quiz.checked) return;
+  const t = QUIZ[state.level][quiz.idx], ok = k === t[3];
+  $$("#q-opts .opt-a").forEach((b) => { const oi = +b.dataset.k; b.disabled = true; if (oi === t[3]) b.classList.add("right"); else if (oi === k) b.classList.add("wrong"); });
+  finishTask(ok, ok ? 10 + bonus() : 0, t[4]);
+}
+function checkOrder() {
+  if (quiz.checked) return;
+  const t = QUIZ[state.level][quiz.idx];
+  const good = quiz.order.filter((v, i) => v === i).length, ok = good === 4;
+  const pts = ok ? 15 + bonus() : good * 2;
+  renderOrder(true); $("#check-order").disabled = true; $("#check-order").classList.add("hidden");
+  finishTask(ok, pts, t[3] + (ok ? "" : " На верном месте: " + good + " из 4."));
+}
+function nextTask() { Sound.play("click"); if (quiz.idx === 11) { quiz.phase = "result"; renderQuiz(); return; } quiz.idx++; loadTask(); }
+function diplomaInfo() {
+  const n = quiz.answers.filter((a) => a.ok).length;
+  if (n >= 11) return ["Хранитель истории ИИ", "за блестящее знание всех эпох развития искусственного интеллекта"];
+  if (n >= 9) return ["Исследователь атласа ИИ", "за уверенное знание ключевых эпох развития искусственного интеллекта"];
+  if (n >= 6) return ["Путешественник по эпохам ИИ", "за хорошее знание истории искусственного интеллекта"];
+  return ["Юный следопыт ИИ", "за первые шаги в изучении истории искусственного интеллекта"];
+}
+function quizResult() {
+  const n = quiz.answers.filter((a) => a.ok).length, [title, why] = diplomaInfo();
+  const prev = LS.get(bestKey(), 0), record = quiz.score > prev;
+  if (record) LS.set(bestKey(), quiz.score);
+  const date = new Date().toLocaleDateString("ru-RU");
+  quizEl.innerHTML = '<div class="result"><div class="diploma"><div class="dk">SKAi · Интерактивный атлас</div><div class="dip-orn"></div><h2>Диплом</h2>' +
+    '<p>награждается</p><div class="who" id="dip-name">' + escapeHtml(quiz.name || "Исследователь атласа") + '</div>' +
+    '<p>' + escapeHtml(why) + '. Присваивается звание <b>«' + escapeHtml(title) + '»</b>.</p>' +
+    '<svg class="dip-seal" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="44" fill="#0D3B66" stroke="#D4A017" stroke-width="4"/><circle cx="50" cy="50" r="36" fill="none" stroke="#D4A017" stroke-width="1.5" stroke-dasharray="3 4"/><path d="M50 20c4 12 14 17 26 17-7 5-7 14 0 19-12 0-22 5-26 17-4-12-14-17-26-17 7-5 7-14 0-19 12 0 22-5 26-17z" fill="#D4A017"/><circle cx="50" cy="47" r="5" fill="#FDF8EE"/></svg>' +
+    '<div class="dip-orn"></div><div class="dip-foot"><span>Уровень: ' + escapeHtml(LEVELS[state.level].label) + '</span><span>' + date + '</span><span>Автор: SKAi | @skaibynadezhda</span></div></div>' +
+    '<div class="res-side"><h3>Итоги хроно-квиза</h3><div class="res-stats"><div class="stat"><small>Верных заданий</small><b>' + n + ' из 12</b></div><div class="stat"><small>Очки</small><b>' + quiz.score + '</b></div><div class="stat"><small>Лучший результат</small><b>' + Math.max(prev, quiz.score) + '</b></div><div class="stat"><small>Атлас</small><b>' + state.studied.length + '/10</b></div></div>' +
+    (record ? '<p style="margin:0 0 12px;color:#a87b0b;font-weight:700">Новый рекорд на этом уровне!</p>' : "") +
+    '<div class="name-row"><label for="dip-input">Имя для диплома</label><input id="dip-input" maxlength="40" placeholder="Введите имя" value="' + escapeHtml(quiz.name) + '"></div>' +
+    '<div class="review">' + quiz.answers.map((a, i) => '<div><i class="' + (a.ok ? "ok" : "bad") + '">' + (a.ok ? "✓" : "✗") + '</i><span>' + (i + 1) + ". " + escapeHtml(a.text) + '</span></div>').join("") + '</div>' +
+    '<div class="q-actions"><button class="btn-gold" id="quiz-again" type="button">Пройти ещё раз</button><button class="btn-ghost" id="quiz-atlas" type="button">Вернуться к атласу</button></div></div></div>';
+  $("#dip-input").addEventListener("input", (e) => { quiz.name = e.target.value.trim(); LS.set("skai_atlas_ai_name", quiz.name); $("#dip-name").textContent = quiz.name || "Исследователь атласа"; });
+  $("#quiz-again").addEventListener("click", startQuiz);
+  $("#quiz-atlas").addEventListener("click", () => { Sound.play("click"); quiz.phase = "intro"; setView("atlas"); });
+  Sound.play("win");
+}
+function renderQuiz() { if (quiz.phase === "intro") quizIntro(); else if (quiz.phase === "result") quizResult(); else renderTask(); }
+
+/* ===================== Старт ===================== */
+renderEmpty(); renderNodes(); layoutMap();
+if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => layoutMap());
+</script>
+</body>
+</html>
