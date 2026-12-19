@@ -1,0 +1,952 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0D2B52">
+<meta name="description" content="Тайна Новогоднего Экспресса: интерактивный квест на зимние каникулы для детей 1-6 классов. Автор: SKAi">
+<title>Тайна Новогоднего Экспресса | SKAi</title>
+<style>
+:root{
+  --navy:#0D2B52; --navy2:#123a6b; --teal:#14B8A6; --teal-d:#0f8f81; --gold:#F5B942; --gold-d:#d99a1f;
+  --cream:#FFFDF7; --ink:#1b2a41; --muted:#5b6b82; --bad:#e0556b; --ok:#1fa97a;
+  --r:22px; --shadow:0 10px 30px rgba(3,15,35,.35);
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0;max-width:100%;overflow-x:hidden}
+body{
+  font-family:"Segoe UI","Noto Sans","DejaVu Sans",Roboto,Arial,sans-serif;
+  color:var(--ink);min-height:100vh;
+  background:radial-gradient(1200px 700px at 50% -10%, #1d4f8f 0%, #0D2B52 45%, #071a36 100%);
+  background-attachment:fixed;
+}
+button{font-family:inherit}
+#snow{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
+#fw{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:5;display:none}
+.app{position:relative;z-index:2;max-width:760px;margin:0 auto;padding:12px 14px 40px;padding-top:calc(12px + env(safe-area-inset-top))}
+
+/* top bar */
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:12px;min-height:48px}
+.brand{display:flex;align-items:center;gap:8px;color:#fff;font-weight:800;font-size:15px;letter-spacing:.2px;min-width:0}
+.brand span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.topbtns{display:flex;gap:8px;flex-shrink:0}
+.iconbtn{width:48px;height:48px;border-radius:16px;border:2px solid rgba(255,255,255,.25);background:rgba(255,255,255,.12);color:#fff;font-size:22px;cursor:pointer;display:flex;align-items:center;justify-content:center}
+.iconbtn:active{transform:scale(.95)}
+
+.screen{display:none;animation:fade .35s ease}
+.screen.active{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+
+.card{background:var(--cream);border-radius:var(--r);box-shadow:var(--shadow);padding:20px;border:2px solid rgba(245,185,66,.35)}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:54px;padding:12px 22px;border-radius:18px;border:none;font-size:18px;font-weight:800;cursor:pointer;text-decoration:none;transition:transform .12s, box-shadow .12s;line-height:1.2;text-align:center}
+.btn:active{transform:translateY(2px) scale(.98)}
+.btn-gold{background:linear-gradient(180deg,#ffd978,#F5B942);color:#3a2a05;box-shadow:0 6px 0 var(--gold-d),0 10px 20px rgba(0,0,0,.25)}
+.btn-teal{background:linear-gradient(180deg,#2fd3c0,#14B8A6);color:#fff;box-shadow:0 6px 0 var(--teal-d),0 10px 20px rgba(0,0,0,.25)}
+.btn-navy{background:linear-gradient(180deg,#1d4f8f,#0D2B52);color:#fff;box-shadow:0 6px 0 #061630}
+.btn-light{background:#fff;color:var(--navy);border:2px solid #d9e3f0;box-shadow:0 4px 0 #d9e3f0}
+.btn-block{display:flex;width:100%}
+.btn[disabled]{opacity:.5;cursor:default;box-shadow:none}
+.row{display:flex;gap:10px;flex-wrap:wrap}
+.row>.btn{flex:1 1 140px}
+
+/* start */
+.hero{text-align:center;padding:22px 18px 24px;position:relative;overflow:hidden}
+.hero .train{font-size:64px;line-height:1;display:inline-block;animation:chug 1.6s ease-in-out infinite}
+@keyframes chug{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-6px) rotate(2deg)}}
+.kicker{display:inline-block;margin:10px 0 6px;padding:6px 14px;border-radius:999px;background:rgba(20,184,166,.14);color:var(--teal-d);font-weight:800;font-size:14px}
+h1.title{margin:6px 0 8px;font-size:clamp(30px,8.5vw,52px);line-height:1.05;color:var(--navy);font-weight:900}
+h1.title em{font-style:normal;color:#c98a12;display:block}
+.lead{margin:0 auto 16px;max-width:520px;color:var(--muted);font-size:16px;line-height:1.45}
+label.lbl{display:block;text-align:left;font-weight:800;color:var(--navy);margin:14px 2px 6px;font-size:16px}
+input.name{width:100%;min-height:56px;border-radius:16px;border:2px solid #cfdbea;background:#fff;padding:10px 16px;font-size:20px;color:var(--ink);outline:none}
+input.name:focus{border-color:var(--teal);box-shadow:0 0 0 4px rgba(20,184,166,.18)}
+.levels{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.level{min-height:84px;border-radius:18px;border:3px solid #d9e3f0;background:#fff;cursor:pointer;padding:10px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;color:var(--navy)}
+.level b{font-size:19px}
+.level small{color:var(--muted);font-size:13px}
+.level .em{font-size:26px}
+.level.sel{border-color:var(--teal);background:rgba(20,184,166,.1);box-shadow:0 0 0 4px rgba(20,184,166,.15)}
+.err{color:var(--bad);font-weight:700;min-height:22px;margin-top:8px;font-size:15px}
+.continue{margin-top:12px}
+.author{margin-top:18px;text-align:center;color:rgba(255,255,255,.85);font-size:15px}
+.author a{color:var(--gold);font-weight:800;text-decoration:none;border-bottom:1px dashed rgba(245,185,66,.7);padding:6px 4px;display:inline-block}
+.author .links{display:flex;justify-content:center;gap:14px;flex-wrap:wrap}
+
+/* map */
+.maphead{text-align:center;color:#fff;margin-bottom:8px}
+.maphead h2{margin:4px 0;font-size:clamp(24px,6vw,34px)}
+.maphead p{margin:4px 0;color:rgba(255,255,255,.85)}
+.starsbox{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.12);border:2px solid rgba(245,185,66,.5);color:#fff;border-radius:999px;padding:8px 16px;font-weight:800;font-size:18px;margin-top:6px}
+.route{position:relative;margin:18px auto 10px;padding:6px 0;max-width:640px}
+.route:before{content:"";position:absolute;top:20px;bottom:20px;left:50%;width:8px;margin-left:-4px;border-radius:8px;background:repeating-linear-gradient(180deg,rgba(245,185,66,.9) 0 16px,rgba(255,255,255,.35) 16px 26px)}
+.st{position:relative;display:flex;align-items:center;margin:14px 0;min-height:92px}
+.st .node{position:absolute;left:50%;transform:translateX(-50%);width:64px;height:64px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:30px;background:var(--cream);border:5px solid var(--gold);box-shadow:0 6px 16px rgba(0,0,0,.35);z-index:2}
+.st.locked .node{background:#b9c4d4;border-color:#8d9bb0;filter:grayscale(.6)}
+.st.done .node{border-color:var(--teal)}
+.st .panel{width:calc(50% - 44px);background:var(--cream);border-radius:18px;padding:12px 12px;box-shadow:var(--shadow);border:2px solid rgba(245,185,66,.35);cursor:pointer;text-align:left;color:var(--ink);font:inherit}
+.st.right{justify-content:flex-end}
+.st.left{justify-content:flex-start}
+.st .panel:active{transform:scale(.98)}
+.st.locked .panel{cursor:default;opacity:.75;background:#e9edf3}
+.st .num{font-size:12px;font-weight:800;color:var(--teal-d);text-transform:uppercase;letter-spacing:.5px}
+.st .nm{font-weight:900;color:var(--navy);font-size:16px;line-height:1.2;margin:2px 0 4px}
+.st .meta{font-size:13px;color:var(--muted)}
+.st .sstars{font-size:15px;letter-spacing:1px}
+.st.final .node{border-color:#ff7aa2;background:#fff6fa}
+.mapfoot{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+
+/* station */
+.sthead{display:flex;align-items:center;gap:10px;color:#fff;margin-bottom:10px}
+.sthead h2{margin:0;font-size:clamp(21px,5.5vw,30px);line-height:1.15}
+.sthead .em{font-size:38px}
+.progress{display:flex;gap:6px;margin:0 0 12px}
+.progress i{flex:1;height:10px;border-radius:10px;background:rgba(255,255,255,.2)}
+.progress i.on{background:var(--gold)}
+.qtitle{font-size:13px;font-weight:800;color:var(--teal-d);text-transform:uppercase;letter-spacing:.6px}
+.qtext{font-size:clamp(19px,5vw,24px);font-weight:800;color:var(--navy);line-height:1.3;margin:6px 0 12px}
+.rebus{display:flex;justify-content:center;align-items:center;gap:6px;flex-wrap:wrap;background:linear-gradient(180deg,#e8f7f5,#f4fbff);border:2px dashed var(--teal);border-radius:18px;padding:16px 10px;margin:8px 0 14px;font-size:clamp(30px,9vw,52px);line-height:1.2}
+.rebus .plus,.rebus .eq{font-size:.6em;color:var(--navy);font-weight:900}
+.rebus .txt{font-size:.7em;font-weight:900;color:var(--navy);background:#fff;border-radius:12px;padding:2px 10px;border:2px solid #cfe3f5}
+.hint{font-size:15px;color:var(--muted);margin:-4px 0 12px;text-align:center}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.opts.one{grid-template-columns:1fr}
+.opt{min-height:58px;border-radius:16px;border:3px solid #d9e3f0;background:#fff;font-size:19px;font-weight:800;color:var(--navy);cursor:pointer;padding:10px 8px;line-height:1.2}
+.opt:active{transform:scale(.98)}
+.opt.ok{border-color:var(--ok);background:#e5f8f0;color:#0f6b4c}
+.opt.bad{border-color:var(--bad);background:#fdecef;color:#a3243a;animation:shake .35s}
+.opt[disabled]{cursor:default}
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.feedback{margin-top:12px;min-height:26px;font-weight:800;font-size:17px;text-align:center}
+.feedback.ok{color:var(--ok)}
+.feedback.bad{color:var(--bad)}
+.explain{margin-top:6px;background:#fff8e6;border-left:5px solid var(--gold);border-radius:10px;padding:10px 12px;font-size:16px;color:#4a3a10}
+.nextwrap{margin-top:14px}
+
+/* memory */
+.memstats{display:flex;justify-content:space-between;gap:8px;font-weight:800;color:var(--navy);margin-bottom:10px;font-size:16px;flex-wrap:wrap}
+.memory{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.mc{position:relative;height:clamp(92px,27vw,124px);border:none;border-radius:16px;background:transparent;perspective:700px;cursor:pointer;padding:0}
+.mc .in{position:absolute;inset:0;transition:transform .45s;transform-style:preserve-3d}
+.mc.flip .in,.mc.found .in{transform:rotateY(180deg)}
+.mc .f,.mc .b{position:absolute;inset:0;border-radius:16px;display:flex;align-items:center;justify-content:center;backface-visibility:hidden;-webkit-backface-visibility:hidden;font-size:clamp(34px,11vw,60px);box-shadow:0 5px 0 rgba(0,0,0,.18)}
+.mc .f{background:linear-gradient(135deg,#1d4f8f,#0D2B52);color:var(--gold);border:3px solid var(--gold);font-size:clamp(28px,9vw,46px)}
+.mc .b{background:#fff;border:3px solid #d9e3f0;transform:rotateY(180deg)}
+.mc.found .b{border-color:var(--teal);background:#e6faf7}
+
+/* garland */
+.garland{display:flex;justify-content:center;align-items:flex-start;gap:4px;flex-wrap:wrap;padding:22px 6px 14px;margin:6px 0 14px;border-radius:18px;background:linear-gradient(180deg,#0b2347,#123a6b);position:relative}
+.garland:before{content:"";position:absolute;left:8px;right:8px;top:14px;height:4px;border-radius:4px;background:#0a1c36}
+.lamp{display:flex;flex-direction:column;align-items:center;width:clamp(36px,10vw,56px)}
+.lamp .bulb{width:clamp(32px,9vw,48px);height:clamp(32px,9vw,48px);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:clamp(20px,6vw,30px);border:3px solid rgba(255,255,255,.35)}
+.lamp.q .bulb{background:#233a5e;color:#fff;border-style:dashed;border-color:var(--gold);animation:blink 1s infinite}
+@keyframes blink{50%{box-shadow:0 0 0 6px rgba(245,185,66,.25)}}
+.lamp .cap{width:10px;height:8px;background:#8a8f99;border-radius:2px;margin-bottom:-1px;order:-1}
+.bulb.red{background:#ff5a6a;box-shadow:0 0 16px #ff5a6a}
+.bulb.gold{background:#ffd35c;box-shadow:0 0 16px #ffd35c}
+.bulb.teal{background:#2fd3c0;box-shadow:0 0 16px #2fd3c0}
+.bulb.blue{background:#5aa2ff;box-shadow:0 0 16px #5aa2ff}
+.bulb.violet{background:#b58cff;box-shadow:0 0 16px #b58cff}
+.bulb.white{background:#f4f7fb;box-shadow:0 0 16px #fff}
+.gopts{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.gopt{min-height:72px;border-radius:16px;border:3px solid #d9e3f0;background:#fff;cursor:pointer;font-size:clamp(30px,9vw,44px);display:flex;align-items:center;justify-content:center}
+.gopt.ok{border-color:var(--ok);background:#e5f8f0}
+.gopt.bad{border-color:var(--bad);background:#fdecef;animation:shake .35s}
+
+/* lock */
+.chest{text-align:center;font-size:76px;line-height:1;margin:4px 0 8px;transition:transform .4s}
+.chest.open{animation:pop .6s}
+@keyframes pop{50%{transform:scale(1.25) rotate(-6deg)}}
+.clues{list-style:none;padding:0;margin:0 0 12px;display:grid;gap:8px}
+.clues li{background:#f1f7ff;border-left:5px solid var(--teal);border-radius:10px;padding:9px 12px;font-size:16px;line-height:1.35}
+.clues li b{color:var(--teal-d)}
+.codebox{display:flex;justify-content:center;gap:10px;margin:6px 0 12px}
+.codebox .d{width:clamp(56px,17vw,72px);height:clamp(64px,19vw,80px);border-radius:16px;background:#0D2B52;color:var(--gold);display:flex;align-items:center;justify-content:center;font-size:38px;font-weight:900;border:3px solid var(--gold)}
+.codebox.bad .d{animation:shake .4s;border-color:var(--bad)}
+.pad{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;max-width:330px;margin:0 auto}
+.pad button{min-height:58px;border-radius:16px;border:2px solid #d9e3f0;background:#fff;font-size:26px;font-weight:900;color:var(--navy);cursor:pointer;box-shadow:0 4px 0 #d9e3f0}
+.pad button:active{transform:translateY(2px);box-shadow:none}
+.pad .okbtn{background:linear-gradient(180deg,#2fd3c0,#14B8A6);color:#fff;border-color:var(--teal-d);box-shadow:0 4px 0 var(--teal-d);font-size:20px}
+
+/* result modal inside station */
+.result{text-align:center}
+.result .big{font-size:64px;line-height:1}
+.result h3{font-size:26px;color:var(--navy);margin:8px 0}
+.result .rstars{font-size:46px;letter-spacing:4px;margin:6px 0}
+.result p{color:var(--muted);font-size:17px}
+
+/* finale */
+.finale{text-align:center}
+.finale h2{color:#fff;font-size:clamp(26px,7vw,40px);margin:6px 0 10px}
+.diploma-wrap{background:#fff;border-radius:18px;padding:6px;box-shadow:var(--shadow);border:3px solid var(--gold)}
+#dipPrev{display:block;width:100%;height:auto;border-radius:12px}
+.finale .actions{margin-top:14px;display:grid;gap:10px}
+.note{color:rgba(255,255,255,.85);font-size:14px;margin-top:8px}
+#dipImgBox{display:none;margin-top:12px}
+#dipImgBox img{width:100%;border-radius:12px;border:2px solid var(--gold)}
+
+/* print */
+#printArea{display:none}
+@media print{
+  body{background:#fff!important}
+  #snow,#fw,.app{display:none!important}
+  #printArea{display:block!important}
+  #printArea img{width:100%;height:auto}
+  @page{size:A4 landscape;margin:8mm}
+}
+@media (min-width:700px){
+  .memory{grid-template-columns:repeat(4,1fr)}
+  .app{padding-left:20px;padding-right:20px}
+}
+@media (max-width:360px){
+  .opts{grid-template-columns:1fr}
+  .st .nm{font-size:15px}
+}
+@media (max-width:480px){
+  .hero{padding:14px 16px 16px}
+  .hero .train{font-size:50px}
+  .kicker{margin:6px 0 4px;padding:5px 12px;font-size:13px}
+  h1.title{font-size:clamp(28px,8vw,40px);margin:4px 0 6px}
+  .lead{font-size:15px;margin-bottom:8px}
+  label.lbl{margin-top:10px}
+  input.name{min-height:50px}
+  .level{min-height:74px}
+  .author{margin-top:12px}
+}
+</style>
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Тайна Новогоднего Экспресса | SKAi">
+  <meta property="og:description" content="Интерактивный новогодний квест на зимние каникулы для 1-6 классов: 7 станций, мини-игры и именной диплом.">
+  <meta property="og:image" content="https://sn208824-maker.github.io/igry/zimniy-kvest-2026/og-cover.png">
+  <meta property="og:url" content="https://sn208824-maker.github.io/igry/zimniy-kvest-2026/">
+</head>
+<body>
+<canvas id="snow" aria-hidden="true"></canvas>
+<canvas id="fw" aria-hidden="true"></canvas>
+<div id="printArea"></div>
+
+<div class="app">
+  <div class="topbar">
+    <div class="brand"><span aria-hidden="true">🚂</span><span>Новогодний Экспресс</span></div>
+    <div class="topbtns">
+      <button class="iconbtn" id="btnMap" type="button" title="Карта маршрута" aria-label="Карта маршрута" style="display:none">🗺️</button>
+      <button class="iconbtn" id="btnSound" type="button" title="Звук" aria-label="Включить или выключить звук">🔊</button>
+    </div>
+  </div>
+
+  <!-- СТАРТ -->
+  <section class="screen" id="scrStart">
+    <div class="card hero">
+      <div class="train" aria-hidden="true">🚂</div>
+      <div><span class="kicker">Зимние каникулы 2026-2027 · Квест для детей и родителей</span></div>
+      <h1 class="title">Тайна<em>Новогоднего Экспресса</em></h1>
+      <p class="lead">Новогодний Экспресс потерял волшебный ключ от сундука с подарками! Проедь 7 станций зимних каникул, собери золотые звёздочки и получи именной диплом «Герой зимних каникул».</p>
+
+      <label class="lbl" for="inpName">Как тебя зовут?</label>
+      <input class="name" id="inpName" type="text" maxlength="24" placeholder="Напиши своё имя" autocomplete="off" autocapitalize="words">
+
+      <label class="lbl">Выбери уровень сложности</label>
+      <div class="levels" role="group" aria-label="Уровень сложности">
+        <button class="level" type="button" data-level="junior"><span class="em">❄️</span><b>1-3 классы</b><small>Задания попроще</small></button>
+        <button class="level" type="button" data-level="senior"><span class="em">⛄</span><b>4-6 классы</b><small>Задания посложнее</small></button>
+      </div>
+      <div class="err" id="startErr" aria-live="polite"></div>
+
+      <button class="btn btn-gold btn-block" id="btnStart" type="button">🚂 Отправиться в путешествие</button>
+      <div class="continue" id="continueBox" style="display:none">
+        <button class="btn btn-teal btn-block" id="btnContinue" type="button">▶️ Продолжить путешествие</button>
+      </div>
+    </div>
+    <div class="author">
+      <div>Автор: SKAi</div>
+      <div class="links">
+        <a href="https://www.instagram.com/skaibynadezhda/" target="_blank" rel="noopener">📸 Instagram</a>
+        <a href="https://wa.me/77760221292" target="_blank" rel="noopener">💬 WhatsApp</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- КАРТА -->
+  <section class="screen" id="scrMap">
+    <div class="maphead">
+      <h2 id="mapHello">Карта маршрута</h2>
+      <p id="mapLevel"></p>
+      <div class="starsbox">⭐ <span id="mapStars">0</span> из 18 золотых звёздочек</div>
+    </div>
+    <div class="route" id="route"></div>
+    <div class="mapfoot">
+      <button class="btn btn-light" id="btnChange" type="button">👤 Сменить игрока</button>
+      <button class="btn btn-light" id="btnReset" type="button">🔄 Начать заново</button>
+    </div>
+    <div class="author">
+      <div>Автор: SKAi</div>
+      <div class="links">
+        <a href="https://www.instagram.com/skaibynadezhda/" target="_blank" rel="noopener">📸 Instagram</a>
+        <a href="https://wa.me/77760221292" target="_blank" rel="noopener">💬 WhatsApp</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- СТАНЦИЯ -->
+  <section class="screen" id="scrStation">
+    <div class="sthead"><span class="em" id="stEm"></span><h2 id="stTitle"></h2></div>
+    <div class="progress" id="stProgress"></div>
+    <div class="card" id="stBody"></div>
+  </section>
+
+  <!-- ФИНАЛ -->
+  <section class="screen" id="scrFinal">
+    <div class="finale">
+      <h2>🎆 Финал: Новогодний салют!</h2>
+      <div class="diploma-wrap"><canvas id="dipPrev" width="1400" height="990" aria-label="Диплом «Герой зимних каникул»"></canvas></div>
+      <div class="actions">
+        <button class="btn btn-gold btn-block" id="btnDl" type="button">⬇️ Скачать диплом картинкой PNG</button>
+        <button class="btn btn-teal btn-block" id="btnPrint" type="button">🖨️ Распечатать</button>
+        <div class="row">
+          <button class="btn btn-light" id="btnSalute" type="button">🎆 Ещё салют!</button>
+          <button class="btn btn-light" id="btnToMap" type="button">🗺️ На карту</button>
+        </div>
+      </div>
+      <div class="note" id="dlNote"></div>
+      <div id="dipImgBox"><img id="dipImg" alt="Диплом"><div class="note">Нажми на картинку и удерживай палец, затем выбери «Сохранить в Фото».</div></div>
+    </div>
+    <div class="author"><div>Автор: SKAi</div></div>
+  </section>
+</div>
+
+<script>
+(function(){
+"use strict";
+
+/* ---------- хранилище ---------- */
+var KEY = "skai_ny_express_v1";
+var mem = null;
+function load(){
+  try{ var s = localStorage.getItem(KEY); if(s) return JSON.parse(s); }catch(e){}
+  return mem;
+}
+function save(){
+  mem = state;
+  try{ localStorage.setItem(KEY, JSON.stringify(state)); }catch(e){}
+}
+function freshState(){ return {name:"", level:"junior", stars:[0,0,0,0,0,0], done:[false,false,false,false,false,false], sound:true, started:false}; }
+var state = load() || freshState();
+if(!state.stars || state.stars.length!==6) state = freshState();
+
+/* ---------- звук ---------- */
+var AC = null;
+function ctx(){
+  if(!AC){ try{ AC = new (window.AudioContext||window.webkitAudioContext)(); }catch(e){ AC = null; } }
+  if(AC && AC.state==="suspended"){ try{ AC.resume(); }catch(e){} }
+  return AC;
+}
+function tone(freq, start, dur, type, vol){
+  var c = ctx(); if(!c || !state.sound) return;
+  var o = c.createOscillator(), g = c.createGain();
+  o.type = type||"sine"; o.frequency.value = freq;
+  var t = c.currentTime + start;
+  g.gain.setValueAtTime(0.0001, t);
+  g.gain.exponentialRampToValueAtTime(vol||0.18, t+0.02);
+  g.gain.exponentialRampToValueAtTime(0.0001, t+dur);
+  o.connect(g); g.connect(c.destination);
+  o.start(t); o.stop(t+dur+0.05);
+}
+var SFX = {
+  click:function(){ tone(660,0,.08,"triangle",.08); },
+  flip:function(){ tone(520,0,.07,"triangle",.1); },
+  ok:function(){ tone(660,0,.12,"sine",.18); tone(880,.1,.18,"sine",.18); },
+  bad:function(){ tone(220,0,.18,"sawtooth",.08); tone(170,.12,.22,"sawtooth",.08); },
+  star:function(){ [784,988,1175,1568].forEach(function(f,i){ tone(f,i*.09,.25,"sine",.14); }); },
+  win:function(){ [523,659,784,1047,784,1047,1319].forEach(function(f,i){ tone(f,i*.14,.35,"triangle",.16); }); },
+  boom:function(){ tone(90,0,.5,"sawtooth",.12); [1200,1500,1800].forEach(function(f,i){ tone(f,.15+i*.05,.3,"sine",.05); }); }
+};
+function updateSoundBtn(){
+  var b = document.getElementById("btnSound");
+  b.textContent = state.sound ? "🔊" : "🔇";
+  b.setAttribute("aria-pressed", state.sound ? "true" : "false");
+}
+document.getElementById("btnSound").addEventListener("click", function(){
+  state.sound = !state.sound; save(); updateSoundBtn(); if(state.sound) SFX.click();
+});
+
+/* ---------- снег ---------- */
+(function snow(){
+  var cv = document.getElementById("snow"), c = cv.getContext("2d"), flakes = [], W=0, H=0;
+  var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  function resize(){
+    var dpr = Math.min(window.devicePixelRatio||1, 2);
+    W = window.innerWidth; H = window.innerHeight;
+    cv.width = W*dpr; cv.height = H*dpr; c.setTransform(dpr,0,0,dpr,0,0);
+    var n = Math.round(Math.min(110, Math.max(35, W*H/14000)));
+    flakes = [];
+    for(var i=0;i<n;i++) flakes.push({x:Math.random()*W, y:Math.random()*H, r:Math.random()*3+1, s:Math.random()*.8+.3, d:Math.random()*Math.PI*2, o:Math.random()*.5+.35});
+  }
+  function draw(){
+    c.clearRect(0,0,W,H);
+    for(var i=0;i<flakes.length;i++){
+      var f = flakes[i];
+      c.beginPath(); c.fillStyle = "rgba(255,255,255,"+f.o+")"; c.arc(f.x,f.y,f.r,0,Math.PI*2); c.fill();
+      if(!reduce){ f.y += f.s; f.d += .01; f.x += Math.sin(f.d)*.5; if(f.y>H+5){ f.y=-5; f.x=Math.random()*W; } if(f.x>W+5) f.x=-5; if(f.x<-5) f.x=W+5; }
+    }
+    if(!reduce) requestAnimationFrame(draw);
+  }
+  window.addEventListener("resize", function(){ resize(); if(reduce) draw(); });
+  resize(); draw();
+})();
+
+/* ---------- салют ---------- */
+var FW = {parts:[], rockets:[], running:false, timer:null, endAt:0};
+(function(){
+  var cv = document.getElementById("fw"), c = cv.getContext("2d"), W=0, H=0;
+  var colors = ["#F5B942","#14B8A6","#ff6b8a","#ffffff","#7fb3ff","#ffd978","#c59bff"];
+  FW.resize = function(){
+    var dpr = Math.min(window.devicePixelRatio||1,2);
+    W = window.innerWidth; H = window.innerHeight; cv.width=W*dpr; cv.height=H*dpr; c.setTransform(dpr,0,0,dpr,0,0);
+  };
+  window.addEventListener("resize", FW.resize); FW.resize();
+  function launch(){
+    FW.rockets.push({x: W*(.15+Math.random()*.7), y:H+10, vy:-(H/70+Math.random()*3+7), color:colors[Math.floor(Math.random()*colors.length)], ty:H*(.12+Math.random()*.35)});
+  }
+  function explode(x,y,color){
+    var n = 60 + Math.floor(Math.random()*30);
+    for(var i=0;i<n;i++){
+      var a = Math.random()*Math.PI*2, sp = Math.random()*5+1.5;
+      FW.parts.push({x:x,y:y,vx:Math.cos(a)*sp,vy:Math.sin(a)*sp,life:1,color:Math.random()<.25?"#ffffff":color,r:Math.random()*2+1.5});
+    }
+    SFX.boom();
+  }
+  function frame(){
+    c.clearRect(0,0,W,H);
+    var now = Date.now();
+    if(now < FW.endAt && Math.random()<.06) launch();
+    for(var i=FW.rockets.length-1;i>=0;i--){
+      var r = FW.rockets[i]; r.y += r.vy; r.vy += .06;
+      c.beginPath(); c.fillStyle=r.color; c.arc(r.x,r.y,3,0,Math.PI*2); c.fill();
+      if(r.y<=r.ty || r.vy>=-1){ explode(r.x,r.y,r.color); FW.rockets.splice(i,1); }
+    }
+    for(var j=FW.parts.length-1;j>=0;j--){
+      var p = FW.parts[j]; p.x+=p.vx; p.y+=p.vy; p.vy+=.05; p.vx*=.985; p.vy*=.985; p.life-=.012;
+      if(p.life<=0){ FW.parts.splice(j,1); continue; }
+      c.globalAlpha = Math.max(0,p.life); c.beginPath(); c.fillStyle=p.color; c.arc(p.x,p.y,p.r,0,Math.PI*2); c.fill(); c.globalAlpha=1;
+    }
+    if(now < FW.endAt || FW.parts.length || FW.rockets.length){ requestAnimationFrame(frame); }
+    else { FW.running=false; cv.style.display="none"; c.clearRect(0,0,W,H); }
+  }
+  FW.start = function(ms){
+    cv.style.display="block"; FW.resize(); FW.endAt = Date.now()+(ms||6000);
+    launch(); setTimeout(launch,250); setTimeout(launch,500);
+    if(!FW.running){ FW.running=true; requestAnimationFrame(frame); }
+  };
+})();
+
+/* ---------- утилиты ---------- */
+function $(id){ return document.getElementById(id); }
+function esc(s){ return String(s).replace(/[&<>"']/g, function(ch){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]; }); }
+function shuffle(a){ a=a.slice(); for(var i=a.length-1;i>0;i--){ var j=Math.floor(Math.random()*(i+1)); var t=a[i]; a[i]=a[j]; a[j]=t; } return a; }
+function starsFor(m){ return m===0?3:(m<=2?2:1); }
+function starStr(n){ var s=""; for(var i=0;i<3;i++) s += i<n ? "⭐" : "☆"; return s; }
+function totalStars(){ return state.stars.reduce(function(a,b){return a+b;},0); }
+function allDone(){ return state.done.every(function(d){return d;}); }
+function isSenior(){ return state.level==="senior"; }
+
+var screens = ["scrStart","scrMap","scrStation","scrFinal"];
+function show(id){
+  screens.forEach(function(s){ $(s).classList.toggle("active", s===id); });
+  $("btnMap").style.display = (id==="scrStation" || id==="scrFinal") && state.started ? "flex" : "none";
+  window.scrollTo(0,0);
+}
+
+/* ---------- старт ---------- */
+var selLevel = state.level || "junior";
+function paintLevels(){
+  Array.prototype.forEach.call(document.querySelectorAll(".level"), function(b){ b.classList.toggle("sel", b.getAttribute("data-level")===selLevel); });
+}
+Array.prototype.forEach.call(document.querySelectorAll(".level"), function(b){
+  b.addEventListener("click", function(){ selLevel = b.getAttribute("data-level"); paintLevels(); SFX.click(); });
+});
+function renderStart(){
+  paintLevels(); updateSoundBtn();
+  if(state.started && state.name){
+    $("continueBox").style.display = "block";
+    $("btnContinue").textContent = "▶️ Продолжить: " + state.name + " (⭐ " + totalStars() + ")";
+    if(!$("inpName").value) $("inpName").value = state.name;
+  } else $("continueBox").style.display = "none";
+  show("scrStart");
+}
+$("btnStart").addEventListener("click", function(){
+  ctx();
+  var name = $("inpName").value.trim().replace(/\s+/g," ");
+  if(!name){ $("startErr").textContent = "Пожалуйста, напиши своё имя 🙂"; $("inpName").focus(); return; }
+  $("startErr").textContent = "";
+  var sound = state.sound;
+  if(state.started && state.name && state.name.toLowerCase()!==name.toLowerCase()){
+    state = freshState();
+  }
+  state.sound = sound;
+  state.name = name; state.level = selLevel; state.started = true; save();
+  SFX.star();
+  renderMap();
+});
+$("inpName").addEventListener("keydown", function(e){ if(e.key==="Enter") $("btnStart").click(); });
+$("btnContinue").addEventListener("click", function(){ ctx(); SFX.click(); selLevel = state.level; renderMap(); });
+$("btnMap").addEventListener("click", function(){ SFX.click(); renderMap(); });
+
+/* ---------- карта ---------- */
+var STATIONS = [
+  {em:"✉️", name:"Снежная почта", desc:"Ребусы и зимние слова"},
+  {em:"🧮", name:"Ледяной калькулятор", desc:"Задачки на логику и счёт"},
+  {em:"🧸", name:"Мастерская игрушек", desc:"Игра «Найди пары»"},
+  {em:"👸", name:"Загадки Снегурочки", desc:"Загадки и правда или ложь"},
+  {em:"💡", name:"Собери гирлянду", desc:"Продолжи узор огоньков"},
+  {em:"🔐", name:"Шифр Деда Мороза", desc:"Кодовый замок сундука"},
+  {em:"🎆", name:"Финал: Новогодний салют", desc:"Диплом героя каникул"}
+];
+function unlocked(i){
+  if(i===0) return true;
+  if(i===6) return allDone();
+  return state.done[i-1];
+}
+function renderMap(){
+  $("mapHello").textContent = "Привет, " + state.name + "!";
+  $("mapLevel").textContent = "Маршрут Новогоднего Экспресса · уровень: " + (isSenior() ? "4-6 классы" : "1-3 классы");
+  $("mapStars").textContent = totalStars();
+  var html = "";
+  STATIONS.forEach(function(s,i){
+    var open = unlocked(i), done = i<6 ? state.done[i] : false;
+    var side = i%2===0 ? "left" : "right";
+    var meta;
+    if(i===6) meta = open ? "Открыть финал и получить диплом" : "Пройди все 6 станций";
+    else if(!open) meta = "🔒 Сначала пройди станцию " + i;
+    else if(done) meta = "Пройдено · можно сыграть ещё раз";
+    else meta = s.desc;
+    html += '<div class="st '+side+(open?"":" locked")+(done?" done":"")+(i===6?" final":"")+'">'
+      + '<div class="node" aria-hidden="true">' + (open ? s.em : "🔒") + '</div>'
+      + '<button type="button" class="panel" data-i="'+i+'"' + (open?"":" disabled") + '>'
+      + '<div class="num">Станция ' + (i+1) + '</div>'
+      + '<div class="nm">' + esc(s.name) + '</div>'
+      + (i<6 && done ? '<div class="sstars">' + starStr(state.stars[i]) + '</div>' : '')
+      + '<div class="meta">' + esc(meta) + '</div>'
+      + '</button></div>';
+  });
+  $("route").innerHTML = html;
+  Array.prototype.forEach.call($("route").querySelectorAll(".panel"), function(b){
+    b.addEventListener("click", function(){
+      var i = +b.getAttribute("data-i");
+      if(!unlocked(i)) return;
+      SFX.click();
+      if(i===6) renderFinal(); else startStation(i);
+    });
+  });
+  show("scrMap");
+}
+$("btnChange").addEventListener("click", function(){ SFX.click(); renderStart(); });
+$("btnReset").addEventListener("click", function(){
+  SFX.click();
+  if(window.confirm("Начать путешествие заново? Собранные звёздочки обнулятся.")){
+    var sound = state.sound, name = state.name, level = state.level;
+    state = freshState(); state.sound = sound; state.name = name; state.level = level; state.started = true; save();
+    renderMap();
+  }
+});
+
+/* ---------- станции: общий механизм ---------- */
+var cur = {i:0, idx:0, mistakes:0, total:0};
+function openStation(i){
+  cur = {i:i, idx:0, mistakes:0, total:0};
+  $("stEm").textContent = STATIONS[i].em;
+  $("stTitle").textContent = "Станция " + (i+1) + ". " + STATIONS[i].name;
+  show("scrStation");
+}
+function setProgress(total, idx){
+  var h = "";
+  if(total>1){ for(var k=0;k<total;k++) h += '<i class="'+(k<idx?"on":"")+'"></i>'; }
+  $("stProgress").innerHTML = h;
+}
+function finishStation(i, stars, extra){
+  var prev = state.stars[i] || 0;
+  state.stars[i] = Math.max(prev, stars);
+  state.done[i] = true; save();
+  setProgress(0,0);
+  SFX.win();
+  var nextOpen = i<5 || allDone();
+  var h = '<div class="result"><div class="big">' + STATIONS[i].em + '</div>'
+    + '<h3>Станция пройдена!</h3>'
+    + '<div class="rstars">' + starStr(stars) + '</div>'
+    + '<p>' + (extra ? esc(extra) + "<br>" : "") + 'Ты получаешь ' + stars + ' ' + (stars===1?"звёздочку":(stars<5?"звёздочки":"звёздочек")) + '. Всего собрано: ⭐ ' + totalStars() + ' из 18</p>'
+    + '<div class="nextwrap"><button class="btn btn-gold btn-block" id="btnNextSt" type="button">'
+    + (i===5 && allDone() ? "🎆 В финал: Новогодний салют" : (i<5 ? "🚂 На следующую станцию" : "🗺️ На карту маршрута")) + '</button></div>'
+    + '<div class="nextwrap"><button class="btn btn-light btn-block" id="btnBackMap" type="button">🗺️ Вернуться на карту</button></div></div>';
+  $("stBody").innerHTML = h;
+  $("btnNextSt").addEventListener("click", function(){
+    SFX.click();
+    if(i===5 && allDone()) renderFinal();
+    else if(i<5) startStation(i+1);
+    else renderMap();
+  });
+  $("btnBackMap").addEventListener("click", function(){ SFX.click(); renderMap(); });
+}
+function startStation(i){
+  openStation(i);
+  if(i===0) startQuiz(0, rebusTasks());
+  else if(i===1) startQuiz(1, calcTasks());
+  else if(i===2) startMemory();
+  else if(i===3) startQuiz(3, riddleTasks());
+  else if(i===4) startGarland();
+  else if(i===5) startLock();
+}
+
+/* ---------- викторины (станции 1, 2, 4) ---------- */
+var quiz = null;
+function startQuiz(i, tasks){
+  quiz = {i:i, tasks:tasks, idx:0, mistakes:0, solved:false};
+  renderQuiz();
+}
+function renderQuiz(){
+  var t = quiz.tasks[quiz.idx];
+  setProgress(quiz.tasks.length, quiz.idx);
+  var h = '<div class="qtitle">Задание ' + (quiz.idx+1) + ' из ' + quiz.tasks.length + '</div>';
+  if(t.rebus){ h += '<div class="rebus">' + t.rebus + '</div>'; }
+  h += '<div class="qtext">' + t.q + '</div>';
+  if(t.hint) h += '<div class="hint">' + t.hint + '</div>';
+  var opts = t.shuffle===false ? t.opts : shuffle(t.opts);
+  h += '<div class="opts' + (t.one ? " one" : "") + '">';
+  opts.forEach(function(o){ h += '<button type="button" class="opt" data-v="' + esc(o) + '">' + esc(o) + '</button>'; });
+  h += '</div><div class="feedback" id="fb" aria-live="polite"></div><div id="expl"></div><div class="nextwrap" id="nw"></div>';
+  $("stBody").innerHTML = h;
+  quiz.solved = false;
+  Array.prototype.forEach.call($("stBody").querySelectorAll(".opt"), function(b){
+    b.addEventListener("click", function(){ answerQuiz(b, t); });
+  });
+}
+function answerQuiz(b, t){
+  if(quiz.solved) return;
+  var v = b.getAttribute("data-v");
+  if(v === t.a){
+    quiz.solved = true; SFX.ok();
+    b.classList.add("ok");
+    Array.prototype.forEach.call($("stBody").querySelectorAll(".opt"), function(x){ x.disabled = true; });
+    $("fb").className = "feedback ok"; $("fb").textContent = "Верно! Молодец! ⭐";
+    if(t.explain) $("expl").innerHTML = '<div class="explain">' + t.explain + '</div>';
+    var last = quiz.idx === quiz.tasks.length-1;
+    $("nw").innerHTML = '<button class="btn btn-teal btn-block" id="btnQn" type="button">' + (last ? "🏁 Завершить станцию" : "➡️ Следующее задание") + '</button>';
+    $("btnQn").addEventListener("click", function(){
+      SFX.click();
+      if(last){ setProgress(quiz.tasks.length, quiz.tasks.length); finishStation(quiz.i, starsFor(quiz.mistakes), quiz.mistakes ? "Ошибок: " + quiz.mistakes : "Без единой ошибки!"); }
+      else { quiz.idx++; renderQuiz(); }
+    });
+    $("btnQn").focus({preventScroll:true});
+  } else {
+    quiz.mistakes++; SFX.bad();
+    b.classList.add("bad"); b.disabled = true;
+    $("fb").className = "feedback bad"; $("fb").textContent = "Попробуй ещё раз! 💪";
+  }
+}
+
+function rebusTasks(){
+  if(!isSenior()) return [
+    {rebus:'<span>❄️</span><span class="plus">+</span><span>👨</span><span class="eq">=</span><span>❓</span>', q:"Какое зимнее слово получилось?", hint:"Его лепят из снега во дворе", opts:["Снеговик","Снегурочка","Снегопад","Дед Мороз"], a:"Снеговик"},
+    {rebus:'<span>🌲</span><span class="plus">+</span><span>✨</span><span class="plus">+</span><span>🎁</span><span class="eq">=</span><span>❓</span>', q:"Что наряжают на Новый год?", hint:"Зелёная, пушистая, с игрушками", opts:["Ёлка","Берёза","Пальма","Клумба"], a:"Ёлка"},
+    {rebus:'<span>🎅</span><span class="plus">+</span><span>🛷</span><span class="eq">=</span><span>❓</span>', q:"На чём Дед Мороз везёт подарки по снегу?", hint:"У них есть полозья", opts:["Сани","Лодка","Велосипед","Самолёт"], a:"Сани"}
+  ];
+  return [
+    {rebus:'<span>❄️</span><span class="plus">+</span><span class="txt">УРОЧКА</span><span class="eq">=</span><span>❓</span>', q:"Разгадай ребус: прочитай слово", hint:"Сложи слово «снег» и частичку «урочка»", opts:["Снегурочка","Снеговик","Снежинка","Снежок"], a:"Снегурочка", explain:"СНЕГ + УРОЧКА = СНЕГУРОЧКА."},
+    {rebus:'<span class="txt">100</span><span class="plus">+</span><span>лица</span><span class="eq">=</span><span>❓</span>', q:"Разгадай ребус", hint:"Число 100 читается как «сто»", opts:["Столица","Сотня","Лицо","Улица"], a:"Столица"},
+    {rebus:'<span>❄️</span><span class="plus">+</span><span class="txt">О</span><span class="plus">+</span><span class="txt">ПАД</span><span class="eq">=</span><span>❓</span>', q:"Разгадай ребус: прочитай слово", hint:"Когда с неба долго падает много снега", opts:["Снегопад","Листопад","Снеговик","Снежок"], a:"Снегопад", explain:"СНЕГ + О + ПАД = СНЕГОПАД."},
+  ];
+}
+
+function calcTasks(){
+  if(!isSenior()) return [
+    {q:"🍬 У Снегурочки было 5 конфет, а Дед Мороз подарил ей ещё 3. Сколько конфет стало?", opts:["7","8","9","6"], a:"8"},
+    {q:"🎈 На ёлке висело 10 шаров. 4 шара сняли. Сколько шаров осталось?", opts:["5","7","6","4"], a:"6"},
+    {q:"🚂 В первом вагоне едут 6 зайчат, во втором столько же. Сколько зайчат едет в двух вагонах?", opts:["10","11","12","13"], a:"12"},
+    {q:"⛄ Во дворе стояло 8 снеговиков. Половина из них растаяла на солнышке. Сколько снеговиков растаяло?", opts:["3","4","5","6"], a:"4", explain:"Половина от 8: 8 : 2 = 4."}
+  ];
+  return [
+    {q:"🚂 Новогодний Экспресс едет со скоростью 60 км/ч. Сколько километров он проедет за 3 часа?", opts:["120","180","200","63"], a:"180", explain:"60 × 3 = 180 км."},
+    {q:"🍬 В коробке 48 конфет. Их раздали поровну 6 детям. Сколько конфет получил каждый?", opts:["6","7","8","9"], a:"8", explain:"48 : 6 = 8."},
+    {q:"💡 На гирлянде 7 красных огоньков, а синих в 3 раза больше. Сколько всего огоньков на гирлянде?", opts:["21","28","24","27"], a:"28", explain:"Синих: 7 × 3 = 21. Всего: 7 + 21 = 28."},
+    {q:"📅 Сегодня 25 декабря. Какое число будет через 10 дней?", opts:["3 января","4 января","5 января","35 декабря"], a:"4 января", explain:"В декабре 31 день: с 25 до 31 декабря проходит 6 дней, ещё 4 дня в январе. Получается 4 января."}
+  ];
+}
+
+function riddleTasks(){
+  var TF = ["Правда","Ложь"];
+  if(!isSenior()) return [
+    {q:"❄️ Загадка: Белый, пушистый, с неба летит, на ладошке лежит и сразу тает. Что это?", opts:["Снег","Дождь","Град","Туман"], a:"Снег"},
+    {q:"🎄 Загадка: Зимой и летом одним цветом. Что это?", opts:["Ёлка","Берёза","Клён","Ромашка"], a:"Ёлка"},
+    {q:"✅ Правда или ложь: Новый год празднуют 1 января.", opts:TF, a:"Правда", shuffle:false, one:true},
+    {q:"✅ Правда или ложь: Летом на улице идёт снег и дети катаются на санках.", opts:TF, a:"Ложь", shuffle:false, one:true},
+    {q:"🧤 Загадка: Два братца в одну избушку спрятались, а пятерых пустили погреться. Что это?", hint:"Их надевают зимой на руки", opts:["Варежки","Сапоги","Шапка","Шарф"], a:"Варежки"}
+  ];
+  return [
+    {q:"❄️ Загадка: Скатерть бела весь мир одела. Что это?", opts:["Снег","Облако","Лёд","Иней"], a:"Снег"},
+    {q:"✅ Правда или ложь: В Казахстане, кроме Нового года, весной празднуют Наурыз.", opts:TF, a:"Правда", shuffle:false, one:true, explain:"Наурыз отмечают 21-23 марта, это праздник весны и обновления."},
+    {q:"🎅 Как в казахских сказках и традициях называют Деда Мороза?", opts:["Аяз ата","Кыдыр ата","Алдар Косе","Ер Тостик"], a:"Аяз ата", explain:"Аяз ата означает «Дед Мороз», а его внучку зовут Акшакар."},
+    {q:"✅ Правда или ложь: Снежинка всегда имеет шесть лучей.", opts:TF, a:"Правда", shuffle:false, one:true},
+    {q:"🧊 Загадка: Прозрачен, как стекло, а не вставишь в окно. Что это?", opts:["Лёд","Слюда","Пластик","Зеркало"], a:"Лёд"}
+  ];
+}
+
+/* ---------- станция 3: мемори ---------- */
+function startMemory(){
+  var syms = ["🎄","⛄","🎁","❄️","🎅","🔔"];
+  var deck = shuffle(syms.concat(syms));
+  var open = [], found = 0, moves = 0, lock = false;
+  setProgress(0,0);
+  var h = '<div class="qtext" style="text-align:center">Найди все пары новогодних символов!</div>'
+    + '<div class="memstats"><span>Найдено пар: <span id="mFound">0</span> из 6</span><span>Ходов: <span id="mMoves">0</span></span></div>'
+    + '<div class="memory" id="memGrid">';
+  deck.forEach(function(s,k){
+    h += '<button type="button" class="mc" data-k="'+k+'" data-s="'+s+'" aria-label="Карточка '+(k+1)+'"><span class="in"><span class="f">❄</span><span class="b">'+s+'</span></span></button>';
+  });
+  h += '</div>';
+  $("stBody").innerHTML = h;
+  Array.prototype.forEach.call($("memGrid").querySelectorAll(".mc"), function(card){
+    card.addEventListener("click", function(){
+      if(lock || card.classList.contains("flip") || card.classList.contains("found")) return;
+      card.classList.add("flip"); SFX.flip(); open.push(card);
+      if(open.length===2){
+        moves++; $("mMoves").textContent = moves;
+        var a = open[0], b = open[1];
+        if(a.getAttribute("data-s")===b.getAttribute("data-s")){
+          a.classList.add("found"); b.classList.add("found"); open = []; found++;
+          $("mFound").textContent = found; SFX.ok();
+          if(found===6){
+            var par = isSenior() ? 9 : 12;
+            var stars = moves<=par ? 3 : (moves<=par+5 ? 2 : 1);
+            setTimeout(function(){ finishStation(2, stars, "Ты нашёл все пары за " + moves + " " + plural(moves,"ход","хода","ходов") + "."); }, 700);
+          }
+        } else {
+          lock = true;
+          setTimeout(function(){ a.classList.remove("flip"); b.classList.remove("flip"); open = []; lock = false; }, 850);
+        }
+      }
+    });
+  });
+}
+function plural(n, one, few, many){
+  var n10 = n%10, n100 = n%100;
+  if(n10===1 && n100!==11) return one;
+  if(n10>=2 && n10<=4 && (n100<10 || n100>=20)) return few;
+  return many;
+}
+
+/* ---------- станция 5: гирлянда ---------- */
+var LAMP = {
+  red:{c:"red",e:"🔴",n:"красный"}, gold:{c:"gold",e:"🟡",n:"жёлтый"}, teal:{c:"teal",e:"🟢",n:"бирюзовый"},
+  blue:{c:"blue",e:"🔵",n:"синий"}, violet:{c:"violet",e:"🟣",n:"фиолетовый"}, white:{c:"white",e:"⚪",n:"белый"},
+  snow:{c:"white",e:"❄️",n:"снежинка"}, star:{c:"gold",e:"⭐",n:"звёздочка"}, tree:{c:"teal",e:"🎄",n:"ёлочка"}
+};
+function garlandRounds(){
+  if(!isSenior()) return [
+    {seq:["red","gold","red","gold","red"], a:"gold", opts:["gold","red","teal"]},
+    {seq:["teal","teal","blue","teal","teal"], a:"blue", opts:["blue","teal","gold"]},
+    {seq:["snow","tree","star","snow","tree"], a:"star", opts:["star","snow","tree"]}
+  ];
+  return [
+    {seq:["red","gold","teal","red","gold","teal","red"], a:"gold", opts:["gold","teal","red"]},
+    {seq:["snow","snow","star","snow","snow","snow","star","snow"], a:"snow", opts:["snow","star","tree"]},
+    {seq:["blue","violet","violet","gold","blue","violet","violet"], a:"gold", opts:["gold","blue","violet"]}
+  ];
+}
+var gar = null;
+function startGarland(){ gar = {rounds:garlandRounds(), idx:0, mistakes:0}; renderGarland(); }
+function lampHtml(key, q){
+  if(q) return '<div class="lamp q"><span class="cap"></span><span class="bulb">?</span></div>';
+  var l = LAMP[key];
+  return '<div class="lamp"><span class="cap"></span><span class="bulb '+l.c+'">' + l.e + '</span></div>';
+}
+function renderGarland(){
+  var r = gar.rounds[gar.idx];
+  setProgress(gar.rounds.length, gar.idx);
+  var h = '<div class="qtitle">Раунд ' + (gar.idx+1) + ' из ' + gar.rounds.length + '</div>'
+    + '<div class="qtext">Какой огонёк должен загореться следующим?</div><div class="garland">';
+  r.seq.forEach(function(k){ h += lampHtml(k); });
+  h += lampHtml(null, true) + '</div><div class="gopts">';
+  shuffle(r.opts).forEach(function(o){ var l = LAMP[o]; h += '<button type="button" class="gopt" data-v="'+o+'" aria-label="'+l.n+'"><span>'+l.e+'</span></button>'; });
+  h += '</div><div class="feedback" id="fb" aria-live="polite"></div><div class="nextwrap" id="nw"></div>';
+  $("stBody").innerHTML = h;
+  var solved = false;
+  Array.prototype.forEach.call($("stBody").querySelectorAll(".gopt"), function(b){
+    b.addEventListener("click", function(){
+      if(solved) return;
+      if(b.getAttribute("data-v")===r.a){
+        solved = true; SFX.ok(); b.classList.add("ok");
+        var q = $("stBody").querySelector(".lamp.q");
+        if(q){ q.outerHTML = lampHtml(r.a); }
+        Array.prototype.forEach.call($("stBody").querySelectorAll(".gopt"), function(x){ x.disabled = true; });
+        $("fb").className="feedback ok"; $("fb").textContent = "Гирлянда загорелась! Верно! ✨";
+        var last = gar.idx===gar.rounds.length-1;
+        $("nw").innerHTML = '<button class="btn btn-teal btn-block" id="btnGn" type="button">' + (last ? "🏁 Завершить станцию" : "➡️ Следующий раунд") + '</button>';
+        $("btnGn").addEventListener("click", function(){
+          SFX.click();
+          if(last){ setProgress(gar.rounds.length, gar.rounds.length); finishStation(4, starsFor(gar.mistakes), gar.mistakes ? "Ошибок: " + gar.mistakes : "Без единой ошибки!"); }
+          else { gar.idx++; renderGarland(); }
+        });
+      } else {
+        gar.mistakes++; SFX.bad(); b.classList.add("bad"); b.disabled = true;
+        $("fb").className="feedback bad"; $("fb").textContent = "Посмотри на узор ещё раз! 💪";
+      }
+    });
+  });
+}
+
+/* ---------- станция 6: шифр ---------- */
+function lockData(){
+  if(!isSenior()) return {code:"312", clues:[
+    "<b>Первая цифра</b>: сколько сторон у треугольника?",
+    "<b>Вторая цифра</b>: сколько глаз у снеговика?",
+    "<b>Третья цифра</b>: сколько носов у человека?"
+  ]};
+  return {code:"473", clues:[
+    "<b>Первая цифра</b>: она чётная, больше 2 и меньше 6.",
+    "<b>Вторая цифра</b>: она на 3 больше первой.",
+    "<b>Третья цифра</b>: сумма всех трёх цифр равна 14."
+  ]};
+}
+function startLock(){
+  var d = lockData(), entered = "", tries = 0, opened = false;
+  setProgress(0,0);
+  var h = '<div class="chest" id="chest">🔒</div>'
+    + '<div class="qtext" style="text-align:center">Подбери код замка к сундуку с подарками</div>'
+    + '<ul class="clues">' + d.clues.map(function(c){ return "<li>"+c+"</li>"; }).join("") + '</ul>'
+    + '<div class="codebox" id="codebox"><div class="d"></div><div class="d"></div><div class="d"></div></div>'
+    + '<div class="pad" id="pad">';
+  [1,2,3,4,5,6,7,8,9].forEach(function(n){ h += '<button type="button" data-n="'+n+'">'+n+'</button>'; });
+  h += '<button type="button" data-n="del" aria-label="Стереть" style="font-size:18px">Стереть</button><button type="button" data-n="0">0</button><button type="button" data-n="ok" class="okbtn">Открыть</button></div>'
+    + '<div class="feedback" id="fb" aria-live="polite"></div><div id="expl"></div><div class="nextwrap" id="nw"></div>';
+  $("stBody").innerHTML = h;
+  function paint(){
+    var ds = $("codebox").children;
+    for(var k=0;k<3;k++) ds[k].textContent = entered[k] || "";
+  }
+  $("pad").addEventListener("click", function(e){
+    var b = e.target.closest("button"); if(!b || opened) return;
+    var n = b.getAttribute("data-n");
+    if(n==="del"){ entered = entered.slice(0,-1); SFX.click(); paint(); return; }
+    if(n==="ok"){
+      if(entered.length<3){ $("fb").className="feedback bad"; $("fb").textContent="Введи все 3 цифры"; return; }
+      if(entered===d.code){
+        opened = true; SFX.star();
+        $("chest").textContent = "🎁"; $("chest").classList.add("open");
+        $("fb").className="feedback ok"; $("fb").textContent = "Сундук открыт! Код " + d.code + " верный! 🎉";
+        var stars = tries===0 ? 3 : (tries===1 ? 2 : 1);
+        $("nw").innerHTML = '<button class="btn btn-gold btn-block" id="btnLn" type="button">🏁 Завершить станцию</button>';
+        $("btnLn").addEventListener("click", function(){ SFX.click(); finishStation(5, stars, tries ? "Неверных попыток: " + tries : "Код подобран с первой попытки!"); });
+      } else {
+        tries++; SFX.bad();
+        var cb = $("codebox"); cb.classList.remove("bad"); void cb.offsetWidth; cb.classList.add("bad");
+        $("fb").className="feedback bad"; $("fb").textContent = "Замок не открылся. Проверь подсказки ещё раз!";
+        entered = ""; setTimeout(paint, 450);
+      }
+      return;
+    }
+    if(entered.length<3){ entered += n; SFX.click(); paint(); }
+  });
+}
+
+/* ---------- финал и диплом ---------- */
+function fmtDate(dt){
+  var months = ["января","февраля","марта","апреля","мая","июня","июля","августа","сентября","октября","ноября","декабря"];
+  return dt.getDate() + " " + months[dt.getMonth()] + " " + dt.getFullYear() + " г.";
+}
+function drawDiploma(cv){
+  var c = cv.getContext("2d"), W = cv.width, H = cv.height;
+  var g = c.createLinearGradient(0,0,W,H); g.addColorStop(0,"#0D2B52"); g.addColorStop(1,"#123f75");
+  c.fillStyle = g; c.fillRect(0,0,W,H);
+  // снежинки по фону
+  c.fillStyle = "rgba(255,255,255,.18)";
+  for(var i=0;i<70;i++){ var x=(i*197)%W, y=(i*131)%H; c.beginPath(); c.arc(x,y,(i%3)+1.5,0,Math.PI*2); c.fill(); }
+  // кремовое поле
+  c.fillStyle = "#FFFDF7"; roundRect(c, 46, 46, W-92, H-92, 34); c.fill();
+  c.strokeStyle = "#F5B942"; c.lineWidth = 10; roundRect(c, 70, 70, W-140, H-140, 26); c.stroke();
+  c.strokeStyle = "#14B8A6"; c.lineWidth = 3; roundRect(c, 88, 88, W-176, H-176, 20); c.stroke();
+  // уголки-снежинки
+  c.font = "54px 'Segoe UI Emoji','Noto Color Emoji',sans-serif"; c.textAlign="center"; c.textBaseline="middle";
+  [[120,120],[W-120,120],[120,H-120],[W-120,H-120]].forEach(function(p){ c.fillText("❄️", p[0], p[1]); });
+  c.fillStyle = "#14B8A6"; c.font = "bold 30px 'Segoe UI','Noto Sans',Arial,sans-serif";
+  c.fillText("КВЕСТ «ТАЙНА НОВОГОДНЕГО ЭКСПРЕССА»", W/2, 150);
+  c.fillStyle = "#0D2B52"; c.font = "bold 92px 'Segoe UI','Noto Sans',Arial,sans-serif";
+  c.fillText("ДИПЛОМ", W/2, 240);
+  c.fillStyle = "#c98a12"; c.font = "bold 58px 'Segoe UI','Noto Sans',Arial,sans-serif";
+  c.fillText("«Герой зимних каникул»", W/2, 320);
+  c.fillStyle = "#5b6b82"; c.font = "32px 'Segoe UI','Noto Sans',Arial,sans-serif";
+  c.fillText("награждается", W/2, 385);
+  var name = state.name || "Участник";
+  var size = 84; c.font = "bold "+size+"px 'Segoe UI','Noto Sans',Arial,sans-serif";
+  while(c.measureText(name).width > W-320 && size>36){ size -= 4; c.font = "bold "+size+"px 'Segoe UI','Noto Sans',Arial,sans-serif"; }
+  c.fillStyle = "#0D2B52"; c.fillText(name, W/2, 465);
+  c.strokeStyle = "#F5B942"; c.lineWidth = 4; c.beginPath(); c.moveTo(W/2-300, 515); c.lineTo(W/2+300, 515); c.stroke();
+  c.fillStyle = "#1b2a41"; c.font = "32px 'Segoe UI','Noto Sans',Arial,sans-serif";
+  c.fillText("за успешное прохождение всех 7 станций зимних каникул", W/2, 560);
+  c.fillText("и раскрытие тайны Новогоднего Экспресса", W/2, 602);
+  // звёзды
+  var tot = totalStars();
+  c.font = "64px 'Segoe UI Emoji','Noto Color Emoji',sans-serif";
+  c.fillText("⭐ ⭐ ⭐", W/2, 675);
+  c.fillStyle = "#0D2B52"; c.font = "bold 38px 'Segoe UI','Noto Sans',Arial,sans-serif";
+  c.fillText("Собрано золотых звёздочек: " + tot + " из 18", W/2, 745);
+  c.fillStyle = "#5b6b82"; c.font = "30px 'Segoe UI','Noto Sans',Arial,sans-serif";
+  c.fillText("Уровень: " + (isSenior() ? "4-6 классы" : "1-3 классы") + "   ·   Дата: " + fmtDate(new Date()), W/2, 800);
+  c.font = "60px 'Segoe UI Emoji','Noto Color Emoji',sans-serif";
+  c.textAlign="left"; c.fillText("🚂", 150, 862); c.textAlign="right"; c.fillText("🎁", W-150, 862); c.textAlign="center"; 
+  c.fillStyle = "#14B8A6"; c.font = "bold 26px 'Segoe UI','Noto Sans',Arial,sans-serif";
+  c.fillText("Автор: SKAi", W/2, 898);
+}
+function roundRect(c,x,y,w,h,r){
+  c.beginPath(); c.moveTo(x+r,y); c.arcTo(x+w,y,x+w,y+h,r); c.arcTo(x+w,y+h,x,y+h,r); c.arcTo(x,y+h,x,y,r); c.arcTo(x,y,x+w,y,r); c.closePath();
+}
+function renderFinal(){
+  show("scrFinal");
+  drawDiploma($("dipPrev"));
+  $("dlNote").textContent = ""; $("dipImgBox").style.display = "none";
+  SFX.win();
+  FW.start(9000);
+}
+$("btnSalute").addEventListener("click", function(){ FW.start(6000); });
+$("btnToMap").addEventListener("click", function(){ SFX.click(); renderMap(); });
+$("btnDl").addEventListener("click", function(){
+  SFX.click();
+  var cv = $("dipPrev");
+  var fname = "Диплом_Герой_зимних_каникул_" + (state.name||"SKAi").replace(/[^\wа-яА-ЯёЁәғқңөұүһіӘҒҚҢӨҰҮҺІ -]/g,"") + ".png";
+  var ua = navigator.userAgent || "";
+  var ios = /iPad|iPhone|iPod/.test(ua) || (navigator.platform==="MacIntel" && navigator.maxTouchPoints>1);
+  function fallback(){
+    try{
+      $("dipImg").src = cv.toDataURL("image/png");
+      $("dipImgBox").style.display = "block";
+      $("dlNote").textContent = "Если файл не скачался, сохрани картинку ниже.";
+    }catch(e){ $("dlNote").textContent = "Сделай снимок экрана с дипломом."; }
+  }
+  try{
+    if(cv.toBlob && !ios){
+      cv.toBlob(function(blob){
+        if(!blob){ fallback(); return; }
+        var url = URL.createObjectURL(blob);
+        var a = document.createElement("a"); a.href = url; a.download = fname;
+        document.body.appendChild(a); a.click();
+        setTimeout(function(){ URL.revokeObjectURL(url); a.remove(); }, 1500);
+        $("dlNote").textContent = "Диплом сохранён в папку «Загрузки» (если загрузка не началась, воспользуйся кнопкой «Распечатать»).";
+      }, "image/png");
+    } else fallback();
+  }catch(e){ fallback(); }
+});
+$("btnPrint").addEventListener("click", function(){
+  SFX.click();
+  try{
+    var url = $("dipPrev").toDataURL("image/png");
+    $("printArea").innerHTML = '<img src="'+url+'" alt="Диплом">';
+    setTimeout(function(){ window.print(); }, 150);
+  }catch(e){ window.print(); }
+});
+
+/* ---------- запуск ---------- */
+updateSoundBtn();
+renderStart();
+window.SKAI_QUEST = { getState:function(){ return JSON.parse(JSON.stringify(state)); }, goFinal:renderFinal, goMap:renderMap };
+})();
+</script>
+</body>
+</html>
