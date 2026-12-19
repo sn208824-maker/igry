@@ -1,0 +1,1539 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0D3B66">
+<title>ИнфоШоу: Своя игра (Информатика и цифровая грамотность, 1-11 классы РК)</title>
+<meta name="description" content="Командная викторина-шоу в стиле Своей игры по информатике и цифровой грамотности для 1-11 классов РК. Автор: SKAi | @skaibynadezhda.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230D3B66'/%3E%3Cpath d='M32 10c4 10 12 14 22 14-6 4-6 12 0 16-10 0-18 4-22 14-4-10-12-14-22-14 6-4 6-12 0-16 10 0 18-4 22-14z' fill='%23D4A017'/%3E%3C/svg%3E">
+<style>
+@font-face{font-family:"Unbounded";src:url("fonts/unbounded.woff") format("woff");font-weight:200 900;font-display:swap}
+@font-face{font-family:"Onest";src:url("fonts/onest.woff") format("woff");font-weight:100 900;font-display:swap}
+:root{
+  --sap:#0D3B66; --sap-d:#07233f; --sap-dd:#04182c; --sap-l:#1a5285;
+  --tur:#0E8A8A; --tur-l:#18b3b3; --tur-p:#d8f1f0;
+  --gold:#D4A017; --gold-l:#f2c957; --gold-d:#9f7408;
+  --cream:#FDF8EE; --cream-2:#f1e6cf; --ink:#0b2540; --muted:#5a6c7e;
+  --ok:#22b07d; --ok-bg:rgba(34,176,125,.18);
+  --bad:#e0564a; --bad-bg:rgba(224,86,74,.18);
+  --warn:#f59e0b;
+  --t0:#3f8fd6; --t1:#16a3a3; --t2:#e0ad22; --t3:#e8d3a8;
+  --orn-gold:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='96' viewBox='0 0 96 96'%3E%3Cg fill='none' stroke='%23D4A017' stroke-width='1.5' stroke-linecap='round' opacity='.58'%3E%3Cpath d='M48 48c0-14 6-22 16-22 7 0 10 5 8 10-2 4-7 4-9 1'/%3E%3Cpath d='M48 48c0-14-6-22-16-22-7 0-10 5-8 10 2 4 7 4 9 1'/%3E%3Cpath d='M48 48c0 14 6 22 16 22 7 0 10-5 8-10-2-4-7-4-9-1'/%3E%3Cpath d='M48 48c0 14-6 22-16 22-7 0-10-5-8-10 2-4 7-4 9-1'/%3E%3Cpath d='M48 40v16M40 48h16'/%3E%3Ccircle cx='48' cy='48' r='3'/%3E%3C/g%3E%3C/svg%3E");
+  --orn-line:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='14' viewBox='0 0 120 14'%3E%3Cg fill='none' stroke='%23D4A017' stroke-width='1.4' stroke-linecap='round'%3E%3Cpath d='M0 7h40M80 7h40'/%3E%3Cpath d='M60 1c-5 0-8 3-8 6s3 6 8 6 8-3 8-6-3-6-8-6z'/%3E%3Cpath d='M44 7c3-5 8-5 10 0-2 5-7 5-10 0zM66 7c2-5 7-5 10 0-3 5-8 5-10 0z'/%3E%3C/g%3E%3C/svg%3E");
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;max-width:100%;overflow-x:hidden}
+body{
+  min-height:100dvh; display:flex; flex-direction:column; color:var(--cream);
+  font-family:"Onest",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  background:
+    radial-gradient(960px 540px at 10% -10%, rgba(26,82,133,.92), transparent 62%),
+    radial-gradient(840px 520px at 102% 5%, rgba(14,138,138,.42), transparent 60%),
+    radial-gradient(740px 440px at 50% 108%, rgba(212,160,23,.18), transparent 65%),
+    linear-gradient(165deg,#0b3359 0%,var(--sap-d) 54%,var(--sap-dd) 100%);
+  background-attachment:fixed;
+  -webkit-tap-highlight-color:transparent;
+}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.08;background-image:var(--orn-gold);background-size:128px 128px;z-index:0}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none}
+a{color:inherit;text-decoration:none}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(--gold-l);outline-offset:2px}
+.hidden{display:none!important}
+
+/* Canvas частиц PixelFX */
+#fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:90}
+
+/* Шапка */
+.topbar{
+  position:relative;z-index:10;display:flex;align-items:center;justify-content:space-between;gap:10px;
+  padding:10px clamp(12px,2.6vw,28px);
+  border-bottom:1px solid rgba(212,160,23,.22);
+  background:rgba(4,24,44,.42);backdrop-filter:blur(8px);
+}
+.brand{display:flex;align-items:center;gap:10px;min-width:0}
+.brand .mark{
+  flex:none;width:40px;height:40px;border-radius:12px;display:grid;place-items:center;
+  background:linear-gradient(145deg,#15508a,#082847);
+  box-shadow:inset 0 0 0 1.5px rgba(212,160,23,.8),0 6px 16px rgba(0,0,0,.3);
+}
+.brand .mark svg{width:24px;height:24px}
+.brand-txt{min-width:0}
+.brand b{display:block;font-family:"Unbounded";font-weight:700;font-size:clamp(14px,1.5vw,18px);line-height:1.15;letter-spacing:-.01em}
+.brand span{display:block;font-size:12px;color:rgba(253,248,238,.74);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.top-actions{display:flex;gap:8px;align-items:center;flex-shrink:0}
+.nav-link,.text-btn{
+  min-height:42px;padding:0 13px;border-radius:12px;display:inline-flex;align-items:center;gap:7px;
+  font-weight:600;font-size:13.5px;white-space:nowrap;
+  background:rgba(255,255,255,.07);box-shadow:inset 0 0 0 1px rgba(255,255,255,.15);
+  transition:background .18s,transform .14s;
+}
+.nav-link{background:rgba(212,160,23,.14);box-shadow:inset 0 0 0 1px rgba(212,160,23,.45);color:var(--gold-l)}
+.nav-link:hover{background:rgba(212,160,23,.24)}
+.text-btn:hover{background:rgba(255,255,255,.15)}
+.nav-link:active,.text-btn:active,.icon-btn:active{transform:scale(.96)}
+.nav-link svg,.text-btn svg,.icon-btn svg{width:19px;height:19px;flex:none}
+.icon-btn{
+  width:42px;height:42px;border-radius:12px;display:grid;place-items:center;
+  background:rgba(255,255,255,.07);box-shadow:inset 0 0 0 1px rgba(255,255,255,.15);
+  transition:background .18s,transform .14s;
+}
+.icon-btn:hover{background:rgba(255,255,255,.15)}
+.icon-btn .off{display:none}
+.icon-btn[aria-pressed="true"] .on{display:none}
+.icon-btn[aria-pressed="true"] .off{display:block}
+
+/* Основная область */
+main{position:relative;z-index:2;flex:1;display:flex;flex-direction:column}
+
+/* Орнамент-полоса */
+.orn-strip{height:14px;width:100%;opacity:.72;background:var(--orn-line) center/auto 12px repeat-x;flex:none}
+
+/* === ЭКРАН СТАРТА === */
+#screen-start{
+  width:100%;max-width:1180px;margin:0 auto;padding:16px clamp(14px,3vw,28px) 18px;
+  display:flex;flex-direction:column;gap:14px;flex:1;justify-content:center;
+}
+.hero-head{text-align:center;max-width:780px;margin:0 auto}
+.hero-pill{
+  display:inline-flex;align-items:center;gap:8px;padding:6px 14px;border-radius:999px;
+  background:rgba(14,138,138,.22);box-shadow:inset 0 0 0 1px rgba(24,179,179,.45);
+  color:#99f3f0;font-size:12.5px;font-weight:600;margin-bottom:8px;
+}
+.hero-head h1{
+  margin:0;font-family:"Unbounded";font-weight:800;font-size:clamp(24px,3.1vw,36px);line-height:1.12;
+  background:linear-gradient(180deg,#fff 20%, var(--gold-l) 100%);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+}
+.hero-head p{margin:7px auto 0;font-size:clamp(14px,1.35vw,15.5px);color:rgba(253,248,238,.82);line-height:1.45;max-width:650px}
+
+.setup-grid{display:grid;grid-template-columns:1.12fr .88fr;gap:16px;align-items:stretch}
+.panel{
+  border-radius:22px;padding:16px 18px;
+  background:linear-gradient(180deg, rgba(13,59,102,.76), rgba(4,24,44,.82));
+  box-shadow:inset 0 0 0 1px rgba(212,160,23,.28), 0 16px 38px rgba(0,0,0,.32);
+  display:flex;flex-direction:column;gap:12px;
+}
+.panel-title{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.panel-title h2{margin:0;font-family:"Unbounded";font-size:15px;font-weight:700;color:var(--gold-l)}
+.panel-title span{font-size:12.5px;color:rgba(253,248,238,.66)}
+
+.stage-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.stage-card{
+  text-align:left;padding:13px 14px;border-radius:16px;min-height:92px;
+  background:rgba(255,255,255,.045);box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.12);
+  display:flex;flex-direction:column;gap:5px;transition:transform .15s,background .18s,box-shadow .18s;
+}
+.stage-card:hover{background:rgba(255,255,255,.09);transform:translateY(-1px)}
+.stage-card[aria-pressed="true"]{
+  background:linear-gradient(145deg, rgba(14,138,138,.36), rgba(13,59,102,.75));
+  box-shadow:inset 0 0 0 2px var(--gold-l), 0 8px 20px rgba(0,0,0,.28);
+}
+.stage-card .st-top{display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap}
+.stage-card b{font-family:"Unbounded";font-size:14.5px;color:var(--cream)}
+.stage-card .st-badge{font-size:11px;font-weight:600;padding:3px 8px;border-radius:999px;background:rgba(212,160,23,.2);color:var(--gold-l)}
+.stage-card p{margin:0;font-size:12.5px;line-height:1.35;color:rgba(253,248,238,.78)}
+
+.mode-row{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.mode-btn{
+  min-height:44px;padding:8px 6px;border-radius:12px;font-size:13px;font-weight:600;text-align:center;
+  background:rgba(255,255,255,.05);box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.14);
+  transition:background .16s,box-shadow .16s;
+}
+.mode-btn:hover{background:rgba(255,255,255,.1)}
+.mode-btn[aria-pressed="true"]{
+  background:linear-gradient(135deg, var(--tur), #0a6b6b);
+  box-shadow:inset 0 0 0 1.5px #6ee7e7;color:#fff;
+}
+
+.teams-edit{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.team-field{
+  display:flex;align-items:center;gap:8px;padding:6px 10px;border-radius:12px;
+  background:rgba(4,24,44,.55);box-shadow:inset 0 0 0 1px rgba(255,255,255,.14);
+}
+.team-field .swatch{width:14px;height:14px;border-radius:5px;flex:none}
+.team-field input{
+  width:100%;min-width:0;border:0;background:transparent;color:var(--cream);font-size:14px;font-weight:600;padding:4px 2px;
+}
+.team-field input::placeholder{color:rgba(253,248,238,.45)}
+
+.record-box{
+  display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 13px;border-radius:13px;
+  background:rgba(212,160,23,.12);box-shadow:inset 0 0 0 1px rgba(212,160,23,.35);
+  font-size:13.5px;color:var(--gold-l);
+}
+.record-box strong{font-family:"Unbounded";font-size:14px;color:#fff}
+
+.btn-primary{
+  min-height:50px;padding:12px 22px;border-radius:16px;font-family:"Unbounded";font-weight:700;font-size:15px;
+  color:var(--ink);
+  background:linear-gradient(180deg,#f7d774 0%, var(--gold) 100%);
+  box-shadow:0 10px 24px rgba(212,160,23,.35), inset 0 1px 0 rgba(255,255,255,.65);
+  display:inline-flex;align-items:center;justify-content:center;gap:10px;
+  transition:transform .14s,filter .16s;
+}
+.btn-primary:hover:not(:disabled){filter:brightness(1.06);transform:translateY(-1px)}
+.btn-primary:active:not(:disabled){transform:translateY(1px)}
+.btn-primary:disabled{opacity:.45;cursor:not-allowed}
+.btn-secondary{
+  min-height:46px;padding:10px 18px;border-radius:14px;font-weight:700;font-size:14px;color:var(--cream);
+  background:rgba(255,255,255,.09);box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.18);
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;transition:background .16s;
+}
+.btn-secondary:hover{background:rgba(255,255,255,.16)}
+
+.rules-mini{margin:2px 0 0;padding:0;list-style:none;display:grid;gap:6px;font-size:13px;line-height:1.4;color:rgba(253,248,238,.8)}
+.rules-mini li{display:flex;gap:9px;align-items:flex-start}
+.rules-mini li::before{content:"";flex:none;width:7px;height:7px;margin-top:6px;background:var(--gold);transform:rotate(45deg)}
+
+/* === ИГРОВОЙ ЭКРАН (ТАБЛО) === */
+#screen-game{
+  width:100%;max-width:1280px;margin:0 auto;padding:10px clamp(12px,2.2vw,24px) 14px;
+  display:flex;flex-direction:column;gap:10px;flex:1;
+}
+.hud-top{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.turn-pill{
+  display:flex;align-items:center;gap:10px;padding:7px 14px 7px 9px;border-radius:999px;
+  background:rgba(4,24,44,.65);box-shadow:inset 0 0 0 1.5px rgba(212,160,23,.4);
+}
+.turn-dot{width:18px;height:18px;border-radius:6px;flex:none;box-shadow:0 0 0 2px rgba(255,255,255,.22)}
+.turn-pill b{font-family:"Unbounded";font-size:clamp(13px,1.3vw,15px)}
+.turn-pill .sub{font-size:12.5px;color:rgba(253,248,238,.74);padding-left:9px;border-left:1px solid rgba(255,255,255,.18)}
+.hud-right{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.counter-pill{
+  min-height:40px;padding:0 12px;border-radius:11px;display:inline-flex;align-items:center;gap:6px;
+  font-size:13px;font-weight:600;background:rgba(255,255,255,.07);box-shadow:inset 0 0 0 1px rgba(255,255,255,.14);
+}
+.counter-pill strong{font-family:"Unbounded";color:var(--gold-l)}
+.hud-btn{
+  min-height:40px;padding:0 14px;border-radius:11px;font-size:13px;font-weight:700;display:inline-flex;align-items:center;gap:6px;
+  transition:filter .16s,background .16s,transform .14s;
+}
+.hud-btn.gold{background:linear-gradient(180deg,#f5d26a,var(--gold));color:var(--ink)}
+.hud-btn.gold:hover{filter:brightness(1.06)}
+.hud-btn.ghost{background:rgba(255,255,255,.08);box-shadow:inset 0 0 0 1px rgba(255,255,255,.16);color:var(--cream)}
+.hud-btn.ghost:hover{background:rgba(255,255,255,.15)}
+
+/* Панель счёта команд */
+.scoreboard{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px}
+.score-card{
+  position:relative;padding:10px 14px;border-radius:15px;overflow:hidden;
+  background:rgba(4,24,44,.62);box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.12);
+  display:flex;align-items:center;justify-content:space-between;gap:10px;
+  transition:transform .2s,box-shadow .2s,background .2s;
+}
+.score-card::before{content:"";position:absolute;left:0;top:0;bottom:0;width:5px;background:var(--tc,var(--gold))}
+.score-card.active{
+  background:linear-gradient(135deg, rgba(14,138,138,.32), rgba(13,59,102,.78));
+  box-shadow:inset 0 0 0 2px var(--gold-l), 0 8px 20px rgba(0,0,0,.28);
+  transform:translateY(-1px);
+}
+.score-name{min-width:0}
+.score-name .n{font-weight:700;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.score-name .s{font-size:11.5px;color:rgba(253,248,238,.68);margin-top:2px}
+.score-val{font-family:"Unbounded";font-weight:800;font-size:clamp(18px,2vw,23px);color:var(--gold-l);white-space:nowrap}
+
+/* Табло 5x5 */
+.board-wrap{
+  position:relative;flex:1;display:flex;flex-direction:column;justify-content:center;
+  border-radius:22px;padding:24px 14px 14px;
+  background:linear-gradient(180deg, rgba(13,59,102,.65), rgba(4,24,44,.84));
+  box-shadow:inset 0 0 0 1.5px rgba(212,160,23,.32), 0 18px 42px rgba(0,0,0,.35);
+}
+.board-wrap::before{content:"";position:absolute;left:14px;right:14px;top:6px;height:14px;pointer-events:none;opacity:.62;background:var(--orn-line) center/auto 11px repeat-x}
+.board-grid{display:grid;gap:10px;width:100%;flex:1;grid-template-rows:repeat(5,minmax(62px,1fr))}
+.cat-row{
+  display:grid;grid-template-columns:minmax(190px,1.55fr) repeat(5,minmax(0,1fr));gap:9px;align-items:stretch;
+}
+.cat-title{
+  padding:10px 14px;border-radius:14px;display:flex;align-items:center;
+  background:linear-gradient(135deg, rgba(14,138,138,.34), rgba(13,59,102,.9));
+  box-shadow:inset 0 0 0 1px rgba(212,160,23,.35);
+  font-family:"Unbounded";font-weight:700;font-size:clamp(12px,1.15vw,14px);line-height:1.25;color:var(--cream);
+}
+.q-cell{
+  min-height:62px;border-radius:14px;position:relative;overflow:hidden;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;
+  font-family:"Unbounded";font-weight:800;font-size:clamp(17px,1.9vw,24px);color:var(--gold-l);
+  background:linear-gradient(180deg,#154c80 0%, #0a2d50 100%);
+  box-shadow:inset 0 0 0 1.5px rgba(212,160,23,.48), 0 5px 12px rgba(0,0,0,.28);
+  transition:transform .14s,box-shadow .16s,background .16s,opacity .2s;
+}
+.q-cell:hover:not(:disabled){
+  transform:translateY(-2px);
+  background:linear-gradient(180deg,#1b609e 0%, #0e3f6e 100%);
+  box-shadow:inset 0 0 0 2px var(--gold-l), 0 10px 20px rgba(212,160,23,.24);
+  color:#fff;
+}
+.q-cell:active:not(:disabled){transform:translateY(0)}
+.q-cell:disabled{
+  cursor:default;opacity:.34;background:rgba(4,24,44,.65);
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.1);color:rgba(253,248,238,.55);
+}
+.q-cell.done-ok{opacity:.52;box-shadow:inset 0 0 0 1.5px rgba(34,176,125,.55);color:#7ef0c4}
+.q-cell.done-bad{opacity:.44;box-shadow:inset 0 0 0 1.5px rgba(224,86,74,.5);color:#f5a39c}
+.q-cell .cell-mark{font-family:"Onest";font-size:11px;font-weight:700;letter-spacing:.02em;opacity:.92}
+
+/* Баннер, когда все 25 клеток открыты */
+.board-done-bar{
+  margin-top:10px;padding:12px 16px;border-radius:16px;
+  background:linear-gradient(135deg, rgba(212,160,23,.22), rgba(14,138,138,.28));
+  box-shadow:inset 0 0 0 1.5px var(--gold-l);
+  display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;
+}
+.board-done-bar b{font-family:"Unbounded";font-size:14px;color:var(--gold-l)}
+
+/* === МОДАЛЬНЫЕ ОКНА === */
+.modal-backdrop{
+  position:fixed;inset:0;z-index:50;padding:14px;
+  background:rgba(3,16,30,.78);backdrop-filter:blur(7px);
+  display:flex;align-items:center;justify-content:center;overflow-y:auto;
+}
+.modal-card{
+  width:100%;max-width:740px;border-radius:24px;padding:22px 24px;position:relative;
+  background:linear-gradient(175deg,#104271 0%, #07233f 60%, #051a30 100%);
+  box-shadow:inset 0 0 0 1.5px rgba(212,160,23,.48), 0 26px 64px rgba(0,0,0,.55);
+  display:flex;flex-direction:column;gap:15px;margin:auto;
+}
+.modal-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.badge-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.q-badge{
+  padding:5px 11px;border-radius:999px;font-size:12.5px;font-weight:700;
+  background:rgba(14,138,138,.28);box-shadow:inset 0 0 0 1px rgba(24,179,179,.5);color:#aef6f4;
+}
+.q-badge.gold{background:rgba(212,160,23,.24);box-shadow:inset 0 0 0 1px rgba(242,201,87,.65);color:var(--gold-l)}
+.q-badge.special{background:linear-gradient(135deg,#d4a017,#e07a17);color:var(--ink);box-shadow:none}
+.q-team-tag{
+  display:inline-flex;align-items:center;gap:7px;padding:5px 11px;border-radius:999px;
+  background:rgba(255,255,255,.08);font-size:12.5px;font-weight:700;
+}
+.q-team-tag i{width:11px;height:11px;border-radius:4px;display:inline-block}
+
+/* Таймер */
+.timer-wrap{display:flex;align-items:center;gap:10px}
+.timer-track{flex:1;height:10px;border-radius:999px;background:rgba(255,255,255,.12);overflow:hidden}
+.timer-bar{height:100%;width:100%;border-radius:999px;background:linear-gradient(90deg,var(--tur-l),var(--gold-l));transition:width .25s linear,background .3s}
+.timer-bar.low{background:linear-gradient(90deg,#f59e0b,#e0564a)}
+.timer-num{font-family:"Unbounded";font-weight:700;font-size:15px;min-width:44px;text-align:right;color:var(--gold-l)}
+
+.q-text{
+  margin:0;font-size:clamp(17px,2vw,22px);font-weight:700;line-height:1.38;color:#fff;white-space:pre-line;
+}
+.options-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.opt-btn{
+  min-height:58px;padding:12px 14px;border-radius:15px;text-align:left;
+  display:flex;align-items:center;gap:11px;font-size:15px;font-weight:600;line-height:1.3;color:var(--cream);
+  background:rgba(255,255,255,.065);box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.16);
+  transition:background .15s,box-shadow .15s,transform .12s;
+}
+.opt-btn:hover:not(:disabled){background:rgba(255,255,255,.13);box-shadow:inset 0 0 0 1.5px var(--gold-l);transform:translateY(-1px)}
+.opt-btn .k{
+  flex:none;width:28px;height:28px;border-radius:8px;display:grid;place-items:center;
+  font-family:"Unbounded";font-size:12.5px;font-weight:700;
+  background:rgba(212,160,23,.2);color:var(--gold-l);
+}
+.opt-btn.selected{background:rgba(14,138,138,.36);box-shadow:inset 0 0 0 2px #5eead4}
+.opt-btn.correct{background:var(--ok-bg);box-shadow:inset 0 0 0 2px var(--ok);color:#fff}
+.opt-btn.correct .k{background:var(--ok);color:#04182c}
+.opt-btn.wrong{background:var(--bad-bg);box-shadow:inset 0 0 0 2px var(--bad);color:#ffd5d0}
+.opt-btn.wrong .k{background:var(--bad);color:#fff}
+.opt-btn:disabled{cursor:default}
+
+.feedback-box{
+  padding:13px 15px;border-radius:15px;display:flex;flex-direction:column;gap:5px;
+  background:rgba(4,24,44,.65);box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.14);
+}
+.feedback-box.ok{background:rgba(34,176,125,.14);box-shadow:inset 0 0 0 1.5px rgba(34,176,125,.55)}
+.feedback-box.bad{background:rgba(224,86,74,.14);box-shadow:inset 0 0 0 1.5px rgba(224,86,74,.55)}
+.feedback-box b{font-family:"Unbounded";font-size:14.5px}
+.feedback-box.ok b{color:#7ef0c4}
+.feedback-box.bad b{color:#ffaba3}
+.feedback-box p{margin:0;font-size:14px;line-height:1.45;color:rgba(253,248,238,.9)}
+
+.modal-foot{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.hint-keys{font-size:12.5px;color:rgba(253,248,238,.62)}
+
+/* Спецклетка: Кот в мешке / Аукцион */
+.special-hero{
+  text-align:center;padding:8px 0;display:flex;flex-direction:column;align-items:center;gap:10px;
+}
+.special-icon{
+  width:64px;height:64px;border-radius:20px;display:grid;place-items:center;
+  background:linear-gradient(145deg,#f5d26a,var(--gold));color:var(--ink);
+  box-shadow:0 12px 28px rgba(212,160,23,.4);
+}
+.special-icon svg{width:34px;height:34px}
+.special-hero h3{margin:0;font-family:"Unbounded";font-size:22px;color:var(--gold-l)}
+.special-hero p{margin:0;font-size:15px;line-height:1.45;color:rgba(253,248,238,.88);max-width:520px}
+.pick-teams{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;width:100%;margin-top:6px}
+.pick-team-btn{
+  min-height:54px;padding:12px 14px;border-radius:14px;font-weight:700;font-size:15px;
+  display:flex;align-items:center;justify-content:center;gap:9px;
+  background:rgba(255,255,255,.08);box-shadow:inset 0 0 0 1.5px rgba(212,160,23,.45);
+  transition:background .15s,transform .14s;
+}
+.pick-team-btn:hover{background:rgba(212,160,23,.24);transform:translateY(-1px)}
+
+/* Контрол ставки */
+.bet-box{
+  width:100%;padding:14px 16px;border-radius:16px;
+  background:rgba(4,24,44,.58);box-shadow:inset 0 0 0 1px rgba(212,160,23,.32);
+  display:flex;flex-direction:column;gap:12px;
+}
+.bet-val-row{display:flex;align-items:baseline;justify-content:space-between;gap:10px}
+.bet-val-row span{font-size:13.5px;color:rgba(253,248,238,.78)}
+.bet-val-row strong{font-family:"Unbounded";font-size:24px;color:var(--gold-l)}
+.bet-slider{width:100%;accent-color:var(--gold);height:8px;cursor:pointer}
+.bet-presets{display:flex;gap:8px;flex-wrap:wrap}
+.bet-chip{
+  min-height:38px;padding:0 12px;border-radius:10px;font-size:13px;font-weight:700;
+  background:rgba(255,255,255,.08);box-shadow:inset 0 0 0 1px rgba(255,255,255,.16);
+}
+.bet-chip:hover{background:rgba(212,160,23,.25);color:var(--gold-l)}
+
+/* === ФИНАЛЬНЫЙ РАУНД === */
+#screen-final{
+  width:100%;max-width:860px;margin:0 auto;padding:18px clamp(14px,3vw,26px) 24px;
+  display:flex;flex-direction:column;gap:16px;flex:1;justify-content:center;
+}
+.final-card{
+  border-radius:24px;padding:22px 24px;
+  background:linear-gradient(175deg, rgba(13,59,102,.88), rgba(4,24,44,.92));
+  box-shadow:inset 0 0 0 1.5px rgba(212,160,23,.48), 0 22px 54px rgba(0,0,0,.44);
+  display:flex;flex-direction:column;gap:16px;
+}
+.final-card h2{margin:0;font-family:"Unbounded";font-size:clamp(19px,2.4vw,26px);color:var(--gold-l)}
+.final-res-list{display:grid;gap:9px}
+.final-res-row{
+  padding:11px 14px;border-radius:14px;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;
+  background:rgba(255,255,255,.06);box-shadow:inset 0 0 0 1px rgba(255,255,255,.14);
+}
+.final-res-row.ok{background:rgba(34,176,125,.15);box-shadow:inset 0 0 0 1.5px rgba(34,176,125,.5)}
+.final-res-row.bad{background:rgba(224,86,74,.14);box-shadow:inset 0 0 0 1.5px rgba(224,86,74,.45)}
+
+/* === ЭКРАН ИТОГОВ === */
+#screen-results{
+  width:100%;max-width:940px;margin:0 auto;padding:18px clamp(14px,3vw,26px) 24px;
+  display:flex;flex-direction:column;gap:16px;flex:1;justify-content:center;
+}
+.res-hero{text-align:center}
+.res-hero h2{margin:0;font-family:"Unbounded";font-size:clamp(22px,3vw,34px);color:var(--gold-l)}
+.res-hero p{margin:6px 0 0;font-size:15px;color:rgba(253,248,238,.82)}
+.podium{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;align-items:end}
+.pod-card{
+  border-radius:20px;padding:18px 16px;text-align:center;position:relative;overflow:hidden;
+  background:linear-gradient(180deg, rgba(13,59,102,.82), rgba(4,24,44,.9));
+  box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.16), 0 14px 32px rgba(0,0,0,.35);
+  display:flex;flex-direction:column;align-items:center;gap:6px;
+}
+.pod-card.place-1{
+  background:linear-gradient(180deg, rgba(212,160,23,.32), rgba(13,59,102,.88));
+  box-shadow:inset 0 0 0 2px var(--gold-l), 0 18px 40px rgba(212,160,23,.25);
+  padding:24px 16px;
+}
+.pod-rank{
+  width:38px;height:38px;border-radius:12px;display:grid;place-items:center;
+  font-family:"Unbounded";font-weight:800;font-size:16px;
+  background:rgba(255,255,255,.12);color:var(--cream);
+}
+.pod-card.place-1 .pod-rank{background:linear-gradient(180deg,#f7d774,var(--gold));color:var(--ink)}
+.pod-name{font-family:"Unbounded";font-weight:700;font-size:16px}
+.pod-score{font-family:"Unbounded";font-weight:800;font-size:26px;color:var(--gold-l)}
+.pod-meta{font-size:12.5px;color:rgba(253,248,238,.74)}
+.stats-bar{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.stat-tile{
+  padding:13px 14px;border-radius:16px;text-align:center;
+  background:rgba(4,24,44,.62);box-shadow:inset 0 0 0 1px rgba(212,160,23,.28);
+}
+.stat-tile b{display:block;font-family:"Unbounded";font-size:20px;color:var(--gold-l)}
+.stat-tile span{display:block;font-size:12.5px;color:rgba(253,248,238,.74);margin-top:3px}
+.res-actions{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+
+/* Подвал */
+.footer{
+  position:relative;z-index:2;text-align:center;padding:10px 16px 14px;
+  font-size:12.5px;color:rgba(253,248,238,.66);
+  border-top:1px solid rgba(212,160,23,.18);background:rgba(4,24,44,.38);
+}
+.footer b{color:var(--gold-l);font-weight:600}
+
+/* Адаптация под планшеты и телефоны */
+@media (max-width:920px){
+  .setup-grid{grid-template-columns:1fr}
+  .board-grid{flex:none;grid-template-rows:auto}
+  .cat-row{grid-template-columns:1fr;gap:7px}
+  .cat-title{padding:9px 12px;font-size:13px}
+  .cat-cells{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+  .q-cell{min-height:48px;font-size:15px;border-radius:11px}
+}
+@media (max-width:600px){
+  .topbar{padding:8px 10px;gap:6px}
+  .brand .mark{width:34px;height:34px;border-radius:10px}
+  .brand b{font-size:14px}
+  .brand span{display:none}
+  .nav-link span{display:none}
+  .nav-link{padding:0 10px}
+  .text-btn span{display:none}
+  .text-btn{padding:0 10px}
+  .stage-list{grid-template-columns:1fr}
+  .mode-row{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .teams-edit{grid-template-columns:1fr}
+  .options-grid{grid-template-columns:1fr}
+  .stats-bar{grid-template-columns:1fr}
+  .modal-card{padding:16px 15px;border-radius:18px}
+  .hud-top{gap:8px}
+  .turn-pill .sub{display:none}
+  .scoreboard{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+  .score-card{padding:8px 10px}
+  .score-val{font-size:17px}
+  .board-wrap{padding:9px}
+  .q-cell{min-height:46px;font-size:13.5px}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+}
+</style>
+</head>
+<body>
+<canvas id="fx" aria-hidden="true"></canvas>
+
+<header class="topbar">
+  <div class="brand">
+    <div class="mark" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none" stroke="#f2c957" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M12 3l2.4 5.2L20 9.4l-4.2 3.9 1.1 5.7L12 16.2 7.1 19l1.1-5.7L4 9.4l5.6-1.2L12 3z"/>
+      </svg>
+    </div>
+    <div class="brand-txt">
+      <b>ИнфоШоу: Своя игра</b>
+      <span>Информатика и цифровая грамотность, 1-11 классы РК</span>
+    </div>
+  </div>
+  <div class="top-actions">
+    <a class="nav-link" href="../info-cg-pack-rk/" title="К комплекту игр">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/>
+        <rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/>
+      </svg>
+      <span>К комплекту игр</span>
+    </a>
+    <button class="text-btn" id="btn-rules" type="button" aria-label="Правила игры">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 0 1 5 0c0 1.7-2.5 2-2.5 3.5"/><circle cx="12" cy="17" r=".6" fill="currentColor"/>
+      </svg>
+      <span>Правила</span>
+    </button>
+    <button class="icon-btn" id="btn-sound" type="button" aria-pressed="false" aria-label="Выключить звук" title="Звук">
+      <svg class="on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M11 5L6 9H3v6h3l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9 9 0 0 1 0 13"/>
+      </svg>
+      <svg class="off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M11 5L6 9H3v6h3l5 4V5z"/><path d="M22 9l-6 6M16 9l6 6"/>
+      </svg>
+    </button>
+  </div>
+</header>
+
+<main>
+  <!-- ЭКРАН 1: СТАРТ -->
+  <section id="screen-start" aria-label="Настройка игры">
+    <div class="hero-head">
+      <div class="hero-pill">5 категорий x 5 номиналов • Спецклетки • Финал со ставками</div>
+      <h1>ИнфоШоу: Своя игра</h1>
+      <p>Командная интеллектуальная викторина по программе Казахстана. Выберите ступень обучения, настройте команды и откройте игровое табло.</p>
+    </div>
+    <div class="orn-strip" aria-hidden="true"></div>
+    <div class="setup-grid">
+      <div class="panel">
+        <div class="panel-title">
+          <h2>1. Ступень обучения РК</h2>
+          <span>25 вопросов + финал</span>
+        </div>
+        <div class="stage-list" id="stage-list"></div>
+      </div>
+      <div class="panel">
+        <div class="panel-title">
+          <h2>2. Режим и команды</h2>
+          <span id="mode-hint">2 команды</span>
+        </div>
+        <div class="mode-row" id="mode-row">
+          <button type="button" class="mode-btn" data-mode="1" aria-pressed="false">1 игрок</button>
+          <button type="button" class="mode-btn" data-mode="2" aria-pressed="true">2 команды</button>
+          <button type="button" class="mode-btn" data-mode="3" aria-pressed="false">3 команды</button>
+          <button type="button" class="mode-btn" data-mode="4" aria-pressed="false">4 команды</button>
+        </div>
+        <div class="teams-edit" id="teams-edit"></div>
+        <div class="record-box hidden" id="solo-record-box">
+          <span>Личный рекорд для ступени:</span>
+          <strong id="solo-record-val">0 баллов</strong>
+        </div>
+        <button type="button" class="btn-primary" id="btn-start-game">
+          <span>Открыть табло</span>
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M5 12h14M13 6l6 6-6 6"/>
+          </svg>
+        </button>
+        <ul class="rules-mini">
+          <li>На табло спрятаны спецклетки: «Кот в мешке» и «Аукцион».</li>
+          <li>На каждый ответ даётся 25 секунд (клавиши 1-4 или клик).</li>
+          <li>В конце игры ждёт Финальный раунд с тайной ставкой.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ЭКРАН 2: ИГРОВОЕ ТАБЛО -->
+  <section id="screen-game" class="hidden" aria-label="Игровое табло">
+    <div class="hud-top">
+      <div class="turn-pill" id="turn-pill">
+        <span class="turn-dot" id="turn-dot"></span>
+        <b id="turn-name">Сапфир</b>
+        <span class="sub" id="turn-sub">Выбирает вопрос</span>
+      </div>
+      <div class="hud-right">
+        <div class="counter-pill">Осталось: <strong id="left-count">25 / 25</strong></div>
+        <button type="button" class="hud-btn gold" id="btn-go-final">Финал</button>
+        <button type="button" class="hud-btn ghost" id="btn-new-game">Новая игра</button>
+      </div>
+    </div>
+
+    <div class="scoreboard" id="scoreboard"></div>
+
+    <div class="board-wrap">
+      <div class="board-grid" id="board-grid"></div>
+      <div class="board-done-bar hidden" id="board-done-bar">
+        <b>Все 25 вопросов табло разыграны! Пора переходить к Финальному раунду со ставками.</b>
+        <button type="button" class="btn-primary" id="btn-done-final" style="min-height:44px;padding:8px 18px;font-size:13.5px">Перейти к финалу</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ЭКРАН 3: ФИНАЛЬНЫЙ РАУНД -->
+  <section id="screen-final" class="hidden" aria-label="Финальный раунд">
+    <div class="final-card" id="final-card"></div>
+  </section>
+
+  <!-- ЭКРАН 4: ИТОГИ -->
+  <section id="screen-results" class="hidden" aria-label="Итоги игры">
+    <div class="res-hero">
+      <div class="hero-pill" id="res-pill">Игра завершена</div>
+      <h2 id="res-title">Победа!</h2>
+      <p id="res-subtitle"></p>
+    </div>
+    <div class="orn-strip" aria-hidden="true"></div>
+    <div class="podium" id="podium"></div>
+    <div class="stats-bar" id="stats-bar"></div>
+    <div class="res-actions">
+      <button type="button" class="btn-primary" id="btn-play-again">Новая игра</button>
+      <button type="button" class="btn-secondary" id="btn-change-stage">Выбрать другую ступень</button>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <b>Автор: SKAi | @skaibynadezhda</b> • Информатика и цифровая грамотность (1-11 классы РК)
+</footer>
+
+<!-- МОДАЛЬНОЕ ОКНО ВОПРОСА / СПЕЦКЛЕТКИ -->
+<div class="modal-backdrop hidden" id="modal-q" role="dialog" aria-modal="true" aria-labelledby="mq-title">
+  <div class="modal-card" id="mq-card"></div>
+</div>
+
+<!-- МОДАЛЬНОЕ ОКНО ПРАВИЛ -->
+<div class="modal-backdrop hidden" id="modal-rules" role="dialog" aria-modal="true" aria-labelledby="mr-title">
+  <div class="modal-card" style="max-width:600px">
+    <div class="modal-head">
+      <h2 id="mr-title" style="margin:0;font-family:Unbounded;font-size:19px;color:var(--gold-l)">Правила «ИнфоШоу»</h2>
+      <button type="button" class="icon-btn" id="btn-close-rules" aria-label="Закрыть правила">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+    </div>
+    <ul class="rules-mini" style="font-size:14px;gap:9px">
+      <li>На табло 5 тематических категорий по 5 вопросов номиналом от 100 до 500 баллов.</li>
+      <li>Команды ходят по очереди, выбирают любую открытую клетку и отвечают за 25 секунд.</li>
+      <li>За верный ответ на обычный вопрос команда получает его номинал. За ошибку очки не списываются.</li>
+      <li><b>«Кот в мешке»</b>: команда обязана передать этот вопрос любой другой команде на выбор.</li>
+      <li><b>«Аукцион»</b>: команда делает ставку от 100 до максимума (свои очки или номинал). Верный ответ добавляет ставку, ошибка вычитает её (не ниже 0).</li>
+      <li><b>Финальный раунд</b>: каждая команда делает тайную ставку и отвечает на супер-вопрос. Итоги вскрываются одновременно.</li>
+    </ul>
+    <div style="display:flex;justify-content:flex-end">
+      <button type="button" class="btn-primary" id="btn-ok-rules" style="min-height:44px;padding:8px 20px;font-size:14px">Понятно</button>
+    </div>
+  </div>
+</div>
+
+<script>
+(() => {
+  "use strict";
+
+  const BANK = [{"id":"1-4","title":"1-4 классы","badge":"Цифровая грамотность","desc":"Компьютер, безопасность в сети, Scratch, редакторы и логика","cats":[{"name":"Устройство компьютера","qs":[{"v":100,"q":"Какое устройство показывает изображение на экране компьютера?","o":["Монитор","Клавиатура","Микрофон","Колонки"],"a":0,"e":"Монитор выводит визуальную информацию: текст, картинки и видео."},{"v":200,"q":"Какая клавиша используется, чтобы удалить символ слева от курсора?","o":["Enter","Backspace","Shift","Space"],"a":1,"e":"Клавиша Backspace стирает символ, стоящий слева от текстового курсора."},{"v":300,"q":"Какое устройство помогает перенести бумажный рисунок в память компьютера?","o":["Принтер","Проектор","Сканер","Наушники"],"a":2,"e":"Сканер считывает изображение с бумаги и сохраняет его в цифровом виде."},{"v":400,"q":"Как называют главную деталь компьютера, которая выполняет все вычисления?","o":["Флешка","Веб-камера","Мышь","Процессор"],"a":3,"e":"Процессор обрабатывает данные и управляет работой программ."},{"v":500,"q":"Какая комбинация клавиш позволяет быстро отменить последнее действие?","o":["Ctrl + Z","Ctrl + V","Ctrl + C","Ctrl + P"],"a":0,"e":"Сочетание Ctrl + Z отменяет последнее выполненное изменение."}]},{"name":"Сеть и безопасность","qs":[{"v":100,"q":"Какую программу используют для просмотра сайтов в Интернете?","o":["Калькулятор","Браузер","Блокнот","Диктофон"],"a":1,"e":"Браузер открывает веб-страницы и позволяет переходить по ссылкам."},{"v":200,"q":"Что нельзя сообщать незнакомцам в Интернете?","o":["Любимый цвет","Название любимой сказки","Домашний адрес и пароль","Погоду за окном"],"a":2,"e":"Личные данные (адрес, телефон, пароли) нужно хранить в секрете."},{"v":300,"q":"Какой пароль считается самым надёжным для защиты аккаунта?","o":["123456","qwerty","Дата рождения","Сочетание разных букв, цифр и знаков"],"a":3,"e":"Сложный пароль из разных символов труднее подобрать посторонним."},{"v":400,"q":"Как называется программа, которая защищает компьютер от вредоносных файлов?","o":["Антивирус","Текстовый редактор","Архиватор","Медиаплеер"],"a":0,"e":"Антивирус проверяет файлы и блокирует опасные программы."},{"v":500,"q":"Как правильно поступить, если в чате прислали подозрительную ссылку на «выигрыш приза»?","o":["Сразу нажать на неё","Не открывать и показать взрослым","Переслать всем друзьям","Ввести там номер карты родителей"],"a":1,"e":"Мошенники часто маскируют опасные ссылки под призы; их нельзя открывать."}]},{"name":"Алгоритмы и Scratch","qs":[{"v":100,"q":"Что такое алгоритм?","o":["Картинка на экране","Провод от монитора","Точный порядок шагов для решения задачи","Кнопка выключения"],"a":2,"e":"Алгоритм описывает последовательность команд, ведущую к результату."},{"v":200,"q":"Как в среде Scratch называют персонажа, которым управляют с помощью скриптов?","o":["Файлик","Слайдер","Пиксель","Спрайт"],"a":3,"e":"Спрайт это игровой объект или персонаж на сцене Scratch."},{"v":300,"q":"Какой блок в Scratch чаще всего запускает программу при нажатии на зелёный флажок?","o":["Когда флажок нажат","Идти 10 шагов","Спрятаться","Изменить цвет"],"a":0,"e":"Событие «Когда флажок нажат» начинает выполнение скрипта."},{"v":400,"q":"Как называют алгоритм, в котором одни и те же команды повторяются много раз?","o":["Случайный","Циклический","Пустой","Звуковой"],"a":1,"e":"Цикл позволяет многократно повторять блок команд без переписывания."},{"v":500,"q":"Какая конструкция в Scratch помогает спрайту выбрать действие в зависимости от условия?","o":["Ждать 1 секунду","Повернуть на 15 градусов","Если ... то ...","Играть звук"],"a":2,"e":"Блок ветвления «Если ... то ...» проверяет условие и выбирает нужный путь."}]},{"name":"Файлы и редакторы","qs":[{"v":100,"q":"Где на компьютере удобно хранить связанные между собой файлы?","o":["В динамике","В розетке","На проводе","В папке"],"a":3,"e":"Папки помогают раскладывать документы, фото и рисунки по темам."},{"v":200,"q":"Какой инструмент графического редактора закрашивает замкнутую область одним цветом?","o":["Заливка","Ластик","Лупа","Текст"],"a":0,"e":"Инструмент «Заливка» (ведёрко) окрашивает всю замкнутую область."},{"v":300,"q":"Какую программу используют для создания слайдов с текстом и картинками?","o":["Аудиоплеер","Редактор презентаций","Калькулятор","Компас"],"a":1,"e":"Редактор презентаций (например, PowerPoint) создаёт наглядные слайд-шоу."},{"v":400,"q":"Что нужно сделать с текстом в редакторе, прежде чем изменить его размер или цвет?","o":["Удалить его","Закрыть программу","Выделить его","Выключить монитор"],"a":2,"e":"Сначала фрагмент текста выделяют, чтобы редактор знал, к чему применить стиль."},{"v":500,"q":"Из каких маленьких цветных точек состоит цифровое изображение на экране?","o":["Из папок","Из гигабайтов","Из слайдов","Из пикселей"],"a":3,"e":"Пиксель это наименьшая точка, из которых складывается растровое изображение."}]},{"name":"Информация и логика","qs":[{"v":100,"q":"Через какой орган чувств человек получает зрительную информацию?","o":["Глаза","Уши","Нос","Кожа"],"a":0,"e":"Зрение позволяет воспринимать цвета, формы, текст и движения."},{"v":200,"q":"К какому виду информации относится мелодия домбры?","o":["Текстовая","Звуковая","Графическая","Числовая"],"a":1,"e":"Музыка, речь и сигналы относятся к звуковой информации."},{"v":300,"q":"Какое число продолжит закономерность: 2, 4, 6, 8, ...?","o":["9","11","10","12"],"a":2,"e":"Каждое следующее число увеличивается на 2, поэтому после 8 идёт 10."},{"v":400,"q":"Как называется перевод сообщения в условные знаки (например, азбуку Морзе)?","o":["Удаление","Рисование","Печать","Кодирование"],"a":3,"e":"Кодирование это представление информации с помощью определённой системы знаков."},{"v":500,"q":"У Айданы, Берика и Сары есть кот, пёс и попугай. У Айданы не кот и не пёс. Кто живёт у Айданы?","o":["Попугай","Пёс","Кот","Хомяк"],"a":0,"e":"Методом исключения: если не кот и не пёс, значит у Айданы попугай."}]}],"finalQ":{"theme":"Цифровой мир","q":"Робот стоит на клетке 1 и выполняет 3 раза команду «Вперёд на 2 шага», а затем 1 раз «Назад на 1 шаг». На какой клетке окажется робот?","o":["На клетке 5","На клетке 6","На клетке 7","На клетке 8"],"a":1,"e":"Стартуем с 1: трижды по +2 даёт 1 + 6 = 7, затем 1 шаг назад: 7 - 1 = 6."}},{"id":"5-6","title":"5-6 классы","badge":"Информатика","desc":"Архитектура ПК, кодирование, Scratch, первые шаги в Python и 3D","cats":[{"name":"Устройство и память","qs":[{"v":100,"q":"Какая память очищается при выключении питания компьютера?","o":["Жёсткий диск","Флеш-накопитель","Оперативная память (ОЗУ)","SSD-диск"],"a":2,"e":"Оперативная память хранит данные только пока компьютер включён."},{"v":200,"q":"Какая основная плата объединяет процессор, память и все узлы компьютера?","o":["Звуковая карта","Блок питания","Сетевая карта","Материнская плата"],"a":3,"e":"Материнская плата обеспечивает связь между всеми компонентами ПК."},{"v":300,"q":"К какой группе программ относится Windows, Linux или macOS?","o":["Операционные системы","Игры","Графические редакторы","Браузеры"],"a":0,"e":"Операционная система управляет оборудованием и запускает прикладные программы."},{"v":400,"q":"Сколько байт содержится в 1 килобайте (в информатике по двоичному стандарту)?","o":["100","1024","1000","512"],"a":1,"e":"1 Кбайт равен 2 в 10-й степени, то есть 1024 байта."},{"v":500,"q":"Как называют технологию, позволяющую безопасно передавать данные без проводов на короткое расстояние?","o":["Ethernet","HDMI","Bluetooth","USB"],"a":2,"e":"Bluetooth предназначен для беспроводной связи наушников, мышей и смартфонов."}]},{"name":"Информация и код","qs":[{"v":100,"q":"Из каких двух цифр состоит двоичный код компьютера?","o":["1 и 2","1 и 10","0 и 9","0 и 1"],"a":3,"e":"Компьютер кодирует любую информацию последовательностями нулей и единиц."},{"v":200,"q":"Сколько битов содержится в одном байте?","o":["8 битов","4 бита","16 битов","32 бита"],"a":0,"e":"Один байт всегда состоит ровно из 8 битов."},{"v":300,"q":"Какое расширение чаще всего имеет файл текстового документа Microsoft Word?","o":[".mp3",".docx",".png",".exe"],"a":1,"e":"Файлы .docx используются в современных текстовых процессорах, включая Word."},{"v":400,"q":"Как называется процесс сжатия файлов для уменьшения их объёма и удобной пересылки?","o":["Форматирование","Копирование","Архивация","Дефрагментация"],"a":2,"e":"Архиваторы (ZIP, RAR, 7z) сжимают файлы и объединяют их в один архив."},{"v":500,"q":"Какое число в десятичной системе соответствует двоичному коду 101?","o":["3","4","6","5"],"a":3,"e":"1*4 + 0*2 + 1*1 = 5."}]},{"name":"Алгоритмы и Scratch","qs":[{"v":100,"q":"Какой геометрической фигурой на блок-схеме обозначают начало и конец алгоритма?","o":["Овал","Прямоугольник","Ромб","Треугольник"],"a":0,"e":"Овал (скруглённый прямоугольник) показывает старт и завершение алгоритма."},{"v":200,"q":"Какая фигура на блок-схеме используется для проверки условия (ветвления)?","o":["Круг","Ромб","Параллелограмм","Прямоугольник"],"a":1,"e":"В ромбе записывается условие с двумя выходами: «Да» и «Нет»."},{"v":300,"q":"Что хранит переменная в программе Scratch или Python?","o":["Только имя автора","Только цвет фона","Значение, которое может меняться во время работы","Размер монитора"],"a":2,"e":"Переменная это именованная ячейка памяти для хранения и изменения данных."},{"v":400,"q":"Как называется тип алгоритма, где команды выполняются строго одна за другой без условий и повторений?","o":["Рекурсивный","Циклический","Разветвляющийся","Линейный"],"a":3,"e":"В линейном алгоритме все шаги идут последовательно от начала до конца."},{"v":500,"q":"Что произойдёт в Scratch, если поместить команду «Идти 10 шагов» внутрь блока «Повторять всегда»?","o":["Спрайт будет двигаться непрерывно до остановки проекта","Спрайт сделает 1 шаг","Спрайт исчезнет","Программа выдаст ошибку"],"a":0,"e":"Бесконечный цикл повторяет вложенные команды постоянно, пока проект запущен."}]},{"name":"Первые шаги в Python","qs":[{"v":100,"q":"Какая функция в Python выводит текст или число на экран?","o":["input()","print()","show()","write()"],"a":1,"e":"Функция print() печатает переданные значения в консоль."},{"v":200,"q":"Какая функция в Python считывает данные, введённые пользователем с клавиатуры?","o":["read()","get()","input()","scan()"],"a":2,"e":"Функция input() запрашивает ввод и возвращает строку."},{"v":300,"q":"Что выведет программа: print(7 + 3 * 2)?","o":["20","12","17","13"],"a":3,"e":"Сначала выполняется умножение 3 * 2 = 6, затем сложение 7 + 6 = 13."},{"v":400,"q":"Какой тип данных возвращает функция int(\"25\") в Python?","o":["Целое число (int)","Строка (str)","Логический (bool)","Список (list)"],"a":0,"e":"Функция int() преобразует строку с цифрами в целое число."},{"v":500,"q":"Какой оператор в Python находит остаток от деления одного числа на другое?","o":["/","%","//","**"],"a":1,"e":"Оператор % вычисляет остаток от деления (например, 10 % 3 равно 1)."}]},{"name":"Графика и 3D-модели","qs":[{"v":100,"q":"Как называется графика, которая строится из геометрических фигур (линий, окружностей, кривых)?","o":["Растровая","Звуковая","Векторная","Текстовая"],"a":2,"e":"Векторная графика описывается математическими формулами и не теряет чёткость при увеличении."},{"v":200,"q":"Что происходит с растровой картинкой при сильном увеличении масштаба?","o":["Она становится объёмной","Цвета исчезают","Она превращается в текст","Становятся заметны отдельные квадратные пиксели"],"a":3,"e":"Растровое изображение состоит из сетки пикселей, поэтому при сильном зуме появляется «лесенка»."},{"v":300,"q":"Сколько координатных осей используется для создания объёмной 3D-модели?","o":["Три (X, Y, Z)","Две (X, Y)","Одна (X)","Четыре"],"a":0,"e":"Трёхмерное пространство задаётся осями ширины (X), высоты (Y) и глубины (Z)."},{"v":400,"q":"Как называется процесс получения финального реалистичного изображения из 3D-сцены?","o":["Сканирование","Рендеринг","Архивация","Кодирование"],"a":1,"e":"Рендеринг просчитывает свет, тени и материалы, превращая 3D-модель в готовую картинку."},{"v":500,"q":"Какая цветовая модель (три базовых цвета света) используется в экранах мониторов и смартфонов?","o":["CMYK","HSV","RGB","Grayscale"],"a":2,"e":"RGB объединяет красный (Red), зелёный (Green) и синий (Blue) каналы свечения."}]}],"finalQ":{"theme":"Логика Python","q":"Чему будет равна переменная s после выполнения фрагмента на Python?\na = 14\nb = a // 4\ns = a % 4 + b","o":["3","4","6","5"],"a":3,"e":"Целочисленное деление 14 // 4 = 3, остаток 14 % 4 = 2. Сумма s = 2 + 3 = 5."}},{"id":"7-9","title":"7-9 классы","badge":"Информатика","desc":"Системы счисления, Python, таблицы и БД, сети и моделирование","cats":[{"name":"Системы счисления","qs":[{"v":100,"q":"Каково основание шестнадцатеричной системы счисления?","o":["16","10","8","2"],"a":0,"e":"Шестнадцатеричная система использует 16 знаков: цифры 0-9 и буквы A-F."},{"v":200,"q":"Какому десятичному числу соответствует цифра F в шестнадцатеричной системе?","o":["10","15","14","16"],"a":1,"e":"A=10, B=11, C=12, D=13, E=14, F=15."},{"v":300,"q":"Переведите десятичное число 13 в двоичную систему счисления.","o":["1011","1110","1101","1001"],"a":2,"e":"13 = 8 + 4 + 1 = 1*2^3 + 1*2^2 + 0*2^1 + 1*2^0 = 1101."},{"v":400,"q":"Какое десятичное число записано в восьмеричной системе как 25?","o":["19","25","23","21"],"a":3,"e":"2 * 8^1 + 5 * 8^0 = 16 + 5 = 21."},{"v":500,"q":"Сколько двоичных разрядов (битов) нужно для кодирования одной шестнадцатеричной цифры?","o":["4 бита","3 бита","2 бита","8 битов"],"a":0,"e":"Так как 16 = 2^4, одна шестнадцатеричная цифра кодируется ровно 4 битами (тетрадой)."}]},{"name":"Python: циклы и списки","qs":[{"v":100,"q":"Какие числа сгенерирует выражение range(1, 5) в Python?","o":["1, 2, 3, 4, 5","1, 2, 3, 4","0, 1, 2, 3, 4","2, 3, 4, 5"],"a":1,"e":"В range(start, stop) правая граница stop не включается, поэтому получаем 1, 2, 3, 4."},{"v":200,"q":"Какой индекс имеет первый элемент списка a = [10, 20, 30] в Python?","o":["1","-1","0","10"],"a":2,"e":"Индексация списков и строк в Python всегда начинается с 0."},{"v":300,"q":"Какой метод добавляет новый элемент в конец списка в Python?","o":["add()","push()","insert_end()","append()"],"a":3,"e":"Метод list.append(x) дописывает элемент x в конец списка."},{"v":400,"q":"Что выведет код: print(len([3, 6, 9, 12]))?","o":["4","3","12","30"],"a":0,"e":"Функция len() возвращает количество элементов в списке, здесь их 4."},{"v":500,"q":"Что означает ключевое слово break внутри цикла while или for?","o":["Пропустить один шаг","Немедленно завершить выполнение цикла","Запустить цикл заново","Удалить переменную"],"a":1,"e":"Команда break досрочно выходит из цикла, а continue переходит к следующей итерации."}]},{"name":"Таблицы и базы данных","qs":[{"v":100,"q":"С какого символа начинается любая формула в электронных таблицах (Excel / Calc)?","o":["#","$","=","@"],"a":2,"e":"Знак равенства = сообщает табличному процессору, что далее следует формула."},{"v":200,"q":"Какая ссылка на ячейку $A$1 не изменяется при копировании формулы?","o":["Относительная","Текстовая","Смешанная","Абсолютная"],"a":3,"e":"Знак $ перед столбцом и строкой фиксирует адрес, делая ссылку абсолютной."},{"v":300,"q":"Какая функция Excel вычисляет среднее арифметическое диапазона A1:A10?","o":["=СРЗНАЧ(A1:A10)","=СУММ(A1:A10)","=СЧЁТ(A1:A10)","=МАКС(A1:A10)"],"a":0,"e":"Функция СРЗНАЧ (AVERAGE) находит среднее арифметическое чисел в диапазоне."},{"v":400,"q":"Как в реляционной базе данных называется одна строка таблицы (например, данные одного ученика)?","o":["Поле","Запись","Запрос","Форма"],"a":1,"e":"Строка таблицы называется записью (кортежем), а столбец называется полем (атрибутом)."},{"v":500,"q":"Зачем таблице в базе данных нужен первичный ключ (Primary Key)?","o":["Для смены шрифта","Для печати таблицы","Для уникальной идентификации каждой записи","Для сжатия файла"],"a":2,"e":"Первичный ключ гарантирует, что каждая запись имеет уникальный, не повторяющийся идентификатор."}]},{"name":"Сети и безопасность","qs":[{"v":100,"q":"Какой протокол обеспечивает защищённую передачу данных веб-сайта (значок замка в браузере)?","o":["HTTP","SMTP","FTP","HTTPS"],"a":3,"e":"HTTPS шифрует трафик между браузером и сервером с помощью TLS/SSL."},{"v":200,"q":"Как называется уникальный числовой адрес устройства в компьютерной сети?","o":["IP-адрес","URL","HTML","PDF"],"a":0,"e":"IP-адрес идентифицирует узел в локальной сети или Интернете."},{"v":300,"q":"Какая служба переводит понятное доменное имя (например, testcenter.kz) в IP-адрес?","o":["CPU","DNS","BIOS","SQL"],"a":1,"e":"DNS (Domain Name System) работает как адресная книга Интернета."},{"v":400,"q":"Как называется вид мошенничества, при котором создают поддельный сайт банка для кражи паролей?","o":["Дефрагментация","Кэширование","Фишинг","Компиляция"],"a":2,"e":"Фишинг выманивает логины и платёжные данные через фальшивые письма и сайты."},{"v":500,"q":"Что даёт включение двухфакторной аутентификации (2FA)?","o":["Ускоряет Wi-Fi","Увеличивает объём диска","Удаляет рекламу","Требует подтверждение входа вторым способом, кроме пароля"],"a":3,"e":"Даже если злоумышленник узнает пароль, без одноразового кода он не войдёт в аккаунт."}]},{"name":"Моделирование и ИИ","qs":[{"v":100,"q":"Что такое информационная модель объекта?","o":["Описание существенных свойств объекта на языке знаков, формул или таблиц","Точная физическая копия","Случайный набор файлов","Компьютерная мышь"],"a":0,"e":"Информационная модель отражает главные свойства объекта для решения конкретной задачи."},{"v":200,"q":"Как называют структуру данных из вершин и соединяющих их рёбер (например, схема дорог)?","o":["Массив","Граф","Пиксель","Архив"],"a":1,"e":"Граф наглядно моделирует связи между объектами: маршруты, сети, отношения."},{"v":300,"q":"Какая диаграмма лучше всего показывает доли частей в едином целом (100%)?","o":["Биржевая","Точечная","Круговая","Поверхностная"],"a":2,"e":"Круговая диаграмма наглядно отображает вклад каждой категории в общую сумму."},{"v":400,"q":"На чём обучаются модели машинного обучения (Machine Learning)?","o":["На скорости вентилятора","Только на выключенном ПК","На бумажных тетрадях","На наборах данных (датасетах)"],"a":3,"e":"Алгоритмы машинного обучения выявляют закономерности на больших массивах примеров."},{"v":500,"q":"Какой этап компьютерного моделирования идёт сразу после постановки задачи?","o":["Построение математической или информационной модели","Удаление результатов","Покупка монитора","Печать обложки"],"a":0,"e":"Сначала формулируют задачу, затем строят модель, реализуют её на ПК и анализируют результаты."}]}],"finalQ":{"theme":"Алгоритмы и вычисления","q":"Сколько раз выполнится тело цикла в программе Python?\ns = 0\nfor i in range(2, 12, 3):\n    s += i\nЧему будет равно итоговое значение s?","o":["3 раза, s = 15","4 раза, s = 26","4 раза, s = 20","5 раз, s = 35"],"a":1,"e":"range(2, 12, 3) даёт значения 2, 5, 8, 11 (4 шага). Их сумма: 2 + 5 + 8 + 11 = 26."}},{"id":"10-11","title":"10-11 классы","badge":"Информатика (ЕМН/ОГН)","desc":"Логика, архитектура, Python-алгоритмы, SQL, веб-сети и ИИ","cats":[{"name":"Логика и архитектура","qs":[{"v":100,"q":"Какая логическая операция истинна тогда и только тогда, когда оба операнда истинны?","o":["Дизъюнкция (ИЛИ)","Инверсия (НЕ)","Конъюнкция (И)","Исключающее ИЛИ"],"a":2,"e":"Конъюнкция (AND) возвращает 1 только при A=1 и B=1."},{"v":200,"q":"Согласно закону де Моргана, чему эквивалентно выражение НЕ (A И B)?","o":["(НЕ A) И (НЕ B)","A И (НЕ B)","A ИЛИ B","(НЕ A) ИЛИ (НЕ B)"],"a":3,"e":"Отрицание конъюнкции равно дизъюнкции отрицаний: !(A & B) = !A | !B."},{"v":300,"q":"Какой принцип архитектуры фон Неймана означает хранение программ и данных в одной памяти?","o":["Принцип однородности памяти","Принцип кэширования","Принцип многопоточности","Принцип виртуализации"],"a":0,"e":"В архитектуре фон Неймана команды программы и обрабатываемые данные находятся в общей памяти."},{"v":400,"q":"Какой тип памяти находится непосредственно внутри процессора и работает быстрее всех остальных?","o":["SSD","Регистры и кэш L1","ОЗУ (DDR)","Жёсткий диск"],"a":1,"e":"Регистры процессора и кэш первого уровня обеспечивают минимальную задержку доступа."},{"v":500,"q":"Для какого логического выражения A -> B (импликация) принимает значение ЛОЖЬ (0)?","o":["A=0, B=0","A=0, B=1","A=1, B=0","A=1, B=1"],"a":2,"e":"Импликация ложна в единственном случае: из истинной посылки (1) следует ложный вывод (0)."}]},{"name":"Python и алгоритмы","qs":[{"v":100,"q":"Какая структура данных в Python хранит пары «ключ: значение»?","o":["list (список)","tuple (кортеж)","set (множество)","dict (словарь)"],"a":3,"e":"Словарь (dict) обеспечивает быстрый поиск значения по уникальному ключу."},{"v":200,"q":"Какова временная сложность бинарного поиска в отсортированном массиве из N элементов?","o":["O(log N)","O(1)","O(N)","O(N^2)"],"a":0,"e":"На каждом шаге область поиска делится пополам, поэтому требуется не более log2(N) сравнений."},{"v":300,"q":"Как называют функцию, которая в процессе работы вызывает саму себя?","o":["Анонимной","Рекурсивной","Глобальной","Статической"],"a":1,"e":"Рекурсивная функция сводит задачу к более простой версии той же задачи до базового случая."},{"v":400,"q":"Что вернёт выражение set([1, 2, 2, 3, 3, 3]) в Python?","o":["[1, 2, 3]","(1, 2, 3)","{1, 2, 3}","Ошибку типа"],"a":2,"e":"Множество (set) хранит только уникальные элементы, автоматически убирая дубликаты."},{"v":500,"q":"Какой принцип обслуживания элементов реализует структура данных «Стек» (Stack)?","o":["FIFO (первым пришёл, первым вышел)","Приоритетный доступ","Случайный доступ","LIFO (последним пришёл, первым вышел)"],"a":3,"e":"Стек работает как стопка книг: последний положенный элемент снимается первым (LIFO)."}]},{"name":"SQL и базы данных","qs":[{"v":100,"q":"Какой оператор SQL используется для выборки данных из таблицы?","o":["SELECT","INSERT","UPDATE","DELETE"],"a":0,"e":"Команда SELECT извлекает нужные столбцы и строки из одной или нескольких таблиц."},{"v":200,"q":"Какое ключевое слово SQL задаёт условие фильтрации строк в запросе SELECT?","o":["ORDER BY","WHERE","GROUP BY","FROM"],"a":1,"e":"Предложение WHERE отбирает только те записи, которые удовлетворяют заданному условию."},{"v":300,"q":"Какая фраза SQL сортирует результат запроса по убыванию значений столбца score?","o":["SORT score DOWN","GROUP BY score ASC","ORDER BY score DESC","WHERE score MAX"],"a":2,"e":"ORDER BY ... DESC выстраивает строки от большего значения к меньшему."},{"v":400,"q":"Зачем в реляционных БД используют внешний ключ (Foreign Key)?","o":["Для сортировки по алфавиту","Для шифрования паролей","Для удаления базы","Для связи записей между двумя таблицами"],"a":3,"e":"Внешний ключ ссылается на первичный ключ другой таблицы и поддерживает ссылочную целостность."},{"v":500,"q":"Что такое нормализация базы данных?","o":["Устранение избыточности и аномалий обновления данных","Увеличение дублирования данных","Перевод текста в верхний регистр","Сжатие базы в ZIP"],"a":0,"e":"Нормализация разбивает данные на логически связанные таблицы, исключая дублирование и противоречия."}]},{"name":"Веб-технологии и сети","qs":[{"v":100,"q":"Какой язык отвечает за структуру и разметку содержимого веб-страницы?","o":["CSS","HTML","SQL","PHP"],"a":1,"e":"HTML задаёт семантическую структуру документа: заголовки, абзацы, ссылки, таблицы."},{"v":200,"q":"Какой код состояния HTTP означает успешную загрузку веб-страницы?","o":["404","301","200","500"],"a":2,"e":"Статус 200 OK подтверждает, что сервер успешно обработал запрос и вернул ресурс."},{"v":300,"q":"Сколько уровней включает классическая сетевая модель OSI?","o":["4 уровня","5 уровней","9 уровней","7 уровней"],"a":3,"e":"Модель OSI состоит из 7 уровней: от физического (1) до прикладного (7)."},{"v":400,"q":"Какой протокол транспортного уровня гарантирует доставку пакетов в правильном порядке?","o":["TCP","UDP","ICMP","ARP"],"a":0,"e":"TCP устанавливает соединение, проверяет целостность и повторно отправляет потерянные пакеты."},{"v":500,"q":"Что такое REST API в современной веб-разработке?","o":["Редактор векторной графики","Архитектурный стиль взаимодействия клиента и сервера через HTTP-запросы","Антивирусный сканер","Операционная система"],"a":1,"e":"REST API использует стандартные методы HTTP (GET, POST, PUT, DELETE) для обмена данными, обычно в JSON."}]},{"name":"Кибербезопасность и ИИ","qs":[{"v":100,"q":"Как называется шифрование, в котором для шифрования и расшифровки используется один и тот же секретный ключ?","o":["Асимметричное","Хэширование","Симметричное","Стеганография"],"a":2,"e":"В симметричном шифровании (например, AES) обе стороны применяют один общий ключ."},{"v":200,"q":"Зачем нужна электронная цифровая подпись (ЭЦП) в Казахстане (например, на eGov.kz)?","o":["Для украшения документа","Для сжатия PDF","Для ускорения печати","Для подтверждения подлинности автора и неизменности документа"],"a":3,"e":"ЭЦП имеет юридическую силу, подтверждает личность подписанта и защищает документ от подделки."},{"v":300,"q":"Что такое SQL-инъекция (SQL Injection)?","o":["Атака через подстановку вредоносного SQL-кода в поля ввода","Обновление драйвера","Резервное копирование базы","Сортировка таблицы"],"a":0,"e":"Если ввод пользователя не экранируется, злоумышленник может изменить логику SQL-запроса."},{"v":400,"q":"Как называется эффект, при котором модель машинного обучения «зазубрила» обучающую выборку и плохо работает на новых данных?","o":["Нормализация","Переобучение (Overfitting)","Кластеризация","Индексация"],"a":1,"e":"При переобучении модель теряет способность к обобщению на незнакомых примерах."},{"v":500,"q":"Чем хэш-функция (например, SHA-256) принципиально отличается от шифрования?","o":["Хэш работает только с картинками","Хэш всегда длиннее файла","Хэширование необратимо: по хэшу нельзя восстановить исходные данные","Хэш требует два ключа"],"a":2,"e":"Хэш-функция преобразует данные произвольной длины в отпечаток фиксированной длины без обратного преобразования."}]}],"finalQ":{"theme":"Архитектура и сети","q":"Сколько байт занимает несжатое растровое изображение размером 128 x 64 пикселей при глубине цвета 16 бит на пиксель?","o":["8 192 байта","65 536 байт","32 768 байт","16 384 байта"],"a":3,"e":"Всего пикселей: 128 * 64 = 8192. Глубина 16 бит = 2 байта на пиксель. Итого: 8192 * 2 = 16 384 байта (16 Кбайт)."}}];
+  const DEFAULT_NAMES = ["Сапфир", "Бирюза", "Золото", "Крем"];
+  const TEAM_COLORS = ["#3f8fd6", "#16a3a3", "#e0ad22", "#e8d3a8"];
+  const STORAGE_KEY = "infoshow_rk_records_v1";
+  const QUESTION_TIME = 25;
+
+  // === ЗВУК (Web Audio API) ===
+  let audioCtx = null;
+  let muted = false;
+  function getAudio() {
+    if (muted) return null;
+    if (!audioCtx) {
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if (AC) audioCtx = new AC();
+    }
+    if (audioCtx && audioCtx.state === "suspended") audioCtx.resume().catch(() => {});
+    return audioCtx;
+  }
+  function tone(freq, dur, type, vol, delay) {
+    const ctx = getAudio();
+    if (!ctx) return;
+    const t = ctx.currentTime + (delay || 0);
+    const osc = ctx.createOscillator();
+    const g = ctx.createGain();
+    osc.type = type || "sine";
+    osc.frequency.setValueAtTime(freq, t);
+    g.gain.setValueAtTime(0.0001, t);
+    g.gain.exponentialRampToValueAtTime(vol || 0.08, t + 0.015);
+    g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+    osc.connect(g);
+    g.connect(ctx.destination);
+    osc.start(t);
+    osc.stop(t + dur + 0.02);
+  }
+  const sfx = {
+    click() { tone(520, 0.07, "triangle", 0.06, 0); },
+    special() {
+      tone(523.25, 0.14, "triangle", 0.09, 0);
+      tone(659.25, 0.14, "triangle", 0.09, 0.11);
+      tone(783.99, 0.16, "triangle", 0.1, 0.22);
+      tone(1046.5, 0.28, "triangle", 0.1, 0.33);
+    },
+    tick() { tone(880, 0.05, "sine", 0.045, 0); },
+    ok() {
+      tone(523.25, 0.13, "triangle", 0.09, 0);
+      tone(659.25, 0.13, "triangle", 0.09, 0.09);
+      tone(783.99, 0.24, "triangle", 0.1, 0.18);
+    },
+    bad() {
+      tone(290, 0.16, "sawtooth", 0.055, 0);
+      tone(220, 0.25, "sawtooth", 0.055, 0.12);
+    },
+    win() {
+      [523.25, 659.25, 783.99, 1046.5, 1318.5].forEach((f, i) => tone(f, 0.22, "triangle", 0.09, i * 0.09));
+    }
+  };
+
+  // === ЧАСТИЦЫ PixelFX ===
+  const fxCanvas = document.getElementById("fx");
+  const fxCtx = fxCanvas.getContext("2d");
+  let particles = [];
+  let fxRaf = 0;
+  function resizeFx() {
+    fxCanvas.width = window.innerWidth;
+    fxCanvas.height = window.innerHeight;
+  }
+  resizeFx();
+  window.addEventListener("resize", resizeFx);
+
+  function spawnBurst(count, cx, cy) {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const n = count || 46;
+    const x0 = cx !== undefined ? cx : window.innerWidth / 2;
+    const y0 = cy !== undefined ? cy : window.innerHeight * 0.42;
+    const colors = ["#f2c957", "#D4A017", "#18b3b3", "#FDF8EE", "#7ef0c4"];
+    for (let i = 0; i < n; i++) {
+      const ang = Math.random() * Math.PI * 2;
+      const spd = 2.5 + Math.random() * 6.5;
+      particles.push({
+        x: x0, y: y0,
+        vx: Math.cos(ang) * spd,
+        vy: Math.sin(ang) * spd - 2.6,
+        size: 4 + Math.random() * 6,
+        rot: Math.random() * Math.PI,
+        vrot: (Math.random() - 0.5) * 0.25,
+        color: colors[i % colors.length],
+        life: 1,
+        decay: 0.014 + Math.random() * 0.014
+      });
+    }
+    if (!fxRaf) fxLoop();
+  }
+  function fxLoop() {
+    fxCtx.clearRect(0, 0, fxCanvas.width, fxCanvas.height);
+    particles = particles.filter(p => p.life > 0);
+    for (const p of particles) {
+      p.x += p.vx;
+      p.y += p.vy;
+      p.vy += 0.16;
+      p.rot += p.vrot;
+      p.life -= p.decay;
+      fxCtx.save();
+      fxCtx.globalAlpha = Math.max(0, p.life);
+      fxCtx.translate(p.x, p.y);
+      fxCtx.rotate(p.rot);
+      fxCtx.fillStyle = p.color;
+      fxCtx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size);
+      fxCtx.restore();
+    }
+    if (particles.length) {
+      fxRaf = requestAnimationFrame(fxLoop);
+    } else {
+      fxRaf = 0;
+    }
+  }
+
+  // === ХРАНИЛИЩЕ РЕКОРДОВ ===
+  function loadRecords() {
+    try { return JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}"); }
+    catch (e) { return {}; }
+  }
+  function saveRecord(stageId, score) {
+    const rec = loadRecords();
+    const prev = Number(rec[stageId] || 0);
+    if (score > prev) {
+      rec[stageId] = score;
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(rec)); } catch (e) {}
+      return { isNew: true, best: score };
+    }
+    return { isNew: false, best: prev };
+  }
+
+  // === СОСТОЯНИЕ ИГРЫ ===
+  const state = {
+    stageIdx: 0,
+    mode: 2,
+    teamNames: DEFAULT_NAMES.slice(),
+    teams: [],
+    turnIdx: 0,
+    cells: [],
+    activeCell: null,
+    activeTeamIdx: 0,
+    activeStake: 0,
+    isStakeRisk: false,
+    answered: false,
+    timerId: 0,
+    timeLeft: QUESTION_TIME,
+    stats: { asked: 0, correct: 0, maxWin: 0 },
+    final: { step: 0, betIdx: 0, ansIdx: 0, bets: [], answers: [] }
+  };
+
+  // === ЭЛЕМЕНТЫ DOM ===
+  const $ = id => document.getElementById(id);
+  const screens = {
+    start: $("screen-start"),
+    game: $("screen-game"),
+    final: $("screen-final"),
+    results: $("screen-results")
+  };
+  function showScreen(name) {
+    Object.keys(screens).forEach(k => screens[k].classList.toggle("hidden", k !== name));
+    window.scrollTo({ top: 0, behavior: "instant" });
+  }
+
+  // === ЭКРАН СТАРТА ===
+  function renderStages() {
+    const wrap = $("stage-list");
+    wrap.innerHTML = "";
+    BANK.forEach((st, idx) => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "stage-card";
+      btn.setAttribute("aria-pressed", String(idx === state.stageIdx));
+      btn.innerHTML =
+        '<div class="st-top">' +
+          "<b>" + escHtml(st.title) + "</b>" +
+          '<span class="st-badge">' + escHtml(st.badge) + "</span>" +
+        "</div>" +
+        "<p>" + escHtml(st.desc) + "</p>";
+      btn.addEventListener("click", () => {
+        sfx.click();
+        state.stageIdx = idx;
+        renderStages();
+        updateSoloRecord();
+      });
+      wrap.appendChild(btn);
+    });
+  }
+
+  function renderTeamInputs() {
+    const wrap = $("teams-edit");
+    wrap.innerHTML = "";
+    const count = state.mode;
+    $("mode-hint").textContent = count === 1 ? "Одиночный режим на рекорд" : (count + " команды");
+    for (let i = 0; i < count; i++) {
+      const box = document.createElement("label");
+      box.className = "team-field";
+      const ph = count === 1 ? "Имя игрока" : ("Команда " + (i + 1));
+      const aria = count === 1 ? "Имя игрока" : ("Название команды " + (i + 1));
+      box.innerHTML =
+        '<span class="swatch" style="background:' + TEAM_COLORS[i] + '"></span>' +
+        '<input type="text" maxlength="18" value="' + escHtml(state.teamNames[i]) + '" placeholder="' + ph + '" aria-label="' + aria + '">';
+      const inp = box.querySelector("input");
+      inp.addEventListener("input", () => {
+        state.teamNames[i] = inp.value;
+      });
+      wrap.appendChild(box);
+    }
+    updateSoloRecord();
+  }
+
+  function updateSoloRecord() {
+    const box = $("solo-record-box");
+    if (state.mode === 1) {
+      box.classList.remove("hidden");
+      const rec = loadRecords();
+      const stId = BANK[state.stageIdx].id;
+      $("solo-record-val").textContent = (rec[stId] || 0) + " баллов";
+    } else {
+      box.classList.add("hidden");
+    }
+  }
+
+  document.querySelectorAll("#mode-row .mode-btn").forEach(btn => {
+    btn.addEventListener("click", () => {
+      sfx.click();
+      state.mode = Number(btn.dataset.mode);
+      document.querySelectorAll("#mode-row .mode-btn").forEach(b => b.setAttribute("aria-pressed", String(b === btn)));
+      renderTeamInputs();
+    });
+  });
+
+  // === ЗАПУСК ИГРЫ ===
+  function startGame() {
+    sfx.click();
+    clearTimer();
+    const count = state.mode;
+    state.teams = [];
+    for (let i = 0; i < count; i++) {
+      const raw = (state.teamNames[i] || "").trim();
+      const fallback = count === 1 ? "Игрок" : DEFAULT_NAMES[i];
+      state.teams.push({
+        name: raw || fallback,
+        color: TEAM_COLORS[i],
+        score: 0,
+        correct: 0,
+        total: 0
+      });
+    }
+    state.turnIdx = 0;
+    state.stats = { asked: 0, correct: 0, maxWin: 0 };
+
+    state.cells = [];
+    const pool = [];
+    for (let c = 0; c < 5; c++) {
+      for (let q = 0; q < 5; q++) {
+        state.cells.push({ catIdx: c, qIdx: q, used: false, ok: null, special: null });
+        if (q >= 1) pool.push(c * 5 + q);
+      }
+    }
+    shuffle(pool);
+    const specialTypes = count > 1 ? ["cat", "auction", "auction"] : ["auction", "auction", "auction"];
+    for (let i = 0; i < 3; i++) {
+      state.cells[pool[i]].special = specialTypes[i];
+    }
+
+    renderHud();
+    renderBoard();
+    showScreen("game");
+  }
+
+  function renderHud() {
+    const t = state.teams[state.turnIdx];
+    $("turn-dot").style.background = t.color;
+    $("turn-name").textContent = t.name;
+    $("turn-sub").textContent = state.mode === 1 ? BANK[state.stageIdx].title : ("Выбирает клетку • " + BANK[state.stageIdx].title);
+
+    const left = state.cells.filter(c => !c.used).length;
+    $("left-count").textContent = left + " / 25";
+    $("board-done-bar").classList.toggle("hidden", left > 0);
+
+    const sb = $("scoreboard");
+    sb.innerHTML = "";
+    state.teams.forEach((tm, idx) => {
+      const card = document.createElement("div");
+      card.className = "score-card" + (idx === state.turnIdx ? " active" : "");
+      card.style.setProperty("--tc", tm.color);
+      const acc = tm.total ? Math.round((tm.correct / tm.total) * 100) + "%" : "0%";
+      card.innerHTML =
+        '<div class="score-name">' +
+          '<div class="n">' + escHtml(tm.name) + "</div>" +
+          '<div class="s">Верно: ' + tm.correct + "/" + tm.total + " (" + acc + ")</div>" +
+        "</div>" +
+        '<div class="score-val">' + tm.score + "</div>";
+      sb.appendChild(card);
+    });
+  }
+
+  function renderBoard() {
+    const stage = BANK[state.stageIdx];
+    const grid = $("board-grid");
+    grid.innerHTML = "";
+    const isMobile = window.innerWidth <= 920;
+
+    stage.cats.forEach((cat, cIdx) => {
+      const row = document.createElement("div");
+      row.className = "cat-row";
+      const title = document.createElement("div");
+      title.className = "cat-title";
+      title.textContent = cat.name;
+      row.appendChild(title);
+
+      const cellsHost = isMobile ? document.createElement("div") : row;
+      if (isMobile) {
+        cellsHost.className = "cat-cells";
+        row.appendChild(cellsHost);
+      }
+
+      cat.qs.forEach((q, qIdx) => {
+        const cell = state.cells[cIdx * 5 + qIdx];
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "q-cell" + (cell.used ? (cell.ok ? " done-ok" : " done-bad") : "");
+        btn.disabled = cell.used;
+        btn.dataset.c = String(cIdx);
+        btn.dataset.q = String(qIdx);
+        if (cell.special) btn.dataset.special = cell.special;
+        if (cell.used) {
+          btn.innerHTML = "<span>" + q.v + '</span><span class="cell-mark">' + (cell.ok ? "Верно" : "Закрыто") + "</span>";
+        } else {
+          btn.textContent = String(q.v);
+        }
+        btn.addEventListener("click", () => openCell(cell));
+        cellsHost.appendChild(btn);
+      });
+      grid.appendChild(row);
+    });
+  }
+
+  let lastMobileState = window.innerWidth <= 920;
+  window.addEventListener("resize", () => {
+    const nowMobile = window.innerWidth <= 920;
+    if (nowMobile !== lastMobileState && !screens.game.classList.contains("hidden")) {
+      lastMobileState = nowMobile;
+      renderBoard();
+    }
+  });
+
+  // === ОТКРЫТИЕ КЛЕТКИ ===
+  function openCell(cell) {
+    if (cell.used) return;
+    state.activeCell = cell;
+    state.activeTeamIdx = state.turnIdx;
+    const qObj = BANK[state.stageIdx].cats[cell.catIdx].qs[cell.qIdx];
+    state.activeStake = qObj.v;
+    state.isStakeRisk = false;
+
+    if (cell.special === "cat" && state.teams.length > 1) {
+      sfx.special();
+      showCatInBagModal(cell, qObj);
+    } else if (cell.special === "auction") {
+      sfx.special();
+      showAuctionModal(cell, qObj);
+    } else {
+      sfx.click();
+      showQuestionModal(cell, qObj, null);
+    }
+  }
+
+  function showCatInBagModal(cell, qObj) {
+    const curTeam = state.teams[state.turnIdx];
+    const card = $("mq-card");
+    const others = state.teams.map((t, i) => ({ t, i })).filter(x => x.i !== state.turnIdx);
+    card.innerHTML =
+      '<div class="special-hero">' +
+        '<div class="special-icon" aria-hidden="true">' +
+          '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">' +
+            '<path d="M6 9l2-5 4 3 4-3 2 5v8a4 4 0 0 1-4 4h-4a4 4 0 0 1-4-4V9z"/>' +
+            '<circle cx="10" cy="13" r="1" fill="currentColor"/><circle cx="14" cy="13" r="1" fill="currentColor"/>' +
+          "</svg>" +
+        "</div>" +
+        '<h3 id="mq-title">Кот в мешке!</h3>' +
+        "<p>Команда <b>" + escHtml(curTeam.name) + "</b> открыла спецклетку на <b>" + qObj.v + " баллов</b>. По правилам этот вопрос нужно передать другой команде:</p>" +
+        '<div class="pick-teams" id="cat-pick-wrap"></div>' +
+      "</div>";
+    const pickWrap = card.querySelector("#cat-pick-wrap");
+    others.forEach(item => {
+      const b = document.createElement("button");
+      b.type = "button";
+      b.className = "pick-team-btn";
+      b.innerHTML = '<span class="turn-dot" style="background:' + item.t.color + '"></span><span>' + escHtml(item.t.name) + " (" + item.t.score + ")</span>";
+      b.addEventListener("click", () => {
+        sfx.click();
+        state.activeTeamIdx = item.i;
+        state.activeStake = qObj.v;
+        state.isStakeRisk = false;
+        showQuestionModal(cell, qObj, "Кот в мешке");
+      });
+      pickWrap.appendChild(b);
+    });
+    $("modal-q").classList.remove("hidden");
+  }
+
+  function showAuctionModal(cell, qObj) {
+    const team = state.teams[state.turnIdx];
+    const minBet = 100;
+    const maxBet = Math.max(qObj.v, team.score);
+    let stake = Math.min(maxBet, qObj.v);
+    const card = $("mq-card");
+    card.innerHTML =
+      '<div class="special-hero">' +
+        '<div class="special-icon" aria-hidden="true">' +
+          '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">' +
+            '<path d="M14 4l6 6-7 7-6-6 7-7z"/><path d="M5 19l5-5"/><path d="M3 21h8"/>' +
+          "</svg>" +
+        "</div>" +
+        '<h3 id="mq-title">Аукцион!</h3>' +
+        "<p>Команда <b>" + escHtml(team.name) + "</b> может поставить от <b>" + minBet + "</b> до <b>" + maxBet + "</b> баллов. Верный ответ принесёт ставку, ошибка вычтет её (не ниже 0).</p>" +
+        '<div class="bet-box">' +
+          '<div class="bet-val-row"><span>Ваша ставка:</span><strong id="auc-val">' + stake + "</strong></div>" +
+          '<input type="range" class="bet-slider" id="auc-slider" min="' + minBet + '" max="' + maxBet + '" step="50" value="' + stake + '" aria-label="Размер ставки">' +
+          '<div class="bet-presets" id="auc-presets"></div>' +
+        "</div>" +
+        '<button type="button" class="btn-primary" id="auc-go" style="width:100%">Подтвердить ставку и открыть вопрос</button>' +
+      "</div>";
+    const slider = card.querySelector("#auc-slider");
+    const valEl = card.querySelector("#auc-val");
+    const updateVal = v => {
+      stake = Math.max(minBet, Math.min(maxBet, Number(v)));
+      slider.value = String(stake);
+      valEl.textContent = String(stake);
+    };
+    slider.addEventListener("input", () => updateVal(slider.value));
+
+    const presetsWrap = card.querySelector("#auc-presets");
+    const presetVals = Array.from(new Set([minBet, Math.round((minBet + maxBet) / 2 / 50) * 50, qObj.v, maxBet])).sort((a, b) => a - b);
+    presetVals.forEach(pv => {
+      const chip = document.createElement("button");
+      chip.type = "button";
+      chip.className = "bet-chip";
+      chip.textContent = pv === maxBet ? ("Ва-банк (" + pv + ")") : String(pv);
+      chip.addEventListener("click", () => { sfx.click(); updateVal(pv); });
+      presetsWrap.appendChild(chip);
+    });
+
+    card.querySelector("#auc-go").addEventListener("click", () => {
+      sfx.click();
+      state.activeStake = stake;
+      state.isStakeRisk = true;
+      showQuestionModal(cell, qObj, "Аукцион • ставка " + stake);
+    });
+    $("modal-q").classList.remove("hidden");
+  }
+
+  function showQuestionModal(cell, qObj, specialLabel) {
+    const cat = BANK[state.stageIdx].cats[cell.catIdx];
+    const team = state.teams[state.activeTeamIdx];
+    state.answered = false;
+    state.timeLeft = QUESTION_TIME;
+
+    const card = $("mq-card");
+    const spBadge = specialLabel ? ('<span class="q-badge special">' + escHtml(specialLabel) + "</span>") : "";
+    card.innerHTML =
+      '<div class="modal-head">' +
+        '<div class="badge-row">' +
+          '<span class="q-badge">' + escHtml(cat.name) + "</span>" +
+          '<span class="q-badge gold">' + state.activeStake + " баллов</span>" +
+          spBadge +
+        "</div>" +
+        '<span class="q-team-tag"><i style="background:' + team.color + '"></i>Отвечает: ' + escHtml(team.name) + "</span>" +
+      "</div>" +
+      '<div class="timer-wrap">' +
+        '<div class="timer-track"><div class="timer-bar" id="mq-tbar"></div></div>' +
+        '<div class="timer-num" id="mq-tnum">' + QUESTION_TIME + " с</div>" +
+      "</div>" +
+      '<p class="q-text" id="mq-title">' + escHtml(qObj.q) + "</p>" +
+      '<div class="options-grid" id="mq-opts"></div>' +
+      '<div class="feedback-box hidden" id="mq-fb"></div>' +
+      '<div class="modal-foot">' +
+        '<span class="hint-keys">Клавиши 1-4 для ответа</span>' +
+        '<button type="button" class="btn-primary hidden" id="mq-next" style="min-height:44px;padding:8px 20px;font-size:14px">Продолжить</button>' +
+      "</div>";
+
+    const optsWrap = card.querySelector("#mq-opts");
+    qObj.o.forEach((txt, idx) => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "opt-btn";
+      btn.dataset.idx = String(idx);
+      btn.innerHTML = '<span class="k">' + (idx + 1) + "</span><span>" + escHtml(txt) + "</span>";
+      btn.addEventListener("click", () => handleAnswer(idx, qObj, cell));
+      optsWrap.appendChild(btn);
+    });
+
+    card.querySelector("#mq-next").addEventListener("click", closeQuestionModal);
+    $("modal-q").classList.remove("hidden");
+
+    clearTimer();
+    const started = Date.now();
+    state.timerId = setInterval(() => {
+      const elapsed = (Date.now() - started) / 1000;
+      const rem = Math.max(0, QUESTION_TIME - elapsed);
+      const sec = Math.ceil(rem);
+      const bar = $("mq-tbar");
+      const num = $("mq-tnum");
+      if (bar) {
+        bar.style.width = ((rem / QUESTION_TIME) * 100) + "%";
+        bar.classList.toggle("low", rem <= 7);
+      }
+      if (num && sec !== state.timeLeft) {
+        state.timeLeft = sec;
+        num.textContent = sec + " с";
+        if (sec > 0 && sec <= 5) sfx.tick();
+      }
+      if (rem <= 0) {
+        clearTimer();
+        handleAnswer(-1, qObj, cell);
+      }
+    }, 120);
+  }
+
+  function handleAnswer(chosenIdx, qObj, cell) {
+    if (state.answered) return;
+    state.answered = true;
+    clearTimer();
+
+    const isOk = chosenIdx === qObj.a;
+    const team = state.teams[state.activeTeamIdx];
+    team.total++;
+    state.stats.asked++;
+
+    cell.used = true;
+    cell.ok = isOk;
+
+    let deltaText = "";
+    if (isOk) {
+      team.score += state.activeStake;
+      team.correct++;
+      state.stats.correct++;
+      if (state.activeStake > state.stats.maxWin) state.stats.maxWin = state.activeStake;
+      deltaText = "+" + state.activeStake + " баллов команде " + team.name;
+      sfx.ok();
+      spawnBurst(50);
+    } else {
+      if (state.isStakeRisk) {
+        const lost = Math.min(team.score, state.activeStake);
+        team.score = Math.max(0, team.score - state.activeStake);
+        deltaText = lost > 0 ? ("-" + lost + " баллов (ставка аукциона)") : "0 баллов";
+      } else {
+        deltaText = "0 баллов";
+      }
+      sfx.bad();
+    }
+
+    const opts = document.querySelectorAll("#mq-opts .opt-btn");
+    opts.forEach((b, i) => {
+      b.disabled = true;
+      if (i === qObj.a) b.classList.add("correct");
+      else if (i === chosenIdx) b.classList.add("wrong");
+    });
+
+    const fb = $("mq-fb");
+    fb.classList.remove("hidden");
+    fb.classList.add(isOk ? "ok" : "bad");
+    const head = isOk ? ("Верно! " + deltaText) : (chosenIdx === -1 ? ("Время вышло! " + deltaText) : ("Неверно. " + deltaText));
+    fb.innerHTML = "<b>" + escHtml(head) + "</b><p>" + escHtml(qObj.e) + "</p>";
+
+    const nextBtn = $("mq-next");
+    nextBtn.classList.remove("hidden");
+    nextBtn.focus();
+  }
+
+  function closeQuestionModal() {
+    clearTimer();
+    $("modal-q").classList.add("hidden");
+    if (state.teams.length > 1) {
+      state.turnIdx = (state.turnIdx + 1) % state.teams.length;
+    }
+    renderHud();
+    renderBoard();
+  }
+
+  function clearTimer() {
+    if (state.timerId) {
+      clearInterval(state.timerId);
+      state.timerId = 0;
+    }
+  }
+
+  // === ФИНАЛЬНЫЙ РАУНД ===
+  function openFinalRound() {
+    sfx.special();
+    clearTimer();
+    state.final = {
+      step: 0,
+      betIdx: 0,
+      ansIdx: 0,
+      bets: state.teams.map(() => 0),
+      answers: state.teams.map(() => -1)
+    };
+    renderFinalStep();
+    showScreen("final");
+  }
+
+  function renderFinalStep() {
+    const f = state.final;
+    const fq = BANK[state.stageIdx].finalQ;
+    const card = $("final-card");
+
+    if (f.step === 0) {
+      const tm = state.teams[f.betIdx];
+      const maxBet = Math.max(500, tm.score);
+      let curBet = Math.min(maxBet, Math.max(100, Math.round(maxBet / 2 / 50) * 50));
+      const hintTxt = state.teams.length > 1 ? "Остальные команды не подсматривают!" : "Сделайте ставку перед открытием супер-вопроса.";
+      const btnTxt = f.betIdx + 1 < state.teams.length ? "Зафиксировать ставку и передать ход" : "Зафиксировать ставку и открыть супер-вопрос";
+      card.innerHTML =
+        '<div class="badge-row">' +
+          '<span class="q-badge special">Финальный раунд</span>' +
+          '<span class="q-badge">Тема: ' + escHtml(fq.theme) + "</span>" +
+        "</div>" +
+        "<h2>Тайная ставка: " + escHtml(tm.name) + "</h2>" +
+        '<p style="margin:0;color:rgba(253,248,238,.84);line-height:1.45">Текущий счёт команды: <b>' + tm.score + "</b>. Максимальная ставка в финале: <b>" + maxBet + "</b> баллов. " + hintTxt + "</p>" +
+        '<div class="bet-box">' +
+          '<div class="bet-val-row"><span>Ставка команды ' + escHtml(tm.name) + ':</span><strong id="fb-val">' + curBet + "</strong></div>" +
+          '<input type="range" class="bet-slider" id="fb-slider" min="0" max="' + maxBet + '" step="50" value="' + curBet + '" aria-label="Ставка финала">' +
+          '<div class="bet-presets" id="fb-presets"></div>' +
+        "</div>" +
+        '<div style="display:flex;justify-content:flex-end;gap:10px;flex-wrap:wrap">' +
+          '<button type="button" class="btn-primary" id="fb-confirm">' + btnTxt + "</button>" +
+        "</div>";
+      const sl = card.querySelector("#fb-slider");
+      const vl = card.querySelector("#fb-val");
+      const setBet = v => {
+        curBet = Math.max(0, Math.min(maxBet, Number(v)));
+        sl.value = String(curBet);
+        vl.textContent = String(curBet);
+      };
+      sl.addEventListener("input", () => setBet(sl.value));
+      const presets = Array.from(new Set([0, Math.round(maxBet * 0.25 / 50) * 50, Math.round(maxBet * 0.5 / 50) * 50, maxBet]));
+      presets.forEach(pv => {
+        const ch = document.createElement("button");
+        ch.type = "button";
+        ch.className = "bet-chip";
+        ch.textContent = pv === maxBet ? ("Ва-банк (" + pv + ")") : String(pv);
+        ch.addEventListener("click", () => { sfx.click(); setBet(pv); });
+        card.querySelector("#fb-presets").appendChild(ch);
+      });
+      card.querySelector("#fb-confirm").addEventListener("click", () => {
+        sfx.click();
+        f.bets[f.betIdx] = curBet;
+        if (f.betIdx + 1 < state.teams.length) {
+          f.betIdx++;
+        } else {
+          f.step = 1;
+          f.ansIdx = 0;
+        }
+        renderFinalStep();
+      });
+      return;
+    }
+
+    if (f.step === 1) {
+      const tm = state.teams[f.ansIdx];
+      let picked = -1;
+      const hintTxt = state.teams.length > 1 ? "Ответ сохранится тайно до общего вскрытия." : "Выберите вариант и подтвердите ответ.";
+      const btnTxt = f.ansIdx + 1 < state.teams.length ? "Зафиксировать ответ" : "Вскрыть результаты финала";
+      card.innerHTML =
+        '<div class="modal-head">' +
+          '<div class="badge-row">' +
+            '<span class="q-badge special">Супер-вопрос финала</span>' +
+            '<span class="q-badge">' + escHtml(fq.theme) + "</span>" +
+          "</div>" +
+          '<span class="q-team-tag"><i style="background:' + tm.color + '"></i>Отвечает: ' + escHtml(tm.name) + "</span>" +
+        "</div>" +
+        '<p class="q-text">' + escHtml(fq.q) + "</p>" +
+        '<div class="options-grid" id="fa-opts"></div>' +
+        '<div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap">' +
+          '<span class="hint-keys">' + hintTxt + "</span>" +
+          '<button type="button" class="btn-primary" id="fa-confirm" disabled>' + btnTxt + "</button>" +
+        "</div>";
+      const optsWrap = card.querySelector("#fa-opts");
+      const btnConfirm = card.querySelector("#fa-confirm");
+      fq.o.forEach((txt, idx) => {
+        const b = document.createElement("button");
+        b.type = "button";
+        b.className = "opt-btn";
+        b.innerHTML = '<span class="k">' + (idx + 1) + "</span><span>" + escHtml(txt) + "</span>";
+        b.addEventListener("click", () => {
+          sfx.click();
+          picked = idx;
+          optsWrap.querySelectorAll(".opt-btn").forEach((el, i) => el.classList.toggle("selected", i === idx));
+          btnConfirm.disabled = false;
+        });
+        optsWrap.appendChild(b);
+      });
+      btnConfirm.addEventListener("click", () => {
+        if (picked < 0) return;
+        sfx.click();
+        f.answers[f.ansIdx] = picked;
+        if (f.ansIdx + 1 < state.teams.length) {
+          f.ansIdx++;
+          renderFinalStep();
+        } else {
+          state.teams.forEach((t, i) => {
+            const ok = f.answers[i] === fq.a;
+            const bet = f.bets[i];
+            t.total++;
+            state.stats.asked++;
+            if (ok) {
+              t.score += bet;
+              t.correct++;
+              state.stats.correct++;
+              if (bet > state.stats.maxWin) state.stats.maxWin = bet;
+            } else {
+              t.score = Math.max(0, t.score - bet);
+            }
+          });
+          f.step = 2;
+          sfx.win();
+          spawnBurst(70);
+          renderFinalStep();
+        }
+      });
+      return;
+    }
+
+    card.innerHTML =
+      '<div class="badge-row">' +
+        '<span class="q-badge special">Итоги финала</span>' +
+        '<span class="q-badge">' + escHtml(fq.theme) + "</span>" +
+      "</div>" +
+      "<h2>Правильный ответ: " + escHtml(fq.o[fq.a]) + "</h2>" +
+      '<div class="feedback-box ok"><b>Пояснение</b><p>' + escHtml(fq.e) + "</p></div>" +
+      '<div class="final-res-list" id="final-res-list"></div>' +
+      '<div style="display:flex;justify-content:flex-end">' +
+        '<button type="button" class="btn-primary" id="btn-to-podium">К пьедесталу и итогам</button>' +
+      "</div>";
+    const list = card.querySelector("#final-res-list");
+    state.teams.forEach((t, i) => {
+      const ok = f.answers[i] === fq.a;
+      const bet = f.bets[i];
+      const row = document.createElement("div");
+      row.className = "final-res-row " + (ok ? "ok" : "bad");
+      row.innerHTML =
+        '<div style="display:flex;align-items:center;gap:9px">' +
+          '<span class="turn-dot" style="background:' + t.color + '"></span>' +
+          "<b>" + escHtml(t.name) + "</b>" +
+          '<span style="font-size:13px;color:rgba(253,248,238,.78)">Ставка: ' + bet + "</span>" +
+        "</div>" +
+        '<div style="font-family:Unbounded;font-size:14px;color:' + (ok ? "#7ef0c4" : "#ffaba3") + '">' +
+          (ok ? ("+" + bet) : ("-" + bet)) + " • Итого: " + t.score +
+        "</div>";
+      list.appendChild(row);
+    });
+    card.querySelector("#btn-to-podium").addEventListener("click", showResults);
+  }
+
+  // === ЭКРАН ИТОГОВ ===
+  function showResults() {
+    const sorted = state.teams.map((t, idx) => Object.assign({}, t, { idx: idx })).sort((a, b) => b.score - a.score || b.correct - a.correct);
+    const topScore = sorted[0].score;
+    const winners = sorted.filter(t => t.score === topScore);
+
+    let isNewRecord = false;
+    let bestRec = 0;
+    if (state.mode === 1) {
+      const r = saveRecord(BANK[state.stageIdx].id, sorted[0].score);
+      isNewRecord = r.isNew;
+      bestRec = r.best;
+    }
+
+    $("res-pill").textContent = state.mode === 1
+      ? (isNewRecord ? "Новый личный рекорд!" : ("Рекорд ступени: " + bestRec + " баллов"))
+      : ("Ступень: " + BANK[state.stageIdx].title);
+
+    if (state.mode === 1) {
+      $("res-title").textContent = sorted[0].name + ": " + sorted[0].score + " баллов";
+      $("res-subtitle").textContent = isNewRecord
+        ? "Прекрасный результат! Новый рекорд сохранён в памяти браузера."
+        : "Отличная тренировка! Попробуйте побить рекорд на следующем раунде.";
+    } else if (winners.length === 1) {
+      $("res-title").textContent = "Победила команда «" + winners[0].name + "»!";
+      $("res-subtitle").textContent = "Итоговый счёт лидера: " + winners[0].score + " баллов.";
+    } else {
+      $("res-title").textContent = "Боевая ничья!";
+      $("res-subtitle").textContent = "Лидеры набрали по " + topScore + " баллов: " + winners.map(w => w.name).join(", ") + ".";
+    }
+
+    const pod = $("podium");
+    pod.innerHTML = "";
+    sorted.forEach((t, rank) => {
+      const card = document.createElement("div");
+      card.className = "pod-card" + (rank === 0 ? " place-1" : "");
+      const acc = t.total ? Math.round((t.correct / t.total) * 100) : 0;
+      card.innerHTML =
+        '<div class="pod-rank">' + (rank + 1) + "</div>" +
+        '<div class="pod-name" style="color:' + t.color + '">' + escHtml(t.name) + "</div>" +
+        '<div class="pod-score">' + t.score + "</div>" +
+        '<div class="pod-meta">Верных ответов: ' + t.correct + " из " + t.total + " (" + acc + "%)</div>";
+      pod.appendChild(card);
+    });
+
+    const totalAcc = state.stats.asked ? Math.round((state.stats.correct / state.stats.asked) * 100) : 0;
+    $("stats-bar").innerHTML =
+      '<div class="stat-tile"><b>' + state.stats.asked + "</b><span>Вопросов разыграно</span></div>" +
+      '<div class="stat-tile"><b>' + totalAcc + "%</b><span>Общая точность</span></div>" +
+      '<div class="stat-tile"><b>' + state.stats.maxWin + "</b><span>Макс. выигрыш за вопрос</span></div>";
+
+    showScreen("results");
+    sfx.win();
+    spawnBurst(85);
+  }
+
+  // === УТИЛИТЫ И ОБРАБОТЧИКИ ===
+  function escHtml(str) {
+    return String(str).replace(/[&<>"']/g, m => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[m]));
+  }
+  function shuffle(arr) {
+    for (let i = arr.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      const tmp = arr[i];
+      arr[i] = arr[j];
+      arr[j] = tmp;
+    }
+    return arr;
+  }
+
+  $("btn-start-game").addEventListener("click", startGame);
+  $("btn-go-final").addEventListener("click", openFinalRound);
+  $("btn-done-final").addEventListener("click", openFinalRound);
+  $("btn-new-game").addEventListener("click", () => { sfx.click(); clearTimer(); showScreen("start"); updateSoloRecord(); });
+  $("btn-play-again").addEventListener("click", startGame);
+  $("btn-change-stage").addEventListener("click", () => { sfx.click(); showScreen("start"); updateSoloRecord(); });
+
+  $("btn-sound").addEventListener("click", () => {
+    muted = !muted;
+    const btn = $("btn-sound");
+    btn.setAttribute("aria-pressed", String(muted));
+    btn.setAttribute("aria-label", muted ? "Включить звук" : "Выключить звук");
+    if (!muted) sfx.click();
+  });
+
+  $("btn-rules").addEventListener("click", () => { sfx.click(); $("modal-rules").classList.remove("hidden"); });
+  $("btn-close-rules").addEventListener("click", () => $("modal-rules").classList.add("hidden"));
+  $("btn-ok-rules").addEventListener("click", () => $("modal-rules").classList.add("hidden"));
+  $("modal-rules").addEventListener("click", e => { if (e.target === $("modal-rules")) $("modal-rules").classList.add("hidden"); });
+
+  window.addEventListener("keydown", e => {
+    if (!$("modal-rules").classList.contains("hidden") && e.key === "Escape") {
+      $("modal-rules").classList.add("hidden");
+      return;
+    }
+    if (!$("modal-q").classList.contains("hidden")) {
+      if (!state.answered && ["1", "2", "3", "4"].includes(e.key)) {
+        const btn = document.querySelector('#mq-opts .opt-btn[data-idx="' + (Number(e.key) - 1) + '"]');
+        if (btn && !btn.disabled) btn.click();
+      } else if (state.answered && (e.key === "Enter" || e.key === " ")) {
+        e.preventDefault();
+        const nxt = $("mq-next");
+        if (nxt && !nxt.classList.contains("hidden")) nxt.click();
+      }
+    }
+  });
+
+  renderStages();
+  renderTeamInputs();
+})();
+</script>
+</body>
+</html>
