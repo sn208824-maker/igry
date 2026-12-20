@@ -8,395 +8,645 @@
 <meta name="robots" content="noindex, nofollow">
 <title>Личный кабинет игр | SKAi</title>
 <style>
-:root{--sap:#0D3B66;--sap2:#082a4a;--teal:#0E8A8A;--teal2:#0b6e6e;--gold:#D4A017;--cream:#FDF8EE;--ink:#1c2b3a}
+:root{--sap:#0D3B66;--sap2:#082a4a;--teal:#0E8A8A;--teal2:#0b6e6e;--gold:#D4A017;--gold2:#f3c64d;--cream:#FDF8EE;--ink:#1c2b3a;--muted:#5b6a78;--danger:#c0392b}
 *{box-sizing:border-box}
 html,body{margin:0;padding:0}
-body{min-height:100vh;font-family:"Segoe UI",Roboto,"Noto Sans",Arial,sans-serif;color:var(--ink);
-  background:radial-gradient(circle at 10% 0%,rgba(14,138,138,.35),transparent 45%),radial-gradient(circle at 95% 100%,rgba(212,160,23,.28),transparent 45%),linear-gradient(165deg,var(--sap) 0%,#0a3158 60%,var(--sap2) 100%);
-  display:flex;flex-direction:column;align-items:center;
-  padding:max(18px,env(safe-area-inset-top)) 14px max(28px,env(safe-area-inset-bottom))}
-.orn{width:100%;max-width:1020px;height:26px;background-repeat:repeat-x;background-position:center;background-size:auto 26px;
+body{min-height:100vh;font-family:"Segoe UI",Roboto,"Noto Sans",Arial,sans-serif;color:var(--ink);overflow-x:hidden;
+  background:radial-gradient(circle at 8% 0%,rgba(14,138,138,.38),transparent 42%),radial-gradient(circle at 95% 8%,rgba(212,160,23,.26),transparent 40%),linear-gradient(165deg,var(--sap) 0%,#0a3158 60%,var(--sap2) 100%);
+  background-attachment:fixed}
+.wrap{width:100%;max-width:1240px;margin:0 auto;padding:max(14px,env(safe-area-inset-top)) 16px max(28px,env(safe-area-inset-bottom));display:flex;flex-direction:column;align-items:center}
+.orn{width:100%;height:26px;background-repeat:repeat-x;background-position:center;background-size:auto 26px;opacity:.95;
   background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='80' height='28' viewBox='0 0 80 28'><g fill='none' stroke='%23D4A017' stroke-width='2.4' stroke-linecap='round'><path d='M40 26C40 14 30 12 26 6c-2-3 1-5 3-3 2 2 1 6-3 7-6 1-12-2-16-6'/><path d='M40 26C40 14 50 12 54 6c2-3-1-5-3-3-2 2-1 6 3 7 6 1 12-2 16-6'/><path d='M36 26c-8 0-14-4-14-9'/><path d='M44 26c8 0 14-4 14-9'/><circle cx='40' cy='24' r='2' fill='%23D4A017'/></g></svg>")}
-header{text-align:center;max-width:900px;margin:6px 0 16px;color:#fff}
-.badge{display:inline-block;padding:5px 14px;border-radius:999px;background:rgba(212,160,23,.2);border:1.5px solid var(--gold);color:#f6d57a;font-size:13px;font-weight:800;margin-bottom:8px}
-h1{margin:4px 0 8px;font-size:clamp(28px,6.5vw,44px);color:#f6d57a;text-shadow:0 2px 10px rgba(0,0,0,.35)}
-header p{margin:0 auto;max-width:680px;font-size:clamp(14px,3.5vw,17px);line-height:1.45;opacity:.92}
-.search-wrap{width:100%;max-width:1020px;margin:0 0 18px;display:flex;gap:10px;flex-wrap:wrap}
-.search-wrap input{flex:1;min-width:220px;padding:13px 16px;border-radius:14px;border:2px solid var(--gold);background:var(--cream);color:var(--ink);font-size:16px;font-weight:600;outline:none;box-shadow:0 8px 22px rgba(0,0,0,.22)}
-.search-wrap input:focus{box-shadow:0 0 0 3px rgba(212,160,23,.45)}
-.btn-sync{padding:12px 16px;border-radius:14px;border:2px solid var(--gold);background:rgba(253,248,238,.95);color:var(--sap);font-size:15px;font-weight:800;cursor:pointer;font-family:inherit;white-space:nowrap}
-.btn-sync:active{transform:scale(.98)}
-.sec-title{width:100%;max-width:1020px;margin:6px 0 12px;color:#f6d57a;font-size:clamp(19px,4.4vw,24px);font-weight:800;display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
-.sync-note{font-size:13px;font-weight:700;color:#d6eee9;opacity:.92}
-.grid{width:100%;max-width:1020px;display:grid;grid-template-columns:1fr;gap:18px;margin-bottom:26px}
-@media (min-width:760px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
-.card{display:flex;flex-direction:column;background:var(--cream);border-radius:22px;overflow:hidden;border:2.5px solid var(--gold);box-shadow:0 14px 34px rgba(0,0,0,.32)}
-.card.hidden{display:none}
-.shot{display:block;position:relative;background:var(--sap)}
-.shot img{display:block;width:100%;height:auto;aspect-ratio:16/10;object-fit:cover}
-.body{padding:15px 17px 18px;display:flex;flex-direction:column;flex:1}
-.tag{align-self:flex-start;font-size:12.5px;font-weight:800;padding:4px 11px;border-radius:999px;background:#e2f3f1;color:var(--teal2);margin-bottom:8px}
-.tag.new{background:#fff3cd;color:#8a6200;border:1px solid #ecd9a4}
-h2{margin:0 0 7px;font-size:clamp(20px,4.3vw,23px);line-height:1.25;color:var(--sap)}
-.body p{margin:0 0 14px;font-size:15px;line-height:1.48;color:#33414f}
-.actions{margin-top:auto;display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.btn{display:flex;align-items:center;justify-content:center;gap:6px;text-decoration:none;padding:12px 12px;border-radius:14px;font-size:15.5px;font-weight:800;cursor:pointer;border:none;font-family:inherit;transition:transform .12s,filter .12s}
-.btn:active{transform:scale(.98)}
-.btn-open{color:#fff;background:linear-gradient(135deg,var(--teal),#12a3a3 60%,var(--sap));box-shadow:0 6px 14px rgba(14,138,138,.3)}
+.hero{width:100%;text-align:center;color:#fff;margin:10px 0 18px}
+.badge{display:inline-block;padding:6px 15px;border-radius:999px;background:rgba(212,160,23,.18);border:1.5px solid var(--gold);color:#f6d57a;font-size:13px;font-weight:800;letter-spacing:.01em}
+h1{margin:10px 0 8px;font-size:clamp(28px,5.6vw,46px);line-height:1.1;color:#f6d57a;text-shadow:0 3px 14px rgba(0,0,0,.35);font-weight:900}
+.hero p{margin:0 auto;max-width:720px;font-size:clamp(14px,2.6vw,17px);line-height:1.5;opacity:.92}
+.stats{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:14px}
+.stat{background:rgba(255,255,255,.08);border:1px solid rgba(243,198,77,.45);border-radius:14px;padding:8px 14px;min-width:110px;backdrop-filter:blur(4px)}
+.stat b{display:block;font-size:22px;color:#f6d57a;line-height:1.1}
+.stat span{font-size:12.5px;font-weight:700;color:#d6eee9}
+
+.toolbar{width:100%;background:rgba(253,248,238,.97);border:2px solid var(--gold);border-radius:22px;padding:14px;box-shadow:0 16px 38px rgba(0,0,0,.28);margin-bottom:16px;position:sticky;top:8px;z-index:20}
+.tb-row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.search{flex:1 1 280px;position:relative}
+.search input{width:100%;padding:12px 14px 12px 42px;border-radius:14px;border:2px solid #e6d6ad;background:#fff;color:var(--ink);font-size:16px;font-weight:600;outline:none;font-family:inherit}
+.search input:focus{border-color:var(--teal);box-shadow:0 0 0 3px rgba(14,138,138,.2)}
+.search svg{position:absolute;left:13px;top:50%;transform:translateY(-50%);width:20px;height:20px;stroke:var(--teal2)}
+.tbtn{display:inline-flex;align-items:center;justify-content:center;gap:7px;padding:12px 15px;border-radius:14px;border:2px solid var(--sap);background:var(--sap);color:#fff;font-size:15px;font-weight:800;cursor:pointer;font-family:inherit;white-space:nowrap;transition:transform .12s,filter .12s}
+.tbtn:hover{filter:brightness(1.08)}
+.tbtn:active{transform:scale(.97)}
+.tbtn svg{width:18px;height:18px}
+.tbtn.gold{background:#fff;color:var(--sap);border-color:var(--gold)}
+.tbtn.gold .cnt{display:inline-flex;min-width:24px;height:24px;padding:0 7px;border-radius:999px;background:var(--gold);color:#3b2a00;align-items:center;justify-content:center;font-size:13px}
+.tbtn.spin svg{animation:spin .8s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.chip{padding:8px 14px;border-radius:999px;border:2px solid #e6d6ad;background:#fff;color:var(--sap);font-size:14px;font-weight:800;cursor:pointer;font-family:inherit;transition:all .15s}
+.chip:hover{border-color:var(--teal)}
+.chip[aria-pressed="true"]{background:linear-gradient(135deg,var(--teal),var(--sap));border-color:transparent;color:#fff;box-shadow:0 6px 14px rgba(13,59,102,.25)}
+.chip .n{opacity:.75;font-weight:700;margin-left:4px}
+.statusline{width:100%;display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;margin:0 2px 12px;color:#d6eee9;font-size:13.5px;font-weight:700}
+
+.grid{width:100%;display:grid;grid-template-columns:1fr;gap:20px;margin-bottom:26px}
+@media (min-width:680px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (min-width:1024px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.card{position:relative;display:flex;flex-direction:column;background:var(--cream);border-radius:22px;overflow:hidden;border:1.5px solid rgba(212,160,23,.75);box-shadow:0 14px 32px rgba(0,0,0,.3);transition:transform .18s,box-shadow .18s;animation:rise .35s ease both}
+@keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.card:hover{transform:translateY(-4px);box-shadow:0 22px 42px rgba(0,0,0,.36)}
+.cover{position:relative;display:block;height:168px;overflow:hidden;text-decoration:none;background:var(--g1,var(--sap))}
+.cover .bg{position:absolute;inset:0;background:linear-gradient(135deg,var(--g1),var(--g2) 60%,var(--g3))}
+.cover .bg:after{content:"";position:absolute;inset:0;opacity:.22;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='80' height='28' viewBox='0 0 80 28'><g fill='none' stroke='%23ffffff' stroke-width='2.2' stroke-linecap='round'><path d='M40 26C40 14 30 12 26 6c-2-3 1-5 3-3 2 2 1 6-3 7-6 1-12-2-16-6'/><path d='M40 26C40 14 50 12 54 6c2-3-1-5-3-3-2 2-1 6 3 7 6 1 12-2 16-6'/><path d='M36 26c-8 0-14-4-14-9'/><path d='M44 26c8 0 14-4 14-9'/></g></svg>");background-size:auto 30px;background-repeat:repeat}
+.cover img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .4s}
+.card:hover .cover img{transform:scale(1.04)}
+.cover.has-img:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.18) 0%,transparent 40%,rgba(8,42,74,.55) 100%)}
+.cover .emo{position:absolute;right:14px;bottom:8px;font-size:64px;line-height:1;filter:drop-shadow(0 6px 10px rgba(0,0,0,.35));transform:rotate(-6deg)}
+.cover .shine{position:absolute;width:190px;height:190px;border-radius:50%;right:-50px;top:-70px;background:radial-gradient(circle,rgba(255,255,255,.28),transparent 65%)}
+.cat{position:absolute;left:12px;top:12px;z-index:2;padding:5px 11px;border-radius:999px;background:rgba(255,255,255,.92);color:var(--sap);font-size:12.5px;font-weight:800;box-shadow:0 4px 10px rgba(0,0,0,.18)}
+.newpill{position:absolute;right:12px;top:12px;z-index:2;padding:5px 10px;border-radius:999px;background:linear-gradient(135deg,var(--gold2),var(--gold));color:#3b2a00;font-size:12px;font-weight:900;box-shadow:0 4px 10px rgba(0,0,0,.2)}
+.lvl{position:absolute;left:12px;bottom:12px;z-index:2;padding:4px 10px;border-radius:999px;background:rgba(8,42,74,.72);color:#fff;font-size:12.5px;font-weight:800;backdrop-filter:blur(3px)}
+.body{padding:15px 16px 16px;display:flex;flex-direction:column;flex:1}
+.body h2{margin:0 0 7px;font-size:20px;line-height:1.25;color:var(--sap);font-weight:900;overflow-wrap:anywhere}
+.body p{margin:0 0 14px;font-size:14.5px;line-height:1.48;color:#3a4856}
+.actions{margin-top:auto;display:grid;grid-template-columns:1fr 1fr 48px;gap:9px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;text-decoration:none;padding:11px 10px;border-radius:13px;font-size:15px;font-weight:800;cursor:pointer;border:none;font-family:inherit;transition:transform .12s,filter .12s,background .15s;min-height:44px}
+.btn:active{transform:scale(.97)}
+.btn svg{width:17px;height:17px;flex:none}
+.btn-open{color:#fff;background:linear-gradient(135deg,var(--teal),#12a3a3 55%,var(--sap));box-shadow:0 6px 14px rgba(14,138,138,.28)}
 .btn-copy{color:var(--sap);background:#fff;border:2px solid var(--gold)}
 .btn-copy.ok{background:#e2f3f1;color:var(--teal2);border-color:var(--teal)}
-.mini-list{width:100%;max-width:1020px;display:grid;grid-template-columns:1fr;gap:12px;margin-bottom:24px}
-@media (min-width:760px){.mini-list{grid-template-columns:repeat(2,minmax(0,1fr))}}
-.mini-card{background:var(--cream);border:2px solid var(--gold);border-radius:18px;padding:14px 16px;display:flex;flex-direction:column;gap:8px;box-shadow:0 10px 24px rgba(0,0,0,.24)}
-.mini-card.hidden{display:none}
-.mini-card h3{margin:0;font-size:18px;color:var(--sap);word-break:break-word}
-.mini-card p{margin:0;font-size:14px;line-height:1.45;color:#33414f}
-.mini-meta{font-size:12.5px;font-weight:700;color:var(--teal2)}
-.empty-msg{grid-column:1/-1;background:rgba(253,248,238,.92);border:2px dashed var(--gold);border-radius:16px;padding:16px;text-align:center;color:var(--sap);font-weight:700}
-footer.author{margin-top:10px;width:100%;max-width:1020px;background:rgba(253,248,238,.96);border:2px solid var(--gold);border-radius:18px;
-  padding:13px 16px;display:flex;flex-wrap:wrap;gap:8px 20px;align-items:center;justify-content:center;text-align:center;font-size:14.5px;font-weight:700;color:#4a5663}
+.btn-hide{color:var(--danger);background:#fff;border:2px solid #f0c9c2;padding:0}
+.btn-hide:hover{background:#fdecea;border-color:var(--danger)}
+.confirm{position:absolute;inset:0;z-index:5;background:rgba(8,42,74,.9);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:22px;gap:8px;backdrop-filter:blur(3px)}
+.confirm[hidden]{display:none}
+.confirm .ci{font-size:38px;line-height:1}
+.confirm b{font-size:19px}
+.confirm span{font-size:14px;opacity:.9;line-height:1.4}
+.confirm .crow{display:flex;gap:10px;margin-top:8px;flex-wrap:wrap;justify-content:center}
+.confirm button{padding:11px 18px;border-radius:12px;font-weight:800;font-size:15px;cursor:pointer;font-family:inherit;border:2px solid #fff;min-height:44px}
+.c-no{background:transparent;color:#fff}
+.c-yes{background:#e74c3c;border-color:#e74c3c!important;color:#fff}
+.empty{grid-column:1/-1;background:rgba(253,248,238,.95);border:2px dashed var(--gold);border-radius:18px;padding:26px 18px;text-align:center;color:var(--sap);font-weight:700;font-size:16px}
+
+.overlay{position:fixed;inset:0;background:rgba(4,20,36,.6);z-index:40;opacity:0;pointer-events:none;transition:opacity .2s}
+.overlay.open{opacity:1;pointer-events:auto}
+.drawer{position:fixed;top:0;right:0;bottom:0;width:min(440px,100%);background:var(--cream);z-index:50;transform:translateX(105%);transition:transform .25s ease;display:flex;flex-direction:column;box-shadow:-16px 0 40px rgba(0,0,0,.35)}
+.drawer.open{transform:none}
+.dh{padding:18px 18px 12px;background:linear-gradient(135deg,var(--sap),var(--teal));color:#fff;display:flex;align-items:center;justify-content:space-between;gap:10px}
+.dh h2{margin:0;font-size:22px;color:#f6d57a}
+.dh .x{width:42px;height:42px;border-radius:12px;border:2px solid rgba(255,255,255,.5);background:transparent;color:#fff;font-size:22px;cursor:pointer}
+.db{padding:16px 18px;overflow:auto;flex:1}
+.hint{background:#fff6dc;border:1.5px solid #ecd9a4;border-radius:14px;padding:12px 14px;font-size:14px;line-height:1.45;color:#5a4300;margin-bottom:14px}
+.hitem{display:flex;align-items:center;gap:12px;background:#fff;border:1.5px solid #e6d6ad;border-radius:14px;padding:10px 12px;margin-bottom:10px}
+.hitem .hi{width:44px;height:44px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:24px;flex:none;background:linear-gradient(135deg,var(--g1,var(--sap)),var(--g2,var(--teal)))}
+.hitem .ht{flex:1;min-width:0}
+.hitem .ht b{display:block;color:var(--sap);font-size:15px;line-height:1.25;overflow-wrap:anywhere}
+.hitem .ht span{font-size:12.5px;color:var(--muted);font-weight:700}
+.btn-restore{padding:9px 12px;border-radius:11px;border:none;background:var(--teal);color:#fff;font-weight:800;font-size:13.5px;cursor:pointer;font-family:inherit;white-space:nowrap;min-height:40px}
+.hempty{text-align:center;color:var(--muted);font-weight:700;padding:26px 10px}
+.df{padding:14px 18px max(16px,env(safe-area-inset-bottom));border-top:1.5px solid #e6d6ad;display:flex;flex-direction:column;gap:9px;background:#fff}
+.df .full{width:100%}
+.df .full:disabled{opacity:.5;cursor:not-allowed}
+.copy-list{background:#fff;color:var(--sap);border:2px solid var(--sap)}
+.forget{background:transparent;color:var(--muted);border:none;font-size:13px;font-weight:700;cursor:pointer;font-family:inherit;text-decoration:underline}
+
+.toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,20px);background:var(--sap2);color:#fff;padding:12px 20px;border-radius:14px;font-weight:800;font-size:15px;box-shadow:0 12px 30px rgba(0,0,0,.4);border:1.5px solid var(--gold);opacity:0;pointer-events:none;transition:all .25s;z-index:80;max-width:calc(100% - 32px);text-align:center}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+
+footer.author{margin-top:4px;width:100%;background:rgba(253,248,238,.97);border:2px solid var(--gold);border-radius:18px;padding:14px 16px;display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;justify-content:center;text-align:center;font-size:15px;font-weight:700;color:#4a5663}
 footer.author b{color:var(--teal2)}
+footer.author a{color:var(--sap);text-decoration:none;border-bottom:2px solid var(--gold)}
+footer.author a:hover{color:var(--teal2)}
+.sep{color:var(--gold);font-weight:900}
+@media (max-width:480px){
+  .toolbar{position:static;padding:12px}
+  .tbtn{flex:1 1 auto}
+  .cover{height:156px}
+  .actions{grid-template-columns:1fr 1fr 46px}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
+<div class="wrap">
 <div class="orn" aria-hidden="true"></div>
-<header>
-  <span class="badge">🔒 Личная страница автора · автосинхронизация с GitHub</span>
-  <h1>Все проекты и игры SKAi</h1>
-  <p>Любой новый репозиторий с GitHub Pages на вашем аккаунте <b>sn208824-maker</b> и любая новая папка в <b>igry</b> автоматически появляются в блоке ниже при открытии страницы.</p>
+
+<header class="hero">
+  <span class="badge">🔒 Личная страница автора SKAi</span>
+  <h1>Мои игры и проекты SKAi</h1>
+  <p>Все игры и проекты собраны в удобные карточки. Открывайте их, копируйте ссылку для WhatsApp или убирайте ненужные из списка. Новые публикации с GitHub появляются здесь автоматически.</p>
+  <div class="stats">
+    <div class="stat"><b id="stTotal">0</b><span>в списке</span></div>
+    <div class="stat"><b id="stShown">0</b><span>показано</span></div>
+    <div class="stat"><b id="stHidden">0</b><span>скрыто</span></div>
+  </div>
 </header>
 
-<div class="search-wrap">
-  <input id="search" type="search" placeholder="🔎 Быстрый поиск по названию, классу или теме...">
-  <button id="refreshBtn" class="btn-sync" type="button">🔄 Обновить с GitHub</button>
-</div>
-
-<div class="sec-title">
-  <span>🔄 Автоматически с GitHub (новые и остальные проекты)</span>
-  <span class="sync-note" id="syncStatus">Загружаю список с GitHub...</span>
-</div>
-<section class="mini-list" id="ghList">
-  <div class="empty-msg">Загружаю публикации с GitHub (sn208824-maker)...</div>
+<section class="toolbar" aria-label="Поиск и фильтры">
+  <div class="tb-row">
+    <label class="search">
+      <svg viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input id="search" type="search" placeholder="Поиск по играм..." aria-label="Поиск по играм">
+    </label>
+    <button id="refreshBtn" class="tbtn" type="button">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 3v6h-6"/></svg>
+      Обновить список
+    </button>
+    <button id="hiddenBtn" class="tbtn gold" type="button" aria-haspopup="dialog">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18"/><path d="M8 6V4h8v2"/><path d="M19 6l-1 14H6L5 6"/></svg>
+      Скрытые <span class="cnt" id="hiddenCount">0</span>
+    </button>
+  </div>
+  <div class="chips" id="chips" role="group" aria-label="Категории"></div>
 </section>
 
-<div class="sec-title">🎮 Оформленные карточки игр (9)</div>
-<main class="grid" id="games">
+<div class="statusline"><span id="countLine">Загружаю игры...</span><span id="syncStatus">Подключаюсь к GitHub...</span></div>
 
-  <article class="card" data-search="уютная новогодняя комната рефлексия 3d qr код шары фото ёлка родительское собрание казахский стиль">
-    <a class="shot" href="https://sn208824-maker.github.io/refleksiya-kanikuly/" target="_blank" rel="noopener">
-      <img src="../media/refleksiya-kanikuly.jpg" alt="Уютная новогодняя комната · Рефлексия с QR">
-    </a>
-    <div class="body">
-      <span class="tag new">Новинка · 3D · QR-код · рефлексия</span>
-      <h2>Уютная новогодняя комната · Рефлексия</h2>
-      <p>Интерактивная 3D-гостиная в казахском стиле для финала собрания: родители с телефонов по QR-коду вешают на ёлку пожелания и фото-медальоны, камин и тихий салют за окном.</p>
-      <div class="actions">
-        <a class="btn btn-open" href="https://sn208824-maker.github.io/refleksiya-kanikuly/" target="_blank" rel="noopener">▶ Открыть</a>
-        <button class="btn btn-copy" type="button" data-url="https://sn208824-maker.github.io/refleksiya-kanikuly/">📋 Ссылка</button>
-      </div>
-    </div>
-  </article>
+<main class="grid" id="grid" aria-live="polite"></main>
 
-  <article class="card" data-search="миссия каникулы 8-битный новый год марио родительское собрание 9 класс 2 команды сплит скрин">
-    <a class="shot" href="https://sn208824-maker.github.io/missiya-kanikuly/" target="_blank" rel="noopener">
-      <img src="../media/missiya-kanikuly.jpg" alt="Миссия «Каникулы»: 8-битный Новый год">
-    </a>
-    <div class="body">
-      <span class="tag new">Новинка · 8-бит Марио · 2 команды</span>
-      <h2>Миссия «Каникулы»: 8-битный Новый год</h2>
-      <p>Игровое родительское собрание в стиле 8-битного Марио с разделённым экраном на 2 команды, 7 уровнями, кейсами, таймером, звуками и автономной работой офлайн.</p>
-      <div class="actions">
-        <a class="btn btn-open" href="https://sn208824-maker.github.io/missiya-kanikuly/" target="_blank" rel="noopener">▶ Открыть</a>
-        <button class="btn btn-copy" type="button" data-url="https://sn208824-maker.github.io/missiya-kanikuly/">📋 Ссылка</button>
-      </div>
-    </div>
-  </article>
-
-  <article class="card" data-search="тайна новогоднего экспресса квест зимние каникулы 1-6 классы новый год">
-    <a class="shot" href="https://sn208824-maker.github.io/igry/zimniy-kvest-2026/" target="_blank" rel="noopener">
-      <img src="../zimniy-kvest-2026/og-cover.png" alt="Тайна Новогоднего Экспресса">
-    </a>
-    <div class="body">
-      <span class="tag new">Новинка · 1-6 классы · зимние каникулы</span>
-      <h2>Тайна Новогоднего Экспресса</h2>
-      <p>Новогодний квест на 7 станций (уровни 1-3 и 4-6 классы): ребусы, задачки, «Найди пары», загадки с Аяз атой, узоры, шифр, салют и именной диплом PNG.</p>
-      <div class="actions">
-        <a class="btn btn-open" href="https://sn208824-maker.github.io/igry/zimniy-kvest-2026/" target="_blank" rel="noopener">▶ Открыть</a>
-        <button class="btn btn-copy" type="button" data-url="https://sn208824-maker.github.io/igry/zimniy-kvest-2026/">📋 Ссылка</button>
-      </div>
-    </div>
-  </article>
-
-  <article class="card" data-search="звёзды честности звезды честности квест 5-9 классы антикоррупционный зверград">
-    <a class="shot" href="https://sn208824-maker.github.io/igry/zvezdy-chestnosti/" target="_blank" rel="noopener">
-      <img src="../media/zvezdy-chestnosti.jpg" alt="Звёзды честности">
-    </a>
-    <div class="body">
-      <span class="tag">5-9 классы · антикоррупционный квест</span>
-      <h2>Звёзды честности</h2>
-      <p>Квест о честности для 5-9 классов (5 станций Зверграда). Режимы на одного игрока и две команды, грамота для печати.</p>
-      <div class="actions">
-        <a class="btn btn-open" href="https://sn208824-maker.github.io/igry/zvezdy-chestnosti/" target="_blank" rel="noopener">▶ Открыть</a>
-        <button class="btn btn-copy" type="button" data-url="https://sn208824-maker.github.io/igry/zvezdy-chestnosti/">📋 Ссылка</button>
-      </div>
-    </div>
-  </article>
-
-  <article class="card" data-search="квест бродилка недели емц 1-11 классы 7 предметов сказка великой степи академия ранг s">
-    <a class="shot" href="https://emc-quest.apps.grok.bot/" target="_blank" rel="noopener">
-      <img src="../media/emc-quest.jpg" alt="Квест-бродилка недели ЕМЦ">
-    </a>
-    <div class="body">
-      <span class="tag">1-11 классы · 7 предметов ЕМЦ</span>
-      <h2>Квест-бродилка недели ЕМЦ</h2>
-      <p>Квест по 7 предметам недели ЕМЦ с двумя мирами: «Сказка Великой Степи» (1-6 классы) и «Академия ЕМЦ: Ранг S» (7-11 классы).</p>
-      <div class="actions">
-        <a class="btn btn-open" href="https://emc-quest.apps.grok.bot/" target="_blank" rel="noopener">▶ Открыть</a>
-        <button class="btn btn-copy" type="button" data-url="https://emc-quest.apps.grok.bot/">📋 Ссылка</button>
-      </div>
-    </div>
-  </article>
-
-  <article class="card" data-search="образовательные шашки русские шашки информатика цифровая грамотность правописание наречий 1-11">
-    <a class="shot" href="https://sn208824-maker.github.io/shashki-igry/" target="_blank" rel="noopener">
-      <img src="../media/shashki-igry.jpg" alt="Образовательные шашки">
-    </a>
-    <div class="body">
-      <span class="tag">1-11 классы · русские шашки</span>
-      <h2>Образовательные шашки</h2>
-      <p>Русские шашки с вопросами перед ходом: «Информатика и цифровая грамотность» (1-11 классы) и «Правописание наречий».</p>
-      <div class="actions">
-        <a class="btn btn-open" href="https://sn208824-maker.github.io/shashki-igry/" target="_blank" rel="noopener">▶ Открыть</a>
-        <button class="btn btn-copy" type="button" data-url="https://sn208824-maker.github.io/shashki-igry/">📋 Ссылка</button>
-      </div>
-    </div>
-  </article>
-
-  <article class="card" data-search="цифровая бәйге байге 3d скачки 2-11 классы информатика командная">
-    <a class="shot" href="https://sn208824-maker.github.io/cifrovaya-baige/" target="_blank" rel="noopener">
-      <img src="../media/cifrovaya-baige.jpg" alt="Цифровая бәйге">
-    </a>
-    <div class="body">
-      <span class="tag">2-11 классы · командные 3D-скачки</span>
-      <h2>Цифровая бәйге</h2>
-      <p>Командные 3D-скачки знаний по информатике и цифровой грамотности для 2-11 классов с ответами со смартфонов.</p>
-      <div class="actions">
-        <a class="btn btn-open" href="https://sn208824-maker.github.io/cifrovaya-baige/" target="_blank" rel="noopener">▶ Открыть</a>
-        <button class="btn btn-copy" type="button" data-url="https://sn208824-maker.github.io/cifrovaya-baige/">📋 Ссылка</button>
-      </div>
-    </div>
-  </article>
-
-  <article class="card" data-search="информатика маджонг баттл 2-11 классы цифровая грамотность 267 вопросов">
-    <a class="shot" href="https://sn208824-maker.github.io/igry/informatika-mahjong/" target="_blank" rel="noopener">
-      <img src="../media/informatika-mahjong.jpg" alt="Информатика Маджонг-баттл">
-    </a>
-    <div class="body">
-      <span class="tag">2-11 классы · выбор класса</span>
-      <h2>Информатика · Маджонг-баттл</h2>
-      <p>Маджонг-викторина для 2-11 классов («Цифровая грамотность» и «Информатика»), одиночный режим и баттл двух команд.</p>
-      <div class="actions">
-        <a class="btn btn-open" href="https://sn208824-maker.github.io/igry/informatika-mahjong/" target="_blank" rel="noopener">▶ Открыть</a>
-        <button class="btn btn-copy" type="button" data-url="https://sn208824-maker.github.io/igry/informatika-mahjong/">📋 Ссылка</button>
-      </div>
-    </div>
-  </article>
-
-  <article class="card" data-search="емц маджонг баттл двух команд 5-11 классы 6 предметов математика физика химия биология информатика география">
-    <a class="shot" href="https://sn208824-maker.github.io/igry/emc-mahjong/" target="_blank" rel="noopener">
-      <img src="../media/emc-mahjong.jpg" alt="ЕМЦ Маджонг">
-    </a>
-    <div class="body">
-      <span class="tag">5-11 классы · 6 предметов ЕМЦ</span>
-      <h2>ЕМЦ Маджонг: Баттл двух команд</h2>
-      <p>Викторина по 6 предметам ЕМЦ с двумя темами оформления (Неоновый Сеул и Научный 3D Pixar), режимы баттла и соло.</p>
-      <div class="actions">
-        <a class="btn btn-open" href="https://sn208824-maker.github.io/igry/emc-mahjong/" target="_blank" rel="noopener">▶ Открыть</a>
-        <button class="btn btn-copy" type="button" data-url="https://sn208824-maker.github.io/igry/emc-mahjong/">📋 Ссылка</button>
-      </div>
-    </div>
-  </article>
-
-</main>
-
-<div class="sec-title">✨ Демо-экраны ЕМЦ (3)</div>
-<section class="mini-list">
-  <div class="mini-card" data-search="демо галактика емц экран">
-    <h3>🌌 Демо: Галактика ЕМЦ</h3>
-    <p>Демонстрационный интерактивный экран недели ЕМЦ в стиле галактики.</p>
-    <div class="actions">
-      <a class="btn btn-open" href="https://sn208824-maker.github.io/igry/demo/emc-galaktika/" target="_blank" rel="noopener">▶ Открыть</a>
-      <button class="btn btn-copy" type="button" data-url="https://sn208824-maker.github.io/igry/demo/emc-galaktika/">📋 Ссылка</button>
-    </div>
-  </div>
-  <div class="mini-card" data-search="демо спираль днк емц экран">
-    <h3>🧬 Демо: Спираль ДНК ЕМЦ</h3>
-    <p>Демонстрационный интерактивный экран недели ЕМЦ со спиралью ДНК.</p>
-    <div class="actions">
-      <a class="btn btn-open" href="https://sn208824-maker.github.io/igry/demo/emc-dnk/" target="_blank" rel="noopener">▶ Открыть</a>
-      <button class="btn btn-copy" type="button" data-url="https://sn208824-maker.github.io/igry/demo/emc-dnk/">📋 Ссылка</button>
-    </div>
-  </div>
-  <div class="mini-card" data-search="демо сеть знаний емц экран">
-    <h3>🕸️ Демо: Сеть знаний ЕМЦ</h3>
-    <p>Демонстрационный интерактивный экран недели ЕМЦ в формате сети знаний.</p>
-    <div class="actions">
-      <a class="btn btn-open" href="https://sn208824-maker.github.io/igry/demo/emc-set/" target="_blank" rel="noopener">▶ Открыть</a>
-      <button class="btn btn-copy" type="button" data-url="https://sn208824-maker.github.io/igry/demo/emc-set/">📋 Ссылка</button>
-    </div>
-  </div>
-</section>
-
-<div class="orn" aria-hidden="true"></div>
 <footer class="author">
-  <span>🔒 Закрытая авторская витрина <b>SKAi</b> · Сагидуллина Надежда Юрьевна</span>
+  <span>Автор: <b>SKAi</b></span><span class="sep">|</span>
+  <span>Instagram <a href="https://www.instagram.com/skaibynadezhda" target="_blank" rel="noopener">@skaibynadezhda</a></span><span class="sep">|</span>
+  <span>WhatsApp <a href="https://wa.me/77760221292" target="_blank" rel="noopener">+7 776 022 12 92</a></span>
 </footer>
+</div>
+
+<div class="overlay" id="overlay"></div>
+<aside class="drawer" id="drawer" role="dialog" aria-modal="true" aria-labelledby="drawerTitle" aria-hidden="true">
+  <div class="dh">
+    <h2 id="drawerTitle">Скрытые игры</h2>
+    <button class="x" id="drawerClose" type="button" aria-label="Закрыть">×</button>
+  </div>
+  <div class="db">
+    <div class="hint">Кнопка «Убрать» сразу убирает игру из этого списка на вашем устройстве, сама игра при этом продолжает работать по ссылке. Чтобы стереть папку с GitHub навсегда, скопируйте список кнопкой ниже и пришлите его боту в чат.</div>
+    <div id="hiddenList"></div>
+  </div>
+  <div class="df">
+    <button class="tbtn full copy-list" id="copyHiddenBtn" type="button">Скопировать список для полного удаления с GitHub</button>
+    <button class="forget" id="restoreAllBtn" type="button">Вернуть все скрытые игры в список</button>
+  </div>
+</aside>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></symbol>
+  <symbol id="i-link" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.07 0l3-3a5 5 0 0 0-7.07-7.07l-1.5 1.5"/><path d="M14 11a5 5 0 0 0-7.07 0l-3 3a5 5 0 0 0 7.07 7.07l1.5-1.5"/></symbol>
+  <symbol id="i-trash" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18"/><path d="M8 6V4h8v2"/><path d="M19 6l-1 14H6L5 6"/><path d="M10 11v5M14 11v5"/></symbol>
+</svg>
 
 <script>
-const GH_USER = 'sn208824-maker';
-const STATIC_URLS = new Set([
-  'https://sn208824-maker.github.io/igry/',
-  'https://sn208824-maker.github.io/igry/zimniy-kvest-2026/',
-  'https://sn208824-maker.github.io/igry/zvezdy-chestnosti/',
-  'https://sn208824-maker.github.io/igry/informatika-mahjong/',
-  'https://sn208824-maker.github.io/igry/emc-mahjong/',
-  'https://sn208824-maker.github.io/shashki-igry/',
-  'https://sn208824-maker.github.io/cifrovaya-baige/',
-  'https://sn208824-maker.github.io/refleksiya-kanikuly/',
-  'https://sn208824-maker.github.io/missiya-kanikuly/'
-]);
-const IGNORE_IGRY_DIRS = new Set(['media', 'demo', 'skai-cabinet-7k9m', 'zimniy-kvest-2026', 'zvezdy-chestnosti', 'informatika-mahjong', 'emc-mahjong']);
-const CACHE_KEY = 'skai_gh_pages_cache_v1';
+(function () {
+'use strict';
 
-function bindCopyButtons(root) {
-  root.querySelectorAll('.btn-copy').forEach(btn => {
-    if (btn.dataset.bound) return;
-    btn.dataset.bound = '1';
-    btn.addEventListener('click', async () => {
-      const url = btn.getAttribute('data-url');
-      try {
-        await navigator.clipboard.writeText(url);
-      } catch (e) {
-        const ta = document.createElement('textarea');
-        ta.value = url;
-        document.body.appendChild(ta);
-        ta.select();
-        document.execCommand('copy');
-        ta.remove();
-      }
-      const orig = btn.textContent;
-      btn.textContent = '✅ Скопировано';
-      btn.classList.add('ok');
-      setTimeout(() => { btn.textContent = orig; btn.classList.remove('ok'); }, 1800);
-    });
-  });
-}
+var GH_USER = 'sn208824-maker';
+var BASE = 'https://' + GH_USER + '.github.io/';
+var IGRY = BASE + 'igry/';
+var HIDDEN_KEY = 'skai_cabinet_hidden_v1';
+var CACHE_KEY = 'skai_cabinet_items_v2';
+var IGNORE_DIRS = ['skai-cabinet-7k9m', 'assets', '.github', 'media', 'demo'];
+var IGNORE_REPOS = ['igry', GH_USER + '.github.io'];
 
-function applyFilter() {
-  const q = document.getElementById('search').value.trim().toLowerCase();
-  document.querySelectorAll('[data-search]').forEach(el => {
-    const hay = (el.getAttribute('data-search') + ' ' + el.textContent).toLowerCase();
-    el.classList.toggle('hidden', q !== '' && !hay.includes(q));
-  });
-}
+var CATS = [
+  {id: 'all', name: 'Все'},
+  {id: 'info', name: 'Информатика'},
+  {id: 'kaz', name: 'Казахский язык'},
+  {id: 'cult', name: 'Культура РК'},
+  {id: 'admin', name: 'Администрация / Курсы'},
+  {id: 'other', name: 'Другое'}
+];
+var CAT_NAME = {};
+CATS.forEach(function (c) { CAT_NAME[c.id] = c.name; });
 
-function fmtDate(iso) {
-  if (!iso) return '';
+var G = {
+  sap:  ['#0D3B66', '#0E8A8A', '#1f6fb2'],
+  teal: ['#0b6e6e', '#17b3a3', '#0D3B66'],
+  gold: ['#8a5a00', '#D4A017', '#f3c64d'],
+  night:['#1b1f5c', '#4b3fa8', '#0E8A8A'],
+  berry:['#7a1f4b', '#c2417a', '#D4A017'],
+  green:['#0f5132', '#1f9d63', '#0E8A8A'],
+  sky:  ['#0D3B66', '#2f80c9', '#5ec6e8'],
+  fire: ['#8a2c0d', '#e0701a', '#D4A017']
+};
+
+function ig(slug) { return IGRY + slug + '/'; }
+
+var KNOWN = [
+  {id: 'igry/qazaq-culture-quest-skai', url: ig('qazaq-culture-quest-skai'), title: 'Алтын Шаңырақ: 3D-квест по культуре Казахстана', desc: 'Двуязычный 3D-квест (ҚАЗ | РУС) для 1-11 классов: 6 станций, 4 героя на выбор, факты «Білесіз бе?» и именной диплом.', cat: 'cult', lvl: '1-11 классы', icon: '🏔️', g: 'gold', cover: '../qazaq-culture-quest-skai/media/hero-steppe.webp', isNew: true},
+  {id: 'igry/kazakh-tili-alemi', url: ig('kazakh-tili-alemi'), title: 'Қазақ тілі әлемі (4 класс)', desc: 'Сборник из 7 игр по казахскому языку для 4 класса: звуки, буквы, окончания, пазл слов и диалоги.', cat: 'kaz', lvl: '4 класс', icon: '🗣️', g: 'teal', isNew: true},
+  {id: 'igry/it-hub-skai', url: ig('it-hub-skai'), title: 'ИТ-Вселенная: игровой портал', desc: 'Портал из 8 игр по информатике и ИИ: спасение станции, мемори, код-квест, битва умов и остров открытий.', cat: 'info', lvl: '1-11 классы', icon: '🚀', g: 'night', isNew: true},
+  {id: 'igry/shkola-bezopasnogo-ii', url: ig('shkola-bezopasnogo-ii'), title: 'Школа безопасного ИИ', desc: 'Интерактивный гид для администрации школ: чек-лист готовности, светофор ИИ и навигатор действий при инцидентах.', cat: 'admin', lvl: 'Для администрации', icon: '🛡️', g: 'sap', isNew: true},
+  {id: 'igry/info-cg-pack-rk', url: ig('info-cg-pack-rk'), title: 'Комплект игр по информатике 1-11 (РК)', desc: 'Общая страница комплекта учебных игр по информатике и цифровой грамотности для 1-11 классов.', cat: 'info', lvl: '1-11 классы', icon: '🎁', g: 'sap'},
+  {id: 'igry/info-cg-craft-rk', url: ig('info-cg-craft-rk'), title: 'КодоКрафт: Час кода в стиле Minecraft', desc: 'Блочный мир заданий по информатике и цифровой грамотности с выбором класса и уровней сложности.', cat: 'info', lvl: '1-11 классы', icon: '⛏️', g: 'green'},
+  {id: 'igry/info-cg-arcade-rk', url: ig('info-cg-arcade-rk'), title: 'Ловец кода: Поймай правильный ответ', desc: 'Аркадная игра на скорость и внимание: нужно поймать правильный ответ по информатике.', cat: 'info', lvl: '1-11 классы', icon: '🕹️', g: 'berry'},
+  {id: 'igry/info-cg-atlas-ai-rk', url: ig('info-cg-atlas-ai-rk'), title: 'Атлас: История развития искусственного интеллекта', desc: 'Интерактивный атлас с ключевыми этапами развития ИИ, заданиями и вопросами для самопроверки.', cat: 'info', lvl: '1-11 классы', icon: '🤖', g: 'night'},
+  {id: 'igry/info-cg-atlas-pc-rk', url: ig('info-cg-atlas-pc-rk'), title: 'Атлас: История компьютеров и поколений ЭВМ', desc: 'Интерактивный атлас об истории вычислительной техники и поколениях ЭВМ с заданиями.', cat: 'info', lvl: '1-11 классы', icon: '🖥️', g: 'sky'},
+  {id: 'igry/info-cg-blockblast-rk', url: ig('info-cg-blockblast-rk'), title: 'ИнфоБласт: блоки и вопросы', desc: 'Игра в стиле Block Blast: собирайте линии из блоков и отвечайте на вопросы по информатике.', cat: 'info', lvl: '1-11 классы', icon: '🧱', g: 'fire'},
+  {id: 'igry/info-cg-board-rk', url: ig('info-cg-board-rk'), title: 'Код-Маршрут: настольная игра', desc: 'Настольная игра-ходилка по информатике и цифровой грамотности с заданиями на клетках маршрута.', cat: 'info', lvl: '1-11 классы', icon: '🎲', g: 'teal'},
+  {id: 'igry/info-cg-jenga-rk', url: ig('info-cg-jenga-rk'), title: 'ИнфоДженга: башня вопросов', desc: 'Игра в стиле дженги: вытягивайте блоки и отвечайте на вопросы, чтобы башня устояла.', cat: 'info', lvl: '1-11 классы', icon: '🏗️', g: 'gold'},
+  {id: 'igry/info-cg-pairs-rk', url: ig('info-cg-pairs-rk'), title: 'ИнфоПара: найди пару', desc: 'Игра на память: соединяйте термины информатики с их определениями и картинками.', cat: 'info', lvl: '1-11 классы', icon: '🃏', g: 'berry'},
+  {id: 'igry/info-cg-show-rk', url: ig('info-cg-show-rk'), title: 'ИнфоШоу: Своя игра', desc: 'Командная викторина в формате «Своей игры» по информатике и цифровой грамотности.', cat: 'info', lvl: '1-11 классы', icon: '📺', g: 'night'},
+  {id: 'igry/info-cg-tower-rk', url: ig('info-cg-tower-rk'), title: 'Башня знаний', desc: 'Стройте башню, правильно отвечая на вопросы по информатике: чем выше, тем сложнее.', cat: 'info', lvl: '1-11 классы', icon: '🗼', g: 'sky'},
+  {id: 'igry/informatika-mahjong', url: ig('informatika-mahjong'), title: 'Информатика · Маджонг-баттл', desc: 'Маджонг-викторина для 2-11 классов: одиночный режим и баттл двух команд.', cat: 'info', lvl: '2-11 классы', icon: '🀄', g: 'sap'},
+  {id: 'repo/cifrovaya-baige', url: BASE + 'cifrovaya-baige/', title: 'Цифровая бәйге', desc: 'Командные 3D-скачки знаний по информатике и цифровой грамотности с ответами со смартфонов.', cat: 'info', lvl: '2-11 классы', icon: '🐎', g: 'gold', cover: '../media/cifrovaya-baige.jpg'},
+  {id: 'repo/shashki-igry', url: BASE + 'shashki-igry/', title: 'Образовательные шашки', desc: 'Русские шашки с вопросами перед ходом: информатика и цифровая грамотность, правописание наречий.', cat: 'info', lvl: '1-11 классы', icon: '♟️', g: 'sap', cover: '../media/shashki-igry.jpg'},
+  {id: 'repo/ozp-informatika', url: BASE + 'ozp-informatika/', title: 'ОЗП · Информатика: интерактивные конспекты', desc: 'Интерактивные конспекты подготовки к ОЗП по информатике на 14 дней с видео, аудио и тестами.', cat: 'admin', lvl: 'Подготовка к ОЗП', icon: '📚', g: 'teal', cover: 'https://sn208824-maker.github.io/ozp-informatika/day01/media/og.jpg'},
+  {id: 'repo/robototehnika-3d', url: BASE + 'robototehnika-3d/', title: 'Робототехника 3D: от механизмов до Arduino', desc: 'Интерактивный 3D-учебник по робототехнике: от первых механизмов до программирования Arduino.', cat: 'info', lvl: 'Робототехника', icon: '🦾', g: 'sky'},
+  {id: 'repo/kurs-do', url: BASE + 'kurs-do/', title: 'Курс директоров дошкольных организаций (ДО)', desc: 'Интерактивные материалы курса подготовки директоров дошкольных организаций на 12 дней.', cat: 'admin', lvl: 'Курс руководителей', icon: '🧸', g: 'berry'},
+  {id: 'repo/kurs-oso', url: BASE + 'kurs-oso/', title: 'Курс директоров организаций среднего образования (ОСО)', desc: 'Интерактивные материалы курса подготовки директоров организаций среднего образования.', cat: 'admin', lvl: 'Курс руководителей', icon: '🏫', g: 'sap'},
+  {id: 'repo/kurs-tipo', url: BASE + 'kurs-tipo/', title: 'Курс директоров организаций ТиПО', desc: 'Интерактивные материалы курса подготовки директоров организаций технического и профессионального образования на 17 дней.', cat: 'admin', lvl: 'Курс руководителей', icon: '🎓', g: 'night'},
+  {id: 'repo/kursy-panel', url: BASE + 'kursy-panel/panel-w5xpv91m7o/', title: 'Личная панель курсов', desc: 'Закрытая панель быстрого доступа ко всем курсам для руководителей организаций образования.', cat: 'admin', lvl: 'Личная панель', icon: '🗂️', g: 'teal'},
+  {id: 'repo/edu-lead', url: BASE + 'edu-lead/', title: 'EDU LEAD: образовательное лидерство', desc: 'Интерактивный проект по образовательному лидерству для руководителей и педагогов.', cat: 'admin', lvl: 'Лидерство', icon: '🧭', g: 'gold'},
+  {id: 'repo/refleksiya-kanikuly', url: BASE + 'refleksiya-kanikuly/', title: 'Уютная новогодняя комната · Рефлексия', desc: '3D-гостиная в казахском стиле для финала собрания: родители по QR-коду вешают на ёлку пожелания и фото.', cat: 'other', lvl: 'Родительское собрание', icon: '🎄', g: 'green', cover: '../media/refleksiya-kanikuly.jpg'},
+  {id: 'repo/missiya-kanikuly', url: BASE + 'missiya-kanikuly/', title: 'Миссия «Каникулы»: 8-битный Новый год', desc: 'Игровое родительское собрание в стиле 8-битного Марио: 2 команды, 7 уровней, кейсы и таймер.', cat: 'other', lvl: 'Родительское собрание', icon: '🍄', g: 'fire', cover: '../media/missiya-kanikuly.jpg'},
+  {id: 'igry/zimniy-kvest-2026', url: ig('zimniy-kvest-2026'), title: 'Тайна Новогоднего Экспресса', desc: 'Новогодний квест на 7 станций: ребусы, задачки, загадки с Аяз атой, шифр, салют и именной диплом.', cat: 'other', lvl: '1-6 классы', icon: '🚂', g: 'sky', cover: '../zimniy-kvest-2026/og-cover.png'},
+  {id: 'igry/zvezdy-chestnosti', url: ig('zvezdy-chestnosti'), title: 'Звёзды честности', desc: 'Антикоррупционный квест о честности для 5-9 классов: 5 станций Зверграда, соло и две команды.', cat: 'other', lvl: '5-9 классы', icon: '⭐', g: 'night', cover: '../media/zvezdy-chestnosti.jpg'},
+  {id: 'ext/emc-quest', url: 'https://emc-quest.apps.grok.bot/', title: 'Квест-бродилка недели ЕМЦ', desc: 'Квест по 7 предметам недели ЕМЦ с двумя мирами: «Сказка Великой Степи» и «Академия ЕМЦ: Ранг S».', cat: 'other', lvl: '1-11 классы', icon: '🗺️', g: 'gold', cover: '../media/emc-quest.jpg', external: true},
+  {id: 'igry/emc-mahjong', url: ig('emc-mahjong'), title: 'ЕМЦ Маджонг: Баттл двух команд', desc: 'Викторина по 6 предметам ЕМЦ с двумя темами оформления, режимы баттла и соло.', cat: 'other', lvl: '5-11 классы', icon: '🧩', g: 'berry', cover: '../media/emc-mahjong.jpg'},
+  {id: 'igry/demo/emc-galaktika', url: ig('demo/emc-galaktika'), title: 'Демо: Галактика ЕМЦ', desc: 'Демонстрационный интерактивный экран недели ЕМЦ в стиле галактики.', cat: 'other', lvl: 'Демо', icon: '🌌', g: 'night'},
+  {id: 'igry/demo/emc-dnk', url: ig('demo/emc-dnk'), title: 'Демо: Спираль ДНК ЕМЦ', desc: 'Демонстрационный интерактивный экран недели ЕМЦ со спиралью ДНК.', cat: 'other', lvl: 'Демо', icon: '🧬', g: 'teal'},
+  {id: 'igry/demo/emc-set', url: ig('demo/emc-set'), title: 'Демо: Сеть знаний ЕМЦ', desc: 'Демонстрационный интерактивный экран недели ЕМЦ в формате сети знаний.', cat: 'other', lvl: 'Демо', icon: '🕸️', g: 'sap'},
+  {id: 'repo/el-knigi', url: BASE + 'el-knigi/', title: 'Электронные книги к урокам', desc: 'Библиотека электронных книг и интерактивных страниц к урокам.', cat: 'other', lvl: 'Библиотека', icon: '📖', g: 'green'}
+];
+
+var KNOWN_BY_ID = {};
+KNOWN.forEach(function (k, i) { k.order = i; KNOWN_BY_ID[k.id] = k; });
+
+var state = { items: [], hidden: loadHidden(), q: '', cat: 'all', confirmId: null };
+
+function loadHidden() {
   try {
-    return new Date(iso).toLocaleDateString('ru-RU', { day: '2-digit', month: '2-digit', year: 'numeric' });
-  } catch (e) { return ''; }
+    var v = JSON.parse(localStorage.getItem(HIDDEN_KEY) || '[]');
+    return Array.isArray(v) ? v.filter(function (x) { return x && x.id; }) : [];
+  } catch (e) { return []; }
+}
+function saveHidden() {
+  try { localStorage.setItem(HIDDEN_KEY, JSON.stringify(state.hidden)); } catch (e) {}
+}
+function isHidden(id) {
+  return state.hidden.some(function (h) { return h.id === id; });
+}
+function esc(s) {
+  return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
+    return {'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c];
+  });
+}
+function prettyName(slug) {
+  var words = String(slug).replace(/\.[a-z]+$/i, '').split(/[-_\s]+/).filter(Boolean);
+  var dict = {skai: 'SKAi', ii: 'ИИ', ai: 'ИИ', rk: 'РК', emc: 'ЕМЦ', info: 'Инфо', cg: 'цифровая грамотность', kz: 'KZ', '3d': '3D'};
+  var out = words.map(function (w, i) {
+    var lw = w.toLowerCase();
+    if (dict[lw]) return dict[lw];
+    return i === 0 ? w.charAt(0).toUpperCase() + w.slice(1) : w;
+  });
+  return out.join(' ');
+}
+function guessCat(slug) {
+  var s = String(slug).toLowerCase();
+  if (/qazaq|culture|shanyraq|salt|dastur/.test(s)) return 'cult';
+  if (/kazakh|kaz-tili|qazaq-tili|tili/.test(s)) return 'kaz';
+  if (/kurs|admin|panel|lead|ozp|attest|bezopasn|school|audit/.test(s)) return 'admin';
+  if (/info|it-|it_|informat|kod|code|robot|python|cg/.test(s)) return 'info';
+  return 'other';
+}
+var AUTO_G = ['sap', 'teal', 'gold', 'night', 'berry', 'green', 'sky', 'fire'];
+var AUTO_ICON = {info: '💻', kaz: '🔤', cult: '🏕️', admin: '📋', other: '🎮'};
+function autoItem(id, url, slug, source, extra) {
+  var cat = guessCat(slug);
+  var h = 0;
+  for (var i = 0; i < slug.length; i++) h = (h * 31 + slug.charCodeAt(i)) >>> 0;
+  return {
+    id: id, url: url, title: prettyName(slug),
+    desc: extra || (source === 'igry' ? 'Новая игра из репозитория igry, добавлена автоматически с GitHub.' : 'Новый проект с GitHub Pages, добавлен автоматически.'),
+    cat: cat, lvl: 'Новинка', icon: AUTO_ICON[cat], g: AUTO_G[h % AUTO_G.length], isNew: true, auto: true, order: 1000
+  };
+}
+function mergeKnown(k) {
+  var o = {};
+  for (var p in k) o[p] = k[p];
+  return o;
 }
 
-function renderGhItems(items) {
-  const box = document.getElementById('ghList');
-  if (!items.length) {
-    box.innerHTML = '<div class="empty-msg">Новых публикаций сверх оформленных карточек пока нет. Как только опубликуете что-то на GitHub Pages, оно сразу появится здесь.</div>';
+function buildItems(igryDirs, demoDirs, repos) {
+  var items = [];
+  var seen = {};
+  function add(it) { if (!seen[it.id]) { seen[it.id] = 1; items.push(it); } }
+
+  var igrySet = null;
+  if (Array.isArray(igryDirs)) {
+    igrySet = {};
+    igryDirs.forEach(function (d) { if (d.type === 'dir') igrySet[d.name] = 1; });
+  }
+  var demoSet = null;
+  if (Array.isArray(demoDirs)) {
+    demoSet = {};
+    demoDirs.forEach(function (d) { if (d.type === 'dir') demoSet[d.name] = 1; });
+  }
+  var repoSet = null;
+  if (Array.isArray(repos)) {
+    repoSet = {};
+    repos.forEach(function (r) { if (r.has_pages) repoSet[r.name] = 1; });
+  }
+
+  KNOWN.forEach(function (k) {
+    var keep = true;
+    if (k.id.indexOf('igry/demo/') === 0) keep = !demoSet || !!demoSet[k.id.slice(10)];
+    else if (k.id.indexOf('igry/') === 0) keep = !igrySet || !!igrySet[k.id.slice(5)];
+    else if (k.id.indexOf('repo/') === 0) keep = !repoSet || !!repoSet[k.id.slice(5)];
+    if (keep) add(mergeKnown(k));
+  });
+
+  if (igrySet) {
+    Object.keys(igrySet).forEach(function (name) {
+      if (name.charAt(0) === '.' || IGNORE_DIRS.indexOf(name) !== -1) return;
+      if (KNOWN_BY_ID['igry/' + name]) return;
+      add(autoItem('igry/' + name, ig(name), name, 'igry'));
+    });
+  }
+  if (demoSet) {
+    Object.keys(demoSet).forEach(function (name) {
+      if (name.charAt(0) === '.') return;
+      if (KNOWN_BY_ID['igry/demo/' + name]) return;
+      add(autoItem('igry/demo/' + name, ig('demo/' + name), name, 'igry', 'Новое демо из папки demo в репозитории igry.'));
+    });
+  }
+  if (repoSet) {
+    repos.forEach(function (r) {
+      if (!r.has_pages || IGNORE_REPOS.indexOf(r.name) !== -1 || r.name.charAt(0) === '.') return;
+      if (KNOWN_BY_ID['repo/' + r.name]) return;
+      var d = r.description ? String(r.description).replace(/\u2014/g, ':') : '';
+      add(autoItem('repo/' + r.name, BASE + r.name + '/', r.name, 'repo', d));
+    });
+  }
+  items.sort(function (a, b) { return a.order - b.order; });
+  return items;
+}
+
+var grid = document.getElementById('grid');
+var chips = document.getElementById('chips');
+
+function gradStyle(it) {
+  var g = G[it.g] || G.sap;
+  return '--g1:' + g[0] + ';--g2:' + g[1] + ';--g3:' + g[2];
+}
+function matches(it) {
+  if (state.cat !== 'all' && it.cat !== state.cat) return false;
+  if (!state.q) return true;
+  var hay = (it.title + ' ' + it.desc + ' ' + (it.lvl || '') + ' ' + CAT_NAME[it.cat] + ' ' + it.id).toLowerCase();
+  return state.q.split(/\s+/).every(function (w) { return hay.indexOf(w) !== -1; });
+}
+
+function cardHtml(it) {
+  var cover = it.cover
+    ? '<img src="' + esc(it.cover) + '" alt="" loading="lazy" onerror="this.parentNode.classList.remove(\'has-img\');this.remove()">'
+    : '<span class="shine"></span><span class="emo" aria-hidden="true">' + it.icon + '</span>';
+  return '<article class="card" data-id="' + esc(it.id) + '" data-cat="' + it.cat + '">' +
+    '<a class="cover' + (it.cover ? ' has-img' : '') + '" style="' + gradStyle(it) + '" href="' + esc(it.url) + '" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">' +
+      '<span class="bg"></span>' + cover +
+      '<span class="cat">' + esc(CAT_NAME[it.cat]) + '</span>' +
+      (it.isNew ? '<span class="newpill">Новинка</span>' : '') +
+      (it.lvl ? '<span class="lvl">' + esc(it.lvl) + '</span>' : '') +
+    '</a>' +
+    '<div class="body">' +
+      '<h2>' + esc(it.title) + '</h2>' +
+      '<p>' + esc(it.desc) + '</p>' +
+      '<div class="actions">' +
+        '<a class="btn btn-open" href="' + esc(it.url) + '" target="_blank" rel="noopener"><svg><use href="#i-open"/></svg>Открыть</a>' +
+        '<button class="btn btn-copy" type="button" data-act="copy"><svg><use href="#i-link"/></svg>Ссылка</button>' +
+        '<button class="btn btn-hide" type="button" data-act="hide" title="Убрать из списка" aria-label="Убрать из списка: ' + esc(it.title) + '"><svg><use href="#i-trash"/></svg></button>' +
+      '</div>' +
+    '</div>' +
+    '<div class="confirm" hidden role="alertdialog" aria-label="Подтверждение">' +
+      '<div class="ci" aria-hidden="true">🗑️</div>' +
+      '<b>Убрать из списка?</b>' +
+      '<span>«' + esc(it.title) + '» исчезнет из кабинета на этом устройстве. Потом игру можно вернуть через «Скрытые».</span>' +
+      '<div class="crow"><button class="c-no" type="button" data-act="cancel">Отмена</button><button class="c-yes" type="button" data-act="confirm">Убрать</button></div>' +
+    '</div>' +
+  '</article>';
+}
+
+function renderChips() {
+  var visible = state.items.filter(function (it) { return !isHidden(it.id); });
+  chips.innerHTML = CATS.map(function (c) {
+    var n = c.id === 'all' ? visible.length : visible.filter(function (it) { return it.cat === c.id; }).length;
+    return '<button class="chip" type="button" data-cat="' + c.id + '" aria-pressed="' + (state.cat === c.id) + '">' + esc(c.name) + '<span class="n">' + n + '</span></button>';
+  }).join('');
+}
+
+function render() {
+  var visible = state.items.filter(function (it) { return !isHidden(it.id); });
+  var shown = visible.filter(matches);
+  grid.innerHTML = shown.length
+    ? shown.map(cardHtml).join('')
+    : '<div class="empty">' + (visible.length ? 'По вашему запросу ничего не найдено. Попробуйте другое слово или категорию «Все».' : 'Список пуст: все игры скрыты. Откройте «Скрытые», чтобы вернуть нужные.') + '</div>';
+  renderChips();
+  document.getElementById('stTotal').textContent = visible.length;
+  document.getElementById('stShown').textContent = shown.length;
+  document.getElementById('stHidden').textContent = state.hidden.length;
+  document.getElementById('hiddenCount').textContent = state.hidden.length;
+  document.getElementById('countLine').textContent = 'Показано игр: ' + shown.length + ' из ' + visible.length;
+  if (state.confirmId) {
+    var c = grid.querySelector('.card[data-id="' + cssEsc(state.confirmId) + '"] .confirm');
+    if (c) c.hidden = false;
+  }
+}
+function cssEsc(s) { return String(s).replace(/["\\]/g, '\\$&'); }
+
+function itemById(id) {
+  for (var i = 0; i < state.items.length; i++) if (state.items[i].id === id) return state.items[i];
+  return null;
+}
+
+var toastEl = document.getElementById('toast');
+var toastTimer = null;
+function toast(msg) {
+  toastEl.textContent = msg;
+  toastEl.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(function () { toastEl.classList.remove('show'); }, 2200);
+}
+
+function copyText(text) {
+  if (navigator.clipboard && window.isSecureContext) {
+    return navigator.clipboard.writeText(text).catch(function () { return fallbackCopy(text); });
+  }
+  return Promise.resolve(fallbackCopy(text));
+}
+function fallbackCopy(text) {
+  var ta = document.createElement('textarea');
+  ta.value = text;
+  ta.setAttribute('readonly', '');
+  ta.style.position = 'fixed';
+  ta.style.opacity = '0';
+  document.body.appendChild(ta);
+  ta.select();
+  try { document.execCommand('copy'); } catch (e) {}
+  document.body.removeChild(ta);
+}
+
+grid.addEventListener('click', function (e) {
+  var btn = e.target.closest('[data-act]');
+  if (!btn) return;
+  var card = btn.closest('.card');
+  var id = card.getAttribute('data-id');
+  var it = itemById(id);
+  if (!it) return;
+  var act = btn.getAttribute('data-act');
+  if (act === 'copy') {
+    copyText(it.url).then(function () {
+      btn.classList.add('ok');
+      var old = btn.innerHTML;
+      btn.textContent = 'Скопировано';
+      toast('Ссылка скопирована');
+      setTimeout(function () { btn.classList.remove('ok'); btn.innerHTML = old; }, 1800);
+    });
+  } else if (act === 'hide') {
+    state.confirmId = id;
+    grid.querySelectorAll('.confirm').forEach(function (c) { c.hidden = true; });
+    var cf = card.querySelector('.confirm');
+    cf.hidden = false;
+    cf.querySelector('.c-yes').focus();
+  } else if (act === 'cancel') {
+    state.confirmId = null;
+    card.querySelector('.confirm').hidden = true;
+    card.querySelector('.btn-hide').focus();
+  } else if (act === 'confirm') {
+    state.confirmId = null;
+    state.hidden.push({id: it.id, title: it.title, url: it.url, icon: it.icon, g: it.g, cat: it.cat, slug: it.id});
+    saveHidden();
+    render();
+    renderHidden();
+    toast('Игра убрана из списка');
+  }
+});
+
+chips.addEventListener('click', function (e) {
+  var b = e.target.closest('.chip');
+  if (!b) return;
+  state.cat = b.getAttribute('data-cat');
+  render();
+});
+document.getElementById('search').addEventListener('input', function (e) {
+  state.q = e.target.value.trim().toLowerCase();
+  render();
+});
+
+var drawer = document.getElementById('drawer');
+var overlay = document.getElementById('overlay');
+function openDrawer() {
+  renderHidden();
+  drawer.classList.add('open');
+  overlay.classList.add('open');
+  drawer.setAttribute('aria-hidden', 'false');
+  document.getElementById('drawerClose').focus();
+}
+function closeDrawer() {
+  drawer.classList.remove('open');
+  overlay.classList.remove('open');
+  drawer.setAttribute('aria-hidden', 'true');
+  document.getElementById('hiddenBtn').focus();
+}
+function renderHidden() {
+  var box = document.getElementById('hiddenList');
+  var copyBtn = document.getElementById('copyHiddenBtn');
+  var allBtn = document.getElementById('restoreAllBtn');
+  if (!state.hidden.length) {
+    box.innerHTML = '<div class="hempty">Скрытых игр пока нет.</div>';
+    copyBtn.disabled = true;
+    allBtn.hidden = true;
     return;
   }
-  box.innerHTML = '';
-  items.forEach(item => {
-    const el = document.createElement('div');
-    el.className = 'mini-card';
-    el.setAttribute('data-search', (item.title + ' ' + item.desc + ' ' + item.url).toLowerCase());
-    el.innerHTML =
-      '<div class="mini-meta">' + item.badge + (item.updated ? ' · обновлено ' + item.updated : '') + '</div>' +
-      '<h3>' + item.title + '</h3>' +
-      '<p>' + (item.desc || 'Опубликованный проект на GitHub Pages.') + '</p>' +
-      '<div class="actions">' +
-        '<a class="btn btn-open" href="' + item.url + '" target="_blank" rel="noopener">▶ Открыть</a>' +
-        '<button class="btn btn-copy" type="button" data-url="' + item.url + '">📋 Ссылка</button>' +
-      '</div>';
-    box.appendChild(el);
-  });
-  bindCopyButtons(box);
-  applyFilter();
+  copyBtn.disabled = false;
+  allBtn.hidden = false;
+  box.innerHTML = state.hidden.map(function (h) {
+    return '<div class="hitem" style="' + gradStyle(h) + '" data-id="' + esc(h.id) + '">' +
+      '<span class="hi" aria-hidden="true">' + (h.icon || '🎮') + '</span>' +
+      '<span class="ht"><b>' + esc(h.title) + '</b><span>' + esc(CAT_NAME[h.cat] || 'Другое') + '</span></span>' +
+      '<button class="btn-restore" type="button" data-restore="' + esc(h.id) + '">Вернуть в список</button>' +
+    '</div>';
+  }).join('');
 }
-
-async function syncGitHub() {
-  const statusEl = document.getElementById('syncStatus');
-  statusEl.textContent = 'Обновляю список с GitHub...';
-  try {
-    const [reposRes, igryRes] = await Promise.all([
-      fetch('https://api.github.com/users/' + GH_USER + '/repos?per_page=100&sort=updated'),
-      fetch('https://api.github.com/repos/' + GH_USER + '/igry/contents')
-    ]);
-    if (!reposRes.ok) throw new Error('HTTP ' + reposRes.status);
-    const repos = await reposRes.json();
-    const items = [];
-
-    if (igryRes.ok) {
-      const igryDirs = await igryRes.json();
-      if (Array.isArray(igryDirs)) {
-        igryDirs.forEach(d => {
-          if (d.type === 'dir' && !IGNORE_IGRY_DIRS.has(d.name) && !d.name.startsWith('.')) {
-            const url = 'https://' + GH_USER + '.github.io/igry/' + d.name + '/';
-            items.push({
-              title: '📁 igry / ' + d.name,
-              desc: 'Новая папка-игра в репозитории igry.',
-              url: url,
-              badge: 'Папка в igry',
-              updated: ''
-            });
-          }
-        });
-      }
-    }
-
-    repos.forEach(r => {
-      if (!r.has_pages) return;
-      const url = r.name.toLowerCase() === (GH_USER + '.github.io').toLowerCase()
-        ? 'https://' + GH_USER + '.github.io/'
-        : 'https://' + GH_USER + '.github.io/' + r.name + '/';
-      if (STATIC_URLS.has(url)) return;
-      items.push({
-        title: '🌐 ' + r.name,
-        desc: r.description || 'Проект на GitHub Pages (' + r.name + ').',
-        url: url,
-        badge: 'GitHub Pages',
-        updated: fmtDate(r.pushed_at || r.updated_at)
-      });
-    });
-
-    try { localStorage.setItem(CACHE_KEY, JSON.stringify(items)); } catch (e) {}
-    renderGhItems(items);
-    statusEl.textContent = 'Найдено проектов: ' + items.length;
-  } catch (err) {
-    let cached = null;
-    try { cached = JSON.parse(localStorage.getItem(CACHE_KEY) || 'null'); } catch (e) {}
-    if (cached) {
-      renderGhItems(cached);
-      statusEl.textContent = 'Показана сохранённая копия (' + cached.length + ')';
-    } else {
-      document.getElementById('ghList').innerHTML = '<div class="empty-msg">Не удалось подключиться к GitHub API прямо сейчас. Нажмите «Обновить с GitHub» чуть позже.</div>';
-      statusEl.textContent = 'Нет связи с GitHub';
-    }
+document.getElementById('hiddenBtn').addEventListener('click', openDrawer);
+document.getElementById('drawerClose').addEventListener('click', closeDrawer);
+overlay.addEventListener('click', closeDrawer);
+document.addEventListener('keydown', function (e) {
+  if (e.key === 'Escape') {
+    if (drawer.classList.contains('open')) closeDrawer();
+    else if (state.confirmId) { state.confirmId = null; render(); }
   }
+});
+document.getElementById('hiddenList').addEventListener('click', function (e) {
+  var b = e.target.closest('[data-restore]');
+  if (!b) return;
+  var id = b.getAttribute('data-restore');
+  state.hidden = state.hidden.filter(function (h) { return h.id !== id; });
+  saveHidden();
+  render();
+  renderHidden();
+  toast('Игра возвращена в список');
+});
+document.getElementById('restoreAllBtn').addEventListener('click', function () {
+  state.hidden = [];
+  saveHidden();
+  render();
+  renderHidden();
+  toast('Все скрытые игры возвращены');
+});
+document.getElementById('copyHiddenBtn').addEventListener('click', function () {
+  if (!state.hidden.length) return;
+  var text = 'Удали с GitHub эти проекты: ' + state.hidden.map(function (h) { return h.title + ' (' + h.url + ')'; }).join('; ');
+  copyText(text).then(function () { toast('Список для удаления скопирован'); });
+});
+
+function getJson(url) {
+  return fetch(url, {headers: {Accept: 'application/vnd.github+json'}}).then(function (r) {
+    if (!r.ok) throw new Error('HTTP ' + r.status);
+    return r.json();
+  });
 }
 
-bindCopyButtons(document);
-document.getElementById('search').addEventListener('input', applyFilter);
-document.getElementById('refreshBtn').addEventListener('click', syncGitHub);
-syncGitHub();
+var syncing = false;
+function sync(manual) {
+  if (syncing) return Promise.resolve();
+  syncing = true;
+  var btn = document.getElementById('refreshBtn');
+  var st = document.getElementById('syncStatus');
+  btn.classList.add('spin');
+  st.textContent = 'Обновляю список с GitHub...';
+  return Promise.all([
+    getJson('https://api.github.com/repos/' + GH_USER + '/igry/contents').catch(function () { return null; }),
+    getJson('https://api.github.com/repos/' + GH_USER + '/igry/contents/demo').catch(function () { return null; }),
+    getJson('https://api.github.com/users/' + GH_USER + '/repos?per_page=100&sort=updated').catch(function () { return null; })
+  ]).then(function (res) {
+    var ok = res.some(function (x) { return Array.isArray(x); });
+    if (!ok) {
+      var cached = null;
+      try { cached = JSON.parse(localStorage.getItem(CACHE_KEY) || 'null'); } catch (e) {}
+      if (cached && cached.igry) res = [cached.igry, cached.demo, cached.repos];
+    } else {
+      try { localStorage.setItem(CACHE_KEY, JSON.stringify({igry: res[0], demo: res[1], repos: res[2]})); } catch (e) {}
+    }
+    state.items = buildItems(res[0], res[1], res[2]);
+    render();
+    renderHidden();
+    var t = new Date();
+    var hh = String(t.getHours()).padStart(2, '0');
+    var mm = String(t.getMinutes()).padStart(2, '0');
+    st.textContent = ok ? ('Синхронизировано с GitHub в ' + hh + ':' + mm) : 'Нет связи с GitHub, показан сохранённый список';
+    if (manual) toast(ok ? 'Список обновлён' : 'Не удалось связаться с GitHub');
+  }).finally(function () {
+    syncing = false;
+    btn.classList.remove('spin');
+  });
+}
+document.getElementById('refreshBtn').addEventListener('click', function () { sync(true); });
+
+state.items = buildItems(null, null, null);
+render();
+renderHidden();
+sync(false);
+
+window.__skaiCabinet = {state: state, buildItems: buildItems};
+})();
 </script>
 </body>
 </html>
