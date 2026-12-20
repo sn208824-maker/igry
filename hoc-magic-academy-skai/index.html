@@ -1,0 +1,2262 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#120b24">
+<title>Академия Заклинаний Кода: Час кода (1-11 классы) | SKAi</title>
+<meta name="description" content="Интерактивная игра-программирование Час кода в стиле волшебного замка и академии магии для 1-11 классов. 10 магических испытаний, визуальные блоки-заклинания и Python, выбор 3D-персонажа и именной диплом Магистра Кода. Автор: SKAi.">
+<meta property="og:title" content="Академия Заклинаний Кода: Час кода (1-11 классы) | SKAi">
+<meta property="og:description" content="Волшебный Час кода в стиле академии магии: 10 уровней от простого к сложному, визуальные блоки-заклинания и Python, 3D-герои и именной диплом Магистра Кода.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="media/castle_banner.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=JetBrains+Mono:wght@400;600;700&family=Nunito:wght@500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23160d2e'/%3E%3Cpath d='M32 8l6 16 17 2-13 11 4 17-14-9-14 9 4-17-13-11 17-2z' fill='%23f5c451'/%3E%3C/svg%3E">
+<style>
+:root{
+  --bg-deep:#0e081f;
+  --bg-mid:#1a1036;
+  --bg-card:rgba(24,15,48,.88);
+  --bg-panel:rgba(16,10,34,.92);
+  --gold:#f3c44d;
+  --gold-bright:#ffe082;
+  --gold-dark:#b8861e;
+  --burgundy:#7b1f3b;
+  --emerald:#178a6b;
+  --emerald-l:#22b58e;
+  --sapphire:#2357a6;
+  --violet:#7c4dff;
+  --cyan:#38d9e8;
+  --cream:#fdf6e7;
+  --muted:#b8add4;
+  --border:rgba(243,196,77,.28);
+  --border-strong:rgba(243,196,77,.58);
+  --shadow:0 16px 40px rgba(4,2,14,.55);
+  --radius:18px;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;overflow-x:hidden;max-width:100%}
+body{
+  min-height:100dvh;
+  color:var(--cream);
+  font-family:"Nunito",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  background:
+    radial-gradient(900px 520px at 12% -6%, rgba(124,77,255,.26), transparent 60%),
+    radial-gradient(760px 460px at 94% 8%, rgba(123,31,59,.28), transparent 58%),
+    radial-gradient(640px 420px at 50% 108%, rgba(243,196,77,.14), transparent 62%),
+    linear-gradient(168deg,#150d2e 0%,#0e081f 58%,#090514 100%);
+  background-attachment:fixed;
+  display:flex;
+  flex-direction:column;
+  -webkit-tap-highlight-color:transparent;
+}
+button,input,textarea,select{font-family:inherit}
+a{color:var(--gold-bright)}
+
+.stars-bg{
+  position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden;
+  background-image:
+    radial-gradient(2px 2px at 12% 18%, rgba(255,224,130,.65), transparent),
+    radial-gradient(1.5px 1.5px at 34% 72%, rgba(255,255,255,.45), transparent),
+    radial-gradient(2px 2px at 66% 24%, rgba(243,196,77,.55), transparent),
+    radial-gradient(1.5px 1.5px at 84% 58%, rgba(56,217,232,.45), transparent),
+    radial-gradient(2px 2px at 48% 12%, rgba(255,224,130,.5), transparent),
+    radial-gradient(1.5px 1.5px at 91% 85%, rgba(255,255,255,.4), transparent);
+}
+
+.app-shell{
+  position:relative;z-index:1;
+  width:100%;max-width:1320px;margin:0 auto;
+  padding:12px 14px 20px;
+  flex:1;display:flex;flex-direction:column;gap:12px;
+}
+
+.topbar{
+  display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;
+  background:var(--bg-card);
+  border:1px solid var(--border);
+  border-radius:16px;
+  padding:10px 14px;
+  box-shadow:var(--shadow);
+  backdrop-filter:blur(10px);
+}
+.brand{display:flex;align-items:center;gap:10px;min-width:0}
+.brand-crest{
+  width:42px;height:42px;border-radius:12px;flex-shrink:0;
+  background:linear-gradient(145deg,#3a1c69,#190c33);
+  border:1.5px solid var(--gold);
+  display:grid;place-items:center;font-size:22px;
+  box-shadow:0 0 18px rgba(243,196,77,.28);
+}
+.brand-title{
+  font-family:"Cinzel","Nunito",serif;
+  font-weight:800;font-size:1.05rem;line-height:1.15;
+  color:var(--gold-bright);letter-spacing:.02em;
+}
+.brand-sub{font-size:.78rem;color:var(--muted);margin-top:2px}
+.top-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+
+.pill-btn{
+  border:1px solid var(--border);
+  background:rgba(36,22,72,.82);
+  color:var(--cream);
+  padding:8px 12px;border-radius:12px;
+  font-weight:700;font-size:.84rem;
+  cursor:pointer;display:inline-flex;align-items:center;gap:6px;
+  transition:transform .15s,border-color .15s,background .15s;
+}
+.pill-btn:hover{border-color:var(--gold);background:rgba(52,32,98,.92);transform:translateY(-1px)}
+.pill-btn.gold{
+  background:linear-gradient(135deg,#f3c44d,#d19518);
+  color:#1c0f00;border-color:#ffe082;
+}
+.pill-btn.gold:hover{filter:brightness(1.06)}
+.stars-badge{
+  display:inline-flex;align-items:center;gap:6px;
+  background:rgba(243,196,77,.14);
+  border:1px solid var(--border-strong);
+  color:var(--gold-bright);
+  padding:7px 12px;border-radius:12px;
+  font-weight:800;font-size:.88rem;
+}
+
+.screen{display:none;flex-direction:column;gap:14px}
+.screen.active{display:flex}
+
+.hero-card{
+  position:relative;overflow:hidden;
+  border-radius:22px;border:1.5px solid var(--border-strong);
+  box-shadow:var(--shadow);
+  min-height:270px;
+  display:flex;align-items:flex-end;
+  background:#120b24;
+}
+.hero-banner{
+  position:absolute;inset:0;width:100%;height:100%;
+  object-fit:cover;object-position:center 38%;
+  filter:brightness(.82) saturate(1.08);
+}
+.hero-overlay{
+  position:relative;z-index:2;width:100%;
+  padding:26px 24px 22px;
+  background:linear-gradient(180deg, rgba(14,8,31,.08) 0%, rgba(14,8,31,.72) 48%, rgba(14,8,31,.96) 100%);
+  display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:16px;
+}
+.hero-kicker{
+  display:inline-flex;align-items:center;gap:6px;
+  padding:4px 12px;border-radius:999px;
+  background:rgba(243,196,77,.18);border:1px solid rgba(243,196,77,.5);
+  color:var(--gold-bright);font-size:.78rem;font-weight:800;
+  text-transform:uppercase;letter-spacing:.06em;margin-bottom:8px;
+}
+.hero-h1{
+  margin:0;
+  font-family:"Cinzel","Nunito",serif;
+  font-size:clamp(1.5rem, 3.3vw, 2.45rem);
+  line-height:1.12;color:#fff7df;
+  text-shadow:0 4px 18px rgba(0,0,0,.65);
+}
+.hero-desc{
+  margin:8px 0 0;max-width:650px;
+  color:#e4dcf7;font-size:.96rem;line-height:1.45;
+}
+.hero-cta{
+  display:flex;flex-direction:column;gap:8px;align-items:stretch;min-width:220px;
+}
+.btn-primary{
+  border:none;border-radius:14px;cursor:pointer;
+  padding:13px 22px;font-weight:900;font-size:1rem;
+  background:linear-gradient(135deg,#ffe082 0%,#f3c44d 45%,#d69414 100%);
+  color:#1f1100;
+  box-shadow:0 8px 24px rgba(243,196,77,.35);
+  transition:transform .15s, filter .15s;
+}
+.btn-primary:hover{transform:translateY(-2px);filter:brightness(1.05)}
+.btn-secondary{
+  border:1px solid var(--border-strong);border-radius:12px;cursor:pointer;
+  padding:10px 16px;font-weight:800;font-size:.9rem;
+  background:rgba(30,18,62,.85);color:var(--cream);
+  transition:background .15s,border-color .15s;
+}
+.btn-secondary:hover{background:rgba(48,28,94,.95);border-color:var(--gold)}
+
+.section-card{
+  background:var(--bg-card);
+  border:1px solid var(--border);
+  border-radius:20px;padding:18px;
+  box-shadow:var(--shadow);
+}
+.section-head{
+  display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;
+  margin-bottom:14px;
+}
+.section-title{
+  margin:0;font-family:"Cinzel","Nunito",serif;
+  font-size:1.12rem;color:var(--gold-bright);
+}
+.section-note{font-size:.84rem;color:var(--muted)}
+
+.hero-grid{
+  display:grid;grid-template-columns:repeat(4,1fr);gap:12px;
+}
+.char-card{
+  position:relative;cursor:pointer;text-align:left;
+  background:rgba(18,11,38,.9);
+  border:2px solid rgba(243,196,77,.22);
+  border-radius:16px;padding:10px;
+  color:var(--cream);
+  transition:transform .16s,border-color .16s,box-shadow .16s;
+  display:flex;flex-direction:column;gap:8px;
+}
+.char-card:hover{transform:translateY(-3px);border-color:rgba(243,196,77,.65)}
+.char-card.selected{
+  border-color:var(--gold-bright);
+  box-shadow:0 0 0 2px rgba(243,196,77,.26), 0 12px 28px rgba(243,196,77,.22);
+  background:linear-gradient(165deg, rgba(48,28,92,.96), rgba(22,13,46,.96));
+}
+.char-img-wrap{
+  width:100%;aspect-ratio:1/1;border-radius:12px;overflow:hidden;
+  border:1px solid rgba(243,196,77,.35);background:#0c071b;
+}
+.char-img-wrap img{width:100%;height:100%;object-fit:cover;display:block}
+.char-name{font-weight:900;font-size:.96rem;color:var(--gold-bright)}
+.char-role{font-size:.78rem;color:var(--muted);line-height:1.3}
+.char-tag{
+  position:absolute;top:16px;right:16px;
+  background:var(--gold);color:#1c0f00;
+  font-size:.7rem;font-weight:900;padding:3px 8px;border-radius:999px;
+  display:none;
+}
+.char-card.selected .char-tag{display:inline-block}
+
+.levels-preview{
+  display:grid;grid-template-columns:repeat(5,1fr);gap:10px;
+}
+.lvl-tile{
+  border:1px solid var(--border);border-radius:14px;padding:10px;
+  background:rgba(16,10,34,.85);color:var(--cream);
+  cursor:pointer;text-align:left;
+  transition:transform .14s,border-color .14s,background .14s;
+  display:flex;flex-direction:column;gap:4px;
+}
+.lvl-tile:hover{transform:translateY(-2px);border-color:var(--gold);background:rgba(36,22,72,.92)}
+.lvl-tile.done{border-color:rgba(34,181,142,.6)}
+.lvl-num{font-size:.74rem;font-weight:800;color:var(--gold);display:flex;justify-content:space-between;align-items:center}
+.lvl-name{font-weight:800;font-size:.86rem;line-height:1.2}
+.lvl-grade{font-size:.73rem;color:var(--muted)}
+
+.level-strip{
+  display:flex;gap:6px;overflow-x:auto;padding:2px 0 4px;
+  scrollbar-width:thin;
+}
+.lvl-pill{
+  flex:0 0 auto;
+  border:1px solid var(--border);
+  background:rgba(20,12,42,.88);color:var(--cream);
+  border-radius:12px;padding:6px 11px;
+  font-weight:800;font-size:.8rem;cursor:pointer;
+  display:inline-flex;align-items:center;gap:5px;
+  transition:all .15s;
+}
+.lvl-pill:hover{border-color:var(--gold)}
+.lvl-pill.active{
+  background:linear-gradient(135deg,#f3c44d,#d19518);
+  color:#1c0f00;border-color:#ffe082;
+}
+.lvl-pill.done:not(.active){border-color:var(--emerald-l);background:rgba(23,138,107,.22)}
+
+.game-grid{
+  display:grid;
+  grid-template-columns:minmax(320px, 500px) minmax(0, 1fr);
+  gap:14px;
+  align-items:start;
+}
+
+.stage-card, .code-card{
+  background:var(--bg-card);
+  border:1px solid var(--border);
+  border-radius:20px;padding:14px;
+  box-shadow:var(--shadow);
+  display:flex;flex-direction:column;gap:12px;
+  min-width:0;
+}
+
+.stage-header{
+  display:flex;align-items:flex-start;justify-content:space-between;gap:10px;
+}
+.stage-title{
+  margin:0;font-family:"Cinzel","Nunito",serif;
+  font-size:1.05rem;color:var(--gold-bright);
+}
+.stage-meta{font-size:.8rem;color:var(--muted);margin-top:2px}
+.stage-stats{
+  display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end;
+}
+.stat-chip{
+  background:rgba(14,8,31,.85);border:1px solid var(--border);
+  border-radius:10px;padding:4px 9px;font-size:.78rem;font-weight:800;
+  color:var(--gold-bright);white-space:nowrap;
+}
+
+.canvas-frame{
+  position:relative;width:100%;
+  border-radius:16px;overflow:hidden;
+  border:2px solid rgba(243,196,77,.42);
+  background:#0a0617;
+  box-shadow:inset 0 0 30px rgba(0,0,0,.7), 0 8px 24px rgba(0,0,0,.45);
+}
+#gameCanvas{
+  width:100%;height:auto;display:block;
+}
+
+.legend-row{
+  display:flex;flex-wrap:wrap;gap:6px;font-size:.75rem;color:var(--muted);
+}
+.legend-item{
+  background:rgba(14,8,31,.7);border:1px solid rgba(255,255,255,.08);
+  padding:3px 8px;border-radius:8px;display:inline-flex;align-items:center;gap:4px;
+}
+
+.companion-box{
+  display:flex;align-items:center;gap:12px;
+  background:linear-gradient(135deg, rgba(35,20,72,.92), rgba(18,10,38,.94));
+  border:1px solid var(--border);border-radius:16px;padding:10px 12px;
+}
+.companion-avatar{
+  width:56px;height:56px;border-radius:14px;overflow:hidden;flex-shrink:0;
+  border:2px solid var(--gold);box-shadow:0 0 14px rgba(243,196,77,.28);
+}
+.companion-avatar img{width:100%;height:100%;object-fit:cover;display:block}
+.companion-name{font-weight:900;font-size:.82rem;color:var(--gold-bright)}
+.companion-text{font-size:.84rem;color:#eee7ff;line-height:1.35;margin-top:2px}
+.companion-box.err{border-color:#ff6b6b;background:rgba(82,18,32,.85)}
+.companion-box.ok{border-color:var(--emerald-l);background:rgba(16,66,54,.85)}
+
+.controls-bar{
+  display:flex;flex-wrap:wrap;gap:8px;align-items:center;
+}
+.ctrl-btn{
+  border:1px solid var(--border);border-radius:12px;
+  padding:9px 14px;font-weight:800;font-size:.86rem;cursor:pointer;
+  display:inline-flex;align-items:center;gap:6px;
+  background:rgba(30,18,62,.9);color:var(--cream);
+  transition:transform .14s,filter .14s,border-color .14s;
+}
+.ctrl-btn:hover:not(:disabled){transform:translateY(-1px);border-color:var(--gold)}
+.ctrl-btn:disabled{opacity:.5;cursor:not-allowed}
+.ctrl-btn.run{
+  background:linear-gradient(135deg,#22b58e,#137a5e);
+  border-color:#5cf0c8;color:#fff;
+  box-shadow:0 6px 18px rgba(23,138,107,.35);
+}
+.ctrl-btn.step{background:linear-gradient(135deg,#3b6fd8,#234696);border-color:#78a8ff;color:#fff}
+.ctrl-btn.reset{background:rgba(123,31,59,.78);border-color:#e0688c;color:#fff}
+.ctrl-btn.hint{background:rgba(243,196,77,.18);border-color:var(--gold);color:var(--gold-bright)}
+
+.mode-bar{
+  display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;
+}
+.mode-tabs{
+  display:inline-flex;background:rgba(12,7,28,.9);
+  border:1px solid var(--border);border-radius:12px;padding:3px;gap:4px;
+}
+.mode-tab{
+  border:none;background:transparent;color:var(--muted);
+  padding:7px 13px;border-radius:9px;font-weight:800;font-size:.84rem;
+  cursor:pointer;transition:all .15s;
+}
+.mode-tab.active{
+  background:linear-gradient(135deg,#f3c44d,#d19518);
+  color:#1c0f00;
+}
+.par-note{font-size:.8rem;color:var(--muted);font-weight:700}
+
+.palette{
+  display:flex;flex-wrap:wrap;gap:6px;
+  padding:10px;border-radius:14px;
+  background:rgba(12,7,28,.75);border:1px solid rgba(255,255,255,.08);
+}
+.pal-btn{
+  border:none;border-radius:10px;padding:7px 11px;
+  font-weight:800;font-size:.8rem;color:#fff;cursor:pointer;
+  display:inline-flex;align-items:center;gap:5px;
+  box-shadow:0 3px 0 rgba(0,0,0,.32);
+  transition:transform .12s,filter .12s;
+}
+.pal-btn:hover{transform:translateY(-1px);filter:brightness(1.1)}
+.pal-btn:active{transform:translateY(1px)}
+.b-move{background:linear-gradient(135deg,#2d72d9,#1c4d9c)}
+.b-spell{background:linear-gradient(135deg,#d9921a,#a66509)}
+.b-item{background:linear-gradient(135deg,#179977,#0f6b53)}
+.b-loop{background:linear-gradient(135deg,#7c4dff,#5429c7)}
+.b-cond{background:linear-gradient(135deg,#b5336a,#7e1c47)}
+.b-func{background:linear-gradient(135deg,#118ab2,#0a5c78)}
+
+.workspace-head{
+  display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;
+  font-size:.8rem;color:var(--muted);
+}
+.target-badge{
+  background:rgba(243,196,77,.16);border:1px solid var(--gold);
+  color:var(--gold-bright);padding:3px 9px;border-radius:999px;font-weight:800;font-size:.76rem;
+}
+
+.block-tree{
+  min-height:220px;max-height:400px;overflow-y:auto;
+  padding:10px;border-radius:14px;
+  background:rgba(10,6,24,.82);
+  border:1.5px solid var(--border);
+  display:flex;flex-direction:column;gap:6px;
+}
+.block-tree.target-active{border-color:var(--gold-bright);box-shadow:0 0 0 2px rgba(243,196,77,.2)}
+.empty-hint{
+  text-align:center;color:var(--muted);font-size:.86rem;
+  padding:32px 12px;border:1px dashed rgba(243,196,77,.25);border-radius:12px;
+}
+
+.blk-item{
+  border-radius:11px;padding:7px 10px;
+  display:flex;flex-direction:column;gap:6px;
+  border:1.5px solid rgba(255,255,255,.15);
+  transition:box-shadow .15s,border-color .15s;
+}
+.blk-item.running{
+  border-color:#ffe082 !important;
+  box-shadow:0 0 0 2px rgba(255,224,130,.55), 0 0 18px rgba(243,196,77,.45);
+}
+.blk-row{
+  display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;
+}
+.blk-label{
+  font-weight:800;font-size:.83rem;color:#fff;
+  display:inline-flex;align-items:center;gap:6px;
+}
+.blk-tools{display:inline-flex;align-items:center;gap:4px}
+.blk-mini{
+  border:none;border-radius:7px;background:rgba(0,0,0,.32);color:#fff;
+  width:24px;height:24px;display:grid;place-items:center;
+  font-weight:900;font-size:.76rem;cursor:pointer;
+}
+.blk-mini:hover{background:rgba(255,255,255,.22)}
+.blk-num{
+  width:46px;border-radius:7px;border:1px solid rgba(255,255,255,.35);
+  background:rgba(0,0,0,.35);color:#fff;font-weight:900;
+  text-align:center;padding:2px 4px;font-size:.82rem;
+}
+.blk-children{
+  margin-left:14px;padding:7px;border-radius:10px;
+  background:rgba(8,4,20,.55);
+  border:1.5px dashed rgba(255,255,255,.22);
+  display:flex;flex-direction:column;gap:5px;
+  cursor:pointer;
+}
+.blk-children.target-active{
+  border-style:solid;border-color:var(--gold-bright);
+  background:rgba(243,196,77,.1);
+}
+.blk-drop-note{font-size:.74rem;color:rgba(255,255,255,.72);padding:3px 4px}
+
+.py-panel{display:none;flex-direction:column;gap:8px}
+.py-panel.active{display:flex}
+.blk-panel{display:none;flex-direction:column;gap:10px}
+.blk-panel.active{display:flex}
+
+.py-chips{display:flex;flex-wrap:wrap;gap:5px}
+.py-chip{
+  border:1px solid var(--border);background:rgba(24,14,52,.9);
+  color:var(--gold-bright);border-radius:8px;padding:4px 8px;
+  font-family:"JetBrains Mono",monospace;font-size:.74rem;font-weight:600;
+  cursor:pointer;
+}
+.py-chip:hover{border-color:var(--gold-bright);background:rgba(44,26,90,.95)}
+
+.py-editor-wrap{
+  position:relative;border-radius:14px;overflow:hidden;
+  border:1.5px solid var(--border);background:#090517;
+}
+#pyCode{
+  width:100%;min-height:255px;resize:vertical;
+  background:transparent;color:#f5eeff;border:none;outline:none;
+  padding:12px 14px;
+  font-family:"JetBrains Mono",monospace;font-size:.86rem;line-height:1.55;
+  tab-size:4;
+}
+.py-help{font-size:.76rem;color:var(--muted);line-height:1.4}
+
+.modal-backdrop{
+  position:fixed;inset:0;z-index:50;
+  background:rgba(6,3,16,.78);backdrop-filter:blur(6px);
+  display:none;align-items:center;justify-content:center;padding:16px;
+}
+.modal-backdrop.open{display:flex}
+.modal-box{
+  width:100%;max-width:520px;max-height:92dvh;overflow-y:auto;
+  background:linear-gradient(165deg,#211346,#120929);
+  border:2px solid var(--gold);border-radius:22px;
+  padding:22px;box-shadow:0 24px 60px rgba(0,0,0,.7);
+  text-align:center;display:flex;flex-direction:column;gap:14px;
+}
+.modal-stars{font-size:2.3rem;letter-spacing:6px}
+.modal-title{
+  margin:0;font-family:"Cinzel","Nunito",serif;
+  font-size:1.45rem;color:var(--gold-bright);
+}
+.modal-text{margin:0;color:#e6def8;font-size:.94rem;line-height:1.45}
+.modal-actions{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+
+.diploma-preview{
+  width:100%;border-radius:12px;border:1.5px solid var(--gold);display:block;
+}
+.name-input{
+  width:100%;padding:10px 14px;border-radius:12px;
+  border:1.5px solid var(--border-strong);background:rgba(10,6,24,.9);
+  color:var(--cream);font-size:.95rem;font-weight:700;text-align:center;
+}
+
+.skai-footer{
+  margin-top:auto;
+  background:rgba(14,8,31,.88);
+  border:1px solid var(--border);
+  border-radius:16px;padding:12px 16px;
+  display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;
+  font-size:.84rem;color:var(--muted);text-align:center;
+}
+.skai-footer a{
+  color:var(--gold-bright);font-weight:800;text-decoration:none;
+}
+.skai-footer a:hover{text-decoration:underline}
+
+@media (max-width: 980px){
+  .game-grid{grid-template-columns:1fr}
+  .hero-grid{grid-template-columns:repeat(2,1fr)}
+  .levels-preview{grid-template-columns:repeat(2,1fr)}
+}
+@media (max-width: 560px){
+  .app-shell{padding:8px 10px 16px}
+  .topbar{padding:8px 10px}
+  .brand-title{font-size:.92rem}
+  .hero-overlay{padding:18px 14px 16px}
+  .hero-cta{width:100%}
+  .stage-card,.code-card,.section-card{padding:12px}
+  .ctrl-btn{padding:8px 11px;font-size:.8rem}
+  .pal-btn{padding:6px 9px;font-size:.76rem}
+}
+</style>
+</head>
+<body>
+<div class="stars-bg" aria-hidden="true"></div>
+
+<div class="app-shell">
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-crest" aria-hidden="true">🪄</div>
+      <div>
+        <div class="brand-title">Академия Заклинаний Кода</div>
+        <div class="brand-sub">Час кода (1-11 классы) | Визуальные блоки и Python</div>
+      </div>
+    </div>
+    <div class="top-actions">
+      <span class="stars-badge" id="totalStarsBadge">⭐ 0 / 30</span>
+      <button class="pill-btn" id="btnHome" type="button">🏰 Замок</button>
+      <button class="pill-btn" id="btnSound" type="button" aria-pressed="true">🔊 Звук</button>
+      <button class="pill-btn gold" id="btnDiplomaTop" type="button">📜 Диплом</button>
+    </div>
+  </header>
+
+  <main id="screenStart" class="screen active">
+    <section class="hero-card">
+      <img class="hero-banner" src="media/castle_banner.webp" alt="Волшебный замок Академии Заклинаний Кода">
+      <div class="hero-overlay">
+        <div>
+          <div class="hero-kicker">✨ Час кода | 1-11 классы | SKAi</div>
+          <h1 class="hero-h1">Академия Заклинаний Кода</h1>
+          <p class="hero-desc">
+            Проведи юного мага через 10 зачарованных залов замка: освой заклинания Люмос и Алохомора, циклы, условия, телепорты и функции Python. Собирай эликсиры и получи именной диплом Магистра Кода!
+          </p>
+        </div>
+        <div class="hero-cta">
+          <button class="btn-primary" id="btnStartPlay" type="button">✨ Начать приключение</button>
+          <button class="btn-secondary" id="btnContinuePlay" type="button">📜 Открыть испытания</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-card">
+      <div class="section-head">
+        <h2 class="section-title">Выбери своего 3D-героя Академии</h2>
+        <span class="section-note">Герой сопровождает тебя на каждом уровне и попадёт на диплом</span>
+      </div>
+      <div class="hero-grid" id="heroGrid"></div>
+    </section>
+
+    <section class="section-card">
+      <div class="section-head">
+        <h2 class="section-title">Карта 10 магических испытаний</h2>
+        <span class="section-note">Выбери любой зал или проходи по порядку на 3 звезды</span>
+      </div>
+      <div class="levels-preview" id="levelsPreview"></div>
+    </section>
+  </main>
+
+  <main id="screenGame" class="screen">
+    <div class="level-strip" id="levelStrip" aria-label="Выбор уровня"></div>
+
+    <div class="game-grid">
+      <section class="stage-card">
+        <div class="stage-header">
+          <div>
+            <h2 class="stage-title" id="lvlTitle">Зал 1</h2>
+            <div class="stage-meta" id="lvlMeta">1-2 классы | Линейный алгоритм</div>
+          </div>
+          <div class="stage-stats">
+            <span class="stat-chip" id="statPotions">🧪 0/1</span>
+            <span class="stat-chip" id="statSteps">👣 0</span>
+          </div>
+        </div>
+
+        <div class="canvas-frame">
+          <canvas id="gameCanvas" width="560" height="400"></canvas>
+        </div>
+
+        <div class="legend-row">
+          <span class="legend-item">🧪 Зелье: <b>взять()</b></span>
+          <span class="legend-item">🌑 Тьма: <b>зажечь()</b></span>
+          <span class="legend-item">🚪 Дверь: <b>открыть()</b></span>
+          <span class="legend-item">🌀 Руна: телепорт</span>
+          <span class="legend-item">🏆 Кубок: цель</span>
+        </div>
+
+        <div class="companion-box" id="companionBox">
+          <div class="companion-avatar"><img id="companionImg" src="media/hero_wizard.webp" alt="Герой"></div>
+          <div>
+            <div class="companion-name" id="companionName">Юный Чародей</div>
+            <div class="companion-text" id="companionText">Готов к испытанию! Собери все зелья и дойди до Кубка Магии.</div>
+          </div>
+        </div>
+
+        <div class="controls-bar">
+          <button class="ctrl-btn run" id="btnRun" type="button">▶ Запуск</button>
+          <button class="ctrl-btn step" id="btnStep" type="button">⏭ Шаг</button>
+          <button class="ctrl-btn reset" id="btnReset" type="button">↺ Сброс</button>
+          <button class="ctrl-btn hint" id="btnHint" type="button">💡 Подсказка</button>
+          <button class="ctrl-btn" id="btnSpeed" type="button">⚡ 1x</button>
+        </div>
+      </section>
+
+      <section class="code-card">
+        <div class="mode-bar">
+          <div class="mode-tabs" role="tablist">
+            <button class="mode-tab active" id="tabBlocks" type="button" role="tab" aria-selected="true">🧩 Блоки-заклинания</button>
+            <button class="mode-tab" id="tabPython" type="button" role="tab" aria-selected="false">🐍 Python-код</button>
+          </div>
+          <div class="par-note" id="parNote">Цель на 3 ⭐: до 7 команд</div>
+        </div>
+
+        <div class="blk-panel active" id="panelBlocks">
+          <div class="palette" id="blockPalette"></div>
+          <div class="workspace-head">
+            <span>Нажми на блок сверху, чтобы добавить в активную область:</span>
+            <span class="target-badge" id="activeTargetBadge">Куда: Основной код</span>
+            <button class="pill-btn" id="btnClearBlocks" type="button" style="padding:4px 9px;font-size:.76rem">🗑 Очистить</button>
+          </div>
+          <div class="block-tree target-active" id="blockTree"></div>
+        </div>
+
+        <div class="py-panel" id="panelPython">
+          <div class="py-chips" id="pyChips"></div>
+          <div class="py-editor-wrap">
+            <textarea id="pyCode" spellcheck="false" autocomplete="off" autocorrect="off" autocapitalize="off" aria-label="Редактор Python-кода"></textarea>
+          </div>
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">
+            <span class="py-help">Команды: <b>вперёд()</b>, <b>налево()</b>, <b>направо()</b>, <b>зажечь()</b>, <b>открыть()</b>, <b>взять()</b>. Условия: <b>дверь()</b>, <b>темно()</b>, <b>зелье()</b>, <b>стена()</b>.</span>
+            <button class="pill-btn" id="btnSyncFromBlocks" type="button" style="padding:5px 10px;font-size:.76rem">🔄 Из блоков</button>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="skai-footer">
+    <span>Автор: <b>SKAi</b></span>
+    <span>|</span>
+    <a href="https://www.instagram.com/skaibynadezhda/" target="_blank" rel="noopener noreferrer">Instagram @skaibynadezhda</a>
+    <span>|</span>
+    <a href="https://wa.me/77760221292" target="_blank" rel="noopener noreferrer">WhatsApp +7 776 022 12 92</a>
+  </footer>
+</div>
+
+<div class="modal-backdrop" id="winModal" role="dialog" aria-modal="true" aria-labelledby="winTitle">
+  <div class="modal-box">
+    <div class="modal-stars" id="winStars">⭐⭐⭐</div>
+    <h3 class="modal-title" id="winTitle">Испытание пройдено!</h3>
+    <p class="modal-text" id="winText"></p>
+    <div class="modal-actions">
+      <button class="btn-secondary" id="btnReplayWin" type="button">↺ Ещё раз</button>
+      <button class="btn-primary" id="btnNextLevel" type="button">✨ Следующий зал</button>
+      <button class="btn-secondary" id="btnOpenDiplomaWin" type="button">📜 Диплом</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal-backdrop" id="diplomaModal" role="dialog" aria-modal="true" aria-labelledby="dipTitle">
+  <div class="modal-box" style="max-width:660px">
+    <h3 class="modal-title" id="dipTitle">Именной диплом «Магистр Кода»</h3>
+    <input class="name-input" id="studentNameInput" type="text" maxlength="40" placeholder="Введи имя ученика (например: Алина Нурланова)">
+    <canvas id="diplomaCanvas" class="diploma-preview" width="1400" height="990"></canvas>
+    <div class="modal-actions">
+      <button class="btn-primary" id="btnDownloadDiploma" type="button">⬇ Скачать диплом PNG</button>
+      <button class="btn-secondary" id="btnCloseDiploma" type="button">Закрыть</button>
+    </div>
+  </div>
+</div>
+
+<script>
+(function(){
+"use strict";
+
+const HEROES = [
+  {
+    id: "wizard",
+    name: "Юный Чародей",
+    role: "Мастер светлых заклинаний и точных маршрутов",
+    img: "media/hero_wizard.webp",
+    greet: "Люмос Максима! Напишем точное заклинание кода и дойдём до Кубка Магии!",
+    win: "Блестящая магия! Зал пройден чисто, как у настоящего выпускника Академии!",
+    err: "Ой, палочка чихнула! Посмотри внимательно на этот шаг и поправь заклинание."
+  },
+  {
+    id: "alchemist",
+    name: "Волшебница-Алхимик",
+    role: "Хранительница книги алгоритмов и циклов",
+    img: "media/hero_alchemist.webp",
+    greet: "Книга заклинаний открыта! Давай соберём все эликсиры и проверим алгоритм.",
+    win: "Превосходно! Формула кода сработала идеально с первой искры!",
+    err: "Хм, ингредиенты перемешались! Проверь повороты и условия перед шагом."
+  },
+  {
+    id: "owl",
+    name: "Мудрая Снежная Сова",
+    role: "Наставница логики, условий и короткого кода",
+    img: "media/hero_owl.webp",
+    greet: "Угу! Спокойно осмотри зал сверху и выбери самый короткий и мудрый путь.",
+    win: "Угу! Мудрое решение! Твоя логика сияет ярче звёзд над замком!",
+    err: "Угу, не спеши! Нажми «Шаг», чтобы увидеть, где именно сбился маршрут."
+  },
+  {
+    id: "keeper",
+    name: "Хранитель Зелий",
+    role: "Знаток тайных порталов и функций Python",
+    img: "media/hero_keeper.webp",
+    greet: "Колбы готовы! Собери все сияющие зелья и открой путь к финальному залу.",
+    win: "Волшебный результат! Эликсир кода сварен на высший балл!",
+    err: "Осторожно, колба дрогнула! Проверь, открыта ли дверь и освещена ли тьма."
+  }
+];
+
+const LEVELS = [
+  {
+    id: 1,
+    title: "Зал 1: Коридор Свечей",
+    grade: "1-2 классы",
+    topic: "Линейный алгоритм",
+    par: 7,
+    startDir: 0,
+    map: [
+      "######",
+      "#S.P.#",
+      "####.#",
+      "####G#",
+      "######"
+    ],
+    allowed: ["fwd","left","right","take"],
+    desc: "Сделай первые шаги по каменному коридору, забери сияющее зелье и дойди до Кубка Магии.",
+    hint: "Иди 2 раза вперёд(), забери зелье командой взять(), снова вперёд(), поверни направо() и сделай ещё 2 шага вперёд().",
+    solutionPy: "вперёд()\nвперёд()\nвзять()\nвперёд()\nнаправо()\nвперёд()\nвперёд()"
+  },
+  {
+    id: 2,
+    title: "Зал 2: Заклинание Люмос",
+    grade: "2-3 классы",
+    topic: "Заклинание зажечь()",
+    par: 9,
+    startDir: 0,
+    map: [
+      "######",
+      "#S.KP#",
+      "####K#",
+      "####G#",
+      "######"
+    ],
+    allowed: ["fwd","left","right","lumos","take"],
+    desc: "В зале сгустилась магическая тьма. Произнеси зажечь() (Люмос) перед тёмной клеткой, чтобы осветить путь!",
+    hint: "Шаг вперёд(), затем зажечь(), два шага вперёд(), взять(), направо(), снова зажечь() и два шага вперёд().",
+    solutionPy: "вперёд()\nзажечь()\nвперёд()\nвперёд()\nвзять()\nнаправо()\nзажечь()\nвперёд()\nвперёд()"
+  },
+  {
+    id: 3,
+    title: "Зал 3: Алохомора!",
+    grade: "3-4 классы",
+    topic: "Заклинание открыть()",
+    par: 10,
+    startDir: 0,
+    map: [
+      "#######",
+      "#S.D.P#",
+      "#####D#",
+      "#####G#",
+      "#######"
+    ],
+    allowed: ["fwd","left","right","open","take"],
+    desc: "Зачарованные двери преграждают путь. Встань перед дверью и примени открыть() (Алохомора).",
+    hint: "вперёд(), открыть(), три раза вперёд(), взять(), направо(), открыть(), два раза вперёд().",
+    solutionPy: "вперёд()\nоткрыть()\nвперёд()\nвперёд()\nвперёд()\nвзять()\nнаправо()\nоткрыть()\nвперёд()\nвперёд()"
+  },
+  {
+    id: 4,
+    title: "Зал 4: Галерея Портретов",
+    grade: "4-5 классы",
+    topic: "Цикл повторить N раз",
+    par: 4,
+    startDir: 0,
+    map: [
+      "########",
+      "########",
+      "#SPPPPG#",
+      "########",
+      "########"
+    ],
+    allowed: ["fwd","left","right","take","repeat"],
+    desc: "Собери 4 волшебных зелья в длинной галерее с помощью короткого цикла повторить 4 раз!",
+    hint: "Поставь цикл повторить 4 раз, внутри него: вперёд() и взять(). После цикла добавь один шаг вперёд() к Кубку.",
+    solutionPy: "for i in range(4):\n    вперёд()\n    взять()\nвперёд()"
+  },
+  {
+    id: 5,
+    title: "Зал 5: Лестница Башни",
+    grade: "5-6 классы",
+    topic: "Цикл для узора-зигзага",
+    par: 6,
+    startDir: 0,
+    map: [
+      "#######",
+      "#S.####",
+      "##P.###",
+      "###P.##",
+      "####P.#",
+      "#####G#",
+      "#######"
+    ],
+    allowed: ["fwd","left","right","take","repeat"],
+    desc: "Спустись по винтовой лестнице башни! Один цикл повторить 4 раз заменит 20 отдельных команд.",
+    hint: "Внутри цикла повторить 4 раз: вперёд(), направо(), вперёд(), взять(), налево().",
+    solutionPy: "for i in range(4):\n    вперёд()\n    направо()\n    вперёд()\n    взять()\n    налево()"
+  },
+  {
+    id: 6,
+    title: "Зал 6: Кабинет Зельеварения",
+    grade: "6-7 классы",
+    topic: "Условия если дверь / если зелье",
+    par: 6,
+    startDir: 0,
+    map: [
+      "#########",
+      "#########",
+      "#SDP.DPG#",
+      "#########",
+      "#########"
+    ],
+    allowed: ["fwd","open","take","repeat","if_door","if_potion"],
+    desc: "Используй цикл на 6 шагов и условия: если впереди дверь, открой её; если под ногами зелье, забери его.",
+    hint: "повторить 6 раз: если дверь -> открыть(); затем вперёд(); затем если зелье -> взять().",
+    solutionPy: "for i in range(6):\n    if дверь():\n        открыть()\n    вперёд()\n    if зелье():\n        взять()"
+  },
+  {
+    id: 7,
+    title: "Зал 7: Тайный Портал",
+    grade: "7-8 классы",
+    topic: "Телепорты + условия в цикле",
+    par: 8,
+    startDir: 0,
+    map: [
+      "########",
+      "#S.K.P1#",
+      "########",
+      "#1.D.PG#",
+      "########"
+    ],
+    allowed: ["fwd","lumos","open","take","repeat","if_dark","if_door","if_potion"],
+    desc: "Синяя руна телепорта перенесёт мага в нижний зал. Напиши один универсальный цикл на 10 шагов!",
+    hint: "повторить 10 раз: если темно -> зажечь(); если дверь -> открыть(); вперёд(); если зелье -> взять().",
+    solutionPy: "for i in range(10):\n    if темно():\n        зажечь()\n    if дверь():\n        открыть()\n    вперёд()\n    if зелье():\n        взять()"
+  },
+  {
+    id: 8,
+    title: "Зал 8: Тёмный Лабиринт",
+    grade: "8-9 классы",
+    topic: "Условие если стена + если темно",
+    par: 8,
+    startDir: 0,
+    map: [
+      "#######",
+      "#S.K.P#",
+      "#####.#",
+      "#P.G#K#",
+      "#.###.#",
+      "#K...P#",
+      "#######"
+    ],
+    allowed: ["fwd","left","right","lumos","take","repeat","if_wall","if_dark","if_potion"],
+    desc: "Пройди спиральный тёмный лабиринт! Если впереди стена, поворачивай направо; если темно, зажигай свет.",
+    hint: "повторить 16 раз: если стена -> направо(); если темно -> зажечь(); вперёд(); если зелье -> взять().",
+    solutionPy: "for i in range(16):\n    if стена():\n        направо()\n    if темно():\n        зажечь()\n    вперёд()\n    if зелье():\n        взять()"
+  },
+  {
+    id: 9,
+    title: "Зал 9: Книга Функций (def)",
+    grade: "9-10 классы",
+    topic: "Создание своей функции def",
+    par: 13,
+    startDir: 0,
+    map: [
+      "#########",
+      "#SD.D.DG#",
+      "##P#P#P##",
+      "#########"
+    ],
+    allowed: ["fwd","left","right","open","take","repeat","def_fn","call_fn"],
+    desc: "Три одинаковых ниши с зельями! Опиши свою функцию def заклинание() для одной ниши и вызови её 3 раза в цикле.",
+    hint: "В def заклинание(): открыть(), вперёд(), направо(), вперёд(), взять(), направо(), направо(), вперёд(), направо(), вперёд(). Затем повторить 3 раз -> заклинание().",
+    solutionPy: "def заклинание():\n    открыть()\n    вперёд()\n    направо()\n    вперёд()\n    взять()\n    направо()\n    направо()\n    вперёд()\n    направо()\n    вперёд()\n\nfor i in range(3):\n    заклинание()"
+  },
+  {
+    id: 10,
+    title: "Зал 10: Испытание Архимага",
+    grade: "10-11 классы",
+    topic: "Функция + цикл + условия + телепорты",
+    par: 10,
+    startDir: 0,
+    map: [
+      "#########",
+      "#S.K.DP1#",
+      "#########",
+      "#1.D.KP2#",
+      "#########",
+      "#2.K.DPG#",
+      "#########"
+    ],
+    allowed: ["fwd","lumos","open","take","repeat","if_dark","if_door","if_potion","def_fn","call_fn"],
+    desc: "Финальное испытание Академии! Пройди три этажа через два телепорта, объединив функцию def, цикл и все заклинания.",
+    hint: "Опиши def заклинание(): если темно -> зажечь(); если дверь -> открыть(); вперёд(); если зелье -> взять(). Вызови заклинание() в цикле повторить 18 раз!",
+    solutionPy: "def заклинание():\n    if темно():\n        зажечь()\n    if дверь():\n        открыть()\n    вперёд()\n    if зелье():\n        взять()\n\nfor i in range(18):\n    заклинание()"
+  }
+];
+
+let audioCtx = null;
+let soundOn = true;
+
+function getAudio(){
+  if(!soundOn) return null;
+  if(!audioCtx){
+    const AC = window.AudioContext || window.webkitAudioContext;
+    if(AC) audioCtx = new AC();
+  }
+  if(audioCtx && audioCtx.state === "suspended") audioCtx.resume().catch(()=>{});
+  return audioCtx;
+}
+function playTone(freq, dur, type="sine", vol=0.11, delay=0){
+  const ctx = getAudio();
+  if(!ctx) return;
+  const now = ctx.currentTime + delay;
+  const osc = ctx.createOscillator();
+  const gain = ctx.createGain();
+  osc.type = type;
+  osc.frequency.setValueAtTime(freq, now);
+  gain.gain.setValueAtTime(0.0001, now);
+  gain.gain.exponentialRampToValueAtTime(vol, now + 0.015);
+  gain.gain.exponentialRampToValueAtTime(0.0001, now + dur);
+  osc.connect(gain); gain.connect(ctx.destination);
+  osc.start(now); osc.stop(now + dur + 0.02);
+}
+const SFX = {
+  step(){ playTone(320, 0.08, "triangle", 0.06); },
+  turn(){ playTone(420, 0.07, "sine", 0.05); },
+  lumos(){ playTone(660, 0.22, "sine", 0.1, 0); playTone(990, 0.28, "triangle", 0.09, 0.06); playTone(1320, 0.3, "sine", 0.07, 0.12); },
+  open(){ playTone(523, 0.16, "triangle", 0.1, 0); playTone(659, 0.18, "triangle", 0.1, 0.07); playTone(784, 0.22, "sine", 0.09, 0.14); },
+  take(){ playTone(880, 0.14, "sine", 0.1, 0); playTone(1174, 0.2, "sine", 0.09, 0.06); },
+  warp(){ playTone(440, 0.22, "sine", 0.09, 0); playTone(740, 0.25, "triangle", 0.08, 0.08); playTone(1108, 0.28, "sine", 0.07, 0.15); },
+  err(){ playTone(210, 0.22, "sawtooth", 0.07, 0); playTone(165, 0.28, "sawtooth", 0.07, 0.11); },
+  win(){ [523,659,784,1046,1318].forEach((f,i)=>playTone(f, 0.35, "triangle", 0.11, i*0.09)); }
+};
+
+const STORAGE_KEY = "skai_hoc_magic_academy_v1";
+const state = {
+  heroId: "wizard",
+  levelIdx: 0,
+  mode: "blocks",
+  speed: 1,
+  stars: {},
+  studentName: "",
+  blocks: [],
+  targetContainerId: "root",
+  activeBlockId: null,
+  running: false,
+  stepQueue: null,
+  stepCursor: 0,
+  sim: null,
+  anim: { x:0, y:0, tx:0, ty:0, dir:0 },
+  particles: [],
+  heroImages: {},
+  bannerImg: null
+};
+
+function loadSaved(){
+  try{
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if(!raw) return;
+    const d = JSON.parse(raw);
+    if(d.heroId && HEROES.some(h=>h.id===d.heroId)) state.heroId = d.heroId;
+    if(d.stars && typeof d.stars === "object") state.stars = d.stars;
+    if(typeof d.studentName === "string") state.studentName = d.studentName;
+  }catch(_){}
+}
+function saveProgress(){
+  try{
+    localStorage.setItem(STORAGE_KEY, JSON.stringify({
+      heroId: state.heroId,
+      stars: state.stars,
+      studentName: state.studentName
+    }));
+  }catch(_){}
+}
+function getHero(){ return HEROES.find(h=>h.id===state.heroId) || HEROES[0]; }
+function getLevel(){ return LEVELS[state.levelIdx]; }
+function totalStars(){ return LEVELS.reduce((s,l)=>s + (state.stars[l.id]||0), 0); }
+
+function preloadImages(){
+  HEROES.forEach(h=>{
+    const im = new Image();
+    im.src = h.img;
+    state.heroImages[h.id] = im;
+  });
+  const b = new Image();
+  b.src = "media/castle_banner.webp";
+  state.bannerImg = b;
+}
+
+const DIRS = [
+  {dr:0, dc:1},
+  {dr:1, dc:0},
+  {dr:0, dc:-1},
+  {dr:-1, dc:0}
+];
+
+function createSim(level){
+  const rows = level.map.length;
+  const cols = level.map[0].length;
+  const grid = [];
+  let sr = 1, sc = 1, gr = 1, gc = 1;
+  let potionsTotal = 0;
+  const teleports = {};
+
+  for(let r=0; r<rows; r++){
+    const row = [];
+    for(let c=0; c<cols; c++){
+      const ch = level.map[r][c];
+      if(ch === "S"){ sr = r; sc = c; row.push("."); }
+      else if(ch === "G"){ gr = r; gc = c; row.push("G"); }
+      else if(ch === "P"){ potionsTotal++; row.push("P"); }
+      else if(ch === "1" || ch === "2"){
+        if(!teleports[ch]) teleports[ch] = [];
+        teleports[ch].push({r, c});
+        row.push(ch);
+      } else {
+        row.push(ch);
+      }
+    }
+    grid.push(row);
+  }
+  return {
+    rows, cols, grid,
+    r: sr, c: sc, dir: level.startDir,
+    gr, gc,
+    potionsTotal, potionsGot: 0,
+    steps: 0,
+    teleports,
+    won: false,
+    error: null
+  };
+}
+
+function tileAt(sim, r, c){
+  if(r < 0 || r >= sim.rows || c < 0 || c >= sim.cols) return "#";
+  return sim.grid[r][c];
+}
+
+function frontPos(sim){
+  const d = DIRS[sim.dir];
+  return { r: sim.r + d.dr, c: sim.c + d.dc };
+}
+
+function evalCond(sim, cond){
+  const f = frontPos(sim);
+  const ft = tileAt(sim, f.r, f.c);
+  if(cond === "door") return ft === "D";
+  if(cond === "dark") return ft === "K";
+  if(cond === "wall") return ft === "#";
+  if(cond === "potion") return tileAt(sim, sim.r, sim.c) === "P";
+  return false;
+}
+
+function applyAction(sim, act){
+  if(sim.won || sim.error) return null;
+  let fx = null;
+  if(act === "fwd"){
+    const f = frontPos(sim);
+    const ft = tileAt(sim, f.r, f.c);
+    if(ft === "#"){
+      sim.error = "Впереди каменная стена замка! Попробуй повернуть мага.";
+      return { type: "err", r: f.r, c: f.c };
+    }
+    if(ft === "D"){
+      sim.error = "Зачарованная дверь закрыта! Сначала примени открыть() (Алохомора).";
+      return { type: "err", r: f.r, c: f.c };
+    }
+    if(ft === "K"){
+      sim.error = "Впереди непроглядная тьма! Сначала примени зажечь() (Люмос).";
+      return { type: "err", r: f.r, c: f.c };
+    }
+    sim.r = f.r; sim.c = f.c; sim.steps++;
+    fx = { type: "step", r: sim.r, c: sim.c };
+
+    if(ft === "1" || ft === "2"){
+      const pair = sim.teleports[ft];
+      if(pair && pair.length === 2){
+        const dest = (pair[0].r === sim.r && pair[0].c === sim.c) ? pair[1] : pair[0];
+        sim.r = dest.r; sim.c = dest.c;
+        fx = { type: "warp", r: sim.r, c: sim.c };
+      }
+    }
+  } else if(act === "left"){
+    sim.dir = (sim.dir + 3) % 4;
+    sim.steps++;
+    fx = { type: "turn", r: sim.r, c: sim.c };
+  } else if(act === "right"){
+    sim.dir = (sim.dir + 1) % 4;
+    sim.steps++;
+    fx = { type: "turn", r: sim.r, c: sim.c };
+  } else if(act === "lumos"){
+    const f = frontPos(sim);
+    if(tileAt(sim, f.r, f.c) === "K"){
+      sim.grid[f.r][f.c] = "L";
+    }
+    sim.steps++;
+    fx = { type: "lumos", r: f.r, c: f.c };
+  } else if(act === "open"){
+    const f = frontPos(sim);
+    if(tileAt(sim, f.r, f.c) === "D"){
+      sim.grid[f.r][f.c] = "O";
+    }
+    sim.steps++;
+    fx = { type: "open", r: f.r, c: f.c };
+  } else if(act === "take"){
+    if(tileAt(sim, sim.r, sim.c) === "P"){
+      sim.grid[sim.r][sim.c] = ".";
+      sim.potionsGot++;
+      fx = { type: "take", r: sim.r, c: sim.c };
+    } else {
+      fx = { type: "step", r: sim.r, c: sim.c };
+    }
+    sim.steps++;
+  }
+
+  if(sim.r === sim.gr && sim.c === sim.gc && sim.potionsGot >= sim.potionsTotal){
+    sim.won = true;
+  }
+  return fx;
+}
+
+let uidCounter = 1;
+function nextUid(){ return "b" + (uidCounter++); }
+
+const BLOCK_DEFS = {
+  fwd:       { label: "вперёд()", cls: "b-move", icon: "⬆", container: false },
+  left:      { label: "налево()", cls: "b-move", icon: "↺", container: false },
+  right:     { label: "направо()", cls: "b-move", icon: "↻", container: false },
+  lumos:     { label: "зажечь() [Люмос]", cls: "b-spell", icon: "✨", container: false },
+  open:      { label: "открыть() [Алохомора]", cls: "b-spell", icon: "🔓", container: false },
+  take:      { label: "взять() [Зелье]", cls: "b-item", icon: "🧪", container: false },
+  repeat:    { label: "повторить", cls: "b-loop", icon: "🔁", container: true, defaultCount: 4 },
+  if_door:   { label: "если дверь", cls: "b-cond", icon: "🚪", container: true, cond: "door" },
+  if_dark:   { label: "если темно", cls: "b-cond", icon: "🌑", container: true, cond: "dark" },
+  if_potion: { label: "если зелье", cls: "b-cond", icon: "🧪", container: true, cond: "potion" },
+  if_wall:   { label: "если стена", cls: "b-cond", icon: "🧱", container: true, cond: "wall" },
+  def_fn:    { label: "def заклинание()", cls: "b-func", icon: "📖", container: true },
+  call_fn:   { label: "заклинание()", cls: "b-func", icon: "🪄", container: false }
+};
+
+function makeBlock(type, extra={}){
+  const def = BLOCK_DEFS[type];
+  const b = { id: nextUid(), type };
+  if(def.container) b.children = extra.children || [];
+  if(type === "repeat") b.count = extra.count || def.defaultCount;
+  return b;
+}
+
+function countBlocks(list){
+  let n = 0;
+  for(const b of list){
+    n++;
+    if(b.children) n += countBlocks(b.children);
+  }
+  return n;
+}
+
+function findContainer(list, targetId){
+  if(targetId === "root") return list;
+  for(const b of list){
+    if(b.id === targetId && b.children) return b.children;
+    if(b.children){
+      const found = findContainer(b.children, targetId);
+      if(found) return found;
+    }
+  }
+  return null;
+}
+
+function findContainerLabel(list, targetId){
+  if(targetId === "root") return "Основной код";
+  for(const b of list){
+    if(b.id === targetId){
+      if(b.type === "repeat") return "Внутри: повторить " + b.count + " раз";
+      return "Внутри: " + BLOCK_DEFS[b.type].label;
+    }
+    if(b.children){
+      const sub = findContainerLabel(b.children, targetId);
+      if(sub) return sub;
+    }
+  }
+  return null;
+}
+
+function blocksToPython(list, indent=""){
+  const lines = [];
+  for(const b of list){
+    if(b.type === "fwd") lines.push(indent + "вперёд()");
+    else if(b.type === "left") lines.push(indent + "налево()");
+    else if(b.type === "right") lines.push(indent + "направо()");
+    else if(b.type === "lumos") lines.push(indent + "зажечь()");
+    else if(b.type === "open") lines.push(indent + "открыть()");
+    else if(b.type === "take") lines.push(indent + "взять()");
+    else if(b.type === "call_fn") lines.push(indent + "заклинание()");
+    else if(b.type === "repeat"){
+      lines.push(indent + "for i in range(" + b.count + "):");
+      if(b.children.length) lines.push(blocksToPython(b.children, indent + "    "));
+      else lines.push(indent + "    pass");
+    } else if(b.type.startsWith("if_")){
+      const cmap = { if_door:"дверь()", if_dark:"темно()", if_potion:"зелье()", if_wall:"стена()" };
+      lines.push(indent + "if " + cmap[b.type] + ":");
+      if(b.children.length) lines.push(blocksToPython(b.children, indent + "    "));
+      else lines.push(indent + "    pass");
+    } else if(b.type === "def_fn"){
+      lines.push(indent + "def заклинание():");
+      if(b.children.length) lines.push(blocksToPython(b.children, indent + "    "));
+      else lines.push(indent + "    pass");
+    }
+  }
+  return lines.join("\n");
+}
+
+const CMD_MAP = {
+  "вперёд": "fwd", "вперед": "fwd", "forward": "fwd",
+  "налево": "left", "left": "left",
+  "направо": "right", "right": "right",
+  "зажечь": "lumos", "люмос": "lumos", "lumos": "lumos",
+  "открыть": "open", "алохомора": "open", "alohomora": "open", "open": "open",
+  "взять": "take", "take": "take"
+};
+const COND_MAP = {
+  "дверь": "door", "door": "door",
+  "темно": "dark", "dark": "dark",
+  "зелье": "potion", "potion": "potion",
+  "стена": "wall", "wall": "wall"
+};
+
+function parsePython(code){
+  const rawLines = code.replace(/\r/g, "").split("\n");
+  const lines = [];
+  for(let i=0; i<rawLines.length; i++){
+    const cleaned = rawLines[i].replace(/#.*$/, "");
+    if(!cleaned.trim()) continue;
+    const expanded = cleaned.replace(/\t/g, "    ");
+    const indent = expanded.match(/^ */)[0].length;
+    lines.push({ lineNo: i+1, indent, text: expanded.trim() });
+  }
+
+  let idx = 0;
+  function parseBlock(minIndent){
+    const stmts = [];
+    while(idx < lines.length){
+      const ln = lines[idx];
+      if(ln.indent < minIndent) break;
+      if(ln.indent > minIndent){
+        throw new Error("Строка " + ln.lineNo + ": лишний отступ в начале строки.");
+      }
+      const t = ln.text;
+      idx++;
+
+      if(t === "pass") continue;
+
+      let m;
+      if((m = t.match(/^for\s+[a-zA-Zа-яА-ЯёЁ_][a-zA-Zа-яА-ЯёЁ0-9_]*\s+in\s+range\(\s*(\d+)\s*\)\s*:$/))){
+        const count = parseInt(m[1], 10);
+        if(count < 0 || count > 50) throw new Error("Строка " + ln.lineNo + ": число повторений должно быть от 0 до 50.");
+        const body = (idx < lines.length && lines[idx].indent > minIndent) ? parseBlock(lines[idx].indent) : [];
+        stmts.push({ kind: "repeat", count, body, lineNo: ln.lineNo });
+        continue;
+      }
+
+      if((m = t.match(/^if\s+([a-zA-Zа-яА-ЯёЁ_]+)(?:\(\s*\))?\s*:$/))){
+        const cname = m[1].toLowerCase();
+        const cond = COND_MAP[cname];
+        if(!cond) throw new Error("Строка " + ln.lineNo + ": неизвестное условие «" + m[1] + "». Доступны: дверь(), темно(), зелье(), стена().");
+        const body = (idx < lines.length && lines[idx].indent > minIndent) ? parseBlock(lines[idx].indent) : [];
+        let elseBody = [];
+        if(idx < lines.length && lines[idx].indent === minIndent && /^else\s*:$/.test(lines[idx].text)){
+          idx++;
+          elseBody = (idx < lines.length && lines[idx].indent > minIndent) ? parseBlock(lines[idx].indent) : [];
+        }
+        stmts.push({ kind: "if", cond, body, elseBody, lineNo: ln.lineNo });
+        continue;
+      }
+
+      if((m = t.match(/^def\s+([a-zA-Zа-яА-ЯёЁ_][a-zA-Zа-яА-ЯёЁ0-9_]*)\(\s*\)\s*:$/))){
+        const fnName = m[1].toLowerCase();
+        const body = (idx < lines.length && lines[idx].indent > minIndent) ? parseBlock(lines[idx].indent) : [];
+        stmts.push({ kind: "def", name: fnName, body, lineNo: ln.lineNo });
+        continue;
+      }
+
+      if((m = t.match(/^([a-zA-Zа-яА-ЯёЁ_][a-zA-Zа-яА-ЯёЁ0-9_]*)\(\s*\)$/))){
+        const name = m[1].toLowerCase();
+        if(CMD_MAP[name]){
+          stmts.push({ kind: "cmd", act: CMD_MAP[name], lineNo: ln.lineNo });
+        } else {
+          stmts.push({ kind: "call", name, lineNo: ln.lineNo });
+        }
+        continue;
+      }
+
+      throw new Error("Строка " + ln.lineNo + ": непонятная команда «" + t + "».");
+    }
+    return stmts;
+  }
+
+  const ast = parseBlock(0);
+  const count = countAst(ast);
+  return { ast, count };
+}
+
+function countAst(stmts){
+  let n = 0;
+  for(const s of stmts){
+    n++;
+    if(s.body) n += countAst(s.body);
+    if(s.elseBody) n += countAst(s.elseBody);
+  }
+  return n;
+}
+
+function blocksToAst(list){
+  const stmts = [];
+  for(const b of list){
+    if(b.type === "repeat"){
+      stmts.push({ kind: "repeat", count: b.count, body: blocksToAst(b.children), blockId: b.id });
+    } else if(b.type.startsWith("if_")){
+      stmts.push({ kind: "if", cond: BLOCK_DEFS[b.type].cond, body: blocksToAst(b.children), elseBody: [], blockId: b.id });
+    } else if(b.type === "def_fn"){
+      stmts.push({ kind: "def", name: "заклинание", body: blocksToAst(b.children), blockId: b.id });
+    } else if(b.type === "call_fn"){
+      stmts.push({ kind: "call", name: "заклинание", blockId: b.id });
+    } else {
+      stmts.push({ kind: "cmd", act: b.type, blockId: b.id });
+    }
+  }
+  return stmts;
+}
+
+function compileTrace(ast, level){
+  const sim = createSim(level);
+  const funcs = {};
+  const steps = [];
+  const MAX_STEPS = 350;
+
+  function runList(stmts, depth){
+    if(depth > 18) throw new Error("Слишком глубокая рекурсия заклинания!");
+    for(const s of stmts){
+      if(sim.won || sim.error) return;
+      if(steps.length >= MAX_STEPS) throw new Error("Слишком много шагов (более 350). Проверь цикл!");
+
+      if(s.kind === "def"){
+        funcs[s.name] = s.body;
+      } else if(s.kind === "repeat"){
+        for(let i=0; i<s.count; i++){
+          if(sim.won || sim.error) return;
+          runList(s.body, depth + 1);
+        }
+      } else if(s.kind === "if"){
+        if(evalCond(sim, s.cond)){
+          runList(s.body, depth + 1);
+        } else if(s.elseBody && s.elseBody.length){
+          runList(s.elseBody, depth + 1);
+        }
+      } else if(s.kind === "call"){
+        const fn = funcs[s.name];
+        if(!fn) throw new Error("Функция «" + s.name + "()» ещё не объявлена через def!");
+        runList(fn, depth + 1);
+      } else if(s.kind === "cmd"){
+        const fx = applyAction(sim, s.act);
+        steps.push({
+          act: s.act,
+          blockId: s.blockId || null,
+          lineNo: s.lineNo || null,
+          fx,
+          snapshot: {
+            r: sim.r, c: sim.c, dir: sim.dir,
+            potionsGot: sim.potionsGot, steps: sim.steps,
+            grid: sim.grid.map(row => row.slice()),
+            won: sim.won, error: sim.error
+          }
+        });
+      }
+    }
+  }
+
+  runList(ast, 0);
+  return { steps, finalSim: sim };
+}
+
+const canvas = document.getElementById("gameCanvas");
+const ctx = canvas.getContext("2d");
+let tileSize = 64, offX = 0, offY = 0;
+
+function spawnParticles(r, c, color, count=16){
+  const cx = offX + (c + 0.5) * tileSize;
+  const cy = offY + (r + 0.5) * tileSize;
+  for(let i=0; i<count; i++){
+    const a = Math.random() * Math.PI * 2;
+    const sp = 1.2 + Math.random() * 3.4;
+    state.particles.push({
+      x: cx, y: cy,
+      vx: Math.cos(a) * sp,
+      vy: Math.sin(a) * sp - 0.8,
+      life: 1,
+      size: 2.5 + Math.random() * 3.5,
+      color
+    });
+  }
+}
+
+function renderLoop(ts){
+  requestAnimationFrame(renderLoop);
+  if(!state.sim) return;
+
+  const sim = state.sim;
+  const W = canvas.width;
+  const H = canvas.height;
+  tileSize = Math.floor(Math.min((W - 24) / sim.cols, (H - 24) / sim.rows));
+  offX = Math.floor((W - tileSize * sim.cols) / 2);
+  offY = Math.floor((H - tileSize * sim.rows) / 2);
+
+  state.anim.x += (state.anim.tx - state.anim.x) * 0.24;
+  state.anim.y += (state.anim.ty - state.anim.y) * 0.24;
+
+  const bgGrad = ctx.createLinearGradient(0, 0, 0, H);
+  bgGrad.addColorStop(0, "#120a29");
+  bgGrad.addColorStop(1, "#090516");
+  ctx.fillStyle = bgGrad;
+  ctx.fillRect(0, 0, W, H);
+
+  const pulse = 0.5 + 0.5 * Math.sin(ts * 0.005);
+
+  for(let r=0; r<sim.rows; r++){
+    for(let c=0; c<sim.cols; c++){
+      const x = offX + c * tileSize;
+      const y = offY + r * tileSize;
+      const t = sim.grid[r][c];
+
+      if(t === "#"){
+        ctx.fillStyle = "#22193d";
+        ctx.fillRect(x, y, tileSize, tileSize);
+        ctx.fillStyle = "#2d2250";
+        ctx.fillRect(x+2, y+2, tileSize-4, tileSize/2-3);
+        ctx.fillRect(x+2, y+tileSize/2+1, tileSize/2-3, tileSize/2-3);
+        ctx.fillRect(x+tileSize/2+1, y+tileSize/2+1, tileSize/2-3, tileSize/2-3);
+        ctx.strokeStyle = "rgba(10,5,24,.7)";
+        ctx.lineWidth = 1.5;
+        ctx.strokeRect(x+0.5, y+0.5, tileSize-1, tileSize-1);
+
+        if((r + c * 3) % 5 === 0 && r < sim.rows - 1 && sim.grid[r+1][c] !== "#"){
+          const fx = x + tileSize * 0.5;
+          const fy = y + tileSize * 0.62;
+          const glow = ctx.createRadialGradient(fx, fy-4, 2, fx, fy-4, tileSize*0.42);
+          glow.addColorStop(0, "rgba(255,215,90," + (0.48 + pulse*0.2) + ")");
+          glow.addColorStop(1, "rgba(255,180,50,0)");
+          ctx.fillStyle = glow;
+          ctx.beginPath(); ctx.arc(fx, fy-4, tileSize*0.42, 0, Math.PI*2); ctx.fill();
+          ctx.fillStyle = "#fdf2d0";
+          ctx.fillRect(fx-3, fy, 6, 10);
+          ctx.fillStyle = "#ffca3a";
+          ctx.beginPath(); ctx.ellipse(fx, fy-4, 3.2, 5.5 + pulse*1.5, 0, 0, Math.PI*2); ctx.fill();
+        }
+        continue;
+      }
+
+      ctx.fillStyle = ((r + c) % 2 === 0) ? "#2b2149" : "#251c40";
+      ctx.fillRect(x, y, tileSize, tileSize);
+      ctx.strokeStyle = "rgba(243,196,77,.12)";
+      ctx.lineWidth = 1;
+      ctx.strokeRect(x+0.5, y+0.5, tileSize-1, tileSize-1);
+
+      const cx = x + tileSize / 2;
+      const cy = y + tileSize / 2;
+
+      if(t === "L"){
+        const g = ctx.createRadialGradient(cx, cy, 3, cx, cy, tileSize * 0.55);
+        g.addColorStop(0, "rgba(255,228,125," + (0.32 + pulse*0.14) + ")");
+        g.addColorStop(1, "rgba(255,210,80,0)");
+        ctx.fillStyle = g;
+        ctx.fillRect(x, y, tileSize, tileSize);
+      } else if(t === "K"){
+        ctx.fillStyle = "rgba(7,4,16,.88)";
+        ctx.fillRect(x+2, y+2, tileSize-4, tileSize-4);
+        ctx.strokeStyle = "rgba(124,77,255,.45)";
+        ctx.lineWidth = 1.5;
+        ctx.strokeRect(x+3, y+3, tileSize-6, tileSize-6);
+        ctx.fillStyle = "rgba(180,150,255," + (0.45 + pulse*0.3) + ")";
+        ctx.font = Math.floor(tileSize*0.42) + "px sans-serif";
+        ctx.textAlign = "center"; ctx.textBaseline = "middle";
+        ctx.fillText("🌑", cx, cy);
+      } else if(t === "D"){
+        ctx.fillStyle = "#5c3018";
+        ctx.fillRect(x+6, y+5, tileSize-12, tileSize-10);
+        ctx.strokeStyle = "#f3c44d";
+        ctx.lineWidth = 2.5;
+        ctx.strokeRect(x+6, y+5, tileSize-12, tileSize-10);
+        ctx.fillStyle = "#ffe082";
+        ctx.beginPath(); ctx.arc(cx, cy, tileSize*0.12, 0, Math.PI*2); ctx.fill();
+        ctx.font = Math.floor(tileSize*0.36) + "px sans-serif";
+        ctx.textAlign = "center"; ctx.textBaseline = "middle";
+        ctx.fillText("🔒", cx, cy);
+      } else if(t === "O"){
+        ctx.strokeStyle = "rgba(243,196,77,.48)";
+        ctx.lineWidth = 2;
+        ctx.strokeRect(x+5, y+5, tileSize-10, tileSize-10);
+      } else if(t === "P"){
+        const g = ctx.createRadialGradient(cx, cy, 2, cx, cy, tileSize*0.44);
+        g.addColorStop(0, "rgba(56,217,232," + (0.42 + pulse*0.2) + ")");
+        g.addColorStop(1, "rgba(56,217,232,0)");
+        ctx.fillStyle = g;
+        ctx.beginPath(); ctx.arc(cx, cy, tileSize*0.44, 0, Math.PI*2); ctx.fill();
+        ctx.font = Math.floor(tileSize*0.5) + "px sans-serif";
+        ctx.textAlign = "center"; ctx.textBaseline = "middle";
+        ctx.fillText("🧪", cx, cy - pulse * 2.5);
+      } else if(t === "1" || t === "2"){
+        const col = (t === "1") ? "#38d9e8" : "#c77dff";
+        const g = ctx.createRadialGradient(cx, cy, 3, cx, cy, tileSize*0.46);
+        g.addColorStop(0, col);
+        g.addColorStop(1, "rgba(0,0,0,0)");
+        ctx.fillStyle = g;
+        ctx.globalAlpha = 0.45 + pulse * 0.25;
+        ctx.beginPath(); ctx.arc(cx, cy, tileSize*0.44, 0, Math.PI*2); ctx.fill();
+        ctx.globalAlpha = 1;
+        ctx.strokeStyle = col;
+        ctx.lineWidth = 2.5;
+        ctx.beginPath(); ctx.arc(cx, cy, tileSize*0.32, ts*0.002, ts*0.002 + Math.PI*1.5); ctx.stroke();
+        ctx.font = Math.floor(tileSize*0.38) + "px sans-serif";
+        ctx.textAlign = "center"; ctx.textBaseline = "middle";
+        ctx.fillText("🌀", cx, cy);
+      } else if(t === "G"){
+        const g = ctx.createRadialGradient(cx, cy, 3, cx, cy, tileSize*0.52);
+        g.addColorStop(0, "rgba(255,224,110," + (0.6 + pulse*0.25) + ")");
+        g.addColorStop(1, "rgba(255,200,50,0)");
+        ctx.fillStyle = g;
+        ctx.beginPath(); ctx.arc(cx, cy, tileSize*0.52, 0, Math.PI*2); ctx.fill();
+        ctx.font = Math.floor(tileSize*0.56) + "px sans-serif";
+        ctx.textAlign = "center"; ctx.textBaseline = "middle";
+        ctx.fillText("🏆", cx, cy - pulse * 2);
+      }
+    }
+  }
+
+  const hx = offX + (state.anim.x + 0.5) * tileSize;
+  const hy = offY + (state.anim.y + 0.5) * tileSize;
+  const rad = tileSize * 0.39;
+
+  const aura = ctx.createRadialGradient(hx, hy, rad*0.5, hx, hy, rad*1.55);
+  aura.addColorStop(0, "rgba(255,224,130,.55)");
+  aura.addColorStop(1, "rgba(255,224,130,0)");
+  ctx.fillStyle = aura;
+  ctx.beginPath(); ctx.arc(hx, hy, rad*1.55, 0, Math.PI*2); ctx.fill();
+
+  const angle = state.anim.dir * (Math.PI / 2);
+  ctx.save();
+  ctx.translate(hx, hy);
+  ctx.rotate(angle);
+  ctx.fillStyle = "#ffe082";
+  ctx.beginPath();
+  ctx.moveTo(rad + 9, 0);
+  ctx.lineTo(rad - 2, -7);
+  ctx.lineTo(rad - 2, 7);
+  ctx.closePath();
+  ctx.fill();
+  ctx.restore();
+
+  ctx.save();
+  ctx.beginPath(); ctx.arc(hx, hy, rad, 0, Math.PI*2); ctx.closePath(); ctx.clip();
+  const him = state.heroImages[state.heroId];
+  if(him && him.complete && him.naturalWidth > 0){
+    ctx.drawImage(him, hx - rad, hy - rad, rad*2, rad*2);
+  } else {
+    ctx.fillStyle = "#3a1c69";
+    ctx.fillRect(hx - rad, hy - rad, rad*2, rad*2);
+  }
+  ctx.restore();
+
+  ctx.strokeStyle = "#ffe082";
+  ctx.lineWidth = 3;
+  ctx.beginPath(); ctx.arc(hx, hy, rad, 0, Math.PI*2); ctx.stroke();
+
+  for(let i = state.particles.length - 1; i >= 0; i--){
+    const p = state.particles[i];
+    p.x += p.vx; p.y += p.vy; p.life -= 0.032;
+    if(p.life <= 0){ state.particles.splice(i, 1); continue; }
+    ctx.globalAlpha = p.life;
+    ctx.fillStyle = p.color;
+    ctx.beginPath(); ctx.arc(p.x, p.y, p.size * p.life, 0, Math.PI*2); ctx.fill();
+    ctx.globalAlpha = 1;
+  }
+}
+
+function renderHeroCards(){
+  const grid = document.getElementById("heroGrid");
+  grid.innerHTML = "";
+  HEROES.forEach(h => {
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "char-card" + (state.heroId === h.id ? " selected" : "");
+    btn.innerHTML =
+      '<span class="char-tag">Выбран</span>' +
+      '<div class="char-img-wrap"><img src="' + h.img + '" alt="' + h.name + '"></div>' +
+      '<div class="char-name">' + h.name + '</div>' +
+      '<div class="char-role">' + h.role + '</div>';
+    btn.addEventListener("click", () => {
+      state.heroId = h.id;
+      saveProgress();
+      SFX.take();
+      renderHeroCards();
+      updateCompanion(h.greet, "");
+    });
+    grid.appendChild(btn);
+  });
+}
+
+function renderLevelsPreview(){
+  const box = document.getElementById("levelsPreview");
+  box.innerHTML = "";
+  LEVELS.forEach((lvl, idx) => {
+    const st = state.stars[lvl.id] || 0;
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "lvl-tile" + (st > 0 ? " done" : "");
+    btn.innerHTML =
+      '<div class="lvl-num"><span>Зал ' + lvl.id + '</span><span>' + "⭐".repeat(st) + "☆".repeat(3-st) + '</span></div>' +
+      '<div class="lvl-name">' + lvl.title.replace(/^Зал \d+:\s*/, "") + '</div>' +
+      '<div class="lvl-grade">' + lvl.grade + ' | ' + lvl.topic + '</div>';
+    btn.addEventListener("click", () => openLevel(idx));
+    box.appendChild(btn);
+  });
+  document.getElementById("totalStarsBadge").textContent = "⭐ " + totalStars() + " / 30";
+}
+
+function renderLevelStrip(){
+  const strip = document.getElementById("levelStrip");
+  strip.innerHTML = "";
+  LEVELS.forEach((lvl, idx) => {
+    const st = state.stars[lvl.id] || 0;
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "lvl-pill" + (idx === state.levelIdx ? " active" : "") + (st > 0 ? " done" : "");
+    btn.textContent = lvl.id + (st > 0 ? " ⭐" + st : "");
+    btn.title = lvl.title;
+    btn.addEventListener("click", () => openLevel(idx));
+    strip.appendChild(btn);
+  });
+}
+
+function updateCompanion(text, tone){
+  const h = getHero();
+  const box = document.getElementById("companionBox");
+  box.className = "companion-box" + (tone ? " " + tone : "");
+  document.getElementById("companionImg").src = h.img;
+  document.getElementById("companionName").textContent = h.name;
+  document.getElementById("companionText").textContent = text;
+}
+
+function updateStats(){
+  const sim = state.sim;
+  if(!sim) return;
+  document.getElementById("statPotions").textContent = "🧪 " + sim.potionsGot + "/" + sim.potionsTotal;
+  document.getElementById("statSteps").textContent = "👣 " + sim.steps;
+}
+
+function renderPalette(){
+  const lvl = getLevel();
+  const pal = document.getElementById("blockPalette");
+  pal.innerHTML = "";
+  lvl.allowed.forEach(type => {
+    const def = BLOCK_DEFS[type];
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "pal-btn " + def.cls;
+    btn.dataset.blockType = type;
+    btn.innerHTML = '<span>' + def.icon + '</span><span>' + def.label + '</span>';
+    btn.addEventListener("click", () => {
+      const target = findContainer(state.blocks, state.targetContainerId) || state.blocks;
+      const nb = makeBlock(type);
+      target.push(nb);
+      if(def.container) state.targetContainerId = nb.id;
+      SFX.turn();
+      renderBlocks();
+    });
+    pal.appendChild(btn);
+  });
+}
+
+function renderPyChips(){
+  const lvl = getLevel();
+  const box = document.getElementById("pyChips");
+  box.innerHTML = "";
+  const chipMap = {
+    fwd: "вперёд()",
+    left: "налево()",
+    right: "направо()",
+    lumos: "зажечь()",
+    open: "открыть()",
+    take: "взять()",
+    repeat: "for i in range(4):\n    ",
+    if_door: "if дверь():\n    ",
+    if_dark: "if темно():\n    ",
+    if_potion: "if зелье():\n    ",
+    if_wall: "if стена():\n    ",
+    def_fn: "def заклинание():\n    ",
+    call_fn: "заклинание()"
+  };
+  lvl.allowed.forEach(k => {
+    const snippet = chipMap[k];
+    if(!snippet) return;
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "py-chip";
+    btn.textContent = snippet.split("\n")[0];
+    btn.addEventListener("click", () => {
+      const ta = document.getElementById("pyCode");
+      const start = ta.selectionStart || ta.value.length;
+      const end = ta.selectionEnd || ta.value.length;
+      const prefix = (start > 0 && ta.value[start-1] !== "\n" && ta.value[start-1] !== " ") ? "\n" : "";
+      const ins = prefix + snippet;
+      ta.value = ta.value.slice(0, start) + ins + ta.value.slice(end);
+      ta.focus();
+      ta.selectionStart = ta.selectionEnd = start + ins.length;
+    });
+    box.appendChild(btn);
+  });
+}
+
+function renderBlockNodes(list, parentEl){
+  list.forEach((b, idx) => {
+    const def = BLOCK_DEFS[b.type];
+    const item = document.createElement("div");
+    item.className = "blk-item " + def.cls + (state.activeBlockId === b.id ? " running" : "");
+
+    const row = document.createElement("div");
+    row.className = "blk-row";
+
+    const lbl = document.createElement("div");
+    lbl.className = "blk-label";
+    lbl.innerHTML = '<span>' + def.icon + '</span><span>' + def.label + '</span>';
+
+    if(b.type === "repeat"){
+      const inp = document.createElement("input");
+      inp.type = "number"; inp.min = "1"; inp.max = "30"; inp.value = String(b.count);
+      inp.className = "blk-num";
+      inp.setAttribute("aria-label", "Количество повторений");
+      inp.addEventListener("click", e => e.stopPropagation());
+      inp.addEventListener("change", () => {
+        b.count = Math.max(1, Math.min(30, parseInt(inp.value, 10) || 1));
+        inp.value = String(b.count);
+        updateTargetBadge();
+      });
+      lbl.appendChild(inp);
+      const raz = document.createElement("span");
+      raz.textContent = "раз";
+      lbl.appendChild(raz);
+    }
+
+    const tools = document.createElement("div");
+    tools.className = "blk-tools";
+
+    const btnUp = document.createElement("button");
+    btnUp.type = "button"; btnUp.className = "blk-mini"; btnUp.textContent = "↑"; btnUp.title = "Вверх";
+    btnUp.addEventListener("click", e => {
+      e.stopPropagation();
+      if(idx > 0){ [list[idx-1], list[idx]] = [list[idx], list[idx-1]]; renderBlocks(); }
+    });
+    const btnDn = document.createElement("button");
+    btnDn.type = "button"; btnDn.className = "blk-mini"; btnDn.textContent = "↓"; btnDn.title = "Вниз";
+    btnDn.addEventListener("click", e => {
+      e.stopPropagation();
+      if(idx < list.length-1){ [list[idx+1], list[idx]] = [list[idx], list[idx+1]]; renderBlocks(); }
+    });
+    const btnDel = document.createElement("button");
+    btnDel.type = "button"; btnDel.className = "blk-mini"; btnDel.textContent = "×"; btnDel.title = "Удалить";
+    btnDel.addEventListener("click", e => {
+      e.stopPropagation();
+      if(state.targetContainerId === b.id) state.targetContainerId = "root";
+      list.splice(idx, 1);
+      renderBlocks();
+    });
+    tools.append(btnUp, btnDn, btnDel);
+    row.append(lbl, tools);
+    item.appendChild(row);
+
+    if(def.container){
+      const chBox = document.createElement("div");
+      chBox.className = "blk-children" + (state.targetContainerId === b.id ? " target-active" : "");
+      chBox.addEventListener("click", e => {
+        e.stopPropagation();
+        state.targetContainerId = b.id;
+        renderBlocks();
+      });
+      if(b.children.length === 0){
+        const note = document.createElement("div");
+        note.className = "blk-drop-note";
+        note.textContent = "Нажми сюда и добавь команды внутрь...";
+        chBox.appendChild(note);
+      } else {
+        renderBlockNodes(b.children, chBox);
+      }
+      item.appendChild(chBox);
+    }
+
+    parentEl.appendChild(item);
+  });
+}
+
+function updateTargetBadge(){
+  const lbl = findContainerLabel(state.blocks, state.targetContainerId) || "Основной код";
+  if(lbl === "Основной код") state.targetContainerId = "root";
+  document.getElementById("activeTargetBadge").textContent = "Куда: " + lbl;
+}
+
+function renderBlocks(){
+  const tree = document.getElementById("blockTree");
+  tree.innerHTML = "";
+  tree.className = "block-tree" + (state.targetContainerId === "root" ? " target-active" : "");
+  if(state.blocks.length === 0){
+    const d = document.createElement("div");
+    d.className = "empty-hint";
+    d.textContent = "Нажимай на цветные блоки-заклинания сверху, чтобы собрать свой алгоритм!";
+    tree.appendChild(d);
+  } else {
+    renderBlockNodes(state.blocks, tree);
+  }
+  updateTargetBadge();
+}
+
+let runTimer = null;
+
+function stopExecution(){
+  if(runTimer){ clearTimeout(runTimer); runTimer = null; }
+  state.running = false;
+  state.activeBlockId = null;
+  document.getElementById("btnRun").disabled = false;
+  renderBlocks();
+}
+
+function resetLevelSim(){
+  stopExecution();
+  state.stepQueue = null;
+  state.stepCursor = 0;
+  state.sim = createSim(getLevel());
+  state.anim.x = state.anim.tx = state.sim.c;
+  state.anim.y = state.anim.ty = state.sim.r;
+  state.anim.dir = state.sim.dir;
+  updateStats();
+  updateCompanion(getLevel().desc, "");
+}
+
+function openLevel(idx){
+  state.levelIdx = Math.max(0, Math.min(LEVELS.length - 1, idx));
+  const lvl = getLevel();
+  document.getElementById("screenStart").classList.remove("active");
+  document.getElementById("screenGame").classList.add("active");
+  document.getElementById("lvlTitle").textContent = lvl.title;
+  document.getElementById("lvlMeta").textContent = lvl.grade + " | " + lvl.topic;
+  document.getElementById("parNote").textContent = "Цель на 3 ⭐: до " + lvl.par + " команд";
+
+  state.blocks = [];
+  state.targetContainerId = "root";
+  document.getElementById("pyCode").value = "# " + lvl.title + "\n# Напиши код заклинания здесь\n";
+
+  renderLevelStrip();
+  renderPalette();
+  renderPyChips();
+  renderBlocks();
+  resetLevelSim();
+}
+
+function buildAstAndCount(){
+  if(state.mode === "blocks"){
+    if(state.blocks.length === 0) throw new Error("Добавь хотя бы один блок-заклинание перед запуском!");
+    return { ast: blocksToAst(state.blocks), cmdCount: countBlocks(state.blocks) };
+  } else {
+    const code = document.getElementById("pyCode").value;
+    const parsed = parsePython(code);
+    if(parsed.ast.length === 0) throw new Error("Напиши хотя бы одну команду Python перед запуском!");
+    return { ast: parsed.ast, cmdCount: parsed.count };
+  }
+}
+
+function applyStepVisual(step){
+  const sn = step.snapshot;
+  state.sim.r = sn.r; state.sim.c = sn.c; state.sim.dir = sn.dir;
+  state.sim.potionsGot = sn.potionsGot; state.sim.steps = sn.steps;
+  state.sim.grid = sn.grid.map(r=>r.slice());
+  state.sim.won = sn.won; state.sim.error = sn.error;
+
+  state.anim.tx = sn.c; state.anim.ty = sn.r; state.anim.dir = sn.dir;
+  state.activeBlockId = step.blockId;
+  if(state.mode === "blocks") renderBlocks();
+  updateStats();
+
+  if(step.fx){
+    const fx = step.fx;
+    if(fx.type === "lumos"){ SFX.lumos(); spawnParticles(fx.r, fx.c, "#ffe082", 24); }
+    else if(fx.type === "open"){ SFX.open(); spawnParticles(fx.r, fx.c, "#38d9e8", 22); }
+    else if(fx.type === "take"){ SFX.take(); spawnParticles(fx.r, fx.c, "#5cf0c8", 20); }
+    else if(fx.type === "warp"){ SFX.warp(); spawnParticles(fx.r, fx.c, "#c77dff", 26); }
+    else if(fx.type === "turn"){ SFX.turn(); }
+    else if(fx.type === "err"){ SFX.err(); spawnParticles(fx.r, fx.c, "#ff6b6b", 18); }
+    else { SFX.step(); }
+  }
+}
+
+function finishRun(finalSim, cmdCount){
+  stopExecution();
+  const lvl = getLevel();
+  const h = getHero();
+  if(finalSim.error){
+    SFX.err();
+    updateCompanion(finalSim.error + " " + h.err, "err");
+    return;
+  }
+  if(finalSim.won){
+    SFX.win();
+    spawnParticles(finalSim.r, finalSim.c, "#ffe082", 36);
+    const earned = (cmdCount <= lvl.par) ? 3 : (cmdCount <= lvl.par + 3 ? 2 : 1);
+    if((state.stars[lvl.id] || 0) < earned){
+      state.stars[lvl.id] = earned;
+      saveProgress();
+    }
+    renderLevelStrip();
+    renderLevelsPreview();
+    updateCompanion(h.win, "ok");
+
+    document.getElementById("winStars").textContent = "⭐".repeat(earned) + "☆".repeat(3 - earned);
+    document.getElementById("winTitle").textContent = lvl.title + " пройден!";
+    document.getElementById("winText").textContent =
+      "Использовано команд: " + cmdCount + " (цель на 3 звезды: до " + lvl.par + "). " +
+      (earned === 3 ? "Идеальное, самое короткое заклинание!" : "Можно сделать код ещё короче ради 3 звёзд!");
+    const btnNext = document.getElementById("btnNextLevel");
+    btnNext.textContent = (state.levelIdx < LEVELS.length - 1) ? "✨ Следующий зал" : "🏆 Получить диплом";
+    document.getElementById("winModal").classList.add("open");
+  } else {
+    SFX.err();
+    if(finalSim.potionsGot < finalSim.potionsTotal){
+      updateCompanion("Собрано зелий: " + finalSim.potionsGot + " из " + finalSim.potionsTotal + ". Собери все зелья и дойди до Кубка Магии!", "err");
+    } else {
+      updateCompanion("Маг ещё не дошёл до Кубка Магии! Добавь команды, чтобы завершить маршрут.", "err");
+    }
+  }
+}
+
+function runProgram(){
+  resetLevelSim();
+  let built, compiled;
+  try{
+    built = buildAstAndCount();
+    compiled = compileTrace(built.ast, getLevel());
+  }catch(e){
+    SFX.err();
+    updateCompanion(e.message, "err");
+    return;
+  }
+  state.running = true;
+  document.getElementById("btnRun").disabled = true;
+  const delay = state.speed === 2 ? 150 : 320;
+  let i = 0;
+
+  function tick(){
+    if(!state.running) return;
+    if(i < compiled.steps.length){
+      applyStepVisual(compiled.steps[i]);
+      i++;
+      runTimer = setTimeout(tick, delay);
+    } else {
+      finishRun(compiled.finalSim, built.cmdCount);
+    }
+  }
+  tick();
+}
+
+function stepProgram(){
+  if(state.running) return;
+  if(!state.stepQueue){
+    resetLevelSim();
+    try{
+      const built = buildAstAndCount();
+      const compiled = compileTrace(built.ast, getLevel());
+      state.stepQueue = { steps: compiled.steps, finalSim: compiled.finalSim, cmdCount: built.cmdCount };
+      state.stepCursor = 0;
+    }catch(e){
+      SFX.err();
+      updateCompanion(e.message, "err");
+      return;
+    }
+  }
+  const q = state.stepQueue;
+  if(state.stepCursor < q.steps.length){
+    applyStepVisual(q.steps[state.stepCursor]);
+    state.stepCursor++;
+    if(state.stepCursor >= q.steps.length){
+      finishRun(q.finalSim, q.cmdCount);
+      state.stepQueue = null;
+    }
+  }
+}
+
+function drawDiploma(){
+  const dc = document.getElementById("diplomaCanvas");
+  const d = dc.getContext("2d");
+  const W = dc.width, H = dc.height;
+
+  const bg = d.createLinearGradient(0, 0, W, H);
+  bg.addColorStop(0, "#1c0f3d");
+  bg.addColorStop(0.5, "#110826");
+  bg.addColorStop(1, "#1e1038");
+  d.fillStyle = bg;
+  d.fillRect(0, 0, W, H);
+
+  d.strokeStyle = "#f3c44d";
+  d.lineWidth = 8;
+  d.strokeRect(32, 32, W-64, H-64);
+  d.strokeStyle = "rgba(243,196,77,.45)";
+  d.lineWidth = 2.5;
+  d.strokeRect(50, 50, W-100, H-100);
+
+  d.fillStyle = "#ffe082";
+  d.font = "36px serif";
+  d.textAlign = "center"; d.textBaseline = "middle";
+  [[74,74],[W-74,74],[74,H-74],[W-74,H-74]].forEach(([x,y])=>d.fillText("✦", x, y));
+
+  d.fillStyle = "#f3c44d";
+  d.font = "700 28px Nunito, sans-serif";
+  d.fillText("АКАДЕМИЯ ЗАКЛИНАНИЙ КОДА | ЧАС КОДА (1-11 КЛАССЫ)", W/2, 118);
+
+  d.fillStyle = "#fff6db";
+  d.font = "800 66px Cinzel, serif";
+  d.fillText("ДИПЛОМ МАГИСТРА КОДА", W/2, 198);
+
+  d.fillStyle = "#b8add4";
+  d.font = "600 28px Nunito, sans-serif";
+  d.fillText("Награждается юный программист и исследователь алгоритмов", W/2, 260);
+
+  const name = (document.getElementById("studentNameInput").value || "").trim() || "Юный Магистр Кода";
+  d.fillStyle = "#ffe082";
+  d.font = "900 54px Nunito, sans-serif";
+  d.fillText(name, W/2, 342);
+  d.strokeStyle = "rgba(243,196,77,.5)";
+  d.lineWidth = 2;
+  d.beginPath(); d.moveTo(W/2 - 340, 376); d.lineTo(W/2 + 340, 376); d.stroke();
+
+  const hero = getHero();
+  const him = state.heroImages[hero.id];
+  const cx = 290, cy = 585, rad = 148;
+  d.save();
+  d.beginPath(); d.arc(cx, cy, rad, 0, Math.PI*2); d.closePath(); d.clip();
+  if(him && him.complete && him.naturalWidth > 0){
+    d.drawImage(him, cx - rad, cy - rad, rad*2, rad*2);
+  } else {
+    d.fillStyle = "#2b1757"; d.fillRect(cx-rad, cy-rad, rad*2, rad*2);
+  }
+  d.restore();
+  d.strokeStyle = "#f3c44d"; d.lineWidth = 6;
+  d.beginPath(); d.arc(cx, cy, rad, 0, Math.PI*2); d.stroke();
+
+  d.fillStyle = "#ffe082"; d.font = "800 24px Nunito, sans-serif";
+  d.fillText(hero.name, cx, cy + rad + 36);
+
+  d.textAlign = "left";
+  const rx = 500;
+  const doneCount = Object.keys(state.stars).filter(k => state.stars[k] > 0).length;
+  const st = totalStars();
+  d.fillStyle = "#fdf6e7";
+  d.font = "700 32px Nunito, sans-serif";
+  d.fillText("За успешное освоение алгоритмов,", rx, 485);
+  d.fillText("циклов, условий и функций Python", rx, 530);
+  d.fillText("в игре «Академия Заклинаний Кода»!", rx, 575);
+
+  d.fillStyle = "#ffe082";
+  d.font = "900 38px Nunito, sans-serif";
+  d.fillText("⭐ Собрано звёзд: " + st + " из 30", rx, 650);
+  d.fillStyle = "#5cf0c8";
+  d.font = "800 28px Nunito, sans-serif";
+  d.fillText("🏰 Пройдено залов: " + doneCount + " из 10", rx, 700);
+
+  const today = new Date().toLocaleDateString("ru-RU");
+  d.fillStyle = "#b8add4";
+  d.font = "600 24px Nunito, sans-serif";
+  d.fillText("Дата выдачи: " + today, rx, 752);
+
+  d.textAlign = "center";
+  d.fillStyle = "rgba(243,196,77,.14)";
+  d.fillRect(72, H - 148, W - 144, 68);
+  d.strokeStyle = "rgba(243,196,77,.45)";
+  d.lineWidth = 1.5;
+  d.strokeRect(72, H - 148, W - 144, 68);
+  d.fillStyle = "#ffe082";
+  d.font = "800 26px Nunito, sans-serif";
+  d.fillText("Автор: SKAi  |  Instagram @skaibynadezhda  |  WhatsApp +7 776 022 12 92", W/2, H - 114);
+}
+
+document.getElementById("btnStartPlay").addEventListener("click", () => openLevel(0));
+document.getElementById("btnContinuePlay").addEventListener("click", () => {
+  const firstUnfinished = LEVELS.findIndex(l => !(state.stars[l.id] > 0));
+  openLevel(firstUnfinished >= 0 ? firstUnfinished : 0);
+});
+document.getElementById("btnHome").addEventListener("click", () => {
+  stopExecution();
+  document.getElementById("screenGame").classList.remove("active");
+  document.getElementById("screenStart").classList.add("active");
+  renderLevelsPreview();
+});
+document.getElementById("btnSound").addEventListener("click", e => {
+  soundOn = !soundOn;
+  e.currentTarget.textContent = soundOn ? "🔊 Звук" : "🔇 Без звука";
+  e.currentTarget.setAttribute("aria-pressed", String(soundOn));
+});
+document.getElementById("btnRun").addEventListener("click", runProgram);
+document.getElementById("btnStep").addEventListener("click", stepProgram);
+document.getElementById("btnReset").addEventListener("click", resetLevelSim);
+document.getElementById("btnHint").addEventListener("click", () => {
+  SFX.lumos();
+  updateCompanion("💡 Подсказка: " + getLevel().hint, "");
+});
+document.getElementById("btnSpeed").addEventListener("click", e => {
+  state.speed = state.speed === 1 ? 2 : 1;
+  e.currentTarget.textContent = state.speed === 2 ? "⚡ 2x" : "⚡ 1x";
+});
+
+document.getElementById("blockTree").addEventListener("click", () => {
+  state.targetContainerId = "root";
+  renderBlocks();
+});
+document.getElementById("btnClearBlocks").addEventListener("click", () => {
+  state.blocks = [];
+  state.targetContainerId = "root";
+  renderBlocks();
+});
+
+function setMode(m){
+  state.mode = m;
+  document.getElementById("tabBlocks").classList.toggle("active", m === "blocks");
+  document.getElementById("tabPython").classList.toggle("active", m === "python");
+  document.getElementById("tabBlocks").setAttribute("aria-selected", String(m === "blocks"));
+  document.getElementById("tabPython").setAttribute("aria-selected", String(m === "python"));
+  document.getElementById("panelBlocks").classList.toggle("active", m === "blocks");
+  document.getElementById("panelPython").classList.toggle("active", m === "python");
+  if(m === "python" && state.blocks.length > 0){
+    const cur = document.getElementById("pyCode").value.trim();
+    if(!cur || cur.split("\n").every(l => l.trim().startsWith("#") || !l.trim())){
+      document.getElementById("pyCode").value = blocksToPython(state.blocks);
+    }
+  }
+}
+document.getElementById("tabBlocks").addEventListener("click", () => setMode("blocks"));
+document.getElementById("tabPython").addEventListener("click", () => setMode("python"));
+document.getElementById("btnSyncFromBlocks").addEventListener("click", () => {
+  document.getElementById("pyCode").value = blocksToPython(state.blocks);
+  SFX.turn();
+});
+
+document.getElementById("btnReplayWin").addEventListener("click", () => {
+  document.getElementById("winModal").classList.remove("open");
+  resetLevelSim();
+});
+document.getElementById("btnNextLevel").addEventListener("click", () => {
+  document.getElementById("winModal").classList.remove("open");
+  if(state.levelIdx < LEVELS.length - 1) openLevel(state.levelIdx + 1);
+  else openDiplomaModal();
+});
+document.getElementById("btnOpenDiplomaWin").addEventListener("click", () => {
+  document.getElementById("winModal").classList.remove("open");
+  openDiplomaModal();
+});
+
+function openDiplomaModal(){
+  document.getElementById("studentNameInput").value = state.studentName;
+  drawDiploma();
+  document.getElementById("diplomaModal").classList.add("open");
+}
+document.getElementById("btnDiplomaTop").addEventListener("click", openDiplomaModal);
+document.getElementById("btnCloseDiploma").addEventListener("click", () => {
+  document.getElementById("diplomaModal").classList.remove("open");
+});
+document.getElementById("studentNameInput").addEventListener("input", e => {
+  state.studentName = e.target.value;
+  saveProgress();
+  drawDiploma();
+});
+document.getElementById("btnDownloadDiploma").addEventListener("click", () => {
+  drawDiploma();
+  const a = document.createElement("a");
+  a.download = "diplom-magistr-koda-skai.png";
+  a.href = document.getElementById("diplomaCanvas").toDataURL("image/png");
+  a.click();
+});
+
+window.__MAGIC_HOC__ = {
+  LEVELS,
+  state,
+  openLevel,
+  setMode,
+  makeBlock,
+  renderBlocks,
+  parsePython,
+  blocksToAst,
+  countBlocks,
+  compileTrace,
+  runProgram
+};
+
+loadSaved();
+preloadImages();
+renderHeroCards();
+renderLevelsPreview();
+requestAnimationFrame(renderLoop);
+})();
+</script>
+</body>
+</html>
