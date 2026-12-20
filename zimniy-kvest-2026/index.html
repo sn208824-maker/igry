@@ -214,6 +214,11 @@ input.name:focus{border-color:var(--teal);box-shadow:0 0 0 4px rgba(20,184,166,.
   .level{min-height:74px}
   .author{margin-top:12px}
 }
+
+/* SKAi: 3D-фон зимней ночи */
+html body{background:#071a36 url('art/winter-bg.webp') center/cover fixed no-repeat !important}
+html body::before{content:"";position:fixed;inset:0;background:linear-gradient(180deg,rgba(7,26,54,.25),rgba(7,26,54,.45));pointer-events:none;z-index:0}
+body > *{position:relative;z-index:1}
 </style>
   <meta property="og:type" content="website">
   <meta property="og:title" content="Тайна Новогоднего Экспресса | SKAi">
