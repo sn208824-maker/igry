@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Алтын Шаңырақ / Золотой Шанырак | SKAi Kids</title>
+  <meta name="description" content="Интерактивный двуязычный познавательный квест по культуре Казахстана для 1-11 классов на русском и казахском языках. Бренд SKAi Kids.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Алтын Шаңырақ / Золотой Шанырак: квест по культуре Казахстана">
+  <meta property="og:description" content="Познавательное путешествие по традициям, музыке, дастархану и жемчужинам Казахстана для 1-11 классов на двух языках.">
+  <meta property="og:image" content="https://sn208824-maker.github.io/igry/qazaq-culture-quest-skai/media/hero-steppe.webp">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%230D3B66' stroke='%23D4A017' stroke-width='4'/%3E%3Ccircle cx='32' cy='32' r='18' fill='none' stroke='%23F2C94C' stroke-width='3'/%3E%3Cpath d='M16 26 Q32 18 48 26 M16 38 Q32 46 48 38 M26 16 Q18 32 26 48 M38 16 Q46 32 38 48' fill='none' stroke='%23F2C94C' stroke-width='2.5'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800;900&family=Nunito:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="ornament-ribbon" aria-hidden="true"></div>
+
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <button type="button" class="brand-btn" id="btnHomeBrand" aria-label="На стартовый экран">
+        <span class="brand-emblem" aria-hidden="true">
+          <svg viewBox="0 0 40 40" width="32" height="32">
+            <circle cx="20" cy="20" r="18" fill="#0D3B66" stroke="#F2C94C" stroke-width="2.4"/>
+            <circle cx="20" cy="20" r="11" fill="none" stroke="#F2C94C" stroke-width="2"/>
+            <path d="M10 16 Q20 11 30 16 M10 24 Q20 29 30 24 M16 10 Q11 20 16 30 M24 10 Q29 20 24 30" fill="none" stroke="#F2C94C" stroke-width="1.8"/>
+          </svg>
+        </span>
+        <span class="brand-text">
+          <span class="brand-name" id="brandTitle">Алтын Шаңырақ</span>
+          <span class="brand-sub" id="brandSub">SKAi Kids</span>
+        </span>
+      </button>
+
+      <div class="topbar-controls">
+        <div class="lang-switch" role="group" aria-label="Выбор языка">
+          <button type="button" class="lang-btn" id="langKz" data-lang="kz" aria-pressed="false">ҚАЗ</button>
+          <button type="button" class="lang-btn active" id="langRu" data-lang="ru" aria-pressed="true">РУС</button>
+        </div>
+        <button type="button" class="icon-btn" id="btnSound" aria-pressed="true" aria-label="Звук">
+          <svg id="iconSoundOn" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+            <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+            <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+          </svg>
+          <svg id="iconSoundOff" class="hidden" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+            <line x1="23" y1="9" x2="17" y2="15"></line>
+            <line x1="17" y1="9" x2="23" y2="15"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container main-wrap">
+    <!-- START SCREEN -->
+    <section id="screenStart" class="screen active" aria-labelledby="heroHeading">
+      <div class="hero-card">
+        <div class="hero-media">
+          <img src="media/hero-steppe.webp" alt="Казахские дети у нарядной юрты в солнечной степи на фоне гор" width="1280" height="720" fetchpriority="high">
+        </div>
+        <div class="hero-body">
+          <div class="hero-badge" id="heroBadge">Познавательный квест для 1-11 классов</div>
+          <h1 id="heroHeading">Золотой Шанырак: квест по культуре Казахстана</h1>
+          <p class="hero-lead" id="heroLead">Соберите 6 золотых артефактов степи, откройте секреты юрты, кюев, дастархана и легенд, и получите именной диплом!</p>
+        </div>
+      </div>
+
+      <div class="setup-grid">
+        <div class="panel setup-panel">
+          <h2 class="panel-title" id="setupStep1Title">1. Участник и ступень обучения</h2>
+
+          <div class="field-group">
+            <label for="playerNameInput" class="field-label" id="nameLabel">Имя участника (для диплома)</label>
+            <input type="text" id="playerNameInput" class="text-input" maxlength="40" autocomplete="name" placeholder="Например: Алия или Арман">
+          </div>
+
+          <div class="field-group">
+            <span class="field-label" id="gradeLabel">Выберите класс (уровень заданий)</span>
+            <div class="grade-grid" id="gradeGrid" role="radiogroup" aria-labelledby="gradeLabel"></div>
+          </div>
+        </div>
+
+        <div class="panel char-panel">
+          <h2 class="panel-title" id="setupStep2Title">2. Выберите героя-проводника</h2>
+          <div class="char-grid" id="charGrid" role="radiogroup" aria-labelledby="setupStep2Title"></div>
+          <div class="char-preview-quote" id="charPreviewQuote"></div>
+        </div>
+      </div>
+
+      <div class="start-cta-wrap">
+        <button type="button" class="btn-primary btn-xl" id="btnStartQuest">
+          <span id="btnStartText">Отправиться в путешествие</span>
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="5" y1="12" x2="19" y2="12"></line>
+            <polyline points="12 5 19 12 12 19"></polyline>
+          </svg>
+        </button>
+      </div>
+    </section>
+
+    <!-- MAP SCREEN -->
+    <section id="screenMap" class="screen" aria-labelledby="mapHeading">
+      <div class="map-header-card">
+        <div class="guide-strip">
+          <div class="guide-avatar-wrap">
+            <img id="mapGuideImg" src="media/char-batyr.webp" alt="Персонаж-проводник" width="120" height="120">
+          </div>
+          <div class="guide-speech">
+            <div class="guide-meta">
+              <strong id="mapGuideName">Батыр</strong>
+              <span class="pill-grade" id="mapGradePill">1-4 классы</span>
+            </div>
+            <p id="mapGuideLine">Добро пожаловать в степь! Выбирай любую станцию на карте, чтобы собрать все 6 золотых артефактов.</p>
+          </div>
+        </div>
+
+        <div class="progress-summary">
+          <div class="progress-numbers">
+            <span id="mapProgressLabel">Собрано артефактов:</span>
+            <strong id="mapProgressValue">0 / 6</strong>
+          </div>
+          <div class="progress-bar-track" aria-hidden="true">
+            <div class="progress-bar-fill" id="mapProgressFill" style="width: 0%"></div>
+          </div>
+          <div class="artifact-tray" id="mapArtifactTray" aria-label="Коллекция артефактов"></div>
+        </div>
+      </div>
+
+      <div class="map-title-row">
+        <h2 id="mapHeading">Карта путешествия</h2>
+        <button type="button" class="btn-secondary btn-sm" id="btnChangeSetup">Изменить героя / класс</button>
+      </div>
+
+      <div class="stations-grid" id="stationsGrid"></div>
+
+      <div class="map-finish-bar hidden" id="mapFinishBar">
+        <button type="button" class="btn-gold btn-xl" id="btnGoDiploma">Получить именной диплом</button>
+      </div>
+    </section>
+
+    <!-- STATION SCREEN -->
+    <section id="screenStation" class="screen" aria-labelledby="stationTitle">
+      <div class="station-topbar">
+        <button type="button" class="btn-secondary btn-sm" id="btnBackToMap">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="19" y1="12" x2="5" y2="12"></line>
+            <polyline points="12 19 5 12 12 5"></polyline>
+          </svg>
+          <span id="btnBackText">На карту</span>
+        </button>
+        <div class="station-step-pill" id="stationStepPill">Задание 1 из 2</div>
+      </div>
+
+      <div class="station-hero-bar">
+        <div class="station-icon-badge" id="stationIconBadge" aria-hidden="true"></div>
+        <div>
+          <h2 id="stationTitle">Юрта и орнамент</h2>
+          <p class="station-subtitle" id="stationSubtitle">Соберите секреты традиционного жилища</p>
+        </div>
+      </div>
+
+      <div class="station-guide-box" id="stationGuideBox">
+        <div class="guide-avatar-wrap small">
+          <img id="stationGuideImg" src="media/char-batyr.webp" alt="Проводник" width="96" height="96">
+        </div>
+        <div class="guide-speech">
+          <strong id="stationGuideName">Батыр</strong>
+          <p id="stationGuideText"></p>
+        </div>
+      </div>
+
+      <div class="task-card" id="taskCard">
+        <div class="task-prompt" id="taskPrompt"></div>
+        <div class="task-interactive" id="taskInteractive"></div>
+      </div>
+
+      <div class="feedback-card hidden" id="feedbackCard" role="status" aria-live="polite">
+        <div class="feedback-status" id="feedbackStatus"></div>
+        <p class="feedback-explain" id="feedbackExplain"></p>
+        <div class="fact-box">
+          <span class="fact-tag" id="factTag">Знаете ли вы?</span>
+          <p class="fact-text" id="factText"></p>
+        </div>
+        <div class="feedback-actions">
+          <button type="button" class="btn-primary" id="btnNextTask">Далее</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- DIPLOMA SCREEN -->
+    <section id="screenDiploma" class="screen" aria-labelledby="diplomaHeading">
+      <div class="diploma-celebrate-head">
+        <h2 id="diplomaHeading">Поздравляем! Золотой Шанырак собран!</h2>
+        <p id="diplomaLead">Вы прошли все 6 станций и открыли богатую культуру Казахстана.</p>
+      </div>
+
+      <div class="diploma-collection panel">
+        <h3 class="panel-title" id="collectionTitle">Ваша коллекция из 6 золотых артефактов</h3>
+        <div class="collection-grid" id="diplomaCollectionGrid"></div>
+      </div>
+
+      <div class="diploma-preview-card" id="diplomaPreviewCard">
+        <div class="diploma-ornament-frame">
+          <div class="diploma-top-row">
+            <img src="media/diploma-emblem.webp" alt="Золотой Шанырак" class="diploma-emblem-img" width="110" height="110">
+            <div class="diploma-titles">
+              <div class="diploma-kicker" id="dipKicker">SKAi KIDS | КУЛЬТУРА КАЗАХСТАНА</div>
+              <div class="diploma-main-title" id="dipTitle">ДИПЛОМ</div>
+              <div class="diploma-subtitle" id="dipSubtitle">ПОБЕДИТЕЛЯ ПОЗНАВАТЕЛЬНОГО КВЕСТА</div>
+            </div>
+            <div class="diploma-char-ring">
+              <img id="dipCharImg" src="media/char-batyr.webp" alt="Герой-проводник" width="104" height="104">
+            </div>
+          </div>
+
+          <div class="diploma-awarded" id="dipAwarded">Награждается</div>
+          <div class="diploma-student-name" id="dipStudentName">Юный исследователь</div>
+          <div class="diploma-meta-line" id="dipMetaLine">Ступень: 1-4 классы | Результат: 12 из 12 | Артефакты: 6 из 6</div>
+          <p class="diploma-body-text" id="dipBodyText">За успешное прохождение интерактивного квеста «Алтын Шаңырақ / Золотой Шанырак», знание традиций, музыки, дастархана и наследия Казахстана.</p>
+
+          <div class="diploma-footer-row">
+            <span id="dipDate">20.12.2026</span>
+            <span class="diploma-brand-sign">Автор: SKAi | Instagram @skaibynadezhda | WhatsApp +7 776 022 12 92</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="diploma-actions">
+        <button type="button" class="btn-gold btn-lg" id="btnDownloadDiploma">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+            <polyline points="7 10 12 15 17 10"></polyline>
+            <line x1="12" y1="15" x2="12" y2="3"></line>
+          </svg>
+          <span id="btnDownloadText">Скачать диплом PNG</span>
+        </button>
+        <button type="button" class="btn-secondary btn-lg" id="btnPrintDiploma">Распечатать</button>
+        <button type="button" class="btn-secondary btn-lg" id="btnRestartQuest">Пройти снова</button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="ornament-ribbon thin" aria-hidden="true"></div>
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <strong>SKAi Kids</strong>
+        <span id="footerTagline">Двуязычный познавательный квест по культуре Казахстана (1-11 классы)</span>
+      </div>
+      <div class="footer-contacts" id="footerContacts">
+        <span id="footerAuthorLabel">Автор: SKAi</span>
+        <span class="sep" aria-hidden="true">|</span>
+        <a href="https://www.instagram.com/skaibynadezhda/" target="_blank" rel="noopener noreferrer">Instagram @skaibynadezhda</a>
+        <span class="sep" aria-hidden="true">|</span>
+        <a href="https://wa.me/77760221292" target="_blank" rel="noopener noreferrer">WhatsApp +7 776 022 12 92</a>
+      </div>
+    </div>
+  </footer>
+
+  <canvas id="diplomaCanvas" width="1400" height="990" class="hidden" aria-hidden="true"></canvas>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
