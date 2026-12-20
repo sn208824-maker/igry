@@ -1,0 +1,2972 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#060d1f">
+<title>КосмоКод: Экипаж станции (Час кода, 1-11 классы)</title>
+<meta name="description" content="Интерактивная игра-программирование Час кода в стиле космической станции для 1-11 классов. 10 миссий, визуальные блоки и Python, 4 космонавта и именной сертификат. Автор: SKAi.">
+<meta property="og:title" content="КосмоКод: Экипаж станции (Час кода, 1-11 классы)">
+<meta property="og:description" content="Программируй маршрут космонавта по отсекам станции: визуальные блоки и Python, циклы, условия, функции и поиск бага-саботажника. Автор: SKAi.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="media/station-banner.webp">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23060d1f'/%3E%3Crect x='16' y='14' width='32' height='36' rx='14' fill='%2318c4d8'/%3E%3Crect x='26' y='20' width='20' height='12' rx='6' fill='%23bdf7ff'/%3E%3Crect x='10' y='24' width='8' height='18' rx='4' fill='%230e8a9c'/%3E%3Ccircle cx='50' cy='14' r='4' fill='%23f0b92b'/%3E%3C/svg%3E">
+<style>
+@font-face{font-family:"Unbounded";src:url("fonts/unbounded.woff") format("woff");font-weight:200 900;font-display:swap}
+@font-face{font-family:"Onest";src:url("fonts/onest.woff") format("woff");font-weight:100 900;font-display:swap}
+:root{
+  --bg-deep:#060d1f;
+  --bg-panel:#0d1c36;
+  --bg-elev:#13294d;
+  --bg-console:#081326;
+  --cyan:#18c4d8;
+  --cyan-l:#5be8f7;
+  --cyan-d:#0c7c8c;
+  --gold:#f0b92b;
+  --gold-l:#ffd966;
+  --ruby:#ef445c;
+  --ruby-d:#a91d34;
+  --emerald:#22d38a;
+  --emerald-d:#128c58;
+  --purple:#9361ff;
+  --purple-d:#5e35b8;
+  --ink:#f4f7fb;
+  --muted:#9fb4d1;
+  --border:rgba(91,232,247,.22);
+  --border-gold:rgba(240,185,43,.34);
+  --radius:16px;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;overflow-x:hidden;background-color:#060d1f}
+body{
+  min-height:100dvh;
+  color:var(--ink);
+  font-family:"Onest",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  font-size:15px;
+  line-height:1.45;
+  background:
+    radial-gradient(920px 540px at 12% -8%, rgba(24,196,216,.22), transparent 58%),
+    radial-gradient(760px 480px at 92% 6%, rgba(240,185,43,.16), transparent 56%),
+    radial-gradient(640px 440px at 50% 108%, rgba(239,68,92,.12), transparent 62%),
+    linear-gradient(175deg,#09162e 0%,var(--bg-deep) 60%,#040814 100%);
+  display:flex;
+  flex-direction:column;
+  -webkit-tap-highlight-color:transparent;
+}
+button,input,select,textarea{font-family:inherit}
+button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{
+  outline:2px solid var(--cyan-l);outline-offset:2px;
+}
+.hidden{display:none !important}
+.wrap{width:100%;max-width:1320px;margin:0 auto;padding:12px 16px}
+
+/* Topbar */
+header.topbar{
+  position:sticky;top:0;z-index:40;
+  background:rgba(6,13,31,.9);
+  border-bottom:1.5px solid var(--border);
+  backdrop-filter:blur(12px);
+}
+.topbar-in{
+  max-width:1320px;margin:0 auto;padding:10px 16px;
+  display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;
+}
+.brand{display:flex;align-items:center;gap:10px;min-width:0;cursor:pointer}
+.brand-badge{
+  width:42px;height:42px;border-radius:12px;flex:0 0 auto;
+  background:linear-gradient(145deg,#18c4d8,#0d3b66);
+  border:2px solid var(--gold);
+  box-shadow:0 4px 14px rgba(24,196,216,.3);
+  display:grid;place-items:center;
+}
+.brand h1{
+  margin:0;font-family:"Unbounded",sans-serif;font-size:clamp(15px,2.1vw,20px);
+  line-height:1.15;color:var(--ink);letter-spacing:-.01em;
+}
+.brand .sub{font-size:12px;color:var(--cyan-l);font-weight:600;margin-top:2px}
+.top-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.btn-top{
+  display:inline-flex;align-items:center;gap:6px;
+  min-height:40px;padding:8px 13px;border-radius:11px;
+  border:1.5px solid rgba(244,247,251,.18);
+  background:rgba(19,41,77,.78);color:var(--ink);
+  font-size:13px;font-weight:600;cursor:pointer;text-decoration:none;
+  transition:transform .12s,background .15s,border-color .15s;
+}
+.btn-top:hover{background:rgba(24,196,216,.22);border-color:var(--cyan-l);transform:translateY(-1px)}
+.btn-top.gold{
+  background:linear-gradient(180deg,var(--gold-l),var(--gold));
+  color:#171002;border-color:#ffe799;font-weight:700;
+}
+.btn-top.gold:hover{filter:brightness(1.06)}
+.stars-pill{
+  display:inline-flex;align-items:center;gap:6px;
+  min-height:40px;padding:6px 12px;border-radius:11px;
+  background:rgba(240,185,43,.14);border:1.5px solid var(--border-gold);
+  color:var(--gold-l);font-weight:700;font-size:13px;
+}
+
+/* START SCREEN */
+.start-screen{
+  display:flex;flex-direction:column;gap:18px;padding:12px 0 20px;
+}
+.hero-banner-card{
+  position:relative;border-radius:22px;overflow:hidden;
+  border:1.5px solid var(--border);
+  background:#071226;
+  box-shadow:0 20px 50px rgba(0,0,0,.45);
+}
+.hero-banner-grid{
+  display:grid;grid-template-columns:1.15fr 1fr;align-items:stretch;
+}
+.hero-img-wrap{
+  position:relative;min-height:300px;background:#050c1a;overflow:hidden;
+}
+.hero-img-wrap img{
+  width:100%;height:100%;object-fit:cover;display:block;
+}
+.hero-img-wrap::after{
+  content:"";position:absolute;inset:0;
+  background:linear-gradient(90deg,transparent 62%,rgba(7,18,38,.95) 100%);
+  pointer-events:none;
+}
+.hero-copy{
+  padding:26px 28px;display:flex;flex-direction:column;justify-content:center;gap:14px;
+  background:linear-gradient(155deg,rgba(13,28,54,.96),rgba(6,13,31,.98));
+}
+.tag-row{display:flex;gap:8px;flex-wrap:wrap}
+.pill-tag{
+  display:inline-flex;align-items:center;gap:6px;
+  padding:5px 11px;border-radius:999px;font-size:12px;font-weight:700;
+  background:rgba(24,196,216,.16);border:1px solid rgba(91,232,247,.35);color:var(--cyan-l);
+}
+.pill-tag.gold{
+  background:rgba(240,185,43,.16);border-color:rgba(240,185,43,.45);color:var(--gold-l);
+}
+.hero-copy h2{
+  margin:0;font-family:"Unbounded",sans-serif;
+  font-size:clamp(22px,3vw,32px);line-height:1.18;color:var(--ink);
+}
+.hero-copy p{margin:0;color:var(--muted);font-size:15px;max-width:52ch}
+.grade-row{display:flex;gap:8px;flex-wrap:wrap}
+.grade-btn{
+  min-height:42px;padding:8px 14px;border-radius:11px;
+  border:1.5px solid rgba(244,247,251,.18);
+  background:rgba(8,19,38,.8);color:var(--ink);
+  font-size:13px;font-weight:700;cursor:pointer;transition:all .15s;
+}
+.grade-btn:hover{border-color:var(--cyan-l)}
+.grade-btn.active{
+  background:linear-gradient(180deg,var(--cyan),var(--cyan-d));
+  border-color:var(--cyan-l);color:#fff;box-shadow:0 4px 16px rgba(24,196,216,.35);
+}
+.btn-launch{
+  display:inline-flex;align-items:center;justify-content:center;gap:10px;
+  min-height:52px;padding:12px 24px;border-radius:14px;border:none;
+  background:linear-gradient(180deg,#ffd966 0%,#f0b92b 100%);
+  color:#171002;font-family:"Unbounded",sans-serif;font-size:15px;font-weight:700;
+  cursor:pointer;box-shadow:0 8px 24px rgba(240,185,43,.34);
+  transition:transform .14s,filter .14s;align-self:flex-start;
+}
+.btn-launch:hover{transform:translateY(-2px);filter:brightness(1.06)}
+
+/* Crew Selection */
+.section-head{
+  display:flex;align-items:flex-end;justify-content:space-between;gap:10px;flex-wrap:wrap;
+  margin-bottom:10px;
+}
+.section-head h3{
+  margin:0;font-family:"Unbounded",sans-serif;font-size:17px;color:var(--ink);
+}
+.section-head span{font-size:13px;color:var(--muted)}
+.crew-grid{
+  display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;
+}
+.crew-card{
+  position:relative;display:flex;flex-direction:column;text-align:left;
+  padding:12px;border-radius:18px;
+  border:2px solid rgba(244,247,251,.14);
+  background:linear-gradient(180deg,rgba(19,41,77,.82),rgba(9,20,40,.92));
+  color:var(--ink);cursor:pointer;transition:transform .16s,border-color .16s,box-shadow .16s;
+}
+.crew-card:hover{transform:translateY(-3px);border-color:var(--cyan-l)}
+.crew-card.selected{
+  border-color:var(--gold);
+  box-shadow:0 0 0 3px rgba(240,185,43,.22), 0 12px 28px rgba(0,0,0,.38);
+}
+.crew-card.selected::after{
+  content:"ВЫБРАН";position:absolute;top:18px;right:18px;
+  padding:4px 9px;border-radius:999px;font-size:11px;font-weight:800;
+  background:var(--gold);color:#171002;letter-spacing:.03em;
+}
+.crew-photo{
+  width:100%;aspect-ratio:1/1;border-radius:13px;overflow:hidden;
+  background:#050b18;margin-bottom:10px;border:1px solid rgba(255,255,255,.1);
+}
+.crew-photo img{width:100%;height:100%;object-fit:cover;display:block}
+.crew-name{font-family:"Unbounded",sans-serif;font-size:14px;font-weight:700;margin-bottom:3px}
+.crew-role{font-size:12px;color:var(--cyan-l);font-weight:600;margin-bottom:6px}
+.crew-quote{font-size:12.5px;color:var(--muted);line-height:1.35}
+
+/* WORKSPACE */
+.levels-bar{
+  display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:6px;margin-bottom:12px;
+}
+.lvl-btn{
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  min-height:50px;padding:4px 2px;border-radius:11px;
+  border:1.5px solid rgba(244,247,251,.14);
+  background:rgba(13,28,54,.84);color:var(--ink);
+  cursor:pointer;transition:all .14s;
+}
+.lvl-btn:hover{border-color:var(--cyan-l);transform:translateY(-1px)}
+.lvl-btn.active{
+  background:linear-gradient(180deg,rgba(24,196,216,.34),rgba(13,28,54,.96));
+  border-color:var(--cyan-l);box-shadow:0 0 0 2px rgba(24,196,216,.24);
+}
+.lvl-btn.done{border-color:rgba(34,211,138,.55)}
+.lvl-num{font-family:"Unbounded",sans-serif;font-size:13px;font-weight:700}
+.lvl-stars{font-size:11px;letter-spacing:1px;color:var(--gold);min-height:14px}
+.lvl-stars.empty{color:rgba(244,247,251,.25)}
+
+/* Communicator & Mission Banner */
+.mission-strip{
+  display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:14px;
+  background:linear-gradient(135deg,rgba(19,41,77,.88),rgba(8,19,38,.94));
+  border:1.5px solid var(--border);border-radius:16px;padding:12px 16px;margin-bottom:12px;
+}
+.comm-avatar{
+  width:62px;height:62px;border-radius:14px;overflow:hidden;flex:0 0 auto;
+  border:2px solid var(--cyan);box-shadow:0 4px 14px rgba(24,196,216,.28);
+  background:#050b18;cursor:pointer;
+}
+.comm-avatar img{width:100%;height:100%;object-fit:cover;display:block}
+.mission-meta{min-width:0}
+.mission-kicker{
+  display:flex;align-items:center;gap:8px;flex-wrap:wrap;
+  font-size:12px;font-weight:700;color:var(--cyan-l);margin-bottom:3px;
+}
+.mission-title{
+  margin:0 0 4px;font-family:"Unbounded",sans-serif;font-size:clamp(15px,2vw,19px);
+  color:var(--ink);
+}
+.comm-bubble{
+  font-size:13.5px;color:#dbe8fa;line-height:1.4;
+}
+.comm-bubble b{color:var(--gold-l)}
+.goal-badges{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.g-pill{
+  display:inline-flex;align-items:center;gap:5px;
+  padding:6px 11px;border-radius:999px;font-size:12.5px;font-weight:700;
+  background:rgba(6,13,31,.75);border:1.5px solid rgba(244,247,251,.18);color:var(--ink);
+  white-space:nowrap;
+}
+.g-pill.met{
+  background:rgba(34,211,138,.18);border-color:var(--emerald);color:#a7ffd8;
+}
+
+/* Main 2-column workspace */
+.workspace{
+  display:grid;grid-template-columns:minmax(320px,1.05fr) minmax(340px,1fr);
+  gap:14px;align-items:start;
+}
+.panel{
+  background:rgba(13,28,54,.86);
+  border:1.5px solid var(--border);
+  border-radius:18px;padding:14px;
+  box-shadow:0 12px 32px rgba(0,0,0,.32);
+}
+
+/* Left: Canvas stage */
+.stage-top{
+  display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;
+  margin-bottom:10px;
+}
+.sector-badge{
+  display:inline-flex;align-items:center;gap:6px;
+  padding:5px 11px;border-radius:9px;
+  background:rgba(24,196,216,.15);border:1px solid rgba(91,232,247,.32);
+  font-size:12.5px;font-weight:700;color:var(--cyan-l);
+}
+.speed-row{display:flex;align-items:center;gap:6px;font-size:12.5px;color:var(--muted)}
+.speed-btn{
+  min-height:32px;padding:4px 10px;border-radius:8px;
+  border:1px solid rgba(244,247,251,.18);background:rgba(6,13,31,.7);
+  color:var(--ink);font-size:12px;font-weight:700;cursor:pointer;
+}
+.speed-btn.active{background:var(--cyan);color:#04131c;border-color:var(--cyan-l)}
+.canvas-box{
+  position:relative;width:100%;aspect-ratio:4/3;
+  border-radius:14px;overflow:hidden;
+  background:#050b18;border:2px solid rgba(91,232,247,.25);
+  box-shadow:inset 0 0 40px rgba(0,0,0,.6);
+}
+#gameCanvas{
+  width:100%;height:100%;display:block;touch-action:none;
+}
+.legend-row{
+  display:flex;flex-wrap:wrap;gap:8px 12px;margin-top:10px;
+  padding:9px 12px;border-radius:11px;background:rgba(6,13,31,.65);
+  border:1px solid rgba(244,247,251,.1);font-size:12px;color:var(--muted);
+}
+.leg-item{display:inline-flex;align-items:center;gap:5px}
+.leg-dot{width:11px;height:11px;border-radius:3px;display:inline-block}
+.exec-bar{
+  display:grid;grid-template-columns:1.35fr 1fr 1fr 1fr;gap:8px;margin-top:12px;
+}
+.btn-exec{
+  display:inline-flex;align-items:center;justify-content:center;gap:6px;
+  min-height:46px;padding:10px 12px;border-radius:12px;border:none;
+  font-size:13.5px;font-weight:700;cursor:pointer;
+  transition:transform .12s,filter .14s,opacity .14s;
+}
+.btn-exec:hover:not(:disabled){transform:translateY(-1px);filter:brightness(1.07)}
+.btn-exec:disabled{opacity:.5;cursor:not-allowed}
+.btn-run{background:linear-gradient(180deg,#2ee599,#18b874);color:#041f12;box-shadow:0 4px 16px rgba(34,211,138,.3)}
+.btn-step{background:linear-gradient(180deg,#35d2e6,#129ab0);color:#031a21}
+.btn-reset{background:rgba(244,247,251,.12);color:var(--ink);border:1.5px solid rgba(244,247,251,.2)}
+.btn-hint{background:rgba(240,185,43,.18);color:var(--gold-l);border:1.5px solid var(--border-gold)}
+.status-log{
+  margin-top:10px;padding:10px 12px;border-radius:11px;min-height:44px;
+  background:var(--bg-console);border:1px solid rgba(91,232,247,.18);
+  font-size:13px;color:#cfe2f7;display:flex;align-items:center;gap:8px;
+}
+.status-log.err{border-color:rgba(239,68,92,.65);background:rgba(239,68,92,.14);color:#ffd0d8}
+.status-log.ok{border-color:rgba(34,211,138,.65);background:rgba(34,211,138,.14);color:#c8ffe8}
+
+/* Right: Code Editor (Blocks + Python) */
+.mode-tabs{
+  display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px;
+}
+.mode-tab{
+  min-height:44px;padding:9px 12px;border-radius:11px;
+  border:1.5px solid rgba(244,247,251,.16);
+  background:rgba(6,13,31,.65);color:var(--muted);
+  font-family:"Unbounded",sans-serif;font-size:12.5px;font-weight:700;
+  cursor:pointer;transition:all .14s;
+}
+.mode-tab.active{
+  background:linear-gradient(180deg,rgba(24,196,216,.28),rgba(13,28,54,.95));
+  border-color:var(--cyan-l);color:var(--ink);
+}
+
+/* Palette */
+.palette-box{margin-bottom:12px}
+.palette-label{
+  font-size:12px;font-weight:700;color:var(--muted);margin-bottom:7px;
+  display:flex;align-items:center;justify-content:space-between;gap:8px;
+}
+.palette-grid{display:flex;flex-wrap:wrap;gap:7px}
+.pal-btn{
+  display:inline-flex;align-items:center;gap:6px;
+  min-height:40px;padding:7px 12px;border-radius:10px;border:none;
+  color:#fff;font-size:13px;font-weight:700;cursor:pointer;
+  box-shadow:0 3px 0 rgba(0,0,0,.35);
+  transition:transform .1s,filter .12s;
+}
+.pal-btn:hover{transform:translateY(-1px);filter:brightness(1.08)}
+.pal-btn:active{transform:translateY(1px)}
+.c-move{background:linear-gradient(180deg,#1d9bf0,#126eb0)}
+.c-act{background:linear-gradient(180deg,#1fc483,#128c58)}
+.c-loop{background:linear-gradient(180deg,#e59c1a,#b37107)}
+.c-cond{background:linear-gradient(180deg,#9b63ff,#6634c7)}
+.c-fn{background:linear-gradient(180deg,#e64c71,#a82344)}
+
+/* Target bar for nested insertion */
+.target-bar{
+  display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;
+  padding:8px 11px;border-radius:10px;margin-bottom:8px;
+  background:rgba(24,196,216,.14);border:1px solid rgba(91,232,247,.38);
+  font-size:12.5px;color:var(--cyan-l);font-weight:600;
+}
+.target-bar button{
+  padding:4px 10px;min-height:30px;border-radius:7px;
+  border:1px solid var(--cyan-l);background:rgba(6,13,31,.75);
+  color:var(--ink);font-size:12px;font-weight:700;cursor:pointer;
+}
+
+/* Program List (Blocks) */
+.prog-head{
+  display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px;
+  font-size:12.5px;color:var(--muted);
+}
+.prog-head .cmd-count{color:var(--gold-l);font-weight:700}
+.btn-clear-sm{
+  padding:5px 10px;min-height:32px;border-radius:8px;
+  border:1px solid rgba(239,68,92,.4);background:rgba(239,68,92,.14);
+  color:#ffb8c4;font-size:12px;font-weight:700;cursor:pointer;
+}
+.prog-list{
+  min-height:240px;max-height:430px;overflow-y:auto;
+  padding:10px;border-radius:13px;
+  background:var(--bg-console);border:1.5px solid rgba(91,232,247,.16);
+  display:flex;flex-direction:column;gap:7px;
+}
+.empty-prog{
+  text-align:center;color:var(--muted);font-size:13.5px;padding:34px 12px;
+}
+.blk-item{
+  border-radius:11px;padding:7px 10px;
+  display:flex;align-items:center;justify-content:space-between;gap:8px;
+  color:#fff;font-size:13.5px;font-weight:700;
+  border:1.5px solid rgba(255,255,255,.16);
+  transition:box-shadow .14s,transform .14s;
+}
+.blk-item.active-line{
+  box-shadow:0 0 0 3px var(--gold-l), 0 0 18px rgba(240,185,43,.55);
+  transform:scale(1.01);
+}
+.blk-wrap{
+  border-radius:12px;padding:8px;
+  border:1.5px solid rgba(255,255,255,.18);
+  display:flex;flex-direction:column;gap:7px;
+}
+.blk-wrap.is-target{
+  box-shadow:0 0 0 2.5px var(--cyan-l);
+}
+.blk-wrap.active-line{
+  box-shadow:0 0 0 3px var(--gold-l), 0 0 18px rgba(240,185,43,.55);
+}
+.blk-top{
+  display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap;
+  color:#fff;font-size:13.5px;font-weight:700;
+}
+.blk-children{
+  margin-left:14px;padding-left:10px;
+  border-left:3px solid rgba(255,255,255,.28);
+  display:flex;flex-direction:column;gap:6px;min-height:28px;
+}
+.blk-empty-child{
+  font-size:12px;color:rgba(255,255,255,.68);padding:5px 8px;
+  border-radius:7px;border:1px dashed rgba(255,255,255,.28);cursor:pointer;
+}
+.blk-ctrls{display:inline-flex;align-items:center;gap:4px}
+.blk-mini{
+  min-width:28px;min-height:28px;padding:2px 7px;border-radius:7px;border:none;
+  background:rgba(0,0,0,.32);color:#fff;font-size:12px;font-weight:700;cursor:pointer;
+}
+.blk-mini:hover{background:rgba(0,0,0,.55)}
+.blk-mini.inside-btn{background:rgba(255,255,255,.2);font-size:11.5px}
+.blk-mini.inside-btn.on{background:var(--cyan-l);color:#041621}
+.rep-step{
+  display:inline-flex;align-items:center;gap:4px;
+  background:rgba(0,0,0,.28);padding:2px 5px;border-radius:8px;margin-left:4px;
+}
+.rep-step button{
+  width:24px;height:24px;border:none;border-radius:6px;
+  background:rgba(255,255,255,.2);color:#fff;font-weight:800;cursor:pointer;
+}
+.rep-step span{min-width:20px;text-align:center;font-weight:800}
+
+/* Python Editor */
+.py-toolbar{
+  display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;
+  margin-bottom:8px;
+}
+.py-helper-chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}
+.py-chip{
+  padding:5px 9px;min-height:32px;border-radius:8px;
+  border:1px solid rgba(91,232,247,.3);background:rgba(8,19,38,.88);
+  color:var(--cyan-l);font-family:ui-monospace,"SFMono-Regular",Menlo,Consolas,monospace;
+  font-size:12px;cursor:pointer;
+}
+.py-chip:hover{background:rgba(24,196,216,.2)}
+.py-editor-shell{
+  display:grid;grid-template-columns:38px 1fr;
+  border-radius:13px;overflow:hidden;
+  background:var(--bg-console);border:1.5px solid rgba(91,232,247,.22);
+}
+.py-lines{
+  padding:12px 6px;background:rgba(0,0,0,.28);
+  font-family:ui-monospace,"SFMono-Regular",Menlo,Consolas,monospace;
+  font-size:13.5px;line-height:1.6;color:rgba(159,180,209,.55);
+  text-align:right;user-select:none;
+}
+.py-lines .ln.active{
+  color:#171002;background:var(--gold-l);border-radius:4px;padding:0 4px;font-weight:800;
+}
+#pyInput{
+  width:100%;min-height:260px;padding:12px;border:none;resize:vertical;
+  background:transparent;color:#e7f3ff;
+  font-family:ui-monospace,"SFMono-Regular",Menlo,Consolas,monospace;
+  font-size:13.5px;line-height:1.6;outline:none;tab-size:4;
+}
+.py-hint-note{
+  margin-top:8px;font-size:12px;color:var(--muted);
+}
+
+/* Modals */
+.modal-bg{
+  position:fixed;inset:0;z-index:80;
+  background:rgba(3,8,18,.78);backdrop-filter:blur(6px);
+  display:none;align-items:center;justify-content:center;padding:16px;
+}
+.modal-bg.open{display:flex}
+.modal{
+  width:100%;max-width:540px;max-height:92dvh;overflow-y:auto;
+  background:linear-gradient(165deg,#102242,#081326);
+  border:1.5px solid var(--border-gold);border-radius:20px;padding:22px;
+  box-shadow:0 24px 60px rgba(0,0,0,.6);
+}
+.modal h2{
+  margin:0 0 8px;font-family:"Unbounded",sans-serif;font-size:20px;color:var(--ink);
+}
+.modal p{margin:0 0 12px;color:#d6e4f7;font-size:14.5px}
+.stars-big{
+  font-size:38px;letter-spacing:6px;color:var(--gold);margin:8px 0 12px;
+  text-shadow:0 0 20px rgba(240,185,43,.45);
+}
+.win-stats{
+  display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0 16px;
+}
+.win-stat{
+  padding:10px;border-radius:12px;background:rgba(6,13,31,.7);
+  border:1px solid rgba(244,247,251,.12);
+}
+.win-stat b{display:block;font-family:"Unbounded",sans-serif;font-size:20px;color:var(--cyan-l)}
+.win-stat span{font-size:12px;color:var(--muted)}
+.modal-actions{display:flex;gap:10px;flex-wrap:wrap;justify-content:flex-end;margin-top:14px}
+.hint-code{
+  padding:12px;border-radius:11px;background:#040b18;
+  border:1px solid rgba(91,232,247,.25);color:#bdf7ff;
+  font-family:ui-monospace,"SFMono-Regular",Menlo,Consolas,monospace;
+  font-size:13px;white-space:pre-wrap;text-align:left;margin:10px 0;
+}
+
+/* Certificate Modal */
+.cert-form{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}
+.cert-form label{display:flex;flex-direction:column;gap:5px;font-size:12.5px;color:var(--muted);font-weight:600}
+.cert-form input,.cert-form select{
+  min-height:42px;padding:8px 11px;border-radius:10px;
+  border:1.5px solid rgba(91,232,247,.28);background:#050d1d;color:var(--ink);font-size:14px;
+}
+.cert-preview-wrap{
+  border-radius:14px;overflow:hidden;border:1.5px solid var(--border-gold);
+  background:#040a17;margin-bottom:12px;
+}
+#certCanvas{width:100%;height:auto;display:block}
+
+/* Footer */
+footer.site-footer{
+  margin-top:auto;padding:14px 16px;text-align:center;
+  border-top:1px solid rgba(91,232,247,.16);
+  background:rgba(4,9,22,.82);font-size:13px;color:var(--muted);
+}
+footer.site-footer a{color:var(--cyan-l);font-weight:700;text-decoration:none}
+footer.site-footer a:hover{text-decoration:underline;color:var(--gold-l)}
+
+/* Responsive */
+@media (max-width:1020px){
+  .hero-banner-grid{grid-template-columns:1fr}
+  .hero-img-wrap{min-height:220px;max-height:300px}
+  .hero-img-wrap::after{background:linear-gradient(180deg,transparent 55%,rgba(7,18,38,.96) 100%)}
+  .crew-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .workspace{grid-template-columns:1fr}
+  .mission-strip{grid-template-columns:auto 1fr}
+  .goal-badges{grid-column:1 / -1;justify-content:flex-start}
+}
+@media (max-width:600px){
+  .wrap{padding:10px 10px}
+  .topbar-in{padding:8px 10px}
+  .hero-copy{padding:18px 16px}
+  .levels-bar{grid-template-columns:repeat(5,minmax(0,1fr))}
+  .exec-bar{grid-template-columns:1fr 1fr}
+  .cert-form{grid-template-columns:1fr}
+  .crew-grid{gap:10px}
+  .crew-card{padding:9px}
+  .crew-name{font-size:13px}
+  .btn-top{padding:7px 10px;font-size:12.5px}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none !important;transition:none !important}
+}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-in">
+    <div class="brand" id="brandHome" role="button" tabindex="0" aria-label="На экран старта">
+      <div class="brand-badge" aria-hidden="true">
+        <svg width="26" height="26" viewBox="0 0 32 32" fill="none">
+          <rect x="8" y="6" width="16" height="19" rx="7" fill="#fdf8ee"/>
+          <rect x="13" y="10" width="11" height="7" rx="3.5" fill="#18c4d8"/>
+          <rect x="4" y="12" width="4" height="10" rx="2" fill="#9fb4d1"/>
+          <rect x="9" y="22" width="5" height="5" rx="2" fill="#fdf8ee"/>
+          <rect x="18" y="22" width="5" height="5" rx="2" fill="#fdf8ee"/>
+        </svg>
+      </div>
+      <div>
+        <h1>КосмоКод: Экипаж станции</h1>
+        <div class="sub">Час кода (1-11 классы) | SKAi</div>
+      </div>
+    </div>
+    <div class="top-actions">
+      <span class="stars-pill" id="totalStarsPill" title="Заработанные звёзды">★ 0 / 30</span>
+      <button class="btn-top" id="btnSwitchStart" type="button">Экипаж</button>
+      <button class="btn-top" id="btnSound" type="button" aria-pressed="true">Звук: Вкл</button>
+      <button class="btn-top gold" id="btnOpenCert" type="button">Сертификат</button>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <!-- START SCREEN -->
+  <section id="startScreen" class="start-screen" aria-label="Экран запуска миссии">
+    <div class="hero-banner-card">
+      <div class="hero-banner-grid">
+        <div class="hero-img-wrap">
+          <img src="media/station-banner.webp" alt="Космическая станция КосмоКод и экипаж космонавтов в звёздном космосе" width="1280" height="720">
+        </div>
+        <div class="hero-copy">
+          <div class="tag-row">
+            <span class="pill-tag">Час кода: 10 миссий</span>
+            <span class="pill-tag gold">Блоки + Python</span>
+          </div>
+          <h2>Спаси космическую станцию алгоритмами!</h2>
+          <p>Прокладывай маршрут по отсекам, чини сбои проводки, проходи био-сканер, используй циклы, условия и функции, чтобы нейтрализовать баг-саботажник.</p>
+          <div>
+            <div style="font-size:12.5px;font-weight:700;color:var(--cyan-l);margin-bottom:7px">Выбери возрастную ступень (1-11 классы):</div>
+            <div class="grade-row" id="gradeRow">
+              <button class="grade-btn active" data-grade="1-4" type="button">1-4 классы (Старт)</button>
+              <button class="grade-btn" data-grade="5-8" type="button">5-8 классы (Циклы и условия)</button>
+              <button class="grade-btn" data-grade="9-11" type="button">9-11 классы (Python и def)</button>
+            </div>
+          </div>
+          <button class="btn-launch" id="btnStartGame" type="button">Запустить миссию</button>
+        </div>
+      </div>
+    </div>
+
+    <div>
+      <div class="section-head">
+        <h3>Выбери члена экипажа</h3>
+        <span>Твой космонавт ведёт связь по коммуникатору и попадёт на именной сертификат</span>
+      </div>
+      <div class="crew-grid" id="crewGrid"></div>
+    </div>
+  </section>
+
+  <!-- GAME WORKSPACE -->
+  <section id="gameScreen" class="hidden" aria-label="Рабочая панель космической станции">
+    <nav class="levels-bar" id="levelsBar" aria-label="Выбор космической миссии"></nav>
+
+    <div class="mission-strip">
+      <div class="comm-avatar" id="commAvatarBtn" title="Сменить космонавта">
+        <img id="commAvatarImg" src="media/crew-turquoise.webp" alt="Выбранный космонавт">
+      </div>
+      <div class="mission-meta">
+        <div class="mission-kicker">
+          <span id="mBadge">Миссия 1 / 10</span>
+          <span>|</span>
+          <span id="mTopic">Линейный алгоритм</span>
+          <span>|</span>
+          <span id="mGrades">1-4 классы</span>
+        </div>
+        <h2 class="mission-title" id="mTitle">Столовая: Первый маршрут</h2>
+        <div class="comm-bubble" id="commBubble"><b>Капитан Бирюза:</b> Проложи прямой маршрут к аварийной кнопке!</div>
+      </div>
+      <div class="goal-badges" id="goalBadges"></div>
+    </div>
+
+    <div class="workspace">
+      <!-- LEFT: CANVAS -->
+      <div class="panel">
+        <div class="stage-top">
+          <span class="sector-badge" id="sectorBadge">Отсек: Столовая</span>
+          <div class="speed-row">
+            <span>Скорость:</span>
+            <button class="speed-btn active" data-speed="360" type="button">1x</button>
+            <button class="speed-btn" data-speed="190" type="button">2x</button>
+            <button class="speed-btn" data-speed="95" type="button">4x</button>
+          </div>
+        </div>
+        <div class="canvas-box">
+          <canvas id="gameCanvas" width="720" height="540"></canvas>
+        </div>
+        <div class="legend-row" aria-label="Обозначения отсека">
+          <span class="leg-item"><i class="leg-dot" style="background:#f0b92b"></i>Сбой проводки (починить)</span>
+          <span class="leg-item"><i class="leg-dot" style="background:#18c4d8"></i>Сканер (сканировать)</span>
+          <span class="leg-item"><i class="leg-dot" style="background:#ef445c"></i>Баг-саботажник / Кнопка</span>
+          <span class="leg-item"><i class="leg-dot" style="background:#d97706"></i>Закрытый шлюз</span>
+          <span class="leg-item"><i class="leg-dot" style="background:#64748b"></i>Люк-вентиляция</span>
+        </div>
+        <div class="exec-bar">
+          <button class="btn-exec btn-run" id="btnRun" type="button">Запуск</button>
+          <button class="btn-exec btn-step" id="btnStep" type="button">Шаг</button>
+          <button class="btn-exec btn-reset" id="btnReset" type="button">Сброс</button>
+          <button class="btn-exec btn-hint" id="btnHint" type="button">Подсказка</button>
+        </div>
+        <div class="status-log" id="statusLog" role="status" aria-live="polite">
+          Собери алгоритм из блоков или напиши код на Python и нажми «Запуск».
+        </div>
+      </div>
+
+      <!-- RIGHT: PROGRAMMING -->
+      <div class="panel">
+        <div class="mode-tabs" role="tablist">
+          <button class="mode-tab active" id="tabBlocks" role="tab" aria-selected="true" type="button">Визуальные блоки</button>
+          <button class="mode-tab" id="tabPython" role="tab" aria-selected="false" type="button">Python-код</button>
+        </div>
+
+        <!-- BLOCKS MODE -->
+        <div id="blocksPane">
+          <div class="palette-box">
+            <div class="palette-label">
+              <span>Команды для этой миссии (нажми, чтобы добавить):</span>
+            </div>
+            <div class="palette-grid" id="paletteGrid"></div>
+          </div>
+
+          <div class="target-bar hidden" id="targetBar">
+            <span id="targetBarText">Вставка внутрь блока</span>
+            <button id="btnExitTarget" type="button">В корень программы</button>
+          </div>
+
+          <div class="prog-head">
+            <span>Программа: <span class="cmd-count" id="cmdCountLabel">0 команд</span> (на 3 ★: до <b id="optCmdLabel">3</b>)</span>
+            <button class="btn-clear-sm" id="btnClearBlocks" type="button">Очистить</button>
+          </div>
+          <div class="prog-list" id="progList"></div>
+        </div>
+
+        <!-- PYTHON MODE -->
+        <div id="pythonPane" class="hidden">
+          <div class="py-toolbar">
+            <span style="font-size:12.5px;color:var(--muted)">Команд: <b id="pyCmdCount" style="color:var(--gold-l)">0</b> (на 3 ★: до <b id="pyOptLabel">3</b>)</span>
+            <div style="display:flex;gap:6px">
+              <button class="btn-top" id="btnSyncFromBlocks" type="button" style="min-height:34px;padding:5px 10px;font-size:12px">Взять из блоков</button>
+              <button class="btn-clear-sm" id="btnClearPy" type="button">Очистить</button>
+            </div>
+          </div>
+          <div class="py-helper-chips" id="pyChips"></div>
+          <div class="py-editor-shell">
+            <div class="py-lines" id="pyLines" aria-hidden="true">1</div>
+            <textarea id="pyInput" spellcheck="false" autocomplete="off" autocorrect="off" autocapitalize="off" aria-label="Редактор Python-кода" placeholder="# Введи команды Python, например:&#10;вперёд()&#10;починить()"></textarea>
+          </div>
+          <div class="py-hint-note">
+            Поддерживаются русские и английские команды: <code>вперёд()</code> / <code>forward()</code>, <code>налево()</code>, <code>направо()</code>, <code>починить()</code>, <code>сканировать()</code>, <code>for i in range(N):</code>, <code>if сбой():</code>, <code>if шлюз():</code>, <code>def ремонт():</code>.
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- WIN MODAL -->
+<div class="modal-bg" id="winModal" role="dialog" aria-modal="true" aria-labelledby="winTitle">
+  <div class="modal" style="text-align:center">
+    <h2 id="winTitle">Миссия выполнена!</h2>
+    <div class="stars-big" id="winStars">★★★</div>
+    <p id="winText">Экипаж блестяще справился с задачей!</p>
+    <div class="win-stats">
+      <div class="win-stat"><b id="winCmds">3</b><span>Использовано команд</span></div>
+      <div class="win-stat"><b id="winOpt">3</b><span>Оптимум на 3 звезды</span></div>
+    </div>
+    <div class="modal-actions" style="justify-content:center">
+      <button class="btn-exec btn-reset" id="btnWinReplay" type="button">Улучшить код</button>
+      <button class="btn-exec btn-run" id="btnWinNext" type="button" style="min-width:190px">Следующая миссия</button>
+    </div>
+  </div>
+</div>
+
+<!-- HINT MODAL -->
+<div class="modal-bg" id="hintModal" role="dialog" aria-modal="true" aria-labelledby="hintTitle">
+  <div class="modal">
+    <h2 id="hintTitle">Бортовая подсказка</h2>
+    <p id="hintText"></p>
+    <div class="hint-code" id="hintCode"></div>
+    <div class="modal-actions">
+      <button class="btn-exec btn-step" id="btnApplyHint" type="button">Подставить пример</button>
+      <button class="btn-exec btn-reset" id="btnCloseHint" type="button">Закрыть</button>
+    </div>
+  </div>
+</div>
+
+<!-- CERTIFICATE MODAL -->
+<div class="modal-bg" id="certModal" role="dialog" aria-modal="true" aria-labelledby="certTitle">
+  <div class="modal" style="max-width:680px">
+    <h2 id="certTitle">Сертификат «Инженер КосмоКода»</h2>
+    <p>Введи имя ученика и класс, чтобы получить именной диплом с выбранным космонавтом и результатами миссий.</p>
+    <div class="cert-form">
+      <label>Имя и фамилия ученика
+        <input id="certNameInput" type="text" maxlength="46" placeholder="Например: Алия Серикова" value="">
+      </label>
+      <label>Класс
+        <select id="certGradeSelect">
+          <option value="1-4 класс">1-4 класс</option>
+          <option value="5-8 класс">5-8 класс</option>
+          <option value="9-11 класс">9-11 класс</option>
+        </select>
+      </label>
+    </div>
+    <div class="cert-preview-wrap">
+      <canvas id="certCanvas" width="1200" height="850"></canvas>
+    </div>
+    <div class="modal-actions">
+      <button class="btn-exec btn-reset" id="btnCloseCert" type="button">Закрыть</button>
+      <button class="btn-exec btn-run" id="btnDownloadCert" type="button">Скачать сертификат PNG</button>
+    </div>
+  </div>
+</div>
+
+<footer class="site-footer">
+  Автор: SKAi |
+  <a href="https://www.instagram.com/skaibynadezhda/" target="_blank" rel="noopener">Instagram @skaibynadezhda</a> |
+  <a href="https://wa.me/77760221292" target="_blank" rel="noopener">WhatsApp +7 776 022 12 92</a>
+</footer>
+
+<script>
+(function(){
+  "use strict";
+
+  const STORAGE_KEY = "skai_kosmokod_crew_v1";
+
+  const CREW = [
+    {
+      id: "turquoise",
+      name: "Капитан Бирюза",
+      role: "Командир станции",
+      suit: "#18c4d8",
+      suitDark: "#0b7b8a",
+      trim: "#f0b92b",
+      acc: "cap",
+      img: "media/crew-turquoise.webp",
+      quote: "Чёткий план и ясный алгоритм выведут экипаж из любой нештатной ситуации!",
+      winLine: "Отличная работа! Отсек полностью восстановлен, курс станции стабилен."
+    },
+    {
+      id: "gold",
+      name: "Инженер Золото",
+      role: "Мастер реактора и проводки",
+      suit: "#f0b92b",
+      suitDark: "#b37c0a",
+      trim: "#38e8ff",
+      acc: "goggles",
+      img: "media/crew-gold.webp",
+      quote: "Видишь искрящую проводку? Цикл и команда починить() справятся за секунду!",
+      winLine: "Идеальная пайка кода! Ни одной лишней команды, реактор поёт."
+    },
+    {
+      id: "ruby",
+      name: "Навигатор Рубин",
+      role: "Специалист курса и шлюзов",
+      suit: "#e63956",
+      suitDark: "#991b31",
+      trim: "#5be8f7",
+      acc: "antenna",
+      img: "media/crew-ruby.webp",
+      quote: "Люки, повороты и закрытые шлюзы не преграда, когда в коде есть условия!",
+      winLine: "Точно по координатам! Даже хитрый баг-саботажник не уйдёт от нас."
+    },
+    {
+      id: "sapphire",
+      name: "Медик Сапфир",
+      role: "Оператор Медпункта и сканера",
+      suit: "#2463d8",
+      suitDark: "#143a87",
+      trim: "#22d38a",
+      acc: "med",
+      img: "media/crew-sapphire.webp",
+      quote: "Проверим каждый терминал био-сканером и очистим бортовой компьютер!",
+      winLine: "Диагностика пройдена на 100%! Станция и экипаж в полной безопасности."
+    }
+  ];
+
+  // Directions: 0=North, 1=East, 2=South, 3=West
+  const DR = [-1, 0, 1, 0];
+  const DC = [0, 1, 0, -1];
+
+  const LEVELS = [
+    {
+      id: 1,
+      title: "Столовая: Первый маршрут",
+      sector: "Столовая",
+      topic: "Линейный алгоритм",
+      grades: "1-4 классы",
+      opt: 3,
+      start: { r: 2, c: 1, dir: 1 },
+      allowed: ["forward", "left", "right"],
+      goals: { reach: "E" },
+      brief: "Пройди 3 клетки прямо по коридору Столовой до Аварийной кнопки, чтобы открыть связь.",
+      hint: "Просто поставь команду вперёд() три раза подряд.",
+      solutionBlocks: [
+        { type: "forward" }, { type: "forward" }, { type: "forward" }
+      ],
+      solutionPy: "вперёд()\nвперёд()\nвперёд()",
+      map: [
+        "#######",
+        "#.....#",
+        "#...E.#",
+        "#.....#",
+        "#######"
+      ]
+    },
+    {
+      id: 2,
+      title: "Электрика: Сбой проводки",
+      sector: "Электрика",
+      topic: "Повороты и починить()",
+      grades: "1-4 классы",
+      opt: 6,
+      start: { r: 1, c: 1, dir: 1 },
+      allowed: ["forward", "left", "right", "fix"],
+      goals: { fix: 1, reach: "E" },
+      brief: "В Электрике искрит щиток! Подойди к сбою, выполни починить(), затем поверни направо к пульту.",
+      hint: "Сделай шаг вперёд, почини щиток перед собой, шагни на его место, поверни направо и пройди 2 шага.",
+      solutionBlocks: [
+        { type: "forward" }, { type: "fix" }, { type: "forward" },
+        { type: "right" }, { type: "forward" }, { type: "forward" }
+      ],
+      solutionPy: "вперёд()\nпочинить()\nвперёд()\nнаправо()\nвперёд()\nвперёд()",
+      map: [
+        "#######",
+        "#..W..#",
+        "###.###",
+        "#..E..#",
+        "#######"
+      ]
+    },
+    {
+      id: 3,
+      title: "Медпункт: Био-сканер",
+      sector: "Медпункт",
+      topic: "Обход стены и сканировать()",
+      grades: "2-5 классы",
+      opt: 7,
+      start: { r: 3, c: 1, dir: 0 },
+      allowed: ["forward", "left", "right", "scan"],
+      goals: { scan: 1, reach: "E" },
+      brief: "Обойди переборку Медпункта, встань на синий био-сканер, выполни сканировать() и доберись до кнопки.",
+      hint: "Пройди 2 шага на север, поверни направо, сделай 1 шаг на сканер, вызови сканировать(), затем 2 шага вперёд.",
+      solutionBlocks: [
+        { type: "forward" }, { type: "forward" }, { type: "right" },
+        { type: "forward" }, { type: "scan" }, { type: "forward" }, { type: "forward" }
+      ],
+      solutionPy: "вперёд()\nвперёд()\nнаправо()\nвперёд()\nсканировать()\nвперёд()\nвперёд()",
+      map: [
+        "#######",
+        "#.S.E.#",
+        "#.###.#",
+        "#.#...#",
+        "#######"
+      ]
+    },
+    {
+      id: 4,
+      title: "Навигация: Первый цикл",
+      sector: "Навигация",
+      topic: "Цикл повторить N раз",
+      grades: "3-6 классы",
+      opt: 4,
+      start: { r: 2, c: 1, dir: 1 },
+      allowed: ["forward", "left", "right", "fix", "repeat"],
+      goals: { fix: 4, reach: "E" },
+      brief: "В коридоре Навигации 4 сбоя проводки подряд! Используй цикл повторить 4 раз, чтобы не писать длинный код.",
+      hint: "Внутрь цикла повторить 4 раз поставь починить() и вперёд(), а после цикла ещё один вперёд().",
+      solutionBlocks: [
+        { type: "repeat", count: 4, body: [ { type: "fix" }, { type: "forward" } ] },
+        { type: "forward" }
+      ],
+      solutionPy: "for i in range(4):\n    починить()\n    вперёд()\nвперёд()",
+      map: [
+        "########",
+        "#......#",
+        "#.WWWWE#",
+        "#......#",
+        "########"
+      ]
+    },
+    {
+      id: 5,
+      title: "Люк-вентиляция: Прыжок",
+      sector: "Вентиляция и Связь",
+      topic: "Циклы + переходы люков",
+      grades: "4-7 классы",
+      opt: 7,
+      start: { r: 3, c: 1, dir: 1 },
+      allowed: ["forward", "left", "right", "fix", "repeat"],
+      goals: { fix: 2, reach: "E" },
+      brief: "Дверь в отсек Связи заблокирована стеной! Шагни в люк-вентиляцию, чтобы переместиться к парному люку, почини 2 сбоя и жми кнопку.",
+      hint: "2 шага вперёд в люк (он перенесёт тебя на правую палубу), затем поверни налево, в цикле 2 раза почини и шагни вперёд, и финальный шаг вперёд.",
+      solutionBlocks: [
+        { type: "repeat", count: 2, body: [ { type: "forward" } ] },
+        { type: "left" },
+        { type: "repeat", count: 2, body: [ { type: "fix" }, { type: "forward" } ] },
+        { type: "forward" }
+      ],
+      solutionPy: "for i in range(2):\n    вперёд()\nналево()\nfor i in range(2):\n    починить()\n    вперёд()\nвперёд()",
+      map: [
+        "########",
+        "#...#E.#",
+        "#...#W.#",
+        "#..V#W.#",
+        "#...#V.#",
+        "########"
+      ]
+    },
+    {
+      id: 6,
+      title: "Охрана: Условие если сбой",
+      sector: "Охрана",
+      topic: "Ветвление if сбой()",
+      grades: "5-8 классы",
+      opt: 4,
+      start: { r: 2, c: 1, dir: 1 },
+      allowed: ["forward", "left", "right", "fix", "repeat", "if_glitch"],
+      goals: { fix: 3, reach: "E" },
+      brief: "Сбои проводки разбросаны вразнобой! Сделай умный цикл из 6 шагов с проверкой «если сбой: починить()».",
+      hint: "Поставь цикл повторить 6 раз. Внутри: если сбой -> починить(), а затем вперёд().",
+      solutionBlocks: [
+        { type: "repeat", count: 6, body: [
+          { type: "if_glitch", body: [ { type: "fix" } ] },
+          { type: "forward" }
+        ] }
+      ],
+      solutionPy: "for i in range(6):\n    if сбой():\n        починить()\n    вперёд()",
+      map: [
+        "#########",
+        "#.......#",
+        "#..W.WWE#",
+        "#.......#",
+        "#########"
+      ]
+    },
+    {
+      id: 7,
+      title: "Шлюзы: Условие если шлюз",
+      sector: "Шлюзовой коридор",
+      topic: "Обход препятствий if шлюз()",
+      grades: "6-9 классы",
+      opt: 4,
+      start: { r: 1, c: 1, dir: 1 },
+      allowed: ["forward", "left", "right", "repeat", "if_airlock"],
+      goals: { reach: "E" },
+      brief: "Закрытые шлюзы перегородили прямые проходы! Напиши цикл на 12 шагов: если впереди шлюз, поворачивай направо, затем шагай вперёд.",
+      hint: "В цикле повторить 12 раз: если шлюз -> направо(), затем вперёд().",
+      solutionBlocks: [
+        { type: "repeat", count: 12, body: [
+          { type: "if_airlock", body: [ { type: "right" } ] },
+          { type: "forward" }
+        ] }
+      ],
+      solutionPy: "for i in range(12):\n    if шлюз():\n        направо()\n    вперёд()",
+      map: [
+        "#######",
+        "#.....D",
+        "#####.#",
+        "#...#.#",
+        "#.###.#",
+        "DE....#",
+        "#####D#"
+      ]
+    },
+    {
+      id: 8,
+      title: "Реактор: Вложенные циклы",
+      sector: "Реактор",
+      topic: "Вложенные циклы",
+      grades: "7-10 классы",
+      opt: 7,
+      start: { r: 1, c: 1, dir: 1 },
+      allowed: ["forward", "left", "right", "fix", "scan", "repeat"],
+      goals: { fix: 6, scan: 3 },
+      brief: "Обойди 3 стороны ядра Реактора! На каждой стороне по 2 сбоя проводки и 1 угловой сканер. Используй цикл внутри цикла.",
+      hint: "Внешний цикл 3 раза: внутри него цикл 2 раза (починить + вперёд), затем вперёд, сканировать() и направо().",
+      solutionBlocks: [
+        { type: "repeat", count: 3, body: [
+          { type: "repeat", count: 2, body: [ { type: "fix" }, { type: "forward" } ] },
+          { type: "forward" },
+          { type: "scan" },
+          { type: "right" }
+        ] }
+      ],
+      solutionPy: "for i in range(3):\n    for j in range(2):\n        починить()\n        вперёд()\n    вперёд()\n    сканировать()\n    направо()",
+      isReactor: true,
+      map: [
+        "######",
+        "#.WWS#",
+        "#.##W#",
+        "#.##W#",
+        "#SWWS#",
+        "######"
+      ]
+    },
+    {
+      id: 9,
+      title: "Двигатели: Функции def",
+      sector: "Двигатели",
+      topic: "Подпрограммы def ремонт()",
+      grades: "8-11 классы",
+      opt: 11,
+      start: { r: 4, c: 1, dir: 1 },
+      allowed: ["forward", "left", "right", "fix", "scan", "repeat", "def_fn", "call_fn"],
+      goals: { fix: 3, scan: 3, reach: "E" },
+      brief: "Три одинаковых ступени двигателя требуют ремонта и сканирования! Объяви функцию ремонт() и вызови её 3 раза, затем шагни к кнопке.",
+      hint: "Внутри функция ремонт(): починить(), вперёд(), налево(), вперёд(), сканировать(), направо(). Затем вызови ремонт() 3 раза (или в цикле) и добавь вперёд().",
+      solutionBlocks: [
+        { type: "def_fn", body: [
+          { type: "fix" }, { type: "forward" }, { type: "left" },
+          { type: "forward" }, { type: "scan" }, { type: "right" }
+        ] },
+        { type: "repeat", count: 3, body: [ { type: "call_fn" } ] },
+        { type: "forward" }
+      ],
+      solutionPy: "def ремонт():\n    починить()\n    вперёд()\n    налево()\n    вперёд()\n    сканировать()\n    направо()\n\nfor i in range(3):\n    ремонт()\nвперёд()",
+      map: [
+        "#######",
+        "#...SE#",
+        "#..SW.#",
+        "#.SW..#",
+        "#.W...#",
+        "#######"
+      ]
+    },
+    {
+      id: 10,
+      title: "Главный пульт: Баг-саботажник",
+      sector: "Главный пульт",
+      topic: "Автономный алгоритм (финал)",
+      grades: "9-11 классы",
+      opt: 6,
+      start: { r: 1, c: 1, dir: 1 },
+      allowed: ["forward", "left", "right", "fix", "repeat", "if_glitch", "if_airlock"],
+      goals: { bug: 4, reach: "E" },
+      brief: "Тревога! Баг-саботажник заразил 4 узла станции! Напиши универсальный алгоритм на 15 шагов, который сам обходит шлюзы, чистит баги и жмёт Аварийную кнопку.",
+      hint: "Цикл повторить 15 раз: если шлюз -> направо(); если сбой -> починить(); вперёд().",
+      solutionBlocks: [
+        { type: "repeat", count: 15, body: [
+          { type: "if_airlock", body: [ { type: "right" } ] },
+          { type: "if_glitch", body: [ { type: "fix" } ] },
+          { type: "forward" }
+        ] }
+      ],
+      solutionPy: "for i in range(15):\n    if шлюз():\n        направо()\n    if сбой():\n        починить()\n    вперёд()",
+      map: [
+        "########",
+        "#.B.B..D",
+        "######.#",
+        "#.E###B#",
+        "#..###.#",
+        "#D..B..#",
+        "######D#"
+      ]
+    }
+  ];
+
+  const PALETTE_DEFS = {
+    forward:    { label: "вперёд()",         cls: "c-move" },
+    left:       { label: "налево()",         cls: "c-move" },
+    right:      { label: "направо()",        cls: "c-move" },
+    fix:        { label: "починить()",       cls: "c-act"  },
+    scan:       { label: "сканировать()",    cls: "c-act"  },
+    repeat:     { label: "повторить N раз",  cls: "c-loop", container: true },
+    if_glitch:  { label: "если сбой:",       cls: "c-cond", container: true },
+    if_airlock: { label: "если шлюз:",       cls: "c-cond", container: true },
+    def_fn:     { label: "def ремонт():",    cls: "c-fn",   container: true },
+    call_fn:    { label: "вызвать ремонт()", cls: "c-fn"   }
+  };
+
+  // --- Sound Engine (Web Audio API) ---
+  let audioCtx = null;
+  let soundOn = true;
+
+  function ensureAudio(){
+    if (!soundOn) return null;
+    if (!audioCtx) {
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if (AC) audioCtx = new AC();
+    }
+    if (audioCtx && audioCtx.state === "suspended") {
+      audioCtx.resume().catch(() => {});
+    }
+    return audioCtx;
+  }
+
+  function playTone(freq, dur, type, vol, slideTo){
+    const ctx = ensureAudio();
+    if (!ctx) return;
+    const now = ctx.currentTime;
+    const osc = ctx.createOscillator();
+    const gain = ctx.createGain();
+    osc.type = type || "sine";
+    osc.frequency.setValueAtTime(freq, now);
+    if (slideTo) osc.frequency.exponentialRampToValueAtTime(slideTo, now + dur);
+    gain.gain.setValueAtTime(vol || 0.08, now);
+    gain.gain.exponentialRampToValueAtTime(0.001, now + dur);
+    osc.connect(gain);
+    gain.connect(ctx.destination);
+    osc.start(now);
+    osc.stop(now + dur + 0.02);
+  }
+
+  const SFX = {
+    step(){ playTone(320 + Math.random()*30, 0.06, "triangle", 0.06, 260); },
+    turn(){ playTone(460, 0.05, "sine", 0.05, 540); },
+    fix(){
+      playTone(520, 0.09, "square", 0.05, 780);
+      setTimeout(() => playTone(880, 0.12, "triangle", 0.07, 1180), 70);
+    },
+    scan(){
+      playTone(440, 0.16, "sine", 0.07, 880);
+      setTimeout(() => playTone(660, 0.14, "sine", 0.06, 1320), 90);
+    },
+    vent(){ playTone(240, 0.18, "sawtooth", 0.04, 620); },
+    bump(){ playTone(150, 0.18, "sawtooth", 0.08, 85); },
+    win(){
+      [523, 659, 784, 1046].forEach((f, i) => {
+        setTimeout(() => playTone(f, 0.22, "triangle", 0.09), i * 95);
+      });
+    },
+    click(){ playTone(620, 0.04, "sine", 0.04); }
+  };
+
+  // --- Persistent State ---
+  let saved = { crewId: "turquoise", grade: "1-4", stars: {}, sound: true, studentName: "" };
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (raw) Object.assign(saved, JSON.parse(raw));
+  } catch (e) {}
+  soundOn = saved.sound !== false;
+
+  function persist(){
+    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(saved)); } catch (e) {}
+  }
+
+  // --- Runtime State ---
+  let currentLevelIdx = 0;
+  let currentMode = "blocks"; // "blocks" | "python"
+  let programBlocks = [];
+  let targetContainerId = null; // null = root
+  let nextBlockUid = 1;
+  let pyCodes = {}; // per level id
+
+  let grid = [];
+  let rows = 0, cols = 0;
+  let vents = []; // [{r,c}, {r,c}]
+  let bot = { r: 1, c: 1, dir: 1, vx: 1, vy: 1, bob: 0 };
+  let stats = { fix: 0, scan: 0, bug: 0, reached: "" };
+  let particles = [];
+  let confetti = [];
+  let scanRings = [];
+  let animTime = 0;
+  let shakeTrauma = 0;
+
+  // Execution engine
+  let stepSpeed = 360;
+  let execQueue = null; // generator/array of steps for step-by-step or run
+  let execTimer = null;
+  let isRunning = false;
+  let activeExecMarker = null; // block uid or python line number (1-based)
+  let lastCmdCount = 0;
+
+  // Preload crew images for certificate canvas
+  const crewImages = {};
+  CREW.forEach(c => {
+    const im = new Image();
+    im.src = c.img;
+    crewImages[c.id] = im;
+  });
+
+  // --- DOM refs ---
+  const startScreen = document.getElementById("startScreen");
+  const gameScreen = document.getElementById("gameScreen");
+  const crewGrid = document.getElementById("crewGrid");
+  const levelsBar = document.getElementById("levelsBar");
+  const totalStarsPill = document.getElementById("totalStarsPill");
+  const commAvatarImg = document.getElementById("commAvatarImg");
+  const mBadge = document.getElementById("mBadge");
+  const mTopic = document.getElementById("mTopic");
+  const mGrades = document.getElementById("mGrades");
+  const mTitle = document.getElementById("mTitle");
+  const commBubble = document.getElementById("commBubble");
+  const goalBadges = document.getElementById("goalBadges");
+  const sectorBadge = document.getElementById("sectorBadge");
+  const canvas = document.getElementById("gameCanvas");
+  const ctx = canvas.getContext("2d");
+  const statusLog = document.getElementById("statusLog");
+  const paletteGrid = document.getElementById("paletteGrid");
+  const targetBar = document.getElementById("targetBar");
+  const targetBarText = document.getElementById("targetBarText");
+  const progList = document.getElementById("progList");
+  const cmdCountLabel = document.getElementById("cmdCountLabel");
+  const optCmdLabel = document.getElementById("optCmdLabel");
+  const blocksPane = document.getElementById("blocksPane");
+  const pythonPane = document.getElementById("pythonPane");
+  const tabBlocks = document.getElementById("tabBlocks");
+  const tabPython = document.getElementById("tabPython");
+  const pyInput = document.getElementById("pyInput");
+  const pyLines = document.getElementById("pyLines");
+  const pyChips = document.getElementById("pyChips");
+  const pyCmdCount = document.getElementById("pyCmdCount");
+  const pyOptLabel = document.getElementById("pyOptLabel");
+  const btnSound = document.getElementById("btnSound");
+  const btnRun = document.getElementById("btnRun");
+  const btnStep = document.getElementById("btnStep");
+  const btnReset = document.getElementById("btnReset");
+  const btnHint = document.getElementById("btnHint");
+
+  function getCrew(){
+    return CREW.find(c => c.id === saved.crewId) || CREW[0];
+  }
+
+  function updateStarsPill(){
+    let sum = 0;
+    Object.values(saved.stars).forEach(s => sum += (Number(s) || 0));
+    totalStarsPill.textContent = "★ " + sum + " / " + (LEVELS.length * 3);
+  }
+
+  function updateSoundBtn(){
+    btnSound.textContent = soundOn ? "Звук: Вкл" : "Звук: Выкл";
+    btnSound.setAttribute("aria-pressed", soundOn ? "true" : "false");
+  }
+
+  function setStatus(msg, cls){
+    statusLog.textContent = msg;
+    statusLog.className = "status-log" + (cls ? " " + cls : "");
+  }
+
+  function setComm(text){
+    const c = getCrew();
+    commBubble.innerHTML = "<b>" + c.name + ":</b> " + text;
+  }
+
+  // --- Start Screen ---
+  function renderCrewCards(){
+    crewGrid.innerHTML = "";
+    CREW.forEach(c => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "crew-card" + (c.id === saved.crewId ? " selected" : "");
+      btn.innerHTML =
+        '<div class="crew-photo"><img src="' + c.img + '" alt="' + c.name + '" width="640" height="640"></div>' +
+        '<div class="crew-name">' + c.name + '</div>' +
+        '<div class="crew-role">' + c.role + '</div>' +
+        '<div class="crew-quote">' + c.quote + '</div>';
+      btn.addEventListener("click", () => {
+        saved.crewId = c.id;
+        persist();
+        SFX.click();
+        renderCrewCards();
+        commAvatarImg.src = c.img;
+        commAvatarImg.alt = c.name;
+      });
+      crewGrid.appendChild(btn);
+    });
+  }
+
+  document.querySelectorAll(".grade-btn").forEach(btn => {
+    if (btn.dataset.grade === saved.grade) {
+      document.querySelectorAll(".grade-btn").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+    }
+    btn.addEventListener("click", () => {
+      saved.grade = btn.dataset.grade;
+      persist();
+      SFX.click();
+      document.querySelectorAll(".grade-btn").forEach(b => b.classList.toggle("active", b === btn));
+    });
+  });
+
+  function showStartScreen(){
+    stopExecution();
+    startScreen.classList.remove("hidden");
+    gameScreen.classList.add("hidden");
+    renderCrewCards();
+  }
+
+  function launchGame(levelIdx){
+    startScreen.classList.add("hidden");
+    gameScreen.classList.remove("hidden");
+    const c = getCrew();
+    commAvatarImg.src = c.img;
+    commAvatarImg.alt = c.name;
+    if (typeof levelIdx === "number") {
+      loadLevel(levelIdx);
+    } else {
+      const startIdx = saved.grade === "9-11" ? 0 : 0;
+      if (saved.grade === "9-11") switchMode("python");
+      else switchMode("blocks");
+      loadLevel(startIdx);
+    }
+  }
+
+  document.getElementById("btnStartGame").addEventListener("click", () => {
+    SFX.click();
+    launchGame();
+  });
+  document.getElementById("btnSwitchStart").addEventListener("click", () => {
+    SFX.click();
+    showStartScreen();
+  });
+  document.getElementById("brandHome").addEventListener("click", () => {
+    SFX.click();
+    showStartScreen();
+  });
+  document.getElementById("commAvatarBtn").addEventListener("click", () => {
+    SFX.click();
+    showStartScreen();
+  });
+
+  btnSound.addEventListener("click", () => {
+    soundOn = !soundOn;
+    saved.sound = soundOn;
+    persist();
+    updateSoundBtn();
+    if (soundOn) SFX.click();
+  });
+
+  // --- Levels Bar ---
+  function renderLevelsBar(){
+    levelsBar.innerHTML = "";
+    LEVELS.forEach((lv, idx) => {
+      const st = saved.stars[lv.id] || 0;
+      const b = document.createElement("button");
+      b.type = "button";
+      b.className = "lvl-btn" + (idx === currentLevelIdx ? " active" : "") + (st > 0 ? " done" : "");
+      b.setAttribute("aria-label", "Миссия " + lv.id + ": " + lv.title);
+      b.innerHTML =
+        '<span class="lvl-num">' + lv.id + '</span>' +
+        '<span class="lvl-stars' + (st ? "" : " empty") + '">' + (st ? "★".repeat(st) + "☆".repeat(3 - st) : "☆☆☆") + '</span>';
+      b.addEventListener("click", () => {
+        SFX.click();
+        loadLevel(idx);
+      });
+      levelsBar.appendChild(b);
+    });
+  }
+
+  // --- Level Loading & Reset ---
+  function resetBoard(){
+    stopExecution();
+    const lv = LEVELS[currentLevelIdx];
+    grid = lv.map.map(row => row.split(""));
+    rows = grid.length;
+    cols = grid[0].length;
+    vents = [];
+    for (let r = 0; r < rows; r++) {
+      for (let c = 0; c < cols; c++) {
+        if (grid[r][c] === "V") vents.push({ r, c });
+      }
+    }
+    bot = {
+      r: lv.start.r,
+      c: lv.start.c,
+      dir: lv.start.dir,
+      vx: lv.start.c,
+      vy: lv.start.r,
+      bob: 0
+    };
+    stats = { fix: 0, scan: 0, bug: 0, reached: "" };
+    particles = [];
+    scanRings = [];
+    confetti = [];
+    activeExecMarker = null;
+    execQueue = null;
+    renderGoals();
+    highlightActiveExecution();
+    setComm(lv.brief);
+    setStatus("Готов к запуску. Собери алгоритм и нажми «Запуск» или «Шаг».", "");
+  }
+
+  function loadLevel(idx){
+    currentLevelIdx = Math.max(0, Math.min(LEVELS.length - 1, idx));
+    const lv = LEVELS[currentLevelIdx];
+    programBlocks = [];
+    targetContainerId = null;
+    mBadge.textContent = "Миссия " + lv.id + " / " + LEVELS.length;
+    mTopic.textContent = lv.topic;
+    mGrades.textContent = lv.grades;
+    mTitle.textContent = lv.title;
+    sectorBadge.textContent = "Отсек: " + lv.sector;
+    optCmdLabel.textContent = lv.opt;
+    pyOptLabel.textContent = lv.opt;
+    pyInput.value = pyCodes[lv.id] || "";
+    renderLevelsBar();
+    renderPalette();
+    renderProgramBlocks();
+    renderPyChips();
+    updatePyMeta();
+    resetBoard();
+  }
+
+  // --- Goals ---
+  function renderGoals(){
+    const g = LEVELS[currentLevelIdx].goals;
+    goalBadges.innerHTML = "";
+    const add = (txt, met) => {
+      const s = document.createElement("span");
+      s.className = "g-pill" + (met ? " met" : "");
+      s.textContent = (met ? "✓ " : "○ ") + txt;
+      goalBadges.appendChild(s);
+    };
+    if (g.fix) add("Починить: " + stats.fix + "/" + g.fix, stats.fix >= g.fix);
+    if (g.scan) add("Сканировать: " + stats.scan + "/" + g.scan, stats.scan >= g.scan);
+    if (g.bug) add("Баги: " + stats.bug + "/" + g.bug, stats.bug >= g.bug);
+    if (g.reach === "E") add("Аварийная кнопка", stats.reached === "E");
+  }
+
+  function isGoalMet(){
+    const g = LEVELS[currentLevelIdx].goals;
+    if (g.fix && stats.fix < g.fix) return false;
+    if (g.scan && stats.scan < g.scan) return false;
+    if (g.bug && stats.bug < g.bug) return false;
+    if (g.reach && stats.reached !== g.reach) return false;
+    return true;
+  }
+
+  // --- Blocks Editor ---
+  function cloneWithUids(arr){
+    return arr.map(b => {
+      const nb = { uid: nextBlockUid++, type: b.type };
+      if (b.count !== undefined) nb.count = b.count;
+      if (b.body) nb.body = cloneWithUids(b.body);
+      return nb;
+    });
+  }
+
+  function findBlockByUid(list, uid){
+    for (const b of list) {
+      if (b.uid === uid) return b;
+      if (b.body) {
+        const f = findBlockByUid(b.body, uid);
+        if (f) return f;
+      }
+    }
+    return null;
+  }
+
+  function countBlocks(list){
+    let n = 0;
+    for (const b of list) {
+      n++;
+      if (b.body) n += countBlocks(b.body);
+    }
+    return n;
+  }
+
+  function addBlock(type){
+    SFX.click();
+    const def = PALETTE_DEFS[type];
+    const nb = { uid: nextBlockUid++, type };
+    if (type === "repeat") nb.count = 3;
+    if (def.container) nb.body = [];
+
+    let dest = programBlocks;
+    if (targetContainerId !== null) {
+      const parent = findBlockByUid(programBlocks, targetContainerId);
+      if (parent && parent.body) dest = parent.body;
+      else targetContainerId = null;
+    }
+    dest.push(nb);
+    if (def.container) targetContainerId = nb.uid;
+    renderProgramBlocks();
+  }
+
+  function removeBlock(list, uid){
+    const i = list.findIndex(b => b.uid === uid);
+    if (i !== -1) {
+      list.splice(i, 1);
+      if (targetContainerId === uid) targetContainerId = null;
+      return true;
+    }
+    for (const b of list) {
+      if (b.body && removeBlock(b.body, uid)) return true;
+    }
+    return false;
+  }
+
+  function moveBlock(list, uid, delta){
+    const i = list.findIndex(b => b.uid === uid);
+    if (i !== -1) {
+      const j = i + delta;
+      if (j >= 0 && j < list.length) {
+        const tmp = list[i];
+        list[i] = list[j];
+        list[j] = tmp;
+      }
+      return true;
+    }
+    for (const b of list) {
+      if (b.body && moveBlock(b.body, uid, delta)) return true;
+    }
+    return false;
+  }
+
+  function renderPalette(){
+    const lv = LEVELS[currentLevelIdx];
+    paletteGrid.innerHTML = "";
+    lv.allowed.forEach(type => {
+      const d = PALETTE_DEFS[type];
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "pal-btn " + d.cls;
+      btn.textContent = "+ " + d.label;
+      btn.addEventListener("click", () => addBlock(type));
+      paletteGrid.appendChild(btn);
+    });
+  }
+
+  function renderBlockListInto(containerEl, list){
+    list.forEach(b => {
+      const def = PALETTE_DEFS[b.type];
+      if (def.container) {
+        const wrap = document.createElement("div");
+        wrap.className = "blk-wrap " + def.cls + (targetContainerId === b.uid ? " is-target" : "") + (activeExecMarker === b.uid ? " active-line" : "");
+        wrap.dataset.uid = b.uid;
+
+        const top = document.createElement("div");
+        top.className = "blk-top";
+
+        const left = document.createElement("span");
+        if (b.type === "repeat") {
+          left.textContent = "повторить";
+          const step = document.createElement("span");
+          step.className = "rep-step";
+          const bDec = document.createElement("button"); bDec.type = "button"; bDec.textContent = "-";
+          const bVal = document.createElement("span"); bVal.textContent = b.count;
+          const bInc = document.createElement("button"); bInc.type = "button"; bInc.textContent = "+";
+          bDec.addEventListener("click", e => { e.stopPropagation(); b.count = Math.max(1, b.count - 1); renderProgramBlocks(); });
+          bInc.addEventListener("click", e => { e.stopPropagation(); b.count = Math.min(20, b.count + 1); renderProgramBlocks(); });
+          step.append(bDec, bVal, bInc);
+          left.append(step, " раз:");
+        } else {
+          left.textContent = def.label;
+        }
+
+        const ctrls = document.createElement("span");
+        ctrls.className = "blk-ctrls";
+
+        const bIn = document.createElement("button");
+        bIn.type = "button";
+        bIn.className = "blk-mini inside-btn" + (targetContainerId === b.uid ? " on" : "");
+        bIn.textContent = targetContainerId === b.uid ? "Внутри ✓" : "+ внутрь";
+        bIn.addEventListener("click", e => {
+          e.stopPropagation();
+          targetContainerId = (targetContainerId === b.uid) ? null : b.uid;
+          renderProgramBlocks();
+        });
+
+        const bUp = document.createElement("button"); bUp.type = "button"; bUp.className = "blk-mini"; bUp.textContent = "↑";
+        const bDn = document.createElement("button"); bDn.type = "button"; bDn.className = "blk-mini"; bDn.textContent = "↓";
+        const bRm = document.createElement("button"); bRm.type = "button"; bRm.className = "blk-mini"; bRm.textContent = "×";
+        bUp.addEventListener("click", e => { e.stopPropagation(); moveBlock(programBlocks, b.uid, -1); renderProgramBlocks(); });
+        bDn.addEventListener("click", e => { e.stopPropagation(); moveBlock(programBlocks, b.uid, 1); renderProgramBlocks(); });
+        bRm.addEventListener("click", e => { e.stopPropagation(); removeBlock(programBlocks, b.uid); renderProgramBlocks(); });
+
+        ctrls.append(bIn, bUp, bDn, bRm);
+        top.append(left, ctrls);
+        wrap.appendChild(top);
+
+        const ch = document.createElement("div");
+        ch.className = "blk-children";
+        if (!b.body || b.body.length === 0) {
+          const emp = document.createElement("div");
+          emp.className = "blk-empty-child";
+          emp.textContent = "Нажми сюда и добавляй команды из палитры выше";
+          emp.addEventListener("click", () => { targetContainerId = b.uid; renderProgramBlocks(); });
+          ch.appendChild(emp);
+        } else {
+          renderBlockListInto(ch, b.body);
+        }
+        wrap.appendChild(ch);
+        containerEl.appendChild(wrap);
+      } else {
+        const item = document.createElement("div");
+        item.className = "blk-item " + def.cls + (activeExecMarker === b.uid ? " active-line" : "");
+        item.dataset.uid = b.uid;
+
+        const lbl = document.createElement("span");
+        lbl.textContent = def.label;
+
+        const ctrls = document.createElement("span");
+        ctrls.className = "blk-ctrls";
+        const bUp = document.createElement("button"); bUp.type = "button"; bUp.className = "blk-mini"; bUp.textContent = "↑";
+        const bDn = document.createElement("button"); bDn.type = "button"; bDn.className = "blk-mini"; bDn.textContent = "↓";
+        const bRm = document.createElement("button"); bRm.type = "button"; bRm.className = "blk-mini"; bRm.textContent = "×";
+        bUp.addEventListener("click", () => { moveBlock(programBlocks, b.uid, -1); renderProgramBlocks(); });
+        bDn.addEventListener("click", () => { moveBlock(programBlocks, b.uid, 1); renderProgramBlocks(); });
+        bRm.addEventListener("click", () => { removeBlock(programBlocks, b.uid); renderProgramBlocks(); });
+        ctrls.append(bUp, bDn, bRm);
+
+        item.append(lbl, ctrls);
+        containerEl.appendChild(item);
+      }
+    });
+  }
+
+  function renderProgramBlocks(){
+    const total = countBlocks(programBlocks);
+    cmdCountLabel.textContent = total + " " + (total === 1 ? "команда" : (total >= 2 && total <= 4 ? "команды" : "команд"));
+    if (targetContainerId !== null) {
+      const p = findBlockByUid(programBlocks, targetContainerId);
+      if (p) {
+        targetBar.classList.remove("hidden");
+        targetBarText.textContent = "Новые блоки добавляются внутрь: " + PALETTE_DEFS[p.type].label;
+      } else {
+        targetContainerId = null;
+        targetBar.classList.add("hidden");
+      }
+    } else {
+      targetBar.classList.add("hidden");
+    }
+
+    progList.innerHTML = "";
+    if (programBlocks.length === 0) {
+      const emp = document.createElement("div");
+      emp.className = "empty-prog";
+      emp.textContent = "Программа пока пуста. Нажимай на цветные команды выше, чтобы собрать маршрут космонавта.";
+      progList.appendChild(emp);
+    } else {
+      renderBlockListInto(progList, programBlocks);
+    }
+  }
+
+  document.getElementById("btnExitTarget").addEventListener("click", () => {
+    targetContainerId = null;
+    renderProgramBlocks();
+  });
+  document.getElementById("btnClearBlocks").addEventListener("click", () => {
+    programBlocks = [];
+    targetContainerId = null;
+    renderProgramBlocks();
+    resetBoard();
+  });
+
+  // --- Blocks -> Python Converter ---
+  function blocksToPython(list, indent){
+    const pad = "    ".repeat(indent || 0);
+    const out = [];
+    for (const b of list) {
+      if (b.type === "forward") out.push(pad + "вперёд()");
+      else if (b.type === "left") out.push(pad + "налево()");
+      else if (b.type === "right") out.push(pad + "направо()");
+      else if (b.type === "fix") out.push(pad + "починить()");
+      else if (b.type === "scan") out.push(pad + "сканировать()");
+      else if (b.type === "call_fn") out.push(pad + "ремонт()");
+      else if (b.type === "repeat") {
+        out.push(pad + "for i in range(" + b.count + "):");
+        out.push(b.body.length ? blocksToPython(b.body, (indent || 0) + 1) : pad + "    pass");
+      } else if (b.type === "if_glitch") {
+        out.push(pad + "if сбой():");
+        out.push(b.body.length ? blocksToPython(b.body, (indent || 0) + 1) : pad + "    pass");
+      } else if (b.type === "if_airlock") {
+        out.push(pad + "if шлюз():");
+        out.push(b.body.length ? blocksToPython(b.body, (indent || 0) + 1) : pad + "    pass");
+      } else if (b.type === "def_fn") {
+        out.push(pad + "def ремонт():");
+        out.push(b.body.length ? blocksToPython(b.body, (indent || 0) + 1) : pad + "    pass");
+      }
+    }
+    return out.join("\n");
+  }
+
+  // --- Python Mode UI ---
+  function renderPyChips(){
+    const lv = LEVELS[currentLevelIdx];
+    const chipMap = {
+      forward: "вперёд()",
+      left: "налево()",
+      right: "направо()",
+      fix: "починить()",
+      scan: "сканировать()",
+      repeat: "for i in range(3):\n    ",
+      if_glitch: "if сбой():\n    ",
+      if_airlock: "if шлюз():\n    ",
+      def_fn: "def ремонт():\n    ",
+      call_fn: "ремонт()"
+    };
+    pyChips.innerHTML = "";
+    lv.allowed.forEach(t => {
+      const code = chipMap[t];
+      if (!code) return;
+      const b = document.createElement("button");
+      b.type = "button";
+      b.className = "py-chip";
+      b.textContent = code.replace(/\n\s*/g, " ");
+      b.addEventListener("click", () => {
+        SFX.click();
+        const v = pyInput.value;
+        const pos = pyInput.selectionStart ?? v.length;
+        const prefix = (pos > 0 && v[pos - 1] !== "\n" && v[pos - 1] !== " ") ? "\n" : "";
+        const ins = prefix + code + (code.endsWith("    ") ? "" : "\n");
+        pyInput.value = v.slice(0, pos) + ins + v.slice(pos);
+        pyInput.focus();
+        pyInput.selectionStart = pyInput.selectionEnd = pos + ins.length;
+        onPyInput();
+      });
+      pyChips.appendChild(b);
+    });
+  }
+
+  function updatePyMeta(){
+    const lines = pyInput.value.split("\n");
+    const count = Math.max(1, lines.length);
+    pyLines.innerHTML = "";
+    for (let i = 1; i <= count; i++) {
+      const d = document.createElement("div");
+      d.className = "ln" + (currentMode === "python" && activeExecMarker === i ? " active" : "");
+      d.textContent = i;
+      pyLines.appendChild(d);
+    }
+    let cmds = 0;
+    for (const raw of lines) {
+      const s = raw.trim();
+      if (s && !s.startsWith("#")) cmds++;
+    }
+    pyCmdCount.textContent = cmds;
+  }
+
+  function onPyInput(){
+    pyCodes[LEVELS[currentLevelIdx].id] = pyInput.value;
+    updatePyMeta();
+  }
+
+  pyInput.addEventListener("input", onPyInput);
+  pyInput.addEventListener("keydown", e => {
+    if (e.key === "Tab") {
+      e.preventDefault();
+      const s = pyInput.selectionStart, end = pyInput.selectionEnd;
+      pyInput.value = pyInput.value.slice(0, s) + "    " + pyInput.value.slice(end);
+      pyInput.selectionStart = pyInput.selectionEnd = s + 4;
+      onPyInput();
+    }
+  });
+
+  document.getElementById("btnSyncFromBlocks").addEventListener("click", () => {
+    SFX.click();
+    pyInput.value = blocksToPython(programBlocks, 0);
+    onPyInput();
+  });
+  document.getElementById("btnClearPy").addEventListener("click", () => {
+    pyInput.value = "";
+    onPyInput();
+    resetBoard();
+  });
+
+  function switchMode(mode){
+    currentMode = mode;
+    tabBlocks.classList.toggle("active", mode === "blocks");
+    tabBlocks.setAttribute("aria-selected", mode === "blocks" ? "true" : "false");
+    tabPython.classList.toggle("active", mode === "python");
+    tabPython.setAttribute("aria-selected", mode === "python" ? "true" : "false");
+    blocksPane.classList.toggle("hidden", mode !== "blocks");
+    pythonPane.classList.toggle("hidden", mode !== "python");
+    if (mode === "python" && !pyInput.value.trim() && programBlocks.length > 0) {
+      pyInput.value = blocksToPython(programBlocks, 0);
+      onPyInput();
+    }
+    updatePyMeta();
+  }
+
+  tabBlocks.addEventListener("click", () => { SFX.click(); switchMode("blocks"); });
+  tabPython.addEventListener("click", () => { SFX.click(); switchMode("python"); });
+
+  // --- Python Parser -> AST ---
+  function parsePython(src){
+    const rawLines = src.replace(/\r/g, "").split("\n");
+    const tokens = [];
+    for (let i = 0; i < rawLines.length; i++) {
+      const noComment = rawLines[i].replace(/#.*$/, "");
+      if (!noComment.trim()) continue;
+      const expanded = noComment.replace(/\t/g, "    ");
+      const indent = expanded.length - expanded.trimStart().length;
+      tokens.push({ line: i + 1, indent, text: expanded.trim() });
+    }
+    if (tokens.length === 0) return { ok: false, error: "Редактор Python пуст. Напиши команды для космонавта." };
+
+    let idx = 0;
+    function parseBlock(minIndent){
+      const stmts = [];
+      while (idx < tokens.length) {
+        const tk = tokens[idx];
+        if (tk.indent < minIndent) break;
+        if (tk.indent > minIndent && stmts.length === 0) {
+          throw new Error("Строка " + tk.line + ": неожиданный отступ.");
+        }
+        if (tk.indent > minIndent) {
+          throw new Error("Строка " + tk.line + ": лишний отступ.");
+        }
+        idx++;
+        const t = tk.text;
+
+        if (t === "pass") continue;
+
+        let m;
+        // for loop: for i in range(N): or повторить N раз:
+        if ((m = t.match(/^for\s+[a-zA-Zа-яА-ЯёЁ_][a-zA-Zа-яА-ЯёЁ0-9_]*\s+in\s+range\(\s*(\d+)\s*\)\s*:$/)) ||
+            (m = t.match(/^повторить\s+(\d+)\s*(?:раз|раза)?\s*:$/i))) {
+          const count = parseInt(m[1], 10);
+          if (count < 1 || count > 60) throw new Error("Строка " + tk.line + ": число повторений должно быть от 1 до 60.");
+          if (idx >= tokens.length || tokens[idx].indent <= tk.indent) {
+            throw new Error("Строка " + tk.line + ": после двоеточия нужен блок с отступом.");
+          }
+          const body = parseBlock(tokens[idx].indent);
+          stmts.push({ type: "repeat", count, body, marker: tk.line });
+          continue;
+        }
+
+        // if condition
+        if ((m = t.match(/^(?:if|если)\s+(.+?)\s*:$/i))) {
+          const condRaw = m[1].trim().toLowerCase().replace(/\(\s*\)$/, "");
+          let ctype = null;
+          if (["сбой", "сбой()", "sboy", "glitch", "wiring", "bug", "баг"].includes(condRaw)) ctype = "if_glitch";
+          else if (["шлюз", "шлюз()", "shlyuz", "airlock", "blocked", "стена", "wall"].includes(condRaw)) ctype = "if_airlock";
+          else if (["сканер", "scanner"].includes(condRaw)) ctype = "if_scan";
+          else throw new Error("Строка " + tk.line + ": неизвестное условие «" + m[1] + "». Используй сбой() или шлюз().");
+          if (idx >= tokens.length || tokens[idx].indent <= tk.indent) {
+            throw new Error("Строка " + tk.line + ": после if нужен блок команд с отступом.");
+          }
+          const body = parseBlock(tokens[idx].indent);
+          stmts.push({ type: ctype, body, marker: tk.line });
+          continue;
+        }
+
+        // def function
+        if ((m = t.match(/^def\s+([a-zA-Zа-яА-ЯёЁ_][a-zA-Zа-яА-ЯёЁ0-9_]*)\s*\(\s*\)\s*:$/))) {
+          const name = m[1].toLowerCase();
+          if (idx >= tokens.length || tokens[idx].indent <= tk.indent) {
+            throw new Error("Строка " + tk.line + ": внутри def " + m[1] + "() нужны команды с отступом.");
+          }
+          const body = parseBlock(tokens[idx].indent);
+          stmts.push({ type: "def_fn", name, body, marker: tk.line });
+          continue;
+        }
+
+        // simple function call
+        if ((m = t.match(/^([a-zA-Zа-яА-ЯёЁ_][a-zA-Zа-яА-ЯёЁ0-9_]*)\s*\(\s*\)$/))) {
+          const fn = m[1].toLowerCase();
+          if (["вперёд", "вперед", "forward", "step", "шаг"].includes(fn)) stmts.push({ type: "forward", marker: tk.line });
+          else if (["налево", "left", "turn_left"].includes(fn)) stmts.push({ type: "left", marker: tk.line });
+          else if (["направо", "right", "turn_right"].includes(fn)) stmts.push({ type: "right", marker: tk.line });
+          else if (["починить", "fix", "repair"].includes(fn)) stmts.push({ type: "fix", marker: tk.line });
+          else if (["сканировать", "scan"].includes(fn)) stmts.push({ type: "scan", marker: tk.line });
+          else stmts.push({ type: "call_fn", name: fn, marker: tk.line });
+          continue;
+        }
+
+        throw new Error("Строка " + tk.line + ": непонятная команда «" + t + "».");
+      }
+      return stmts;
+    }
+
+    try {
+      const ast = parseBlock(tokens[0].indent);
+      return { ok: true, ast, cmdCount: tokens.length };
+    } catch (err) {
+      return { ok: false, error: err.message };
+    }
+  }
+
+  function blocksToAst(list){
+    return list.map(b => {
+      const node = { type: b.type, marker: b.uid };
+      if (b.count !== undefined) node.count = b.count;
+      if (b.type === "def_fn" || b.type === "call_fn") node.name = "ремонт";
+      if (b.body) node.body = blocksToAst(b.body);
+      return node;
+    });
+  }
+
+  // --- Step-by-Step Interpreter (Generator) ---
+  function getFrontTile(){
+    const nr = bot.r + DR[bot.dir];
+    const nc = bot.c + DC[bot.dir];
+    if (nr < 0 || nr >= rows || nc < 0 || nc >= cols) return { r: nr, c: nc, ch: "#" };
+    return { r: nr, c: nc, ch: grid[nr][nc] };
+  }
+
+  function spawnParticles(r, c, color, count){
+    for (let i = 0; i < count; i++) {
+      const ang = Math.random() * Math.PI * 2;
+      const spd = 0.8 + Math.random() * 2.4;
+      particles.push({
+        x: c + 0.5, y: r + 0.5,
+        vx: Math.cos(ang) * spd, vy: Math.sin(ang) * spd,
+        color, size: 0.1 + Math.random() * 0.12, life: 0.45 + Math.random() * 0.35
+      });
+    }
+  }
+
+  function spawnConfetti(){
+    const palette = ["#18c4d8", "#f0b92b", "#ef445c", "#22d38a", "#9361ff", "#ffffff"];
+    for (let i = 0; i < 64; i++) {
+      confetti.push({
+        x: cols * Math.random(),
+        y: -0.5 - Math.random() * 2,
+        vx: (Math.random() - 0.5) * 1.8,
+        vy: 2.2 + Math.random() * 2.6,
+        rot: Math.random() * 6,
+        vrot: (Math.random() - 0.5) * 8,
+        color: palette[i % palette.length],
+        life: 2.4 + Math.random() * 1.2
+      });
+    }
+  }
+
+  function* createRunner(ast){
+    const funcs = {};
+    let ops = 0;
+    const MAX_OPS = 260;
+
+    function* execList(list, depth){
+      if (depth > 12) throw new Error("Слишком глубокая рекурсия функций!");
+      for (const node of list) {
+        if (++ops > MAX_OPS) throw new Error("Превышен лимит шагов (260). Проверь циклы!");
+        if (node.type === "def_fn") {
+          funcs[node.name || "ремонт"] = node.body || [];
+          continue;
+        }
+        if (node.type === "repeat") {
+          for (let i = 0; i < node.count; i++) {
+            yield* execList(node.body || [], depth + 1);
+          }
+          continue;
+        }
+        if (node.type === "if_glitch") {
+          const fr = getFrontTile();
+          const cur = grid[bot.r][bot.c];
+          if (fr.ch === "W" || fr.ch === "B" || cur === "W" || cur === "B") {
+            yield* execList(node.body || [], depth + 1);
+          }
+          continue;
+        }
+        if (node.type === "if_airlock") {
+          const fr = getFrontTile();
+          if (fr.ch === "D" || fr.ch === "#") {
+            yield* execList(node.body || [], depth + 1);
+          }
+          continue;
+        }
+        if (node.type === "if_scan") {
+          const fr = getFrontTile();
+          const cur = grid[bot.r][bot.c];
+          if (cur === "S" || fr.ch === "S") {
+            yield* execList(node.body || [], depth + 1);
+          }
+          continue;
+        }
+        if (node.type === "call_fn") {
+          const nm = node.name || "ремонт";
+          if (!funcs[nm]) throw new Error("Функция «" + nm + "()» ещё не объявлена через def!");
+          yield* execList(funcs[nm], depth + 1);
+          continue;
+        }
+
+        // Primitive action: yield before executing
+        yield { marker: node.marker, action: node.type };
+
+        if (node.type === "left") {
+          bot.dir = (bot.dir + 3) % 4;
+          SFX.turn();
+        } else if (node.type === "right") {
+          bot.dir = (bot.dir + 1) % 4;
+          SFX.turn();
+        } else if (node.type === "forward") {
+          const fr = getFrontTile();
+          if (fr.ch === "#" || fr.ch === "D") {
+            SFX.bump();
+            shakeTrauma = 0.45;
+            throw new Error(fr.ch === "D" ? "Путь закрыт аварийным шлюзом! Поверни или используй условие «если шлюз»." : "Космонавт упёрся в переборку отсека!");
+          }
+          if (fr.ch === "W" || fr.ch === "B") {
+            SFX.bump();
+            shakeTrauma = 0.45;
+            throw new Error(fr.ch === "B" ? "Впереди баг-саботажник! Сначала нейтрализуй его командой починить()." : "Впереди искрит проводка! Сначала вызови починить().");
+          }
+          bot.r = fr.r;
+          bot.c = fr.c;
+          SFX.step();
+          // Vent teleport
+          if (grid[bot.r][bot.c] === "V" && vents.length === 2) {
+            const other = (vents[0].r === bot.r && vents[0].c === bot.c) ? vents[1] : vents[0];
+            spawnParticles(bot.r, bot.c, "#5be8f7", 14);
+            bot.r = other.r;
+            bot.c = other.c;
+            bot.vx = other.c;
+            bot.vy = other.r;
+            spawnParticles(bot.r, bot.c, "#5be8f7", 16);
+            SFX.vent();
+            setStatus("Прыжок через люк-вентиляцию выполнен!", "");
+          }
+          if (grid[bot.r][bot.c] === "E") {
+            stats.reached = "E";
+          }
+        } else if (node.type === "fix") {
+          const fr = getFrontTile();
+          if (fr.ch === "W") {
+            grid[fr.r][fr.c] = "w";
+            stats.fix++;
+            SFX.fix();
+            spawnParticles(fr.r, fr.c, "#22d38a", 16);
+            setStatus("Сбой проводки устранён!", "ok");
+          } else if (fr.ch === "B") {
+            grid[fr.r][fr.c] = "b";
+            stats.bug++;
+            SFX.fix();
+            shakeTrauma = 0.25;
+            spawnParticles(fr.r, fr.c, "#ef445c", 12);
+            spawnParticles(fr.r, fr.c, "#22d38a", 12);
+            setStatus("Баг-саботажник нейтрализован!", "ok");
+          } else {
+            SFX.bump();
+            throw new Error("Перед космонавтом нет сбоя проводки или бага-саботажника для починить().");
+          }
+        } else if (node.type === "scan") {
+          const cur = grid[bot.r][bot.c];
+          const fr = getFrontTile();
+          if (cur === "S") {
+            grid[bot.r][bot.c] = "s";
+            stats.scan++;
+            SFX.scan();
+            scanRings.push({ x: bot.c + 0.5, y: bot.r + 0.5, r: 0.1, life: 0.7 });
+            spawnParticles(bot.r, bot.c, "#18c4d8", 14);
+            setStatus("Био-сканирование подтверждено!", "ok");
+          } else if (fr.ch === "S") {
+            grid[fr.r][fr.c] = "s";
+            stats.scan++;
+            SFX.scan();
+            scanRings.push({ x: fr.c + 0.5, y: fr.r + 0.5, r: 0.1, life: 0.7 });
+            spawnParticles(fr.r, fr.c, "#18c4d8", 14);
+            setStatus("Био-сканирование подтверждено!", "ok");
+          } else {
+            SFX.bump();
+            throw new Error("Здесь нет синего био-сканера! Встань на сканер или повернись к нему.");
+          }
+        }
+
+        renderGoals();
+        if (isGoalMet()) return "WIN";
+      }
+    }
+
+    yield* execList(ast, 0);
+    return isGoalMet() ? "WIN" : "INCOMPLETE";
+  }
+
+  function highlightActiveExecution(){
+    if (currentMode === "blocks") {
+      document.querySelectorAll(".active-line").forEach(el => el.classList.remove("active-line"));
+      if (activeExecMarker !== null) {
+        const el = progList.querySelector('[data-uid="' + activeExecMarker + '"]');
+        if (el) el.classList.add("active-line");
+      }
+    } else {
+      updatePyMeta();
+    }
+  }
+
+  function stopExecution(){
+    if (execTimer) { clearTimeout(execTimer); execTimer = null; }
+    isRunning = false;
+    btnRun.disabled = false;
+  }
+
+  function compileCurrentProgram(){
+    if (currentMode === "blocks") {
+      if (programBlocks.length === 0) {
+        setStatus("Сначала добавь команды из палитры блоков!", "err");
+        return null;
+      }
+      lastCmdCount = countBlocks(programBlocks);
+      return blocksToAst(programBlocks);
+    } else {
+      const res = parsePython(pyInput.value);
+      if (!res.ok) {
+        setStatus("Ошибка Python: " + res.error, "err");
+        SFX.bump();
+        return null;
+      }
+      lastCmdCount = res.cmdCount;
+      return res.ast;
+    }
+  }
+
+  function handleMissionWin(){
+    stopExecution();
+    execQueue = null;
+    activeExecMarker = null;
+    highlightActiveExecution();
+    const lv = LEVELS[currentLevelIdx];
+    const stars = lastCmdCount <= lv.opt ? 3 : (lastCmdCount <= lv.opt + 3 ? 2 : 1);
+    const prev = saved.stars[lv.id] || 0;
+    if (stars > prev) {
+      saved.stars[lv.id] = stars;
+      persist();
+    }
+    updateStarsPill();
+    renderLevelsBar();
+    spawnConfetti();
+    SFX.win();
+    const c = getCrew();
+    setComm(c.winLine);
+    setStatus("Миссия " + lv.id + " выполнена на " + stars + " ★!", "ok");
+
+    document.getElementById("winTitle").textContent = "Миссия " + lv.id + " пройдена!";
+    document.getElementById("winStars").textContent = "★".repeat(stars) + "☆".repeat(3 - stars);
+    document.getElementById("winText").textContent =
+      stars === 3
+        ? c.name + ": Идеальный алгоритм! Максимальный рейтинг 3 звезды."
+        : c.name + ": Отлично! Попробуй сократить код до " + lv.opt + " команд ради 3 звёзд.";
+    document.getElementById("winCmds").textContent = lastCmdCount;
+    document.getElementById("winOpt").textContent = lv.opt;
+    const btnNext = document.getElementById("btnWinNext");
+    btnNext.textContent = currentLevelIdx < LEVELS.length - 1 ? "Следующая миссия" : "Открыть сертификат";
+    document.getElementById("winModal").classList.add("open");
+  }
+
+  function executeOneTick(autoContinue){
+    if (!execQueue) {
+      resetBoard();
+      const ast = compileCurrentProgram();
+      if (!ast) return;
+      execQueue = createRunner(ast);
+    }
+    try {
+      const next = execQueue.next();
+      if (next.done) {
+        activeExecMarker = null;
+        highlightActiveExecution();
+        if (next.value === "WIN" || isGoalMet()) {
+          handleMissionWin();
+        } else {
+          stopExecution();
+          execQueue = null;
+          setStatus("Алгоритм завершился, но не все цели отсека выполнены. Дополни код и попробуй снова!", "err");
+          setComm("Почти получилось! Проверь значки целей справа сверху и дополни алгоритм.");
+        }
+        return;
+      }
+      activeExecMarker = next.value.marker;
+      highlightActiveExecution();
+      if (autoContinue && isRunning) {
+        execTimer = setTimeout(() => executeOneTick(true), stepSpeed);
+      }
+    } catch (err) {
+      stopExecution();
+      execQueue = null;
+      activeExecMarker = null;
+      highlightActiveExecution();
+      setStatus(err.message, "err");
+      setComm("Осторожно! " + err.message);
+    }
+  }
+
+  btnRun.addEventListener("click", () => {
+    if (isRunning) return;
+    resetBoard();
+    const ast = compileCurrentProgram();
+    if (!ast) return;
+    execQueue = createRunner(ast);
+    isRunning = true;
+    btnRun.disabled = true;
+    setStatus("Выполняется алгоритм экипажа...", "");
+    executeOneTick(true);
+  });
+
+  btnStep.addEventListener("click", () => {
+    if (isRunning) return;
+    executeOneTick(false);
+  });
+
+  btnReset.addEventListener("click", () => {
+    SFX.click();
+    resetBoard();
+  });
+
+  document.querySelectorAll(".speed-btn").forEach(b => {
+    b.addEventListener("click", () => {
+      stepSpeed = Number(b.dataset.speed) || 360;
+      document.querySelectorAll(".speed-btn").forEach(x => x.classList.toggle("active", x === b));
+      SFX.click();
+    });
+  });
+
+  // --- Win & Hint Modals ---
+  document.getElementById("btnWinReplay").addEventListener("click", () => {
+    document.getElementById("winModal").classList.remove("open");
+    resetBoard();
+  });
+  document.getElementById("btnWinNext").addEventListener("click", () => {
+    document.getElementById("winModal").classList.remove("open");
+    if (currentLevelIdx < LEVELS.length - 1) {
+      loadLevel(currentLevelIdx + 1);
+    } else {
+      openCertificateModal();
+    }
+  });
+
+  btnHint.addEventListener("click", () => {
+    SFX.click();
+    const lv = LEVELS[currentLevelIdx];
+    document.getElementById("hintText").textContent = lv.hint;
+    document.getElementById("hintCode").textContent = lv.solutionPy;
+    document.getElementById("hintModal").classList.add("open");
+  });
+  document.getElementById("btnCloseHint").addEventListener("click", () => {
+    document.getElementById("hintModal").classList.remove("open");
+  });
+  document.getElementById("btnApplyHint").addEventListener("click", () => {
+    const lv = LEVELS[currentLevelIdx];
+    programBlocks = cloneWithUids(lv.solutionBlocks);
+    targetContainerId = null;
+    renderProgramBlocks();
+    pyInput.value = lv.solutionPy;
+    onPyInput();
+    document.getElementById("hintModal").classList.remove("open");
+    resetBoard();
+    setStatus("Пример решения загружен! Нажми «Запуск» или «Шаг», чтобы увидеть работу алгоритма.", "ok");
+  });
+
+  // --- Certificate Generator ---
+  const certCanvas = document.getElementById("certCanvas");
+  const cctx = certCanvas.getContext("2d");
+  const certNameInput = document.getElementById("certNameInput");
+  const certGradeSelect = document.getElementById("certGradeSelect");
+
+  function drawCertificate(){
+    const W = 1200, H = 850;
+    const crew = getCrew();
+    const studentName = (certNameInput.value || "").trim() || "Юный Инженер КосмоКода";
+    const gradeLabel = certGradeSelect.value || "1-11 класс";
+    let totalStars = 0, passedCount = 0;
+    LEVELS.forEach(lv => {
+      const s = saved.stars[lv.id] || 0;
+      totalStars += s;
+      if (s > 0) passedCount++;
+    });
+
+    // Space gradient background
+    const bg = cctx.createLinearGradient(0, 0, W, H);
+    bg.addColorStop(0, "#07142b");
+    bg.addColorStop(0.55, "#0d2447");
+    bg.addColorStop(1, "#050d1e");
+    cctx.fillStyle = bg;
+    cctx.fillRect(0, 0, W, H);
+
+    // Decorative stars
+    for (let i = 0; i < 85; i++) {
+      const sx = ((i * 197) % W);
+      const sy = ((i * 131) % H);
+      const sr = (i % 3 === 0) ? 2.2 : 1.2;
+      cctx.fillStyle = i % 5 === 0 ? "rgba(240,185,43,0.65)" : "rgba(91,232,247,0.5)";
+      cctx.beginPath();
+      cctx.arc(sx, sy, sr, 0, Math.PI * 2);
+      cctx.fill();
+    }
+
+    // Outer Gold & Cyan Frame
+    cctx.strokeStyle = "#f0b92b";
+    cctx.lineWidth = 6;
+    cctx.strokeRect(26, 26, W - 52, H - 52);
+    cctx.strokeStyle = "rgba(91,232,247,0.45)";
+    cctx.lineWidth = 2;
+    cctx.strokeRect(40, 40, W - 80, H - 80);
+
+    // Header badge
+    cctx.fillStyle = "rgba(24,196,216,0.18)";
+    cctx.fillRect(72, 68, 360, 44);
+    cctx.strokeStyle = "#18c4d8";
+    cctx.lineWidth = 2;
+    cctx.strokeRect(72, 68, 360, 44);
+    cctx.fillStyle = "#5be8f7";
+    cctx.font = "700 20px Onest, sans-serif";
+    cctx.fillText("ЧАС КОДА | 1-11 КЛАССЫ | SKAi", 92, 97);
+
+    // Title
+    cctx.fillStyle = "#ffd966";
+    cctx.font = "800 54px Unbounded, sans-serif";
+    cctx.fillText("СЕРТИФИКАТ", 72, 186);
+
+    cctx.fillStyle = "#f4f7fb";
+    cctx.font = "700 28px Unbounded, sans-serif";
+    cctx.fillText("ИНЖЕНЕР КОСМОКОДА", 72, 232);
+
+    cctx.fillStyle = "#9fb4d1";
+    cctx.font = "500 22px Onest, sans-serif";
+    cctx.fillText("Награждается за успешное программирование систем станции:", 72, 294);
+
+    // Student name
+    cctx.fillStyle = "#ffffff";
+    cctx.font = "800 44px Unbounded, sans-serif";
+    cctx.fillText(studentName.slice(0, 28), 72, 362);
+
+    cctx.fillStyle = "#18c4d8";
+    cctx.fillRect(72, 384, 650, 4);
+
+    // Stats boxes
+    const boxes = [
+      { label: "Ступень обучения", val: gradeLabel },
+      { label: "Пройдено миссий", val: passedCount + " из " + LEVELS.length },
+      { label: "Звёзды экипажа", val: "★ " + totalStars + " / " + (LEVELS.length * 3) }
+    ];
+    boxes.forEach((bx, idx) => {
+      const x = 72 + idx * 224;
+      const y = 420;
+      cctx.fillStyle = "rgba(8,19,38,0.85)";
+      cctx.fillRect(x, y, 206, 108);
+      cctx.strokeStyle = "rgba(240,185,43,0.45)";
+      cctx.lineWidth = 2;
+      cctx.strokeRect(x, y, 206, 108);
+      cctx.fillStyle = "#9fb4d1";
+      cctx.font = "600 17px Onest, sans-serif";
+      cctx.fillText(bx.label, x + 16, y + 36);
+      cctx.fillStyle = "#ffd966";
+      cctx.font = "700 26px Unbounded, sans-serif";
+      cctx.fillText(bx.val, x + 16, y + 80);
+    });
+
+    // Crewmate Portrait Card on Right
+    const px = 785, py = 128, ps = 330;
+    cctx.save();
+    cctx.beginPath();
+    cctx.roundRect(px, py, ps, ps, 26);
+    cctx.clip();
+    const im = crewImages[crew.id];
+    if (im && im.complete && im.naturalWidth > 0) {
+      cctx.drawImage(im, px, py, ps, ps);
+    } else {
+      cctx.fillStyle = crew.suit;
+      cctx.fillRect(px, py, ps, ps);
+    }
+    cctx.restore();
+    cctx.strokeStyle = "#f0b92b";
+    cctx.lineWidth = 4;
+    cctx.beginPath();
+    cctx.roundRect(px, py, ps, ps, 26);
+    cctx.stroke();
+
+    cctx.fillStyle = "#f4f7fb";
+    cctx.font = "700 22px Unbounded, sans-serif";
+    cctx.textAlign = "center";
+    cctx.fillText(crew.name, px + ps / 2, py + ps + 38);
+    cctx.fillStyle = "#5be8f7";
+    cctx.font = "600 18px Onest, sans-serif";
+    cctx.fillText(crew.role, px + ps / 2, py + ps + 66);
+    cctx.textAlign = "left";
+
+    // Date & Skills summary
+    const dateStr = new Date().toLocaleDateString("ru-RU");
+    cctx.fillStyle = "#cfe2f7";
+    cctx.font = "500 20px Onest, sans-serif";
+    cctx.fillText("Освоенные навыки: алгоритмы, циклы, условия, функции Python.", 72, 590);
+    cctx.fillStyle = "#9fb4d1";
+    cctx.fillText("Дата выдачи: " + dateStr, 72, 632);
+
+    // SKAi Contacts Footer Bar
+    cctx.fillStyle = "rgba(6,13,31,0.92)";
+    cctx.fillRect(42, 720, W - 84, 86);
+    cctx.strokeStyle = "rgba(91,232,247,0.35)";
+    cctx.lineWidth = 1.5;
+    cctx.strokeRect(42, 720, W - 84, 86);
+
+    cctx.fillStyle = "#ffd966";
+    cctx.font = "700 21px Unbounded, sans-serif";
+    cctx.fillText("Автор: SKAi", 72, 770);
+    cctx.fillStyle = "#5be8f7";
+    cctx.font = "600 20px Onest, sans-serif";
+    cctx.fillText("Instagram @skaibynadezhda   |   WhatsApp +7 776 022 12 92", 290, 770);
+  }
+
+  function openCertificateModal(){
+    certNameInput.value = saved.studentName || "";
+    certGradeSelect.value = saved.grade === "9-11" ? "9-11 класс" : (saved.grade === "5-8" ? "5-8 класс" : "1-4 класс");
+    document.getElementById("certModal").classList.add("open");
+    drawCertificate();
+  }
+
+  document.getElementById("btnOpenCert").addEventListener("click", () => {
+    SFX.click();
+    openCertificateModal();
+  });
+  document.getElementById("btnCloseCert").addEventListener("click", () => {
+    document.getElementById("certModal").classList.remove("open");
+  });
+  certNameInput.addEventListener("input", () => {
+    saved.studentName = certNameInput.value;
+    persist();
+    drawCertificate();
+  });
+  certGradeSelect.addEventListener("change", drawCertificate);
+
+  document.getElementById("btnDownloadCert").addEventListener("click", () => {
+    drawCertificate();
+    const link = document.createElement("a");
+    link.download = "SKAi_KosmoKod_Certificat.png";
+    link.href = certCanvas.toDataURL("image/png");
+    link.click();
+    SFX.win();
+  });
+
+  // --- Canvas Rendering Loop ---
+  const bgStars = Array.from({ length: 65 }, (_, i) => ({
+    x: (i * 97) % 720,
+    y: (i * 61) % 540,
+    r: (i % 4 === 0) ? 1.8 : 1.0,
+    phase: i * 0.7
+  }));
+
+  function drawCrewmateSprite(cx, cy, ts, crew, dir, bob){
+    ctx.save();
+    ctx.translate(cx, cy - Math.abs(Math.sin(bob)) * ts * 0.08);
+
+    const w = ts * 0.56;
+    const h = ts * 0.64;
+
+    // Ground shadow
+    ctx.fillStyle = "rgba(0,0,0,0.42)";
+    ctx.beginPath();
+    ctx.ellipse(0, h * 0.44, w * 0.54, h * 0.16, 0, 0, Math.PI * 2);
+    ctx.fill();
+
+    // Facing direction indicator glow arrow
+    const ax = DC[dir] * ts * 0.41;
+    const ay = DR[dir] * ts * 0.41;
+    ctx.save();
+    ctx.translate(ax, ay);
+    ctx.rotate((dir - 1) * Math.PI / 2);
+    ctx.fillStyle = "#5be8f7";
+    ctx.beginPath();
+    ctx.moveTo(ts * 0.11, 0);
+    ctx.lineTo(-ts * 0.06, -ts * 0.08);
+    ctx.lineTo(-ts * 0.06, ts * 0.08);
+    ctx.closePath();
+    ctx.fill();
+    ctx.restore();
+
+    // Backpack
+    const packSide = dir === 3 ? w * 0.34 : -w * 0.58;
+    ctx.fillStyle = crew.suitDark;
+    ctx.beginPath();
+    ctx.roundRect(packSide, -h * 0.16, w * 0.28, h * 0.48, 6);
+    ctx.fill();
+
+    // Legs
+    ctx.fillStyle = crew.suitDark;
+    ctx.beginPath();
+    ctx.roundRect(-w * 0.36, h * 0.18, w * 0.28, h * 0.26, 5);
+    ctx.roundRect(w * 0.08, h * 0.18, w * 0.28, h * 0.26, 5);
+    ctx.fill();
+
+    // Main rounded bean body
+    const bodyGrad = ctx.createLinearGradient(-w/2, -h/2, w/2, h/2);
+    bodyGrad.addColorStop(0, crew.suit);
+    bodyGrad.addColorStop(1, crew.suitDark);
+    ctx.fillStyle = bodyGrad;
+    ctx.beginPath();
+    ctx.roundRect(-w * 0.44, -h * 0.42, w * 0.88, h * 0.72, [w * 0.42, w * 0.42, w * 0.22, w * 0.22]);
+    ctx.fill();
+    ctx.strokeStyle = "rgba(255,255,255,0.35)";
+    ctx.lineWidth = 2;
+    ctx.stroke();
+
+    // Glossy cyan visor
+    const vx = dir === 3 ? -w * 0.36 : (dir === 1 ? -w * 0.04 : -w * 0.24);
+    const vy = -h * 0.24;
+    const vw = w * 0.52;
+    const vh = h * 0.27;
+    const vGrad = ctx.createLinearGradient(vx, vy, vx, vy + vh);
+    vGrad.addColorStop(0, "#c8fbff");
+    vGrad.addColorStop(0.5, "#3cd8ed");
+    vGrad.addColorStop(1, "#0d6980");
+    ctx.fillStyle = vGrad;
+    ctx.beginPath();
+    ctx.roundRect(vx, vy, vw, vh, vh * 0.48);
+    ctx.fill();
+    ctx.strokeStyle = "#082032";
+    ctx.lineWidth = 2;
+    ctx.stroke();
+
+    // Specular highlight on visor
+    ctx.fillStyle = "rgba(255,255,255,0.78)";
+    ctx.beginPath();
+    ctx.ellipse(vx + vw * 0.32, vy + vh * 0.28, vw * 0.18, vh * 0.16, -0.2, 0, Math.PI * 2);
+    ctx.fill();
+
+    // Accessory on helmet
+    if (crew.acc === "cap") {
+      ctx.fillStyle = crew.suit;
+      ctx.beginPath();
+      ctx.roundRect(-w * 0.34, -h * 0.56, w * 0.68, h * 0.16, 5);
+      ctx.fill();
+      ctx.fillStyle = crew.trim;
+      ctx.fillRect(-w * 0.34, -h * 0.44, w * 0.68, 3);
+    } else if (crew.acc === "goggles") {
+      ctx.fillStyle = "#38e8ff";
+      ctx.strokeStyle = "#171002";
+      ctx.lineWidth = 1.5;
+      ctx.beginPath();
+      ctx.roundRect(-w * 0.3, -h * 0.52, w * 0.6, h * 0.13, 4);
+      ctx.fill();
+      ctx.stroke();
+    } else if (crew.acc === "antenna") {
+      ctx.strokeStyle = "#cbd5e1";
+      ctx.lineWidth = 2.5;
+      ctx.beginPath();
+      ctx.moveTo(0, -h * 0.42);
+      ctx.lineTo(w * 0.12, -h * 0.62);
+      ctx.stroke();
+      ctx.fillStyle = "#5be8f7";
+      ctx.beginPath();
+      ctx.arc(w * 0.12, -h * 0.63, 4.5, 0, Math.PI * 2);
+      ctx.fill();
+    } else if (crew.acc === "med") {
+      ctx.fillStyle = "#ffffff";
+      ctx.fillRect(-w * 0.36, -h * 0.46, w * 0.72, h * 0.1);
+      ctx.fillStyle = "#18c4d8";
+      ctx.fillRect(-4, -h * 0.45, 8, h * 0.08);
+    }
+
+    ctx.restore();
+  }
+
+  let lastTs = 0;
+  function renderLoop(ts){
+    const dt = Math.min(0.05, (ts - lastTs) / 1000 || 0.016);
+    lastTs = ts;
+    animTime += dt;
+
+    // Smooth bot interpolation
+    const dx = bot.c - bot.vx;
+    const dy = bot.r - bot.vy;
+    const dist = Math.hypot(dx, dy);
+    if (dist > 0.01) {
+      bot.vx += dx * Math.min(1, dt * 14);
+      bot.vy += dy * Math.min(1, dt * 14);
+      bot.bob += dt * 16;
+    } else {
+      bot.vx = bot.c;
+      bot.vy = bot.r;
+      bot.bob = 0;
+    }
+
+    if (shakeTrauma > 0) shakeTrauma = Math.max(0, shakeTrauma - dt * 1.6);
+
+    const W = canvas.width, H = canvas.height;
+    ctx.clearRect(0, 0, W, H);
+
+    // Deep space background
+    const sp = ctx.createRadialGradient(W * 0.5, H * 0.4, 30, W * 0.5, H * 0.5, W * 0.75);
+    sp.addColorStop(0, "#0c1b36");
+    sp.addColorStop(1, "#040915");
+    ctx.fillStyle = sp;
+    ctx.fillRect(0, 0, W, H);
+
+    // Twinkling stars
+    for (const st of bgStars) {
+      const a = 0.3 + 0.5 * Math.sin(animTime * 2 + st.phase);
+      ctx.fillStyle = "rgba(189,247,255," + a.toFixed(2) + ")";
+      ctx.beginPath();
+      ctx.arc(st.x, st.y, st.r, 0, Math.PI * 2);
+      ctx.fill();
+    }
+
+    if (rows === 0 || cols === 0) {
+      requestAnimationFrame(renderLoop);
+      return;
+    }
+
+    const pad = 26;
+    const tileSize = Math.floor(Math.min((W - pad * 2) / cols, (H - pad * 2) / rows));
+    const ox = Math.floor((W - tileSize * cols) / 2);
+    const oy = Math.floor((H - tileSize * rows) / 2);
+
+    ctx.save();
+    if (shakeTrauma > 0) {
+      const mag = shakeTrauma * shakeTrauma * 10;
+      ctx.translate(Math.sin(animTime * 60) * mag, Math.cos(animTime * 52) * mag);
+    }
+    ctx.translate(ox, oy);
+
+    const lv = LEVELS[currentLevelIdx];
+
+    // Draw grid tiles
+    for (let r = 0; r < rows; r++) {
+      for (let c = 0; c < cols; c++) {
+        const ch = grid[r][c];
+        const x = c * tileSize;
+        const y = r * tileSize;
+
+        if (ch === "#") {
+          // Reactor core highlight on Mission 8
+          if (lv.isReactor && r >= 2 && r <= 3 && c >= 2 && c <= 3) {
+            ctx.fillStyle = "#0a1d3b";
+            ctx.fillRect(x, y, tileSize, tileSize);
+            const pulse = 0.55 + 0.35 * Math.sin(animTime * 4);
+            ctx.fillStyle = "rgba(24,196,216," + pulse.toFixed(2) + ")";
+            ctx.beginPath();
+            ctx.roundRect(x + 6, y + 6, tileSize - 12, tileSize - 12, 10);
+            ctx.fill();
+            ctx.strokeStyle = "#f0b92b";
+            ctx.lineWidth = 2;
+            ctx.stroke();
+          } else {
+            // Hull wall bulkhead
+            const wg = ctx.createLinearGradient(x, y, x, y + tileSize);
+            wg.addColorStop(0, "#1c3354");
+            wg.addColorStop(1, "#0f1e36");
+            ctx.fillStyle = wg;
+            ctx.fillRect(x, y, tileSize, tileSize);
+            ctx.strokeStyle = "#2b4a73";
+            ctx.lineWidth = 1.5;
+            ctx.strokeRect(x + 1, y + 1, tileSize - 2, tileSize - 2);
+            // Subtle metal seam
+            ctx.fillStyle = "rgba(91,232,247,0.14)";
+            ctx.fillRect(x + 8, y + tileSize * 0.45, tileSize - 16, 3);
+          }
+          continue;
+        }
+
+        // Metallic floor tile
+        ctx.fillStyle = ((r + c) % 2 === 0) ? "#162844" : "#13233c";
+        ctx.fillRect(x, y, tileSize, tileSize);
+        ctx.strokeStyle = "rgba(91,232,247,0.12)";
+        ctx.lineWidth = 1;
+        ctx.strokeRect(x + 0.5, y + 0.5, tileSize - 1, tileSize - 1);
+
+        // Corner rivets
+        ctx.fillStyle = "rgba(244,247,251,0.12)";
+        ctx.fillRect(x + 4, y + 4, 2, 2);
+        ctx.fillRect(x + tileSize - 6, y + tileSize - 6, 2, 2);
+
+        const cx = x + tileSize / 2;
+        const cy = y + tileSize / 2;
+
+        if (ch === "W" || ch === "w") {
+          // Wiring glitch panel
+          ctx.fillStyle = ch === "W" ? "#261a12" : "#0e2b24";
+          ctx.beginPath();
+          ctx.roundRect(x + 7, y + 7, tileSize - 14, tileSize - 14, 8);
+          ctx.fill();
+          ctx.strokeStyle = ch === "W" ? "#f0b92b" : "#22d38a";
+          ctx.lineWidth = 2.5;
+          ctx.stroke();
+
+          if (ch === "W") {
+            // Animated yellow-cyan lightning bolt
+            const flicker = Math.sin(animTime * 18 + r + c) > -0.3;
+            ctx.strokeStyle = flicker ? "#ffd966" : "#5be8f7";
+            ctx.lineWidth = 3;
+            ctx.beginPath();
+            ctx.moveTo(cx - 6, cy - 11);
+            ctx.lineTo(cx + 3, cy - 1);
+            ctx.lineTo(cx - 3, cy + 2);
+            ctx.lineTo(cx + 7, cy + 12);
+            ctx.stroke();
+          } else {
+            ctx.strokeStyle = "#22d38a";
+            ctx.lineWidth = 3;
+            ctx.beginPath();
+            ctx.moveTo(cx - 9, cy);
+            ctx.lineTo(cx - 2, cy + 7);
+            ctx.lineTo(cx + 10, cy - 7);
+            ctx.stroke();
+          }
+        } else if (ch === "S" || ch === "s") {
+          // Bio-scanner pad
+          ctx.fillStyle = ch === "S" ? "rgba(24,196,216,0.22)" : "rgba(34,211,138,0.22)";
+          ctx.beginPath();
+          ctx.arc(cx, cy, tileSize * 0.36, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.strokeStyle = ch === "S" ? "#5be8f7" : "#22d38a";
+          ctx.lineWidth = 2.5;
+          ctx.stroke();
+          if (ch === "S") {
+            const ang = animTime * 2.5;
+            ctx.beginPath();
+            ctx.arc(cx, cy, tileSize * 0.24, ang, ang + Math.PI * 1.1);
+            ctx.stroke();
+          } else {
+            ctx.beginPath();
+            ctx.moveTo(cx - 8, cy);
+            ctx.lineTo(cx - 2, cy + 6);
+            ctx.lineTo(cx + 9, cy - 6);
+            ctx.stroke();
+          }
+        } else if (ch === "V") {
+          // Among Us Vent grate
+          ctx.fillStyle = "#334155";
+          ctx.beginPath();
+          ctx.roundRect(x + 8, y + 10, tileSize - 16, tileSize - 20, 6);
+          ctx.fill();
+          ctx.strokeStyle = "#94a3b8";
+          ctx.lineWidth = 2;
+          ctx.stroke();
+          ctx.fillStyle = "#0f172a";
+          for (let s = 0; s < 3; s++) {
+            ctx.fillRect(x + 13, y + 16 + s * ((tileSize - 34) / 2.5), tileSize - 26, 4);
+          }
+          // Cyan pulse border
+          ctx.strokeStyle = "rgba(91,232,247," + (0.4 + 0.4 * Math.sin(animTime * 4)).toFixed(2) + ")";
+          ctx.lineWidth = 1.5;
+          ctx.strokeRect(x + 6, y + 8, tileSize - 12, tileSize - 16);
+        } else if (ch === "D") {
+          // Closed Airlock hazard door
+          ctx.fillStyle = "#2b161b";
+          ctx.fillRect(x + 2, y + 2, tileSize - 4, tileSize - 4);
+          ctx.strokeStyle = "#f59e0b";
+          ctx.lineWidth = 2.5;
+          ctx.strokeRect(x + 4, y + 4, tileSize - 8, tileSize - 8);
+          ctx.strokeStyle = "rgba(245,158,11,0.55)";
+          ctx.lineWidth = 3;
+          ctx.beginPath();
+          ctx.moveTo(x + 8, y + tileSize - 8);
+          ctx.lineTo(x + tileSize - 8, y + 8);
+          ctx.moveTo(x + 8, y + 8);
+          ctx.lineTo(x + tileSize - 8, y + tileSize - 8);
+          ctx.stroke();
+        } else if (ch === "B" || ch === "b") {
+          // Saboteur Bug node
+          const pulse = 0.65 + 0.35 * Math.sin(animTime * 8 + r);
+          ctx.fillStyle = ch === "B" ? "rgba(239,68,92," + (pulse * 0.35).toFixed(2) + ")" : "rgba(34,211,138,0.2)";
+          ctx.beginPath();
+          ctx.roundRect(x + 6, y + 6, tileSize - 12, tileSize - 12, 10);
+          ctx.fill();
+          ctx.strokeStyle = ch === "B" ? "#ef445c" : "#22d38a";
+          ctx.lineWidth = 2.5;
+          ctx.stroke();
+          ctx.fillStyle = ch === "B" ? "#ff8fa3" : "#22d38a";
+          ctx.font = "800 " + Math.round(tileSize * 0.34) + "px Unbounded, sans-serif";
+          ctx.textAlign = "center";
+          ctx.textBaseline = "middle";
+          ctx.fillText(ch === "B" ? "!" : "✓", cx, cy + 1);
+        } else if (ch === "E") {
+          // Emergency Meeting Button
+          const glow = 0.45 + 0.45 * Math.sin(animTime * 4.5);
+          ctx.fillStyle = "rgba(239,68,92," + (glow * 0.38).toFixed(2) + ")";
+          ctx.beginPath();
+          ctx.arc(cx, cy, tileSize * 0.42, 0, Math.PI * 2);
+          ctx.fill();
+
+          ctx.fillStyle = "#cbd5e1";
+          ctx.beginPath();
+          ctx.roundRect(x + 10, y + 10, tileSize - 20, tileSize - 20, 8);
+          ctx.fill();
+
+          ctx.fillStyle = "#ef445c";
+          ctx.beginPath();
+          ctx.arc(cx, cy, tileSize * 0.25, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.strokeStyle = "#fff";
+          ctx.lineWidth = 2;
+          ctx.stroke();
+        }
+      }
+    }
+
+    // Scan rings
+    for (let i = scanRings.length - 1; i >= 0; i--) {
+      const sr = scanRings[i];
+      sr.r += dt * 1.8;
+      sr.life -= dt;
+      if (sr.life <= 0) { scanRings.splice(i, 1); continue; }
+      ctx.strokeStyle = "rgba(91,232,247," + Math.max(0, sr.life).toFixed(2) + ")";
+      ctx.lineWidth = 3;
+      ctx.beginPath();
+      ctx.arc(sr.x * tileSize, sr.y * tileSize, sr.r * tileSize, 0, Math.PI * 2);
+      ctx.stroke();
+    }
+
+    // Crewmate sprite
+    drawCrewmateSprite((bot.vx + 0.5) * tileSize, (bot.vy + 0.5) * tileSize, tileSize, getCrew(), bot.dir, bot.bob);
+
+    // Particles
+    for (let i = particles.length - 1; i >= 0; i--) {
+      const p = particles[i];
+      p.x += p.vx * dt;
+      p.y += p.vy * dt;
+      p.life -= dt;
+      if (p.life <= 0) { particles.splice(i, 1); continue; }
+      ctx.globalAlpha = Math.max(0, Math.min(1, p.life * 1.8));
+      ctx.fillStyle = p.color;
+      ctx.beginPath();
+      ctx.arc(p.x * tileSize, p.y * tileSize, p.size * tileSize, 0, Math.PI * 2);
+      ctx.fill();
+    }
+    ctx.globalAlpha = 1;
+
+    // Confetti
+    for (let i = confetti.length - 1; i >= 0; i--) {
+      const cf = confetti[i];
+      cf.x += cf.vx * dt;
+      cf.y += cf.vy * dt;
+      cf.rot += cf.vrot * dt;
+      cf.life -= dt;
+      if (cf.life <= 0) { confetti.splice(i, 1); continue; }
+      ctx.save();
+      ctx.translate(cf.x * tileSize, cf.y * tileSize);
+      ctx.rotate(cf.rot);
+      ctx.fillStyle = cf.color;
+      ctx.fillRect(-5, -3, 10, 6);
+      ctx.restore();
+    }
+
+    ctx.restore();
+    requestAnimationFrame(renderLoop);
+  }
+
+  // Expose read-only verification helper for automated testing
+  window.__KOSMOKOD_VERIFY__ = {
+    levelCount: () => LEVELS.length,
+    testAllSolutions(){
+      const results = [];
+      for (let i = 0; i < LEVELS.length; i++) {
+        const lv = LEVELS[i];
+        // Test Blocks
+        loadLevel(i);
+        switchMode("blocks");
+        programBlocks = cloneWithUids(lv.solutionBlocks);
+        renderProgramBlocks();
+        resetBoard();
+        const bAst = blocksToAst(programBlocks);
+        const bRun = createRunner(bAst);
+        let bOutcome = "";
+        try {
+          let step;
+          while (!(step = bRun.next()).done) {}
+          bOutcome = step.value;
+        } catch (e) { bOutcome = "ERR: " + e.message; }
+        const bCmds = countBlocks(programBlocks);
+        const bStars = bOutcome === "WIN" ? (bCmds <= lv.opt ? 3 : 2) : 0;
+
+        // Test Python
+        switchMode("python");
+        pyInput.value = lv.solutionPy;
+        onPyInput();
+        resetBoard();
+        const pRes = parsePython(pyInput.value);
+        let pOutcome = "";
+        if (!pRes.ok) {
+          pOutcome = "PARSE_ERR: " + pRes.error;
+        } else {
+          const pRun = createRunner(pRes.ast);
+          try {
+            let step;
+            while (!(step = pRun.next()).done) {}
+            pOutcome = step.value;
+          } catch (e) { pOutcome = "ERR: " + e.message; }
+        }
+        const pCmds = pRes.ok ? pRes.cmdCount : 999;
+        const pStars = pOutcome === "WIN" ? (pCmds <= lv.opt ? 3 : 2) : 0;
+
+        results.push({
+          id: lv.id,
+          title: lv.title,
+          opt: lv.opt,
+          blocks: { outcome: bOutcome, cmds: bCmds, stars: bStars },
+          python: { outcome: pOutcome, cmds: pCmds, stars: pStars }
+        });
+      }
+      return results;
+    }
+  };
+
+  // Init
+  updateStarsPill();
+  updateSoundBtn();
+  renderCrewCards();
+  requestAnimationFrame(renderLoop);
+})();
+</script>
+</body>
+</html>
