@@ -1,0 +1,2323 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#080b18">
+<title>Неоновый Сеул: Аниме и K-дорама | Час кода (7-11 классы) от SKAi</title>
+<meta name="description" content="Интерактивная сюжетная игра-программирование в стиле аниме и корейских дорам для 7-11 классов. Визуальные блоки и Python, 10 сюжетных миссий, выбор героя и именной сертификат. Автор: SKAi.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Неоновый Сеул: Аниме и K-дорама | Час кода (7-11 классы) от SKAi">
+<meta property="og:description" content="Сюжетная игра-программирование в стиле аниме и K-дорамы: визуальные блоки и Python, 10 миссий в неоновом Сеуле, выбор героя и сертификат.">
+<meta property="og:image" content="media/banner.webp">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23080b18'/%3E%3Ccircle cx='32' cy='32' r='22' fill='none' stroke='%2322e3ff' stroke-width='3'/%3E%3Cpath d='M24 22l-8 10 8 10M40 22l8 10-8 10M35 19l-6 26' fill='none' stroke='%23ff5ca8' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Onest:wght@400;500;600;700;800&family=Unbounded:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg-night:#070a16;
+  --bg-deep:#0c1124;
+  --bg-panel:#111830;
+  --bg-card:#182140;
+  --bg-card-hi:#1f2b52;
+  --border:rgba(126,162,255,0.2);
+  --border-hi:rgba(34,227,255,0.48);
+  --cyan:#22e3ff;
+  --cyan-d:#0ea5c6;
+  --sakura:#ff5ca8;
+  --sakura-soft:rgba(255,92,168,0.18);
+  --gold:#f5c249;
+  --mint:#2ef2a4;
+  --coral:#ff5b6e;
+  --violet:#9d7bff;
+  --ink:#eef4ff;
+  --muted:#a6b7d9;
+  --radius:16px;
+  --radius-sm:10px;
+  --shadow:0 16px 40px rgba(3,6,18,0.55);
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:var(--bg-night);color:var(--ink);font-family:"Onest",system-ui,-apple-system,sans-serif;font-size:15px;line-height:1.5;min-height:100vh;overflow-x:hidden}
+body{
+  background:
+    radial-gradient(900px 520px at 10% -10%, rgba(255,92,168,0.16), transparent 60%),
+    radial-gradient(900px 520px at 90% 0%, rgba(34,227,255,0.15), transparent 60%),
+    linear-gradient(180deg, #070a16 0%, #0b1024 60%, #080b18 100%);
+}
+button,input,textarea{font-family:inherit;color:inherit}
+button{cursor:pointer;border:none;background:none;transition:transform .12s ease, background .18s ease, border-color .18s ease, box-shadow .18s ease}
+button:active{transform:scale(0.97)}
+button:focus-visible,input:focus-visible,textarea:focus-visible,a:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}
+a{color:var(--cyan);text-decoration:none}
+a:hover{text-decoration:underline}
+
+.petals-layer{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+.petal{position:absolute;top:-24px;width:12px;height:8px;border-radius:70% 30% 70% 30%;background:linear-gradient(135deg,#ff94c8,#ff4f9a);opacity:.42;animation:fall linear infinite}
+@keyframes fall{
+  0%{transform:translate3d(0,-20px,0) rotate(0deg)}
+  50%{transform:translate3d(36px,50vh,0) rotate(180deg)}
+  100%{transform:translate3d(-18px,105vh,0) rotate(360deg)}
+}
+@media (prefers-reduced-motion: reduce){
+  .petal{display:none}
+  *{animation:none!important;transition:none!important}
+}
+
+.app-shell{position:relative;z-index:1;max-width:1360px;margin:0 auto;padding:12px 16px 24px}
+
+.topbar{
+  display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;
+  background:rgba(16,22,44,0.88);backdrop-filter:blur(12px);
+  border:1px solid var(--border);border-radius:var(--radius);
+  padding:10px 14px;margin-bottom:12px;box-shadow:var(--shadow);
+}
+.brand-group{display:flex;align-items:center;gap:12px;min-width:0}
+.brand-badge{
+  width:42px;height:42px;border-radius:12px;flex-shrink:0;
+  background:linear-gradient(135deg,rgba(34,227,255,0.22),rgba(255,92,168,0.26));
+  border:1px solid var(--border-hi);display:grid;place-items:center;
+}
+.brand-title{font-family:"Unbounded",sans-serif;font-size:15px;font-weight:700;letter-spacing:-0.01em;line-height:1.2}
+.brand-sub{font-size:12px;color:var(--muted)}
+.top-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+
+.hero-chip{
+  display:flex;align-items:center;gap:8px;padding:4px 12px 4px 5px;
+  border-radius:999px;background:var(--bg-card);border:1px solid var(--border);
+  min-height:40px;font-size:13px;font-weight:600;
+}
+.hero-chip:hover{border-color:var(--sakura);background:var(--bg-card-hi)}
+.hero-chip img{width:30px;height:30px;border-radius:50%;object-fit:cover;border:1.5px solid var(--cyan)}
+.icon-btn{
+  display:inline-flex;align-items:center;gap:6px;padding:0 12px;min-height:40px;
+  border-radius:10px;background:var(--bg-card);border:1px solid var(--border);
+  font-size:13px;font-weight:600;color:var(--ink);
+}
+.icon-btn:hover{border-color:var(--cyan);background:var(--bg-card-hi)}
+.icon-btn.gold{border-color:rgba(245,194,73,0.45);color:var(--gold);background:rgba(245,194,73,0.1)}
+.icon-btn.gold:hover{background:rgba(245,194,73,0.18)}
+.icon-btn.active{border-color:var(--cyan);color:var(--cyan);background:rgba(34,227,255,0.12)}
+
+.episodes-bar{
+  display:flex;align-items:center;gap:6px;overflow-x:auto;padding:4px 2px 8px;margin-bottom:10px;
+  scrollbar-width:thin;scrollbar-color:var(--border-hi) transparent;
+}
+.ep-pill{
+  flex:0 0 auto;min-width:96px;padding:7px 10px;border-radius:12px;
+  background:var(--bg-panel);border:1px solid var(--border);
+  display:flex;flex-direction:column;align-items:flex-start;gap:2px;text-align:left;
+}
+.ep-pill:hover:not(:disabled){border-color:var(--cyan);background:var(--bg-card)}
+.ep-pill.current{
+  background:linear-gradient(135deg,rgba(34,227,255,0.18),rgba(255,92,168,0.18));
+  border-color:var(--cyan);box-shadow:0 0 0 1px rgba(34,227,255,0.28);
+}
+.ep-pill.locked{opacity:0.46;cursor:not-allowed}
+.ep-top{display:flex;align-items:center;justify-content:space-between;width:100%;font-size:11px;font-weight:700;color:var(--muted)}
+.ep-pill.current .ep-top{color:var(--cyan)}
+.ep-stars{font-size:11px;letter-spacing:1px;color:var(--gold)}
+.ep-name{font-size:12px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:118px}
+
+.workspace{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,0.92fr);gap:14px;align-items:start}
+@media (max-width:980px){.workspace{grid-template-columns:1fr}}
+
+.panel{
+  background:rgba(17,24,48,0.92);backdrop-filter:blur(10px);
+  border:1px solid var(--border);border-radius:var(--radius);
+  padding:14px;box-shadow:var(--shadow);
+}
+
+.vn-box{
+  display:flex;align-items:center;gap:12px;
+  background:linear-gradient(135deg,rgba(24,33,64,0.95),rgba(33,22,56,0.9));
+  border:1px solid rgba(255,92,168,0.34);border-radius:14px;
+  padding:10px 12px;margin-bottom:12px;position:relative;overflow:hidden;
+}
+.vn-avatar{
+  width:64px;height:64px;border-radius:14px;object-fit:cover;flex-shrink:0;
+  border:2px solid var(--sakura);box-shadow:0 0 18px rgba(255,92,168,0.28);
+}
+.vn-body{min-width:0;flex:1}
+.vn-head{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:3px}
+.vn-speaker{font-weight:800;font-size:14px;color:#fff}
+.vn-role{font-size:11px;font-weight:600;padding:2px 8px;border-radius:999px;background:rgba(34,227,255,0.14);color:var(--cyan);border:1px solid rgba(34,227,255,0.28)}
+.vn-episode{font-size:11px;font-weight:700;padding:2px 8px;border-radius:999px;background:var(--sakura-soft);color:#ff9ec9}
+.vn-text{font-size:13.5px;color:#e6eeff;line-height:1.42;margin:0}
+
+.stage-head{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+.mission-title{font-family:"Unbounded",sans-serif;font-size:15px;font-weight:700;margin:0}
+.stage-badges{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.stat-pill{
+  font-size:12px;font-weight:700;padding:4px 10px;border-radius:999px;
+  background:var(--bg-card);border:1px solid var(--border);color:var(--ink);
+  display:inline-flex;align-items:center;gap:5px;
+}
+.stat-pill.cyan{border-color:rgba(34,227,255,0.38);color:var(--cyan)}
+.stat-pill.gold{border-color:rgba(245,194,73,0.42);color:var(--gold)}
+
+.canvas-wrap{
+  position:relative;border-radius:14px;overflow:hidden;
+  border:1px solid rgba(34,227,255,0.28);background:#060914;
+  aspect-ratio:4/3;width:100%;
+}
+#gameCanvas{display:block;width:100%;height:100%}
+
+.legend-row{
+  display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;
+  margin-top:10px;padding-top:10px;border-top:1px solid var(--border);font-size:12px;color:var(--muted);
+}
+.legend-items{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.leg{display:inline-flex;align-items:center;gap:5px}
+.leg-dot{width:10px;height:10px;border-radius:3px;display:inline-block}
+
+.status-banner{
+  margin-top:10px;padding:10px 12px;border-radius:12px;font-size:13.5px;font-weight:600;
+  background:var(--bg-card);border:1px solid var(--border);color:var(--ink);
+}
+.status-banner.ok{background:rgba(46,242,164,0.12);border-color:rgba(46,242,164,0.45);color:var(--mint)}
+.status-banner.err{background:rgba(255,91,110,0.14);border-color:rgba(255,91,110,0.5);color:#ff9aa6}
+.status-banner.info{background:rgba(34,227,255,0.12);border-color:rgba(34,227,255,0.4);color:#9bf3ff}
+
+.ide-head{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+.mode-tabs{
+  display:inline-flex;padding:3px;border-radius:12px;background:var(--bg-deep);border:1px solid var(--border);
+}
+.mode-tab{
+  padding:7px 14px;border-radius:9px;font-size:13px;font-weight:700;color:var(--muted);min-height:38px;
+}
+.mode-tab.active{
+  background:linear-gradient(135deg,rgba(34,227,255,0.22),rgba(255,92,168,0.22));
+  color:#fff;border:1px solid rgba(34,227,255,0.42);
+}
+.cmd-count{font-size:12px;font-weight:700;color:var(--muted)}
+.cmd-count strong{color:var(--cyan)}
+
+.palette-box{margin-bottom:10px}
+.palette-label{font-size:11.5px;font-weight:700;color:var(--muted);margin-bottom:6px;display:flex;justify-content:space-between;align-items:center}
+.palette-grid{display:flex;flex-wrap:wrap;gap:6px}
+.blk-add{
+  padding:7px 11px;min-height:38px;border-radius:10px;font-size:12.5px;font-weight:700;
+  border:1px solid transparent;display:inline-flex;align-items:center;gap:6px;
+}
+.blk-add.act{background:rgba(34,227,255,0.14);border-color:rgba(34,227,255,0.36);color:#9bf3ff}
+.blk-add.act:hover{background:rgba(34,227,255,0.24)}
+.blk-add.tech{background:rgba(46,242,164,0.14);border-color:rgba(46,242,164,0.36);color:#9ffad5}
+.blk-add.tech:hover{background:rgba(46,242,164,0.24)}
+.blk-add.ctrl{background:rgba(255,92,168,0.15);border-color:rgba(255,92,168,0.38);color:#ffb0d6}
+.blk-add.ctrl:hover{background:rgba(255,92,168,0.26)}
+.blk-add.fn{background:rgba(157,123,255,0.16);border-color:rgba(157,123,255,0.42);color:#d0beff}
+.blk-add.fn:hover{background:rgba(157,123,255,0.28)}
+
+.target-bar{
+  display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;
+  padding:7px 10px;border-radius:10px;background:var(--bg-deep);border:1px solid var(--border);
+  margin-bottom:8px;font-size:12px;color:var(--muted);
+}
+.target-bar strong{color:var(--sakura)}
+.target-reset{font-size:12px;font-weight:700;color:var(--cyan);padding:3px 8px;border-radius:6px;background:rgba(34,227,255,0.12)}
+
+.prog-list{
+  min-height:190px;max-height:310px;overflow-y:auto;
+  background:var(--bg-deep);border:1px solid var(--border);border-radius:12px;
+  padding:8px;display:flex;flex-direction:column;gap:5px;
+}
+.prog-empty{color:var(--muted);font-size:13px;text-align:center;padding:34px 12px}
+.prog-item{
+  display:flex;align-items:center;justify-content:space-between;gap:6px;
+  padding:6px 8px;border-radius:9px;background:var(--bg-card);border:1px solid var(--border);
+  font-size:13px;font-weight:600;
+}
+.prog-item.act{border-left:3px solid var(--cyan)}
+.prog-item.tech{border-left:3px solid var(--mint)}
+.prog-item.ctrl{border-left:3px solid var(--sakura);background:rgba(255,92,168,0.1)}
+.prog-item.fn{border-left:3px solid var(--violet);background:rgba(157,123,255,0.1)}
+.prog-item.target-sel{box-shadow:0 0 0 2px var(--sakura)}
+.prog-item.running{background:rgba(34,227,255,0.24)!important;border-color:var(--cyan)!important;box-shadow:0 0 12px rgba(34,227,255,0.35)}
+.prog-left{display:flex;align-items:center;gap:6px;min-width:0;flex:1}
+.prog-idx{font-family:"JetBrains Mono",monospace;font-size:11px;color:var(--muted);min-width:18px}
+.prog-btns{display:flex;align-items:center;gap:3px;flex-shrink:0}
+.mini-btn{
+  min-width:26px;height:26px;padding:0 6px;border-radius:6px;
+  background:rgba(255,255,255,0.07);color:var(--ink);font-size:12px;font-weight:700;
+  display:inline-grid;place-items:center;
+}
+.mini-btn:hover{background:rgba(34,227,255,0.22);color:#fff}
+.mini-btn.del:hover{background:rgba(255,91,110,0.28);color:#ffb3bc}
+.mini-btn.pick{background:rgba(255,92,168,0.2);color:#ffb5d8;font-size:11px}
+
+.py-preview{
+  margin-top:8px;padding:8px 10px;border-radius:10px;
+  background:#090d1c;border:1px solid var(--border);
+}
+.py-preview-head{display:flex;align-items:center;justify-content:space-between;font-size:11.5px;color:var(--muted);margin-bottom:4px}
+.py-preview pre{margin:0;font-family:"JetBrains Mono",monospace;font-size:12px;line-height:1.45;color:#a8e6ff;white-space:pre-wrap;max-height:110px;overflow-y:auto}
+
+.snippets-row{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:8px}
+.snip-btn{
+  font-family:"JetBrains Mono",monospace;font-size:11.5px;font-weight:600;
+  padding:5px 8px;min-height:32px;border-radius:8px;
+  background:var(--bg-card);border:1px solid var(--border);color:#bfefff;
+}
+.snip-btn:hover{border-color:var(--cyan);background:var(--bg-card-hi)}
+.code-shell{
+  position:relative;display:grid;grid-template-columns:38px 1fr;
+  background:#070b18;border:1px solid var(--border);border-radius:12px;overflow:hidden;
+  min-height:240px;
+}
+.line-nums{
+  padding:12px 6px;background:#0b1124;border-right:1px solid var(--border);
+  font-family:"JetBrains Mono",monospace;font-size:13px;line-height:22px;
+  text-align:right;color:var(--muted);user-select:none;overflow:hidden;
+}
+.line-num{height:22px}
+.line-num.active-line{color:var(--cyan);font-weight:700}
+.editor-wrap{position:relative;min-height:240px}
+.active-line-hl{
+  position:absolute;left:0;right:0;height:22px;top:12px;
+  background:rgba(34,227,255,0.18);border-left:3px solid var(--cyan);
+  pointer-events:none;display:none;
+}
+#codeEditor{
+  position:relative;z-index:1;width:100%;height:100%;min-height:240px;
+  padding:12px;border:none;outline:none;resize:vertical;
+  background:transparent;color:#eef7ff;
+  font-family:"JetBrains Mono",monospace;font-size:13px;line-height:22px;tab-size:4;
+}
+.code-tools{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-top:8px}
+.small-link-btn{
+  font-size:12px;font-weight:600;color:var(--cyan);padding:6px 10px;border-radius:8px;
+  background:rgba(34,227,255,0.1);border:1px solid rgba(34,227,255,0.28);min-height:34px;
+}
+.small-link-btn:hover{background:rgba(34,227,255,0.2)}
+
+.action-bar{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:8px;margin-top:12px}
+@media (max-width:520px){.action-bar{grid-template-columns:1fr 1fr}}
+.btn-run{
+  min-height:46px;border-radius:12px;font-weight:800;font-size:14px;color:#06101f;
+  background:linear-gradient(135deg,var(--cyan),#6ef7ff 55%,#ff9ad0);
+  box-shadow:0 8px 24px rgba(34,227,255,0.28);
+  display:inline-flex;align-items:center;justify-content:center;gap:6px;
+}
+.btn-run:hover{filter:brightness(1.06)}
+.btn-sec{
+  min-height:46px;border-radius:12px;font-weight:700;font-size:13.5px;color:var(--ink);
+  background:var(--bg-card);border:1px solid var(--border);
+  display:inline-flex;align-items:center;justify-content:center;gap:6px;
+}
+.btn-sec:hover{border-color:var(--cyan);background:var(--bg-card-hi)}
+.btn-sec.hint{border-color:rgba(245,194,73,0.4);color:var(--gold)}
+
+.hint-box{
+  margin-top:10px;padding:10px 12px;border-radius:12px;display:none;
+  background:rgba(245,194,73,0.1);border:1px solid rgba(245,194,73,0.38);font-size:13px;color:#ffeab0;
+}
+.hint-box.show{display:block}
+.hint-actions{margin-top:8px;display:flex;gap:8px;flex-wrap:wrap}
+
+.skai-footer{
+  margin-top:16px;padding:14px 16px;border-radius:var(--radius);
+  background:rgba(16,22,44,0.85);border:1px solid var(--border);
+  display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;
+  font-size:13px;color:var(--muted);
+}
+.skai-links{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.skai-pill{
+  display:inline-flex;align-items:center;gap:6px;padding:7px 12px;border-radius:999px;
+  background:var(--bg-card);border:1px solid var(--border);color:var(--ink);font-weight:600;font-size:13px;
+}
+.skai-pill:hover{border-color:var(--sakura);text-decoration:none;background:var(--bg-card-hi)}
+.skai-pill.wa:hover{border-color:var(--mint)}
+
+.modal-backdrop{
+  position:fixed;inset:0;z-index:50;display:none;align-items:center;justify-content:center;
+  padding:16px;background:rgba(4,7,18,0.84);backdrop-filter:blur(10px);overflow-y:auto;
+}
+.modal-backdrop.open{display:flex}
+.modal-card{
+  width:100%;max-width:860px;max-height:92vh;overflow-y:auto;
+  background:var(--bg-panel);border:1px solid var(--border-hi);border-radius:20px;
+  box-shadow:0 24px 70px rgba(0,0,0,0.7);overflow-x:hidden;
+}
+.start-banner{
+  position:relative;height:210px;background:#0a0f24;overflow:hidden;
+}
+.start-banner img{width:100%;height:100%;object-fit:cover;display:block}
+.start-banner::after{
+  content:"";position:absolute;inset:0;
+  background:linear-gradient(180deg,rgba(7,10,22,0.18) 0%,rgba(17,24,48,0.96) 100%);
+}
+.start-banner-text{
+  position:absolute;left:20px;right:20px;bottom:14px;z-index:2;
+}
+.start-kicker{
+  display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:999px;
+  background:rgba(34,227,255,0.2);border:1px solid rgba(34,227,255,0.45);
+  color:#baf6ff;font-size:12px;font-weight:700;margin-bottom:6px;
+}
+.start-title{font-family:"Unbounded",sans-serif;font-size:22px;font-weight:800;margin:0;line-height:1.2}
+@media (max-width:560px){.start-title{font-size:18px}.start-banner{height:170px}}
+.modal-body{padding:18px 20px 20px}
+.heroes-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:14px 0 18px}
+@media (max-width:740px){.heroes-grid{grid-template-columns:repeat(2,1fr)}}
+.hero-card{
+  background:var(--bg-card);border:1.5px solid var(--border);border-radius:14px;
+  padding:10px;text-align:left;display:flex;flex-direction:column;gap:8px;
+}
+.hero-card:hover{border-color:var(--cyan);transform:translateY(-2px)}
+.hero-card.selected{
+  border-color:var(--sakura);
+  background:linear-gradient(180deg,rgba(255,92,168,0.18),rgba(24,33,64,0.96));
+  box-shadow:0 0 0 1px rgba(255,92,168,0.4);
+}
+.hero-card img{width:100%;aspect-ratio:1/1;border-radius:10px;object-fit:cover;display:block}
+.hero-card-name{font-weight:800;font-size:14px;color:#fff}
+.hero-card-role{font-size:11.5px;font-weight:600;color:var(--cyan)}
+.hero-card-bio{font-size:12px;color:var(--muted);line-height:1.35}
+
+.modal-footer{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.btn-primary-lg{
+  min-height:48px;padding:0 24px;border-radius:12px;font-weight:800;font-size:15px;color:#06101f;
+  background:linear-gradient(135deg,var(--cyan),#7df8ff 50%,#ff98ce);
+  box-shadow:0 10px 26px rgba(34,227,255,0.3);
+}
+
+.modal-card.compact{max-width:520px}
+.win-stars{font-size:36px;letter-spacing:6px;color:var(--gold);text-align:center;margin:8px 0}
+.cert-preview{
+  width:100%;border-radius:12px;border:1px solid var(--border-hi);display:block;background:#080c1c;margin:12px 0;
+}
+.cert-inputs{display:grid;grid-template-columns:1.2fr 0.8fr;gap:10px;margin-bottom:10px}
+@media (max-width:540px){.cert-inputs{grid-template-columns:1fr}}
+.field label{display:block;font-size:12px;font-weight:700;color:var(--muted);margin-bottom:4px}
+.field input{
+  width:100%;min-height:42px;padding:8px 12px;border-radius:10px;
+  background:var(--bg-deep);border:1px solid var(--border);color:#fff;font-size:14px;
+}
+.hidden{display:none!important}
+</style>
+</head>
+<body>
+<div class="petals-layer" aria-hidden="true" id="petalsLayer"></div>
+
+<div class="app-shell">
+  <header class="topbar">
+    <div class="brand-group">
+      <div class="brand-badge" aria-hidden="true">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#22e3ff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="8 6 2 12 8 18"></polyline>
+          <polyline points="16 6 22 12 16 18"></polyline>
+          <line x1="14" y1="4" x2="10" y2="20" stroke="#ff5ca8"></line>
+        </svg>
+      </div>
+      <div>
+        <div class="brand-title">Неоновый Сеул: Час кода</div>
+        <div class="brand-sub">Аниме и K-дорама | 7-11 классы | SKAi</div>
+      </div>
+    </div>
+    <div class="top-actions">
+      <button class="hero-chip" id="btnOpenHero" type="button" title="Сменить персонажа">
+        <img id="heroChipImg" src="media/minho.webp" alt="Герой">
+        <span id="heroChipName">Минхо</span>
+      </button>
+      <button class="icon-btn" id="btnSpeed" type="button" title="Скорость анимации">Скорость: 1x</button>
+      <button class="icon-btn active" id="btnSound" type="button" title="Звук">Звук: вкл</button>
+      <button class="icon-btn gold" id="btnCert" type="button">Сертификат</button>
+      <button class="icon-btn" id="btnTeacher" type="button" title="Открыть все 10 миссий">Открыть все</button>
+    </div>
+  </header>
+
+  <nav class="episodes-bar" id="episodesBar" aria-label="Выбор миссии"></nav>
+
+  <main class="workspace">
+    <section class="panel" aria-label="Игровая сцена">
+      <div class="vn-box">
+        <img class="vn-avatar" id="vnAvatar" src="media/minho.webp" alt="Портрет героя">
+        <div class="vn-body">
+          <div class="vn-head">
+            <span class="vn-speaker" id="vnSpeaker">Минхо</span>
+            <span class="vn-role" id="vnRole">Гений алгоритмов</span>
+            <span class="vn-episode" id="vnEpTag">Эпизод 1/10</span>
+          </div>
+          <p class="vn-text" id="vnText"></p>
+        </div>
+      </div>
+
+      <div class="stage-head">
+        <h1 class="mission-title" id="missionTitle">Эпизод 1: Пробуждение кампуса</h1>
+        <div class="stage-badges">
+          <span class="stat-pill cyan" id="termBadge">Терминалы: 0/0</span>
+          <span class="stat-pill gold" id="optBadge">3 звезды: &lt;= 6 команд</span>
+        </div>
+      </div>
+
+      <div class="canvas-wrap">
+        <canvas id="gameCanvas" width="760" height="570"></canvas>
+      </div>
+
+      <div class="legend-row">
+        <div class="legend-items">
+          <span class="leg"><i class="leg-dot" style="background:#2ef2a4"></i>Терминал (scan)</span>
+          <span class="leg"><i class="leg-dot" style="background:#ff5b6e"></i>Лазер-щит (hack)</span>
+          <span class="leg"><i class="leg-dot" style="background:#ff5ca8"></i>Сакура / стена</span>
+          <span class="leg"><i class="leg-dot" style="background:#f5c249"></i>Портал выхода</span>
+        </div>
+        <span id="starsTotalTag">Всего звёзд: 0 / 30</span>
+      </div>
+
+      <div class="status-banner info" id="statusBanner" role="status" aria-live="polite">
+        Собери алгоритм из блоков или напиши код на Python и нажми «Запуск».
+      </div>
+    </section>
+
+    <section class="panel" aria-label="Редактор алгоритма">
+      <div class="ide-head">
+        <div class="mode-tabs" role="tablist">
+          <button class="mode-tab active" id="tabBlocks" type="button" role="tab" aria-selected="true">Визуальные блоки</button>
+          <button class="mode-tab" id="tabPython" type="button" role="tab" aria-selected="false">Python</button>
+        </div>
+        <div class="cmd-count">Команд: <strong id="cmdCounter">0</strong></div>
+      </div>
+
+      <div id="blocksPane">
+        <div class="palette-box">
+          <div class="palette-label">
+            <span>Команды эпизода (нажми, чтобы добавить)</span>
+            <button class="small-link-btn" id="btnClearProg" type="button" style="min-height:28px;padding:2px 8px">Очистить</button>
+          </div>
+          <div class="palette-grid" id="paletteGrid"></div>
+        </div>
+
+        <div class="target-bar" id="targetBar">
+          <span>Добавление в: <strong id="targetLabel">Основную программу</strong></span>
+          <button class="target-reset hidden" id="btnTargetRoot" type="button">Вернуться в корень</button>
+        </div>
+
+        <div class="prog-list" id="progList" aria-label="Список блоков программы"></div>
+
+        <div class="py-preview">
+          <div class="py-preview-head">
+            <span>Предпросмотр на Python (синхронизируется автоматически)</span>
+            <button class="small-link-btn" id="btnCopyToPy" type="button" style="min-height:26px;padding:2px 8px">Открыть в Python</button>
+          </div>
+          <pre id="pyPreviewCode"># Добавь блоки выше</pre>
+        </div>
+      </div>
+
+      <div id="pythonPane" class="hidden">
+        <div class="palette-label"><span>Быстрая вставка команд Python</span></div>
+        <div class="snippets-row" id="snippetsRow"></div>
+        <div class="code-shell">
+          <div class="line-nums" id="lineNums" aria-hidden="true"></div>
+          <div class="editor-wrap">
+            <div class="active-line-hl" id="activeLineHl"></div>
+            <textarea id="codeEditor" spellcheck="false" autocomplete="off" autocorrect="off" autocapitalize="off" aria-label="Редактор кода Python"></textarea>
+          </div>
+        </div>
+        <div class="code-tools">
+          <button class="small-link-btn" id="btnSyncFromBlocks" type="button">Загрузить из блоков</button>
+          <button class="small-link-btn" id="btnResetPy" type="button">Сбросить шаблон</button>
+        </div>
+      </div>
+
+      <div class="action-bar">
+        <button class="btn-run" id="btnRun" type="button">Запуск</button>
+        <button class="btn-sec" id="btnStep" type="button">Шаг</button>
+        <button class="btn-sec" id="btnReset" type="button">Сброс</button>
+        <button class="btn-sec hint" id="btnHint" type="button">Подсказка</button>
+      </div>
+
+      <div class="hint-box" id="hintBox">
+        <div id="hintText"></div>
+        <div class="hint-actions">
+          <button class="small-link-btn" id="btnLoadSolution" type="button">Показать эталонное решение</button>
+          <button class="small-link-btn" id="btnCloseHint" type="button">Скрыть</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="skai-footer">
+    <div>
+      <strong style="color:#fff">Автор: SKAi</strong> | Интерактивная серия «Час кода» для школьников 7-11 классов
+    </div>
+    <div class="skai-links">
+      <a class="skai-pill" href="https://www.instagram.com/skaibynadezhda/" target="_blank" rel="noopener">Instagram @skaibynadezhda</a>
+      <a class="skai-pill wa" href="https://wa.me/77760221292" target="_blank" rel="noopener">WhatsApp +7 776 022 12 92</a>
+    </div>
+  </footer>
+</div>
+
+<div class="modal-backdrop open" id="heroModal" role="dialog" aria-modal="true" aria-labelledby="startTitle">
+  <div class="modal-card">
+    <div class="start-banner">
+      <img src="media/banner.webp" alt="Ночной неоновый кампус Сеула с сакурой и дронами">
+      <div class="start-banner-text">
+        <div class="start-kicker">Час кода | 7-11 классы | Блоки + Python</div>
+        <h2 class="start-title" id="startTitle">Неоновый Сеул: Тайна сигнала «Затмение»</h2>
+      </div>
+    </div>
+    <div class="modal-body">
+      <p style="margin:0 0 10px;color:var(--muted);font-size:14px">
+        Полночь в Академии технологий и искусства Сеула. Неизвестный вирус отключил голограммы фестиваля сакуры и заблокировал дронов. Выбери своего героя, пройди 10 сюжетных миссий на блоках или Python и получи именной сертификат!
+      </p>
+      <div class="heroes-grid" id="heroesGrid"></div>
+      <div class="modal-footer">
+        <div style="font-size:12.5px;color:var(--muted)">
+          Автор: SKAi | <a href="https://www.instagram.com/skaibynadezhda/" target="_blank" rel="noopener">@skaibynadezhda</a> | <a href="https://wa.me/77760221292" target="_blank" rel="noopener">+7 776 022 12 92</a>
+        </div>
+        <button class="btn-primary-lg" id="btnStartGame" type="button">Начать миссию</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="modal-backdrop" id="winModal" role="dialog" aria-modal="true" aria-labelledby="winTitle">
+  <div class="modal-card compact">
+    <div class="modal-body" style="text-align:center">
+      <div class="start-kicker" style="margin-bottom:8px">Миссия выполнена!</div>
+      <h2 class="start-title" id="winTitle" style="font-size:20px">Эпизод пройден</h2>
+      <div class="win-stars" id="winStars">★★★</div>
+      <p id="winQuote" style="font-size:14px;color:#e6eeff;margin:8px 0 12px"></p>
+      <p id="winStats" style="font-size:13px;color:var(--muted);margin:0 0 18px"></p>
+      <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap">
+        <button class="btn-sec" id="btnReplayEp" type="button" style="padding:0 16px">Повторить</button>
+        <button class="btn-primary-lg" id="btnNextEp" type="button">Следующий эпизод</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="modal-backdrop" id="certModal" role="dialog" aria-modal="true" aria-labelledby="certTitle">
+  <div class="modal-card" style="max-width:760px">
+    <div class="modal-body">
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px">
+        <h2 class="start-title" id="certTitle" style="font-size:19px">Именной сертификат «Час кода»</h2>
+        <button class="icon-btn" id="btnCloseCert" type="button">Закрыть</button>
+      </div>
+      <div class="cert-inputs">
+        <div class="field">
+          <label for="certName">Имя и фамилия ученика</label>
+          <input id="certName" type="text" placeholder="Например: Алина Серикбай" maxlength="42">
+        </div>
+        <div class="field">
+          <label for="certClass">Класс / школа</label>
+          <input id="certClass" type="text" placeholder="Например: 9 «А» класс" maxlength="30">
+        </div>
+      </div>
+      <canvas id="certCanvas" class="cert-preview" width="1400" height="940"></canvas>
+      <div class="modal-footer">
+        <div style="font-size:12.5px;color:var(--muted)">
+          Автор: SKAi | Instagram @skaibynadezhda | WhatsApp +7 776 022 12 92
+        </div>
+        <button class="btn-primary-lg" id="btnDownloadCert" type="button">Скачать сертификат (PNG)</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+(() => {
+  "use strict";
+
+  const HEROES = [
+    {
+      id: "minho",
+      name: "Минхо",
+      role: "Гений алгоритмов",
+      img: "media/minho.webp",
+      accent: "#22e3ff",
+      bio: "Капитан олимпиадной команды Сеула. Видит структуру любого кода с первого взгляда.",
+      winLine: "Чистый алгоритм! Ни одной лишней строки, кампус снова под контролем.",
+      errLine: "Хм, маршрут сбился. Проверь шаг за шагом, где сработала ловушка."
+    },
+    {
+      id: "yuna",
+      name: "Юна",
+      role: "Кибер-дизайнер",
+      img: "media/yuna.webp",
+      accent: "#ff5ca8",
+      bio: "Создаёт голограммы фестиваля сакуры. Соединяет эстетику и точный Python.",
+      winLine: "Посмотри, как засияла сакура! Идеальная синхронизация кода и света.",
+      errLine: "Ой, голограмма дрогнула! Давай подправим алгоритм и попробуем ещё раз."
+    },
+    {
+      id: "kaito",
+      name: "Кайто",
+      role: "Мастер дронов",
+      img: "media/kaito.webp",
+      accent: "#5ce1ff",
+      bio: "Пилот автономных дронов-посыльных. Обожает циклы и скоростные маршруты.",
+      winLine: "Дроны вернулись на курс! Вот это скорость исполнения!",
+      errLine: "Стоп! Мой мини-дрон зафиксировал преграду. Подкорректируй поворот!"
+    },
+    {
+      id: "hana",
+      name: "Хана",
+      role: "Детектив кода",
+      img: "media/hana.webp",
+      accent: "#f5c249",
+      bio: "Расследует цифровые инциденты в академии. Находит баги быстрее всех.",
+      winLine: "Улика собрана, сектор разблокирован. Мы всё ближе к тайне «Затмения».",
+      errLine: "Интересная зацепка: алгоритм упёрся в защиту. Попробуй другое условие."
+    }
+  ];
+
+  const LEVELS = [
+    {
+      id: 1,
+      title: "Эпизод 1: Пробуждение кампуса",
+      topic: "Линейный алгоритм",
+      story: "Фестиваль сакуры вот-вот начнётся, но ворота академии заблокированы. Проведи героя к золотому порталу активации!",
+      hint: "Сделай 3 шага вперёд, поверни налево и сделай ещё 2 шага до портала.",
+      opt: 6,
+      start: { x: 1, y: 4, dir: 1 },
+      tools: ["move", "turn_left", "turn_right"],
+      map: [
+        "#######",
+        "#S...S#",
+        "#.#.G.#",
+        "#.#...#",
+        "#....S#",
+        "#######"
+      ],
+      solutionBlocks: [
+        { type: "move" }, { type: "move" }, { type: "move" },
+        { type: "turn_left" }, { type: "move" }, { type: "move" }
+      ]
+    },
+    {
+      id: 2,
+      title: "Эпизод 2: Голограмма сакуры",
+      topic: "Действия и терминалы",
+      story: "У главного входа погасла голограмма. Встань на зелёный терминал, запусти scan() и доберись до портала.",
+      hint: "Пройди 2 шага до терминала, нажми «Сканировать» (scan()), поверни направо и сделай 2 шага к выходу.",
+      opt: 6,
+      start: { x: 1, y: 2, dir: 1 },
+      tools: ["move", "turn_left", "turn_right", "scan"],
+      map: [
+        "#######",
+        "#S...S#",
+        "#..T#.#",
+        "#.#.#.#",
+        "#S.G..#",
+        "#######"
+      ],
+      solutionBlocks: [
+        { type: "move" }, { type: "move" }, { type: "scan" },
+        { type: "turn_right" }, { type: "move" }, { type: "move" }
+      ]
+    },
+    {
+      id: 3,
+      title: "Эпизод 3: Лазерный барьер",
+      topic: "Взлом щита и обход дрона",
+      story: "Вирус «Затмение» выставил красный лазер-щит и патрульного дрона! Отключи щит командой hack() прямо перед ним, просканируй терминал и сверни вверх.",
+      hint: "Шаг вперёд, hack() перед лазером, ещё 2 шага до терминала, scan(), поворот налево и 2 шага до портала.",
+      opt: 8,
+      start: { x: 1, y: 4, dir: 1 },
+      tools: ["move", "turn_left", "turn_right", "scan", "hack"],
+      map: [
+        "#######",
+        "#S.#.S#",
+        "#...G.#",
+        "#.#...#",
+        "#..LTD#",
+        "#######"
+      ],
+      solutionBlocks: [
+        { type: "move" }, { type: "hack" }, { type: "move" }, { type: "move" },
+        { type: "scan" }, { type: "turn_left" }, { type: "move" }, { type: "move" }
+      ]
+    },
+    {
+      id: 4,
+      title: "Эпизод 4: Аллея дронов",
+      topic: "Цикл for",
+      story: "Вдоль ночной аллеи выстроились 4 терминала. Не пиши длинный код вручную: используй цикл for на 4 повторения!",
+      hint: "Добавь цикл «Повтор 4 раз», внутрь положи «Вперёд» и «Сканировать», а после цикла один шаг «Вперёд» к порталу.",
+      opt: 4,
+      start: { x: 1, y: 3, dir: 1 },
+      tools: ["move", "turn_left", "turn_right", "scan", "repeat"],
+      map: [
+        "########",
+        "#S.D..S#",
+        "#......#",
+        "#.TTTTG#",
+        "#S..D.S#",
+        "########"
+      ],
+      solutionBlocks: [
+        { type: "repeat", count: 4, body: [{ type: "move" }, { type: "scan" }] },
+        { type: "move" }
+      ]
+    },
+    {
+      id: 5,
+      title: "Эпизод 5: Лестница Намсана",
+      topic: "Цикл с поворотами",
+      story: "Подъём к башне Намсан идёт ступеньками, на каждой ждёт терминал. Найди повторяющийся шаг лестницы и оберни его в цикл!",
+      hint: "В цикле 3 раза: Вперёд, Сканировать, Налево, Вперёд, Направо. После цикла один шаг Вперёд к порталу.",
+      opt: 7,
+      start: { x: 1, y: 5, dir: 1 },
+      tools: ["move", "turn_left", "turn_right", "scan", "repeat"],
+      map: [
+        "#######",
+        "#S...S#",
+        "#S.#.G#",
+        "#.#.T.#",
+        "#..T#.#",
+        "#.T#.S#",
+        "#######"
+      ],
+      solutionBlocks: [
+        {
+          type: "repeat",
+          count: 3,
+          body: [
+            { type: "move" }, { type: "scan" },
+            { type: "turn_left" }, { type: "move" }, { type: "turn_right" }
+          ]
+        },
+        { type: "move" }
+      ]
+    },
+    {
+      id: 6,
+      title: "Эпизод 6: Коридор датчиков",
+      topic: "Условие if is_laser()",
+      story: "В переходе между корпусами лазеры расставлены вразброс. Напиши умный цикл с проверкой: если впереди щит, сначала отключи его!",
+      hint: "Повтор 6 раз: внутри «Если впереди щит -> Отключить щит», а затем «Вперёд».",
+      opt: 4,
+      start: { x: 1, y: 3, dir: 1 },
+      tools: ["move", "hack", "repeat", "if_laser"],
+      map: [
+        "#########",
+        "#S..D..S#",
+        "#.......#",
+        "#.L.LL.G#",
+        "#S..D..S#",
+        "#########"
+      ],
+      solutionBlocks: [
+        {
+          type: "repeat",
+          count: 6,
+          body: [
+            { type: "if", cond: "is_laser", body: [{ type: "hack" }], elseBody: [] },
+            { type: "move" }
+          ]
+        }
+      ]
+    },
+    {
+      id: 7,
+      title: "Эпизод 7: Ночной патруль",
+      topic: "Две проверки if в цикле",
+      story: "На мосту одновременно работают и лазерные щиты, и терминалы данных. Комбинируй две проверки внутри одного цикла на 7 шагов!",
+      hint: "Повтор 7 раз: если впереди щит -> hack(), затем move(), затем если здесь терминал -> scan().",
+      opt: 6,
+      start: { x: 0, y: 3, dir: 1 },
+      tools: ["move", "scan", "hack", "repeat", "if_laser", "if_terminal"],
+      map: [
+        "########",
+        "#S.D..S#",
+        "#......#",
+        ".TLT.LTG",
+        "#S..D.S#",
+        "########"
+      ],
+      solutionBlocks: [
+        {
+          type: "repeat",
+          count: 7,
+          body: [
+            { type: "if", cond: "is_laser", body: [{ type: "hack" }], elseBody: [] },
+            { type: "move" },
+            { type: "if", cond: "is_terminal", body: [{ type: "scan" }], elseBody: [] }
+          ]
+        }
+      ]
+    },
+    {
+      id: 8,
+      title: "Эпизод 8: Лабиринт голограмм",
+      topic: "Ветвление if / else",
+      story: "Коридор закручен спиралью. Используй ветвление if / else: если впереди преграда, поворачивай направо, иначе иди вперёд!",
+      hint: "Повтор 13 раз: Если впереди преграда -> Направо, Иначе -> Вперёд.",
+      opt: 5,
+      start: { x: 1, y: 1, dir: 1 },
+      tools: ["move", "turn_left", "turn_right", "repeat", "if_else_blocked"],
+      map: [
+        "######",
+        "#....#",
+        "###..#",
+        "#G#..#",
+        "#....#",
+        "######"
+      ],
+      solutionBlocks: [
+        {
+          type: "repeat",
+          count: 13,
+          body: [
+            {
+              type: "if",
+              cond: "is_blocked",
+              hasElse: true,
+              body: [{ type: "turn_right" }],
+              elseBody: [{ type: "move" }]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      id: 9,
+      title: "Эпизод 9: Матрица сервера",
+      topic: "Вложенные циклы",
+      story: "Три стороны центральной площади усеяны терминалами. С помощью вложенного цикла обойди периметр и активируй все 9 узлов!",
+      hint: "Внешний цикл 3 раза: внутри цикл 3 раза (Вперёд, Сканировать), затем Направо. После внешнего цикла один шаг Вперёд к порталу.",
+      opt: 6,
+      start: { x: 1, y: 5, dir: 0 },
+      tools: ["move", "turn_left", "turn_right", "scan", "repeat"],
+      map: [
+        "#######",
+        "#S...S#",
+        "#TTTT.#",
+        "#T#DT.#",
+        "#T##T.#",
+        "#.SGT.#",
+        "#######"
+      ],
+      solutionBlocks: [
+        {
+          type: "repeat",
+          count: 3,
+          body: [
+            { type: "repeat", count: 3, body: [{ type: "move" }, { type: "scan" }] },
+            { type: "turn_right" }
+          ]
+        },
+        { type: "move" }
+      ]
+    },
+    {
+      id: 10,
+      title: "Эпизод 10: Сердце Сеула",
+      topic: "Функции def + цикл + if",
+      story: "Финал! Ядро вируса «Затмение» защищено тремя секторами. Опиши функцию sector() (проверка щита, проход, скан терминала, поворот направо) и вызови её 3 раза!",
+      hint: "Создай функцию sector(): если щит -> hack(), 2 шага вперёд, scan(), шаг вперёд, поворот направо. Затем повтори sector() 3 раза и сделай шаг в портал!",
+      opt: 11,
+      start: { x: 1, y: 5, dir: 0 },
+      tools: ["move", "turn_right", "scan", "hack", "repeat", "if_laser", "def_sector", "call_sector"],
+      map: [
+        "#######",
+        "#S...S#",
+        "#..T..#",
+        "#T#DL.#",
+        "#L#ST.#",
+        "#..G..#",
+        "#######"
+      ],
+      solutionBlocks: [
+        {
+          type: "def",
+          name: "sector",
+          body: [
+            { type: "if", cond: "is_laser", body: [{ type: "hack" }], elseBody: [] },
+            { type: "move" }, { type: "move" }, { type: "scan" },
+            { type: "move" }, { type: "turn_right" }
+          ]
+        },
+        { type: "repeat", count: 3, body: [{ type: "call", name: "sector" }] },
+        { type: "move" }
+      ]
+    }
+  ];
+
+  // Web Audio Synth
+  let audioCtx = null;
+  let soundOn = true;
+  function playTone(freq, dur, type, vol, delay) {
+    if (!soundOn) return;
+    dur = dur || 0.09;
+    type = type || "sine";
+    vol = vol || 0.08;
+    delay = delay || 0;
+    try {
+      if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      if (audioCtx.state === "suspended") audioCtx.resume();
+      const now = audioCtx.currentTime + delay;
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.type = type;
+      osc.frequency.setValueAtTime(freq, now);
+      gain.gain.setValueAtTime(0.0001, now);
+      gain.gain.exponentialRampToValueAtTime(vol, now + 0.015);
+      gain.gain.exponentialRampToValueAtTime(0.0001, now + dur);
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+      osc.start(now);
+      osc.stop(now + dur + 0.02);
+    } catch (_) {}
+  }
+  const SFX = {
+    click: () => playTone(540, 0.05, "triangle", 0.05, 0),
+    step: () => playTone(320, 0.07, "sine", 0.06, 0),
+    turn: () => playTone(410, 0.06, "triangle", 0.05, 0),
+    scan: () => { playTone(523, 0.09, "sine", 0.08, 0); playTone(784, 0.12, "sine", 0.08, 0.07); },
+    hack: () => { playTone(260, 0.08, "sawtooth", 0.06, 0); playTone(620, 0.12, "triangle", 0.07, 0.05); },
+    err: () => { playTone(180, 0.14, "sawtooth", 0.07, 0); playTone(140, 0.18, "sawtooth", 0.07, 0.1); },
+    win: () => {
+      [523.25, 659.25, 783.99, 1046.5].forEach((f, i) => playTone(f, 0.22, "triangle", 0.09, i * 0.08));
+    }
+  };
+
+  // Persistent State
+  const STORAGE_KEY = "skai_hoc_neon_seoul_v1";
+  let progress = { hero: "minho", unlocked: 1, stars: {}, current: 0 };
+  try {
+    const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || "null");
+    if (saved && typeof saved === "object") {
+      progress = Object.assign({}, progress, saved, { stars: saved.stars || {} });
+    }
+  } catch (_) {}
+  function saveProgress() {
+    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(progress)); } catch (_) {}
+  }
+
+  let mode = "blocks";
+  let speedMult = 1;
+  let programTree = [];
+  let targetPath = null;
+  let nextNodeId = 1;
+  let simState = null;
+  let trace = [];
+  let traceIdx = 0;
+  let isRunning = false;
+  let runTimer = null;
+  let activeExecId = null;
+  let particles = [];
+  let heroImgs = {};
+
+  HEROES.forEach(h => {
+    const im = new Image();
+    im.src = h.img;
+    heroImgs[h.id] = im;
+  });
+
+  const $ = id => document.getElementById(id);
+  const canvas = $("gameCanvas");
+  const ctx = canvas.getContext("2d");
+
+  function getHero() { return HEROES.find(h => h.id === progress.hero) || HEROES[0]; }
+  function getLevel() { return LEVELS[progress.current] || LEVELS[0]; }
+
+  function cloneTreeWithIds(nodes) {
+    return (nodes || []).map(n => Object.assign({}, n, {
+      id: nextNodeId++,
+      body: n.body ? cloneTreeWithIds(n.body) : undefined,
+      elseBody: n.elseBody ? cloneTreeWithIds(n.elseBody) : undefined
+    }));
+  }
+
+  function countCommands(nodes) {
+    let c = 0;
+    for (const n of nodes) {
+      c += 1;
+      if (n.body) c += countCommands(n.body);
+      if (n.elseBody && n.elseBody.length > 0) c += 1 + countCommands(n.elseBody);
+    }
+    return c;
+  }
+
+  function findContainerById(nodes, id) {
+    for (const n of nodes) {
+      if (n.id === id) return n;
+      if (n.body) {
+        const f = findContainerById(n.body, id);
+        if (f) return f;
+      }
+      if (n.elseBody) {
+        const f = findContainerById(n.elseBody, id);
+        if (f) return f;
+      }
+    }
+    return null;
+  }
+
+  function blocksToPython(nodes, indent) {
+    indent = indent || 0;
+    const pad = "    ".repeat(indent);
+    const lines = [];
+    for (const n of nodes) {
+      if (n.type === "move") lines.push(pad + "move()");
+      else if (n.type === "turn_left") lines.push(pad + "turn_left()");
+      else if (n.type === "turn_right") lines.push(pad + "turn_right()");
+      else if (n.type === "scan") lines.push(pad + "scan()");
+      else if (n.type === "hack") lines.push(pad + "hack()");
+      else if (n.type === "call") lines.push(pad + n.name + "()");
+      else if (n.type === "repeat") {
+        const v = indent === 0 ? "i" : indent === 1 ? "j" : "k";
+        lines.push(pad + "for " + v + " in range(" + (n.count || 2) + "):");
+        const inner = blocksToPython(n.body || [], indent + 1);
+        lines.push(inner || (pad + "    pass"));
+      } else if (n.type === "if") {
+        lines.push(pad + "if " + n.cond + "():");
+        const inner = blocksToPython(n.body || [], indent + 1);
+        lines.push(inner || (pad + "    pass"));
+        if (n.hasElse || (n.elseBody && n.elseBody.length > 0)) {
+          lines.push(pad + "else:");
+          const eInner = blocksToPython(n.elseBody || [], indent + 1);
+          lines.push(eInner || (pad + "    pass"));
+        }
+      } else if (n.type === "def") {
+        lines.push(pad + "def " + n.name + "():");
+        const inner = blocksToPython(n.body || [], indent + 1);
+        lines.push(inner || (pad + "    pass"));
+      }
+    }
+    return lines.join("\n");
+  }
+
+  function parsePython(code) {
+    const rawLines = code.replace(/\r\n/g, "\n").split("\n");
+    const tokens = [];
+    for (let i = 0; i < rawLines.length; i++) {
+      const lineNo = i + 1;
+      const strippedComment = rawLines[i].replace(/#.*$/, "");
+      if (!strippedComment.trim()) continue;
+      const leading = strippedComment.match(/^(\s*)/)[1].replace(/\t/g, "    ").length;
+      tokens.push({ lineNo, indent: leading, text: strippedComment.trim() });
+    }
+    if (tokens.length === 0) {
+      return { error: "Редактор пуст. Напиши команды Python, например: move()" };
+    }
+
+    let pos = 0;
+    function parseBlock(minIndent) {
+      const stmts = [];
+      while (pos < tokens.length) {
+        const tok = tokens[pos];
+        if (tok.indent < minIndent) break;
+        if (tok.indent > minIndent) {
+          return { error: "Строка " + tok.lineNo + ": лишний отступ перед «" + tok.text + "»" };
+        }
+        const t = tok.text;
+        if (t === "pass") {
+          pos++;
+          continue;
+        }
+        const mFor = t.match(/^for\s+[a-zA-Z_]\w*\s+in\s+range\(\s*(\d+)\s*\)\s*:$/);
+        if (mFor) {
+          const count = parseInt(mFor[1], 10);
+          if (count < 1 || count > 60) {
+            return { error: "Строка " + tok.lineNo + ": число повторений должно быть от 1 до 60" };
+          }
+          pos++;
+          if (pos >= tokens.length || tokens[pos].indent <= tok.indent) {
+            return { error: "Строка " + tok.lineNo + ": после цикла for нужен блок с отступом" };
+          }
+          const sub = parseBlock(tokens[pos].indent);
+          if (sub.error) return sub;
+          stmts.push({ type: "repeat", count, body: sub.stmts, lineNo: tok.lineNo });
+          continue;
+        }
+        const mDef = t.match(/^def\s+([a-zA-Z_]\w*)\s*\(\s*\)\s*:$/);
+        if (mDef) {
+          const fname = mDef[1];
+          pos++;
+          if (pos >= tokens.length || tokens[pos].indent <= tok.indent) {
+            return { error: "Строка " + tok.lineNo + ": внутри функции def " + fname + "() нужен блок с отступом" };
+          }
+          const sub = parseBlock(tokens[pos].indent);
+          if (sub.error) return sub;
+          stmts.push({ type: "def", name: fname, body: sub.stmts, lineNo: tok.lineNo });
+          continue;
+        }
+        const mIf = t.match(/^if\s+(not\s+)?(is_laser|is_terminal|is_blocked)\s*\(\s*\)\s*:$/);
+        if (mIf) {
+          const negate = Boolean(mIf[1]);
+          const cond = mIf[2];
+          pos++;
+          if (pos >= tokens.length || tokens[pos].indent <= tok.indent) {
+            return { error: "Строка " + tok.lineNo + ": после if нужен блок команд с отступом" };
+          }
+          const sub = parseBlock(tokens[pos].indent);
+          if (sub.error) return sub;
+          let elseBody = [];
+          if (pos < tokens.length && tokens[pos].indent === tok.indent && tokens[pos].text === "else:") {
+            const elseLine = tokens[pos].lineNo;
+            pos++;
+            if (pos >= tokens.length || tokens[pos].indent <= tok.indent) {
+              return { error: "Строка " + elseLine + ": после else: нужен блок команд с отступом" };
+            }
+            const eSub = parseBlock(tokens[pos].indent);
+            if (eSub.error) return eSub;
+            elseBody = eSub.stmts;
+          }
+          stmts.push({ type: "if", cond, negate, body: sub.stmts, elseBody, lineNo: tok.lineNo });
+          continue;
+        }
+        if (t === "else:") {
+          return { error: "Строка " + tok.lineNo + ": else: без соответствующего if" };
+        }
+        const mCall = t.match(/^([a-zA-Z_]\w*)\s*\(\s*\)$/);
+        if (mCall) {
+          const fn = mCall[1];
+          const builtins = ["move", "turn_left", "turn_right", "scan", "hack"];
+          if (builtins.includes(fn)) {
+            stmts.push({ type: fn, lineNo: tok.lineNo });
+          } else {
+            stmts.push({ type: "call", name: fn, lineNo: tok.lineNo });
+          }
+          pos++;
+          continue;
+        }
+        return { error: "Строка " + tok.lineNo + ": неизвестная команда «" + t + "». Проверь скобки () и двоеточие :" };
+      }
+      return { stmts };
+    }
+
+    const parsed = parseBlock(tokens[0].indent);
+    if (parsed.error) return parsed;
+    return { ast: parsed.stmts, cmdCount: countCommands(parsed.stmts) };
+  }
+
+  const DX = [0, 1, 0, -1];
+  const DY = [-1, 0, 1, 0];
+
+  function createInitialState(lvl) {
+    const grid = lvl.map.map(row => row.split(""));
+    let totalTerms = 0;
+    for (let y = 0; y < grid.length; y++) {
+      for (let x = 0; x < grid[y].length; x++) {
+        if (grid[y][x] === "T") totalTerms++;
+      }
+    }
+    return {
+      grid,
+      w: grid[0].length,
+      h: grid.length,
+      x: lvl.start.x,
+      y: lvl.start.y,
+      dir: lvl.start.dir,
+      scanned: 0,
+      totalTerms,
+      done: false,
+      failed: false,
+      failMsg: ""
+    };
+  }
+
+  function cloneSim(s) {
+    return Object.assign({}, s, { grid: s.grid.map(r => r.slice()) });
+  }
+
+  function simulateAST(lvl, ast) {
+    const s = createInitialState(lvl);
+    const steps = [];
+    const funcs = {};
+    let ops = 0;
+    const MAX_OPS = 220;
+
+    function frontTile() {
+      const nx = s.x + DX[s.dir];
+      const ny = s.y + DY[s.dir];
+      if (nx < 0 || ny < 0 || nx >= s.w || ny >= s.h) return "#";
+      return s.grid[ny][nx];
+    }
+
+    function evalCond(cond, negate) {
+      let res = false;
+      const ft = frontTile();
+      if (cond === "is_laser") res = (ft === "L");
+      else if (cond === "is_terminal") res = (s.grid[s.y][s.x] === "T");
+      else if (cond === "is_blocked") res = (ft === "#" || ft === "S" || ft === "D" || ft === "L");
+      return negate ? !res : res;
+    }
+
+    function checkGoal() {
+      if (s.grid[s.y][s.x] === "G" && s.scanned >= s.totalTerms) {
+        s.done = true;
+      }
+    }
+
+    function execList(list, depth) {
+      depth = depth || 0;
+      if (depth > 8) {
+        s.failed = true;
+        s.failMsg = "Слишком глубокий вызов функций (бесконечная рекурсия).";
+        return;
+      }
+      for (const n of list) {
+        if (s.done || s.failed) return;
+        if (n.type === "def") {
+          funcs[n.name] = n.body || [];
+          continue;
+        }
+        if (n.type === "repeat") {
+          const times = Math.max(1, Math.min(60, n.count || 1));
+          for (let i = 0; i < times; i++) {
+            execList(n.body || [], depth);
+            if (s.done || s.failed) return;
+          }
+          continue;
+        }
+        if (n.type === "if") {
+          const ok = evalCond(n.cond, n.negate);
+          execList(ok ? (n.body || []) : (n.elseBody || []), depth);
+          continue;
+        }
+        if (n.type === "call") {
+          if (!funcs[n.name]) {
+            s.failed = true;
+            s.failMsg = "Функция " + n.name + "() ещё не объявлена выше через def " + n.name + "():";
+            return;
+          }
+          execList(funcs[n.name], depth + 1);
+          continue;
+        }
+
+        ops++;
+        if (ops > MAX_OPS) {
+          s.failed = true;
+          s.failMsg = "Превышен лимит шагов (220). Проверь количество повторений в цикле.";
+          return;
+        }
+        const refId = n.lineNo || n.id || null;
+        let event = n.type;
+        let msg = "";
+
+        if (n.type === "move") {
+          const nx = s.x + DX[s.dir];
+          const ny = s.y + DY[s.dir];
+          if (nx < 0 || ny < 0 || nx >= s.w || ny >= s.h) {
+            s.failed = true;
+            s.failMsg = "Герой вышел за пределы кампуса! Поверни перед границей.";
+          } else {
+            const tile = s.grid[ny][nx];
+            if (tile === "#" || tile === "S") {
+              s.failed = true;
+              s.failMsg = "Впереди преграда (здание или дерево сакуры). Нужен поворот!";
+            } else if (tile === "D") {
+              s.failed = true;
+              s.failMsg = "Столкновение с патрульным дроном! Обойди его стороной.";
+            } else if (tile === "L") {
+              s.failed = true;
+              s.failMsg = "Активный лазер-щит! Сначала отключи его командой hack().";
+            } else {
+              s.x = nx;
+              s.y = ny;
+              checkGoal();
+            }
+          }
+        } else if (n.type === "turn_left") {
+          s.dir = (s.dir + 3) % 4;
+        } else if (n.type === "turn_right") {
+          s.dir = (s.dir + 1) % 4;
+        } else if (n.type === "scan") {
+          if (s.grid[s.y][s.x] === "T") {
+            s.grid[s.y][s.x] = "t";
+            s.scanned++;
+            msg = "Терминал активирован!";
+            checkGoal();
+          } else {
+            msg = "Здесь нет активного терминала.";
+          }
+        } else if (n.type === "hack") {
+          const nx = s.x + DX[s.dir];
+          const ny = s.y + DY[s.dir];
+          if (nx >= 0 && ny >= 0 && nx < s.w && ny < s.h && s.grid[ny][nx] === "L") {
+            s.grid[ny][nx] = ".";
+            msg = "Лазер-щит отключён!";
+          } else {
+            msg = "Прямо перед героем нет лазерного щита.";
+          }
+        }
+
+        steps.push({
+          state: cloneSim(s),
+          refId,
+          event,
+          msg,
+          fxX: s.x,
+          fxY: s.y
+        });
+      }
+    }
+
+    execList(ast, 0);
+    return { steps, finalState: s };
+  }
+
+  window.__NEON_SEOUL_DEBUG__ = { LEVELS, blocksToPython, parsePython, simulateAST, countCommands };
+
+  let animTick = 0;
+  function spawnBurst(gx, gy, color, count) {
+    count = count || 14;
+    for (let i = 0; i < count; i++) {
+      const ang = (Math.PI * 2 * i) / count + Math.random() * 0.4;
+      const spd = 1.2 + Math.random() * 2.8;
+      particles.push({
+        gx: gx + 0.5, gy: gy + 0.5,
+        vx: Math.cos(ang) * spd * 0.03,
+        vy: Math.sin(ang) * spd * 0.03,
+        life: 1, color, size: 3 + Math.random() * 3.5
+      });
+    }
+  }
+
+  function drawScene() {
+    animTick += 0.04;
+    const s = simState || createInitialState(getLevel());
+    const W = canvas.width;
+    const H = canvas.height;
+    ctx.clearRect(0, 0, W, H);
+
+    const bg = ctx.createLinearGradient(0, 0, W, H);
+    bg.addColorStop(0, "#070b1a");
+    bg.addColorStop(0.55, "#0d132b");
+    bg.addColorStop(1, "#140e2b");
+    ctx.fillStyle = bg;
+    ctx.fillRect(0, 0, W, H);
+
+    const padX = 36, padY = 28;
+    const cell = Math.floor(Math.min((W - padX * 2) / s.w, (H - padY * 2) / s.h));
+    const ox = Math.floor((W - cell * s.w) / 2);
+    const oy = Math.floor((H - cell * s.h) / 2);
+
+    ctx.strokeStyle = "rgba(34,227,255,0.22)";
+    ctx.lineWidth = 2;
+    ctx.strokeRect(ox - 6, oy - 6, cell * s.w + 12, cell * s.h + 12);
+
+    for (let y = 0; y < s.h; y++) {
+      for (let x = 0; x < s.w; x++) {
+        const ch = s.grid[y][x];
+        const px = ox + x * cell;
+        const py = oy + y * cell;
+
+        ctx.fillStyle = (x + y) % 2 === 0 ? "#111936" : "#141d3e";
+        ctx.fillRect(px + 1, py + 1, cell - 2, cell - 2);
+        ctx.strokeStyle = "rgba(110,150,255,0.12)";
+        ctx.lineWidth = 1;
+        ctx.strokeRect(px + 1, py + 1, cell - 2, cell - 2);
+
+        const cx = px + cell / 2;
+        const cy = py + cell / 2;
+
+        if (ch === "#") {
+          const g = ctx.createLinearGradient(px, py, px + cell, py + cell);
+          g.addColorStop(0, "#1c2852");
+          g.addColorStop(1, "#0f1630");
+          ctx.fillStyle = g;
+          ctx.fillRect(px + 3, py + 3, cell - 6, cell - 6);
+          ctx.strokeStyle = "rgba(34,227,255,0.34)";
+          ctx.strokeRect(px + 3.5, py + 3.5, cell - 7, cell - 7);
+          ctx.fillStyle = "rgba(34,227,255,0.45)";
+          const ws = Math.max(4, Math.floor(cell * 0.14));
+          ctx.fillRect(px + cell * 0.22, py + cell * 0.26, ws, ws);
+          ctx.fillRect(px + cell * 0.58, py + cell * 0.26, ws, ws);
+          ctx.fillStyle = "rgba(255,92,168,0.45)";
+          ctx.fillRect(px + cell * 0.22, py + cell * 0.58, ws, ws);
+          ctx.fillRect(px + cell * 0.58, py + cell * 0.58, ws, ws);
+        } else if (ch === "S") {
+          ctx.fillStyle = "#3a2538";
+          ctx.fillRect(cx - cell * 0.08, cy + cell * 0.06, cell * 0.16, cell * 0.3);
+          const pulse = 0.92 + Math.sin(animTick + x + y) * 0.06;
+          const rg = ctx.createRadialGradient(cx, cy - 4, 4, cx, cy - 4, cell * 0.42 * pulse);
+          rg.addColorStop(0, "#ffb8de");
+          rg.addColorStop(0.55, "#ff5ca8");
+          rg.addColorStop(1, "rgba(255,92,168,0.08)");
+          ctx.fillStyle = rg;
+          ctx.beginPath();
+          ctx.arc(cx, cy - cell * 0.06, cell * 0.38 * pulse, 0, Math.PI * 2);
+          ctx.fill();
+        } else if (ch === "T" || ch === "t") {
+          const active = ch === "t";
+          const glow = active ? "#2ef2a4" : "#22e3ff";
+          ctx.fillStyle = active ? "rgba(46,242,164,0.2)" : "rgba(34,227,255,0.16)";
+          ctx.beginPath();
+          ctx.arc(cx, cy, cell * 0.36, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.strokeStyle = glow;
+          ctx.lineWidth = 2.4;
+          ctx.beginPath();
+          ctx.arc(cx, cy, cell * (0.28 + (active ? 0 : Math.sin(animTick * 2) * 0.03)), 0, Math.PI * 2);
+          ctx.stroke();
+          ctx.fillStyle = glow;
+          ctx.font = "700 " + Math.floor(cell * 0.28) + 'px "JetBrains Mono", monospace';
+          ctx.textAlign = "center";
+          ctx.textBaseline = "middle";
+          ctx.fillText(active ? "OK" : "T", cx, cy + 1);
+        } else if (ch === "L") {
+          ctx.fillStyle = "rgba(255,91,110,0.16)";
+          ctx.fillRect(px + 4, py + 4, cell - 8, cell - 8);
+          const alpha = 0.65 + Math.sin(animTick * 4) * 0.3;
+          ctx.strokeStyle = "rgba(255,91,110," + alpha.toFixed(2) + ")";
+          ctx.lineWidth = 3;
+          ctx.beginPath();
+          ctx.moveTo(px + 8, py + cell * 0.3); ctx.lineTo(px + cell - 8, py + cell * 0.3);
+          ctx.moveTo(px + 8, py + cell * 0.5); ctx.lineTo(px + cell - 8, py + cell * 0.5);
+          ctx.moveTo(px + 8, py + cell * 0.7); ctx.lineTo(px + cell - 8, py + cell * 0.7);
+          ctx.stroke();
+          ctx.strokeStyle = "#ff8fa0";
+          ctx.lineWidth = 1.5;
+          ctx.strokeRect(px + 6, py + 6, cell - 12, cell - 12);
+        } else if (ch === "D") {
+          const bob = Math.sin(animTick * 2.5 + x) * 3;
+          ctx.fillStyle = "rgba(255,91,110,0.22)";
+          ctx.beginPath();
+          ctx.arc(cx, cy + bob, cell * 0.34, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.fillStyle = "#1d2747";
+          ctx.strokeStyle = "#ff5b6e";
+          ctx.lineWidth = 2.2;
+          ctx.beginPath();
+          ctx.arc(cx, cy + bob, cell * 0.24, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.stroke();
+          ctx.fillStyle = "#ff5b6e";
+          ctx.beginPath();
+          ctx.arc(cx, cy + bob, cell * 0.08, 0, Math.PI * 2);
+          ctx.fill();
+        } else if (ch === "G") {
+          const ready = s.scanned >= s.totalTerms;
+          const ringR = cell * (0.34 + Math.sin(animTick * 2) * 0.03);
+          const rg = ctx.createRadialGradient(cx, cy, 4, cx, cy, ringR);
+          rg.addColorStop(0, ready ? "rgba(245,194,73,0.9)" : "rgba(157,123,255,0.65)");
+          rg.addColorStop(1, "rgba(245,194,73,0.04)");
+          ctx.fillStyle = rg;
+          ctx.beginPath();
+          ctx.arc(cx, cy, ringR, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.strokeStyle = ready ? "#f5c249" : "#9d7bff";
+          ctx.lineWidth = 2.6;
+          ctx.beginPath();
+          ctx.arc(cx, cy, cell * 0.27, animTick, animTick + Math.PI * 1.5);
+          ctx.stroke();
+          ctx.fillStyle = "#fff";
+          ctx.font = "700 " + Math.floor(cell * 0.24) + 'px "Unbounded", sans-serif';
+          ctx.textAlign = "center";
+          ctx.textBaseline = "middle";
+          ctx.fillText("★", cx, cy + 1);
+        }
+      }
+    }
+
+    const hx = ox + (s.x + 0.5) * cell;
+    const hy = oy + (s.y + 0.5) * cell;
+    const hero = getHero();
+    const rad = cell * 0.36;
+
+    const ang = [-Math.PI / 2, 0, Math.PI / 2, Math.PI][s.dir];
+    ctx.save();
+    ctx.translate(hx, hy);
+    ctx.rotate(ang);
+    ctx.fillStyle = hero.accent;
+    ctx.beginPath();
+    ctx.moveTo(rad + 11, 0);
+    ctx.lineTo(rad - 1, -8);
+    ctx.lineTo(rad - 1, 8);
+    ctx.closePath();
+    ctx.fill();
+    ctx.restore();
+
+    ctx.save();
+    ctx.beginPath();
+    ctx.arc(hx, hy, rad, 0, Math.PI * 2);
+    ctx.closePath();
+    ctx.clip();
+    const im = heroImgs[hero.id];
+    if (im && im.complete && im.naturalWidth > 0) {
+      ctx.drawImage(im, hx - rad, hy - rad, rad * 2, rad * 2);
+    } else {
+      ctx.fillStyle = hero.accent;
+      ctx.fillRect(hx - rad, hy - rad, rad * 2, rad * 2);
+    }
+    ctx.restore();
+
+    ctx.strokeStyle = s.failed ? "#ff5b6e" : hero.accent;
+    ctx.lineWidth = 3;
+    ctx.beginPath();
+    ctx.arc(hx, hy, rad, 0, Math.PI * 2);
+    ctx.stroke();
+
+    for (let i = particles.length - 1; i >= 0; i--) {
+      const p = particles[i];
+      p.gx += p.vx;
+      p.gy += p.vy;
+      p.life -= 0.045;
+      if (p.life <= 0) { particles.splice(i, 1); continue; }
+      ctx.globalAlpha = p.life;
+      ctx.fillStyle = p.color;
+      ctx.beginPath();
+      ctx.arc(ox + p.gx * cell, oy + p.gy * cell, p.size, 0, Math.PI * 2);
+      ctx.fill();
+    }
+    ctx.globalAlpha = 1;
+
+    requestAnimationFrame(drawScene);
+  }
+
+  const TOOL_META = {
+    move: { label: "Вперёд", cls: "act", make: () => ({ id: nextNodeId++, type: "move" }) },
+    turn_left: { label: "Налево", cls: "act", make: () => ({ id: nextNodeId++, type: "turn_left" }) },
+    turn_right: { label: "Направо", cls: "act", make: () => ({ id: nextNodeId++, type: "turn_right" }) },
+    scan: { label: "Сканировать", cls: "tech", make: () => ({ id: nextNodeId++, type: "scan" }) },
+    hack: { label: "Отключить щит", cls: "tech", make: () => ({ id: nextNodeId++, type: "hack" }) },
+    repeat: { label: "Повтор N раз", cls: "ctrl", make: () => ({ id: nextNodeId++, type: "repeat", count: 3, body: [] }) },
+    if_laser: { label: "Если щит", cls: "ctrl", make: () => ({ id: nextNodeId++, type: "if", cond: "is_laser", hasElse: false, body: [], elseBody: [] }) },
+    if_terminal: { label: "Если терминал", cls: "ctrl", make: () => ({ id: nextNodeId++, type: "if", cond: "is_terminal", hasElse: false, body: [], elseBody: [] }) },
+    if_else_blocked: { label: "Если преграда / Иначе", cls: "ctrl", make: () => ({ id: nextNodeId++, type: "if", cond: "is_blocked", hasElse: true, body: [], elseBody: [] }) },
+    def_sector: { label: "Функция sector()", cls: "fn", make: () => ({ id: nextNodeId++, type: "def", name: "sector", body: [] }) },
+    call_sector: { label: "Вызвать sector()", cls: "fn", make: () => ({ id: nextNodeId++, type: "call", name: "sector" }) }
+  };
+
+  function blockTitle(n) {
+    if (n.type === "move") return "Вперёд  move()";
+    if (n.type === "turn_left") return "Налево  turn_left()";
+    if (n.type === "turn_right") return "Направо  turn_right()";
+    if (n.type === "scan") return "Сканировать  scan()";
+    if (n.type === "hack") return "Отключить щит  hack()";
+    if (n.type === "repeat") return "Повторить " + n.count + " раз";
+    if (n.type === "if") {
+      const cname = n.cond === "is_laser" ? "впереди щит" : n.cond === "is_terminal" ? "здесь терминал" : "впереди преграда";
+      return "Если " + cname + ":";
+    }
+    if (n.type === "def") return "Функция " + n.name + "():";
+    if (n.type === "call") return "Вызвать " + n.name + "()";
+    return n.type;
+  }
+
+  function blockCls(n) {
+    if (n.type === "scan" || n.type === "hack") return "tech";
+    if (n.type === "repeat" || n.type === "if") return "ctrl";
+    if (n.type === "def" || n.type === "call") return "fn";
+    return "act";
+  }
+
+  function setStatus(text, kind) {
+    const el = $("statusBanner");
+    el.textContent = text;
+    el.className = "status-banner " + (kind || "info");
+  }
+
+  function updateHeroUI() {
+    const h = getHero();
+    $("heroChipImg").src = h.img;
+    $("heroChipName").textContent = h.name;
+    $("vnAvatar").src = h.img;
+    $("vnSpeaker").textContent = h.name;
+    $("vnRole").textContent = h.role;
+  }
+
+  function renderEpisodesBar() {
+    const bar = $("episodesBar");
+    bar.innerHTML = "";
+    let totalStars = 0;
+    LEVELS.forEach((lvl, idx) => {
+      const st = progress.stars[lvl.id] || 0;
+      totalStars += st;
+      const locked = idx + 1 > progress.unlocked;
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "ep-pill" + (idx === progress.current ? " current" : "") + (locked ? " locked" : "");
+      btn.disabled = locked;
+      const starsStr = "★".repeat(st) + "☆".repeat(3 - st);
+      btn.innerHTML = '<div class="ep-top"><span>ЭП ' + lvl.id + '</span><span class="ep-stars">' + (locked ? "🔒" : starsStr) + '</span></div><div class="ep-name">' + lvl.topic + '</div>';
+      btn.addEventListener("click", () => {
+        SFX.click();
+        loadLevel(idx);
+      });
+      bar.appendChild(btn);
+    });
+    $("starsTotalTag").textContent = "Всего звёзд: " + totalStars + " / 30";
+  }
+
+  function renderPalette() {
+    const lvl = getLevel();
+    const grid = $("paletteGrid");
+    grid.innerHTML = "";
+    lvl.tools.forEach(tkey => {
+      const meta = TOOL_META[tkey];
+      if (!meta) return;
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "blk-add " + meta.cls;
+      btn.textContent = "+ " + meta.label;
+      btn.addEventListener("click", () => {
+        SFX.click();
+        addBlockToTarget(meta.make());
+      });
+      grid.appendChild(btn);
+    });
+
+    const snipRow = $("snippetsRow");
+    snipRow.innerHTML = "";
+    const snips = [
+      "move()", "turn_left()", "turn_right()", "scan()", "hack()",
+      "for i in range(3):\n    ", "if is_laser():\n    ", "if is_terminal():\n    ",
+      "if is_blocked():\n    ", "else:\n    ", "def sector():\n    "
+    ];
+    snips.forEach(code => {
+      const b = document.createElement("button");
+      b.type = "button";
+      b.className = "snip-btn";
+      b.textContent = code.replace(/\n\s+/, " ...");
+      b.addEventListener("click", () => {
+        SFX.click();
+        insertSnippet(code);
+      });
+      snipRow.appendChild(b);
+    });
+  }
+
+  function addBlockToTarget(node) {
+    let dest = programTree;
+    if (targetPath) {
+      const container = findContainerById(programTree, targetPath.nodeId);
+      if (container) {
+        dest = targetPath.branch === "elseBody" ? container.elseBody : container.body;
+      } else {
+        targetPath = null;
+      }
+    }
+    dest.push(node);
+    if (node.type === "repeat" || node.type === "if" || node.type === "def") {
+      targetPath = { nodeId: node.id, branch: "body" };
+    }
+    renderProgram();
+  }
+
+  function renderProgram() {
+    const listEl = $("progList");
+    listEl.innerHTML = "";
+
+    if (targetPath) {
+      const c = findContainerById(programTree, targetPath.nodeId);
+      if (!c) targetPath = null;
+      else {
+        $("targetLabel").textContent = targetPath.branch === "elseBody"
+          ? "Ветку «Иначе» (" + blockTitle(c) + ")"
+          : "Внутрь «" + blockTitle(c) + "»";
+        $("btnTargetRoot").classList.remove("hidden");
+      }
+    }
+    if (!targetPath) {
+      $("targetLabel").textContent = "Основную программу";
+      $("btnTargetRoot").classList.add("hidden");
+    }
+
+    if (programTree.length === 0) {
+      listEl.innerHTML = '<div class="prog-empty">Нажимай на кнопки команд выше, чтобы собрать алгоритм.</div>';
+    } else {
+      let rowNum = 1;
+      function appendNodes(nodes, depth) {
+        nodes.forEach((n, idx) => {
+          const row = document.createElement("div");
+          const isTarget = targetPath && targetPath.nodeId === n.id && targetPath.branch === "body";
+          row.className = "prog-item " + blockCls(n) + (isTarget ? " target-sel" : "") + (activeExecId === n.id ? " running" : "");
+          row.style.marginLeft = (depth * 18) + "px";
+
+          const left = document.createElement("div");
+          left.className = "prog-left";
+          left.innerHTML = '<span class="prog-idx">' + (rowNum++) + '</span><span>' + blockTitle(n) + '</span>';
+          row.appendChild(left);
+
+          const btns = document.createElement("div");
+          btns.className = "prog-btns";
+
+          if (n.type === "repeat") {
+            const bm = document.createElement("button");
+            bm.type = "button"; bm.className = "mini-btn"; bm.textContent = "-"; bm.title = "Меньше повторений";
+            bm.onclick = () => { n.count = Math.max(1, n.count - 1); SFX.click(); renderProgram(); };
+            const bp = document.createElement("button");
+            bp.type = "button"; bp.className = "mini-btn"; bp.textContent = "+"; bp.title = "Больше повторений";
+            bp.onclick = () => { n.count = Math.min(30, n.count + 1); SFX.click(); renderProgram(); };
+            btns.append(bm, bp);
+          }
+          if (n.type === "repeat" || n.type === "if" || n.type === "def") {
+            const bIn = document.createElement("button");
+            bIn.type = "button"; bIn.className = "mini-btn pick"; bIn.textContent = isTarget ? "Выбрано" : "Внутрь";
+            bIn.onclick = () => { targetPath = { nodeId: n.id, branch: "body" }; SFX.click(); renderProgram(); };
+            btns.appendChild(bIn);
+          }
+          const bUp = document.createElement("button");
+          bUp.type = "button"; bUp.className = "mini-btn"; bUp.textContent = "↑"; bUp.title = "Выше";
+          bUp.onclick = () => {
+            if (idx > 0) { const tmp = nodes[idx - 1]; nodes[idx - 1] = nodes[idx]; nodes[idx] = tmp; SFX.click(); renderProgram(); }
+          };
+          const bDn = document.createElement("button");
+          bDn.type = "button"; bDn.className = "mini-btn"; bDn.textContent = "↓"; bDn.title = "Ниже";
+          bDn.onclick = () => {
+            if (idx < nodes.length - 1) { const tmp = nodes[idx + 1]; nodes[idx + 1] = nodes[idx]; nodes[idx] = tmp; SFX.click(); renderProgram(); }
+          };
+          const bDel = document.createElement("button");
+          bDel.type = "button"; bDel.className = "mini-btn del"; bDel.textContent = "×"; bDel.title = "Удалить";
+          bDel.onclick = () => {
+            nodes.splice(idx, 1);
+            if (targetPath && targetPath.nodeId === n.id) targetPath = null;
+            SFX.click();
+            renderProgram();
+          };
+          btns.append(bUp, bDn, bDel);
+          row.appendChild(btns);
+          listEl.appendChild(row);
+
+          if (n.body) appendNodes(n.body, depth + 1);
+
+          if (n.type === "if" && n.hasElse) {
+            const eRow = document.createElement("div");
+            const isETarget = targetPath && targetPath.nodeId === n.id && targetPath.branch === "elseBody";
+            eRow.className = "prog-item ctrl" + (isETarget ? " target-sel" : "");
+            eRow.style.marginLeft = (depth * 18) + "px";
+            eRow.innerHTML = '<div class="prog-left"><span class="prog-idx"></span><span>Иначе (else):</span></div>';
+            const eb = document.createElement("button");
+            eb.type = "button"; eb.className = "mini-btn pick"; eb.textContent = isETarget ? "Выбрано" : "Внутрь";
+            eb.onclick = () => { targetPath = { nodeId: n.id, branch: "elseBody" }; SFX.click(); renderProgram(); };
+            eRow.appendChild(eb);
+            listEl.appendChild(eRow);
+            appendNodes(n.elseBody || [], depth + 1);
+          }
+        });
+      }
+      appendNodes(programTree, 0);
+    }
+
+    const pyCode = blocksToPython(programTree, 0);
+    $("pyPreviewCode").textContent = pyCode || "# Добавь блоки выше";
+    updateCmdCounter();
+  }
+
+  function updateCmdCounter() {
+    if (mode === "blocks") {
+      $("cmdCounter").textContent = String(countCommands(programTree));
+    } else {
+      const p = parsePython($("codeEditor").value);
+      $("cmdCounter").textContent = p.error ? "!" : String(p.cmdCount);
+    }
+  }
+
+  function updateLineNumbers(activeLine) {
+    const val = $("codeEditor").value;
+    const count = Math.max(10, val.split("\n").length);
+    const nums = $("lineNums");
+    let html = "";
+    for (let i = 1; i <= count; i++) {
+      html += '<div class="line-num' + (activeLine === i ? ' active-line' : '') + '">' + i + '</div>';
+    }
+    nums.innerHTML = html;
+
+    const hl = $("activeLineHl");
+    if (activeLine && activeLine >= 1) {
+      hl.style.display = "block";
+      hl.style.top = (12 + (activeLine - 1) * 22 - $("codeEditor").scrollTop) + "px";
+    } else {
+      hl.style.display = "none";
+    }
+  }
+
+  function insertSnippet(code) {
+    const ed = $("codeEditor");
+    const start = ed.selectionStart;
+    const end = ed.selectionEnd;
+    const before = ed.value.slice(0, start);
+    const prefix = before && !before.endsWith("\n") && !before.endsWith(" ") ? "\n" : "";
+    const insert = prefix + code + (code.endsWith(" ") ? "" : "\n");
+    ed.value = before + insert + ed.value.slice(end);
+    const pos = start + insert.length;
+    ed.selectionStart = ed.selectionEnd = pos;
+    ed.focus();
+    updateLineNumbers(null);
+    updateCmdCounter();
+  }
+
+  function updateStageBadges() {
+    const s = simState || createInitialState(getLevel());
+    $("termBadge").textContent = "Терминалы: " + s.scanned + "/" + s.totalTerms;
+    $("optBadge").textContent = "3 звезды: <= " + getLevel().opt + " команд";
+  }
+
+  function stopRun() {
+    isRunning = false;
+    if (runTimer) { clearTimeout(runTimer); runTimer = null; }
+    activeExecId = null;
+    updateLineNumbers(null);
+    if (mode === "blocks") renderProgram();
+  }
+
+  function resetStage() {
+    stopRun();
+    simState = createInitialState(getLevel());
+    trace = [];
+    traceIdx = 0;
+    updateStageBadges();
+    $("vnText").textContent = getLevel().story;
+    setStatus("Готово к запуску. Собери алгоритм и нажми «Запуск» или «Шаг».", "info");
+  }
+
+  function loadLevel(idx) {
+    stopRun();
+    progress.current = Math.max(0, Math.min(LEVELS.length - 1, idx));
+    saveProgress();
+    const lvl = getLevel();
+    programTree = [];
+    targetPath = null;
+    $("missionTitle").textContent = lvl.title;
+    $("vnEpTag").textContent = "Эпизод " + lvl.id + "/10";
+    $("vnText").textContent = lvl.story;
+    $("hintBox").classList.remove("show");
+    $("hintText").textContent = lvl.hint;
+    $("codeEditor").value = "# " + lvl.title + "\n# Напиши алгоритм на Python\n";
+    updateLineNumbers(null);
+    renderEpisodesBar();
+    renderPalette();
+    renderProgram();
+    resetStage();
+  }
+
+  function compileCurrent() {
+    const lvl = getLevel();
+    if (mode === "blocks") {
+      if (programTree.length === 0) {
+        setStatus("Сначала добавь хотя бы один блок в программу.", "err");
+        SFX.err();
+        return null;
+      }
+      const cmdCount = countCommands(programTree);
+      const sim = simulateAST(lvl, programTree);
+      return { sim, cmdCount };
+    } else {
+      const parsed = parsePython($("codeEditor").value);
+      if (parsed.error) {
+        setStatus("Ошибка Python: " + parsed.error, "err");
+        SFX.err();
+        return null;
+      }
+      const sim = simulateAST(lvl, parsed.ast);
+      return { sim, cmdCount: parsed.cmdCount };
+    }
+  }
+
+  function applyStep(stepObj) {
+    simState = stepObj.state;
+    activeExecId = stepObj.refId;
+    updateStageBadges();
+    if (mode === "python") updateLineNumbers(stepObj.refId);
+    else renderProgram();
+
+    if (stepObj.event === "move") SFX.step();
+    else if (stepObj.event === "turn_left" || stepObj.event === "turn_right") SFX.turn();
+    else if (stepObj.event === "scan") {
+      SFX.scan();
+      spawnBurst(stepObj.fxX, stepObj.fxY, "#2ef2a4", 18);
+    } else if (stepObj.event === "hack") {
+      SFX.hack();
+      spawnBurst(stepObj.fxX + DX[simState.dir], stepObj.fxY + DY[simState.dir], "#ff5b6e", 18);
+    }
+    if (stepObj.msg) setStatus(stepObj.msg, "info");
+  }
+
+  function finishRun(finalState, cmdCount) {
+    isRunning = false;
+    activeExecId = null;
+    updateLineNumbers(null);
+    if (mode === "blocks") renderProgram();
+
+    const lvl = getLevel();
+    const hero = getHero();
+
+    if (finalState.done) {
+      SFX.win();
+      spawnBurst(finalState.x, finalState.y, "#f5c249", 28);
+      const stars = cmdCount <= lvl.opt ? 3 : cmdCount <= lvl.opt + 3 ? 2 : 1;
+      progress.stars[lvl.id] = Math.max(progress.stars[lvl.id] || 0, stars);
+      if (lvl.id >= progress.unlocked && lvl.id < LEVELS.length) {
+        progress.unlocked = lvl.id + 1;
+      }
+      saveProgress();
+      renderEpisodesBar();
+      $("vnText").textContent = hero.winLine;
+      setStatus("Победа! Эпизод пройден за " + cmdCount + " команд (" + "★".repeat(stars) + ").", "ok");
+
+      $("winTitle").textContent = lvl.title + " пройден!";
+      $("winStars").textContent = "★".repeat(stars) + "☆".repeat(3 - stars);
+      $("winQuote").textContent = hero.name + ": «" + hero.winLine + "»";
+      $("winStats").textContent = "Использовано команд: " + cmdCount + " (эталон на 3 звезды: <= " + lvl.opt + ")";
+      $("btnNextEp").textContent = lvl.id < LEVELS.length ? "Следующий эпизод" : "Открыть сертификат";
+      $("winModal").classList.add("open");
+    } else {
+      SFX.err();
+      const reason = finalState.failed
+        ? finalState.failMsg
+        : finalState.scanned < finalState.totalTerms
+          ? "Активированы не все терминалы (" + finalState.scanned + "/" + finalState.totalTerms + ")."
+          : "Программа закончилась, но герой не дошёл до золотого портала.";
+      $("vnText").textContent = hero.errLine;
+      setStatus(reason, "err");
+    }
+  }
+
+  function runAll() {
+    stopRun();
+    const compiled = compileCurrent();
+    if (!compiled) return;
+    simState = createInitialState(getLevel());
+    updateStageBadges();
+    trace = compiled.sim.steps;
+    traceIdx = 0;
+    isRunning = true;
+    setStatus("Выполняется алгоритм...", "info");
+
+    const stepDelay = speedMult === 1 ? 260 : 100;
+    function tick() {
+      if (!isRunning) return;
+      if (traceIdx < trace.length) {
+        applyStep(trace[traceIdx++]);
+        runTimer = setTimeout(tick, stepDelay);
+      } else {
+        finishRun(compiled.sim.finalState, compiled.cmdCount);
+      }
+    }
+    tick();
+  }
+
+  let stepCompiled = null;
+  function stepOnce() {
+    if (isRunning) stopRun();
+    if (traceIdx === 0 || !stepCompiled) {
+      stepCompiled = compileCurrent();
+      if (!stepCompiled) return;
+      simState = createInitialState(getLevel());
+      trace = stepCompiled.sim.steps;
+      traceIdx = 0;
+    }
+    if (traceIdx < trace.length) {
+      applyStep(trace[traceIdx++]);
+    } else {
+      finishRun(stepCompiled.sim.finalState, stepCompiled.cmdCount);
+      stepCompiled = null;
+      traceIdx = 0;
+    }
+  }
+
+  function renderHeroesModal() {
+    const grid = $("heroesGrid");
+    grid.innerHTML = "";
+    HEROES.forEach(h => {
+      const card = document.createElement("button");
+      card.type = "button";
+      card.className = "hero-card" + (progress.hero === h.id ? " selected" : "");
+      card.innerHTML =
+        '<img src="' + h.img + '" alt="' + h.name + '">' +
+        '<div class="hero-card-name">' + h.name + '</div>' +
+        '<div class="hero-card-role">' + h.role + '</div>' +
+        '<div class="hero-card-bio">' + h.bio + '</div>';
+      card.addEventListener("click", () => {
+        SFX.click();
+        progress.hero = h.id;
+        saveProgress();
+        updateHeroUI();
+        renderHeroesModal();
+      });
+      grid.appendChild(card);
+    });
+  }
+
+  function drawCertificate() {
+    const c = $("certCanvas");
+    const g = c.getContext("2d");
+    const W = c.width, H = c.height;
+    const hero = getHero();
+    const student = ($("certName").value || "Ученик Академии Сеул-Тех").trim();
+    const cls = ($("certClass").value || "7-11 классы").trim();
+    const totalStars = Object.values(progress.stars).reduce((a, b) => a + b, 0);
+    const completed = Object.keys(progress.stars).length;
+
+    const bg = g.createLinearGradient(0, 0, W, H);
+    bg.addColorStop(0, "#070b1a");
+    bg.addColorStop(0.5, "#111838");
+    bg.addColorStop(1, "#1b1035");
+    g.fillStyle = bg;
+    g.fillRect(0, 0, W, H);
+
+    const gl1 = g.createRadialGradient(220, 180, 20, 220, 180, 420);
+    gl1.addColorStop(0, "rgba(34,227,255,0.22)");
+    gl1.addColorStop(1, "transparent");
+    g.fillStyle = gl1;
+    g.fillRect(0, 0, W, H);
+
+    const gl2 = g.createRadialGradient(W - 220, H - 160, 20, W - 220, H - 160, 460);
+    gl2.addColorStop(0, "rgba(255,92,168,0.24)");
+    gl2.addColorStop(1, "transparent");
+    g.fillStyle = gl2;
+    g.fillRect(0, 0, W, H);
+
+    g.strokeStyle = "#f5c249";
+    g.lineWidth = 6;
+    g.strokeRect(36, 36, W - 72, H - 72);
+    g.strokeStyle = "rgba(34,227,255,0.45)";
+    g.lineWidth = 2;
+    g.strokeRect(52, 52, W - 104, H - 104);
+
+    g.fillStyle = "#22e3ff";
+    g.font = '700 24px "Onest", sans-serif';
+    g.textAlign = "left";
+    g.fillText("ЧАС КОДА | АКАДЕМИЯ НЕОНОВОГО СЕУЛА | SKAi", 96, 128);
+
+    g.fillStyle = "#ffffff";
+    g.font = '800 62px "Unbounded", sans-serif';
+    g.fillText("СЕРТИФИКАТ", 96, 212);
+
+    g.fillStyle = "#ff9ec9";
+    g.font = '600 26px "Onest", sans-serif';
+    g.fillText("Подтверждает успешное прохождение алгоритмической миссии (блоки + Python)", 96, 260);
+
+    g.fillStyle = "rgba(255,255,255,0.06)";
+    g.fillRect(96, 310, 860, 150);
+    g.strokeStyle = "rgba(245,194,73,0.55)";
+    g.lineWidth = 2;
+    g.strokeRect(96, 310, 860, 150);
+
+    g.fillStyle = "#a6b7d9";
+    g.font = '600 22px "Onest", sans-serif';
+    g.fillText("Награждается:", 126, 354);
+
+    g.fillStyle = "#f5c249";
+    g.font = '800 44px "Unbounded", sans-serif';
+    g.fillText(student, 126, 412);
+
+    g.fillStyle = "#eef4ff";
+    g.font = '600 24px "Onest", sans-serif';
+    g.fillText(cls, 126, 448);
+
+    g.fillStyle = "#eef4ff";
+    g.font = '700 28px "Onest", sans-serif';
+    g.fillText("Пройдено эпизодов: " + completed + " из 10", 96, 534);
+    g.fillText("Собрано звёзд: " + totalStars + " из 30", 96, 580);
+    g.fillText("Напарник миссии: " + hero.name + " (" + hero.role + ")", 96, 626);
+
+    const im = heroImgs[hero.id];
+    const px = 1020, py = 260, pSize = 280;
+    g.save();
+    g.beginPath();
+    g.arc(px + pSize / 2, py + pSize / 2, pSize / 2, 0, Math.PI * 2);
+    g.closePath();
+    g.clip();
+    if (im && im.complete && im.naturalWidth > 0) {
+      g.drawImage(im, px, py, pSize, pSize);
+    }
+    g.restore();
+    g.strokeStyle = "#ff5ca8";
+    g.lineWidth = 6;
+    g.beginPath();
+    g.arc(px + pSize / 2, py + pSize / 2, pSize / 2, 0, Math.PI * 2);
+    g.stroke();
+
+    g.fillStyle = "#f5c249";
+    g.font = '700 22px "Unbounded", sans-serif';
+    g.textAlign = "center";
+    g.fillText("NEON SEOUL", px + pSize / 2, py + pSize + 44);
+    g.fillStyle = "#22e3ff";
+    g.font = '600 20px "Onest", sans-serif';
+    g.fillText("HOUR OF CODE", px + pSize / 2, py + pSize + 74);
+
+    const today = new Date().toLocaleDateString("ru-RU");
+    g.textAlign = "left";
+    g.fillStyle = "#a6b7d9";
+    g.font = '600 22px "Onest", sans-serif';
+    g.fillText("Дата выдачи: " + today, 96, 790);
+
+    g.fillStyle = "#ffffff";
+    g.font = '700 24px "Onest", sans-serif';
+    g.fillText("Автор: SKAi | Instagram @skaibynadezhda | WhatsApp +7 776 022 12 92", 96, 848);
+  }
+
+  $("tabBlocks").addEventListener("click", () => {
+    SFX.click();
+    mode = "blocks";
+    $("tabBlocks").classList.add("active");
+    $("tabPython").classList.remove("active");
+    $("blocksPane").classList.remove("hidden");
+    $("pythonPane").classList.add("hidden");
+    updateCmdCounter();
+  });
+
+  $("tabPython").addEventListener("click", () => {
+    SFX.click();
+    mode = "python";
+    $("tabPython").classList.add("active");
+    $("tabBlocks").classList.remove("active");
+    $("pythonPane").classList.remove("hidden");
+    $("blocksPane").classList.add("hidden");
+    const ed = $("codeEditor");
+    if (programTree.length > 0 && ed.value.trim().startsWith("#")) {
+      ed.value = blocksToPython(programTree, 0);
+    }
+    updateLineNumbers(null);
+    updateCmdCounter();
+  });
+
+  $("btnCopyToPy").addEventListener("click", () => {
+    SFX.click();
+    $("codeEditor").value = blocksToPython(programTree, 0) || ("# " + getLevel().title + "\nmove()\n");
+    $("tabPython").click();
+  });
+
+  $("btnSyncFromBlocks").addEventListener("click", () => {
+    SFX.click();
+    const py = blocksToPython(programTree, 0);
+    if (py) {
+      $("codeEditor").value = py;
+      updateLineNumbers(null);
+      updateCmdCounter();
+      setStatus("Код Python обновлён из визуальных блоков.", "info");
+    } else {
+      setStatus("В визуальных блоках пока пусто.", "err");
+    }
+  });
+
+  $("btnResetPy").addEventListener("click", () => {
+    SFX.click();
+    $("codeEditor").value = "# " + getLevel().title + "\n# Напиши алгоритм на Python\n";
+    updateLineNumbers(null);
+    updateCmdCounter();
+  });
+
+  $("btnClearProg").addEventListener("click", () => {
+    SFX.click();
+    programTree = [];
+    targetPath = null;
+    renderProgram();
+    resetStage();
+  });
+
+  $("btnTargetRoot").addEventListener("click", () => {
+    SFX.click();
+    targetPath = null;
+    renderProgram();
+  });
+
+  $("codeEditor").addEventListener("input", () => {
+    updateLineNumbers(null);
+    updateCmdCounter();
+  });
+  $("codeEditor").addEventListener("scroll", () => updateLineNumbers(activeExecId));
+  $("codeEditor").addEventListener("keydown", e => {
+    if (e.key === "Tab") {
+      e.preventDefault();
+      const ed = e.target;
+      const s = ed.selectionStart, end = ed.selectionEnd;
+      ed.value = ed.value.slice(0, s) + "    " + ed.value.slice(end);
+      ed.selectionStart = ed.selectionEnd = s + 4;
+    }
+  });
+
+  $("btnRun").addEventListener("click", () => { SFX.click(); runAll(); });
+  $("btnStep").addEventListener("click", () => { SFX.click(); stepOnce(); });
+  $("btnReset").addEventListener("click", () => { SFX.click(); stepCompiled = null; resetStage(); });
+
+  $("btnHint").addEventListener("click", () => {
+    SFX.click();
+    $("hintBox").classList.toggle("show");
+  });
+  $("btnCloseHint").addEventListener("click", () => $("hintBox").classList.remove("show"));
+  $("btnLoadSolution").addEventListener("click", () => {
+    SFX.click();
+    const lvl = getLevel();
+    programTree = cloneTreeWithIds(lvl.solutionBlocks);
+    targetPath = null;
+    renderProgram();
+    $("codeEditor").value = blocksToPython(programTree, 0);
+    updateLineNumbers(null);
+    updateCmdCounter();
+    setStatus("Эталонное решение загружено! Нажми «Запуск», чтобы увидеть его в действии.", "info");
+  });
+
+  $("btnSpeed").addEventListener("click", () => {
+    SFX.click();
+    speedMult = speedMult === 1 ? 2 : 1;
+    $("btnSpeed").textContent = "Скорость: " + speedMult + "x";
+    $("btnSpeed").classList.toggle("active", speedMult === 2);
+  });
+
+  $("btnSound").addEventListener("click", () => {
+    soundOn = !soundOn;
+    $("btnSound").textContent = soundOn ? "Звук: вкл" : "Звук: выкл";
+    $("btnSound").classList.toggle("active", soundOn);
+    if (soundOn) SFX.click();
+  });
+
+  $("btnTeacher").addEventListener("click", () => {
+    SFX.click();
+    progress.unlocked = LEVELS.length;
+    saveProgress();
+    renderEpisodesBar();
+    setStatus("Открыты все 10 эпизодов (режим учителя).", "ok");
+  });
+
+  $("btnOpenHero").addEventListener("click", () => {
+    SFX.click();
+    renderHeroesModal();
+    $("heroModal").classList.add("open");
+  });
+  $("btnStartGame").addEventListener("click", () => {
+    SFX.click();
+    $("heroModal").classList.remove("open");
+    updateHeroUI();
+  });
+
+  $("btnReplayEp").addEventListener("click", () => {
+    SFX.click();
+    $("winModal").classList.remove("open");
+    resetStage();
+  });
+  $("btnNextEp").addEventListener("click", () => {
+    SFX.click();
+    $("winModal").classList.remove("open");
+    if (progress.current + 1 < LEVELS.length) {
+      loadLevel(progress.current + 1);
+    } else {
+      drawCertificate();
+      $("certModal").classList.add("open");
+    }
+  });
+
+  $("btnCert").addEventListener("click", () => {
+    SFX.click();
+    drawCertificate();
+    $("certModal").classList.add("open");
+  });
+  $("btnCloseCert").addEventListener("click", () => $("certModal").classList.remove("open"));
+  $("certName").addEventListener("input", drawCertificate);
+  $("certClass").addEventListener("input", drawCertificate);
+  $("btnDownloadCert").addEventListener("click", () => {
+    SFX.click();
+    drawCertificate();
+    const a = document.createElement("a");
+    a.download = "SKAi-Neon-Seoul-Certificate.png";
+    a.href = $("certCanvas").toDataURL("image/png");
+    a.click();
+  });
+
+  const petalsLayer = $("petalsLayer");
+  for (let i = 0; i < 14; i++) {
+    const p = document.createElement("div");
+    p.className = "petal";
+    p.style.left = (Math.random() * 100) + "%";
+    p.style.animationDuration = (9 + Math.random() * 9) + "s";
+    p.style.animationDelay = (-Math.random() * 12) + "s";
+    p.style.transform = "scale(" + (0.7 + Math.random() * 0.7) + ")";
+    petalsLayer.appendChild(p);
+  }
+
+  renderHeroesModal();
+  updateHeroUI();
+  loadLevel(progress.current || 0);
+  requestAnimationFrame(drawScene);
+})();
+</script>
+</body>
+</html>
