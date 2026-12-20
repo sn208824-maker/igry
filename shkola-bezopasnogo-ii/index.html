@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Школа безопасного ИИ: комплект SKAi для администрации школ</title>
+<meta name="description" content="Цифровой гид и витрина методического комплекта SKAi «Школа безопасного ИИ» для администрации школ Казахстана: политика, правила работы с фото и данными детей, памятки, сценарии занятий, алгоритм реагирования.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Школа безопасного ИИ: комплект SKAi для администрации школ">
+<meta property="og:description" content="Политика, правила, памятки, сценарии занятий и алгоритм реагирования для безопасного использования искусственного интеллекта в школе. Экспресс-чек-лист готовности школы.">
+<meta property="og:locale" content="ru_RU">
+<meta name="theme-color" content="#0D3B66">
+<style>
+:root{--sap:#0D3B66;--tur:#0E8A8A;--gold:#D4A017;--cream:#FDF8EE;--ink:#1d2b3a;--muted:#5b6b7b;--green:#2E8B57;--red:#B23A48;--line:#e6dcc6;--card:#ffffff}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;font-family:"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;background:var(--cream);color:var(--ink);line-height:1.55;overflow-x:hidden}
+a{color:var(--tur)}
+.ornament{height:14px;background-color:var(--sap);background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='28' height='14' viewBox='0 0 28 14'><path d='M14 1 L19 7 L14 13 L9 7 Z' fill='none' stroke='%23D4A017' stroke-width='1.2'/><path d='M0 7 L4 7 M24 7 L28 7' stroke='%23D4A017' stroke-width='1.2'/><circle cx='0' cy='7' r='1.3' fill='%23D4A017'/></svg>");background-repeat:repeat-x;background-size:28px 14px}
+.hero{background:linear-gradient(135deg,#0D3B66 0%,#0f4d7a 55%,#0E8A8A 100%);color:#fff;position:relative;overflow:hidden}
+.hero:before{content:"";position:absolute;inset:0;opacity:.13;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='80' height='80' viewBox='0 0 80 80'><g fill='none' stroke='%23D4A017' stroke-width='1.4'><path d='M40 6 L50 26 L74 26 L56 40 L64 64 L40 50 L16 64 L24 40 L6 26 L30 26 Z'/><circle cx='40' cy='40' r='6'/></g></svg>");background-size:80px 80px}
+.wrap{max-width:1100px;margin:0 auto;padding:0 18px;position:relative}
+.hero .wrap{padding-top:42px;padding-bottom:40px}
+.brand{display:inline-flex;align-items:center;gap:10px;font-weight:700;letter-spacing:.5px;color:var(--gold);font-size:15px}
+.brand .logo{width:38px;height:38px;border-radius:10px;background:var(--gold);color:var(--sap);display:inline-flex;align-items:center;justify-content:center;font-weight:900}
+h1{font-size:clamp(30px,5vw,50px);line-height:1.1;margin:16px 0 12px;font-weight:800}
+.hero p.lead{font-size:clamp(16px,2vw,19px);max-width:760px;margin:0 0 22px;color:#f3efe4}
+.hero-actions{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:12px;padding:13px 20px;font-size:16px;font-weight:700;cursor:pointer;text-decoration:none;transition:transform .15s,box-shadow .15s;font-family:inherit}
+.btn:hover{transform:translateY(-1px);box-shadow:0 8px 20px rgba(0,0,0,.15)}
+.btn-gold{background:var(--gold);color:#1d2b3a}
+.btn-ghost{background:rgba(255,255,255,.12);color:#fff;border:1.5px solid rgba(255,255,255,.5)}
+.btn-sap{background:var(--sap);color:#fff}
+.btn-tur{background:var(--tur);color:#fff}
+.btn-line{background:#fff;color:var(--sap);border:1.5px solid var(--sap)}
+.tabs{position:sticky;top:0;z-index:20;background:rgba(253,248,238,.96);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+.tabs .wrap{display:flex;gap:8px;overflow-x:auto;padding-top:10px;padding-bottom:10px;scrollbar-width:none}
+.tab{flex:0 0 auto;border:1.5px solid var(--sap);background:#fff;color:var(--sap);border-radius:999px;padding:9px 16px;font-size:15px;font-weight:600;cursor:pointer;font-family:inherit}
+.tab[aria-selected="true"]{background:var(--sap);color:#fff}
+.panel{display:none;padding:28px 0 10px}
+.panel.active{display:block}
+h2.sec{font-size:clamp(22px,3vw,30px);color:var(--sap);margin:0 0 6px}
+.sub{color:var(--muted);margin:0 0 20px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;box-shadow:0 4px 14px rgba(13,59,102,.06);position:relative;overflow:hidden}
+.card:after{content:"";position:absolute;right:-18px;top:-18px;width:64px;height:64px;transform:rotate(45deg);background:linear-gradient(135deg,transparent 45%,rgba(212,160,23,.25) 45%,rgba(212,160,23,.25) 55%,transparent 55%)}
+.doc-num{display:inline-flex;width:40px;height:40px;border-radius:12px;background:var(--tur);color:#fff;align-items:center;justify-content:center;font-weight:800;margin-bottom:10px}
+.card h3{margin:0 0 8px;color:var(--sap);font-size:18px;line-height:1.3}
+.card ul{margin:0 0 10px;padding-left:18px}
+.card li{margin:3px 0}
+.fmt{display:inline-block;font-size:13px;font-weight:700;color:var(--sap);background:#fbf1d4;border-radius:8px;padding:3px 9px;margin-right:6px}
+.q{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin-bottom:10px;display:flex;gap:14px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.q .qt{flex:1 1 380px;font-weight:600}
+.q .qn{color:var(--gold);font-weight:800;margin-right:6px}
+.opts{display:flex;gap:6px;flex-wrap:wrap}
+.opt{border:1.5px solid #cfd8e3;background:#fff;border-radius:10px;padding:8px 14px;font-size:15px;cursor:pointer;font-family:inherit;color:var(--ink)}
+.opt.sel[data-v="2"]{background:var(--green);border-color:var(--green);color:#fff}
+.opt.sel[data-v="1"]{background:var(--gold);border-color:var(--gold);color:#1d2b3a}
+.opt.sel[data-v="0"]{background:var(--red);border-color:var(--red);color:#fff}
+.progress{height:10px;background:#eee4cf;border-radius:99px;overflow:hidden;margin:6px 0 16px}
+.progress i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--tur),var(--gold));transition:width .3s}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0}
+.result{display:none;background:#fff;border:2px solid var(--sap);border-radius:18px;padding:22px;margin-top:18px}
+.result.show{display:block}
+.score-row{display:flex;gap:22px;align-items:center;flex-wrap:wrap}
+.ring{width:140px;height:140px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex:0 0 auto;background:conic-gradient(var(--tur) 0deg,#eee4cf 0deg)}
+.ring div{width:108px;height:108px;border-radius:50%;background:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.ring b{font-size:30px;color:var(--sap)}
+.ring span{font-size:12px;color:var(--muted)}
+.level{font-size:22px;font-weight:800;color:var(--sap);margin:0 0 6px}
+.result h3{color:var(--tur);margin:18px 0 8px}
+.rec{padding:10px 12px;border-left:4px solid var(--gold);background:var(--cream);border-radius:8px;margin-bottom:8px}
+.lights{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.light{border-radius:16px;overflow:hidden;border:1px solid var(--line);background:#fff}
+.light h3{margin:0;padding:14px;color:#fff;text-align:center;font-size:19px;cursor:pointer}
+.light ul{margin:0;padding:14px 16px 14px 32px}
+.light li{margin:6px 0}
+.g h3{background:var(--green)} .g{background:#f1faf4}
+.y h3{background:var(--gold)} .y{background:#fdf6e3}
+.r h3{background:var(--red)} .r{background:#fdf1f2}
+.rules{counter-reset:r;list-style:none;padding:0;margin:14px 0 0;display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:10px}
+.rules li{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 14px 12px 54px;position:relative}
+.rules li:before{counter-increment:r;content:counter(r);position:absolute;left:12px;top:12px;width:30px;height:30px;border-radius:50%;background:var(--sap);color:var(--gold);font-weight:800;display:flex;align-items:center;justify-content:center}
+.sit-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px}
+.sit{border:2px solid var(--line);background:#fff;border-radius:16px;padding:16px;text-align:left;cursor:pointer;font-family:inherit;font-size:16px;color:var(--ink)}
+.sit b{display:block;color:var(--sap);font-size:18px;margin-bottom:4px}
+.sit.sel{border-color:var(--tur);box-shadow:0 0 0 3px rgba(14,138,138,.18)}
+.nav{display:none;margin-top:20px;background:#fff;border:1px solid var(--line);border-radius:18px;padding:20px}
+.nav.show{display:block}
+.steps{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px}
+.dot{width:34px;height:34px;border-radius:50%;border:1.5px solid var(--sap);background:#fff;color:var(--sap);font-weight:700;cursor:pointer;font-family:inherit}
+.dot.cur{background:var(--sap);color:#fff}
+.dot.done{background:var(--tur);border-color:var(--tur);color:#fff}
+.step-box{background:var(--cream);border-radius:14px;padding:18px;min-height:110px}
+.step-box .k{color:var(--gold);font-weight:800;font-size:14px;letter-spacing:.5px}
+.step-box p{font-size:18px;margin:6px 0 0;color:var(--sap);font-weight:600}
+.common{margin-top:22px}
+.common ol{padding-left:22px}
+.note{background:#fbf1d4;border:1px solid var(--gold);border-radius:12px;padding:12px 14px;font-size:14px;margin-top:16px}
+footer{margin-top:36px;background:var(--sap);color:#fff}
+footer .wrap{padding-top:30px;padding-bottom:26px;text-align:center}
+footer h2{margin:0 0 8px;color:var(--gold)}
+.contacts{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin:14px 0}
+.contacts a{color:#fff;text-decoration:none;border:1.5px solid rgba(255,255,255,.5);border-radius:999px;padding:9px 16px;font-weight:600}
+.contacts a:hover{background:rgba(255,255,255,.12)}
+.legal{font-size:13px;color:#d9e2ec;max-width:820px;margin:14px auto 0}
+.author{color:#f3efe4;margin:6px 0}
+@media (max-width:720px){
+ .lights{grid-template-columns:1fr}
+ .hero .wrap{padding-top:30px;padding-bottom:30px}
+ .q{align-items:flex-start}
+ .opts{width:100%}
+ .opt{flex:1}
+ .score-row{justify-content:center;text-align:center}
+}
+@media print{
+ .tabs,.hero-actions,.actions,.no-print,footer .contacts,.ornament{display:none!important}
+ body{background:#fff}
+ .panel{display:none!important}
+ .panel.active{display:block!important}
+ .hero{background:#fff!important;color:#000}
+ .hero:before{display:none}
+ .hero p.lead{color:#333}
+ .result{border:1px solid #999}
+}
+</style>
+</head>
+<body>
+<div class="ornament"></div>
+<header class="hero">
+  <div class="wrap">
+    <div class="brand"><span class="logo">S</span> SKAi · Сагидуллина Надежда Юрьевна</div>
+    <h1>Школа безопасного ИИ</h1>
+    <p class="lead">Цифровой гид и витрина методического комплекта для администрации школ Казахстана: единые правила, памятки, занятия и понятный порядок действий, чтобы искусственный интеллект помогал учиться и не создавал рисков для детей.</p>
+    <div class="hero-actions">
+      <a class="btn btn-gold" href="https://wa.me/77760221292?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5!%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%B7%D0%B0%D0%BA%D0%B0%D0%B7%D0%B0%D1%82%D1%8C%20%D0%BA%D0%BE%D0%BC%D0%BF%D0%BB%D0%B5%D0%BA%D1%82%20%C2%AB%D0%A8%D0%BA%D0%BE%D0%BB%D0%B0%20%D0%B1%D0%B5%D0%B7%D0%BE%D0%BF%D0%B0%D1%81%D0%BD%D0%BE%D0%B3%D0%BE%20%D0%98%D0%98%C2%BB" target="_blank" rel="noopener">Заказать комплект в WhatsApp</a>
+      <button class="btn btn-ghost" type="button" data-go="check">Пройти экспресс-чек-лист</button>
+    </div>
+  </div>
+</header>
+<div class="ornament"></div>
+
+<nav class="tabs" aria-label="Разделы">
+  <div class="wrap" role="tablist">
+    <button class="tab" role="tab" id="tab-kit" aria-controls="kit" aria-selected="true" data-tab="kit">Состав комплекта</button>
+    <button class="tab" role="tab" id="tab-check" aria-controls="check" aria-selected="false" data-tab="check">Интерактивный экспресс-чек-лист школы</button>
+    <button class="tab" role="tab" id="tab-light" aria-controls="light" aria-selected="false" data-tab="light">Светофор ИИ для педагогов</button>
+    <button class="tab" role="tab" id="tab-algo" aria-controls="algo" aria-selected="false" data-tab="algo">Алгоритм при инциденте</button>
+  </div>
+</nav>
+
+<main class="wrap">
+  <section class="panel active" id="kit" role="tabpanel" aria-labelledby="tab-kit">
+    <h2 class="sec">Состав комплекта</h2>
+    <p class="sub">Редактируемые документы Word и готовые к печати памятки PDF. Все материалы оформлены в фирменном стиле SKAi и готовы к адаптации под вашу школу.</p>
+    <div class="grid" id="kitGrid"></div>
+    <div class="note">Авторский методический комплект SKAi. Шаблоны предназначены для адаптации и сверки с действующими нормативными правовыми актами РК, не заменяют утверждённые государственные формы.</div>
+  </section>
+
+  <section class="panel" id="check" role="tabpanel" aria-labelledby="tab-check">
+    <h2 class="sec">Интерактивный экспресс-чек-лист школы</h2>
+    <p class="sub">Для директора и заместителя директора. Ответьте на вопросы: система посчитает индекс готовности школы к безопасному ИИ и подскажет, что сделать в первую очередь.</p>
+    <div class="progress" aria-hidden="true"><i id="prog"></i></div>
+    <div id="questions"></div>
+    <div class="actions no-print">
+      <button class="btn btn-sap" type="button" id="calcBtn">Показать результат</button>
+      <button class="btn btn-line" type="button" id="resetBtn">Начать заново</button>
+    </div>
+    <div class="result" id="result" aria-live="polite">
+      <div class="score-row">
+        <div class="ring" id="ring"><div><b id="scorePct">0%</b><span>индекс готовности</span></div></div>
+        <div style="flex:1 1 300px">
+          <p class="level" id="level"></p>
+          <p id="levelText" style="margin:0"></p>
+          <p id="scoreLine" style="margin:6px 0 0;color:var(--muted)"></p>
+        </div>
+      </div>
+      <h3>Персональные рекомендации</h3>
+      <div id="recs"></div>
+      <div class="actions no-print">
+        <button class="btn btn-tur" type="button" id="printBtn">Печать результата</button>
+        <a class="btn btn-gold" href="https://wa.me/77760221292?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5!%20%D0%9F%D1%80%D0%BE%D1%88%D0%BB%D0%B8%20%D1%8D%D0%BA%D1%81%D0%BF%D1%80%D0%B5%D1%81%D1%81-%D1%87%D0%B5%D0%BA-%D0%BB%D0%B8%D1%81%D1%82%20%D0%B8%20%D1%85%D0%BE%D1%82%D0%B8%D0%BC%20%D0%BF%D0%BE%D0%BB%D1%83%D1%87%D0%B8%D1%82%D1%8C%20%D0%BA%D0%BE%D0%BC%D0%BF%D0%BB%D0%B5%D0%BA%D1%82%20%C2%AB%D0%A8%D0%BA%D0%BE%D0%BB%D0%B0%20%D0%B1%D0%B5%D0%B7%D0%BE%D0%BF%D0%B0%D1%81%D0%BD%D0%BE%D0%B3%D0%BE%20%D0%98%D0%98%C2%BB" target="_blank" rel="noopener">Получить комплект в WhatsApp</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="panel" id="light" role="tabpanel" aria-labelledby="tab-light">
+    <h2 class="sec">Светофор ИИ для педагогов</h2>
+    <p class="sub">Интерактивная шпаргалка. Нажмите на цвет, чтобы раскрыть или свернуть список. На телефоне списки открываются по очереди.</p>
+    <div class="lights">
+      <div class="light g"><h3 data-light="g">Зелёный: можно</h3><ul>
+        <li>Готовить черновики планов уроков, заданий и критериев.</li>
+        <li>Адаптировать материал под разные уровни учеников.</li>
+        <li>Создавать иллюстрации и схемы без реальных детей.</li>
+        <li>Придумывать вопросы для самопроверки и викторины.</li>
+        <li>Изучать новые методики и инструменты для себя.</li>
+        <li>Обсуждать с учениками, как работает ИИ.</li></ul></div>
+      <div class="light y"><h3 data-light="y">Жёлтый: осторожно</h3><ul>
+        <li>Проверять каждый факт, дату, формулу и цитату ИИ.</li>
+        <li>Использовать ИИ для обратной связи только по обезличенным работам.</li>
+        <li>Разрешать ученикам ИИ только с заранее объявленным режимом.</li>
+        <li>Учитывать возрастные ограничения сервиса.</li>
+        <li>Работать только в сервисах из перечня школы.</li>
+        <li>Помнить: оценку ставит учитель, а не ИИ.</li></ul></div>
+      <div class="light r"><h3 data-light="r">Красный: запрещено</h3><ul>
+        <li>Загружать Ф. И. О., ИИН, оценки, адреса, сведения о здоровье.</li>
+        <li>Загружать фото, видео и голос детей без письменного согласия родителей.</li>
+        <li>Создавать дипфейки и изменённые изображения людей.</li>
+        <li>Выставлять итоговые оценки автоматически, без проверки.</li>
+        <li>Передавать ИИ конфиденциальные служебные документы.</li>
+        <li>Требовать от детей регистрации в непроверенных сервисах.</li></ul></div>
+    </div>
+    <h3 style="color:var(--sap);margin:26px 0 4px">Семь правил проверки материалов, созданных ИИ</h3>
+    <ol class="rules">
+      <li><b>Достоверность.</b> Сверьте факты, даты, имена, формулы и определения с учебником и надёжными источниками.</li>
+      <li><b>Соответствие программе.</b> Проверьте цели обучения, класс и учебную программу РК.</li>
+      <li><b>Возраст и понятность.</b> Оцените язык, объём и сложность материала.</li>
+      <li><b>Этичность и уважение.</b> Убедитесь, что нет стереотипов и неуважения к людям и культуре.</li>
+      <li><b>Персональные данные.</b> Проверьте, что в материале и запросе нет данных учеников.</li>
+      <li><b>Авторство и ссылки.</b> Укажите источники, не выдавайте чужое за своё.</li>
+      <li><b>Ваша доработка.</b> Переработайте черновик своим языком и добавьте примеры из практики класса.</li>
+    </ol>
+  </section>
+
+  <section class="panel" id="algo" role="tabpanel" aria-labelledby="tab-algo">
+    <h2 class="sec">Алгоритм при инциденте</h2>
+    <p class="sub">Выберите ситуацию, и навигатор проведёт по шагам. Переключайте шаги кнопками или номерами.</p>
+    <div class="sit-grid" id="sits"></div>
+    <div class="nav" id="nav">
+      <h3 id="navTitle" style="color:var(--sap);margin:0 0 10px"></h3>
+      <div class="steps" id="dots"></div>
+      <div class="step-box"><div class="k" id="stepK"></div><p id="stepT"></p></div>
+      <div class="actions no-print">
+        <button class="btn btn-line" type="button" id="prevBtn">Назад</button>
+        <button class="btn btn-tur" type="button" id="nextBtn">Далее</button>
+      </div>
+    </div>
+    <div class="common card" style="margin-top:22px">
+      <h3>Общие правила для любого инцидента</h3>
+      <ol>
+        <li>Безопасность и благополучие ребёнка на первом месте: не обвиняйте пострадавшего.</li>
+        <li>Сохраните доказательства: скриншоты, ссылки, дату и время.</li>
+        <li>Сообщите ответственному лицу или администрации, не обсуждайте детали в общих чатах.</li>
+        <li>Зафиксируйте инцидент в журнале учёта.</li>
+        <li>При угрозе жизни, здоровью или признаках преступления обратитесь в правоохранительные органы.</li>
+      </ol>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="ornament"></div>
+  <div class="wrap">
+    <h2>Нужен полный редактируемый комплект?</h2>
+    <p class="author">Напишите автору: поможем адаптировать документы под вашу школу.</p>
+    <a class="btn btn-gold" href="https://wa.me/77760221292?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5!%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%B7%D0%B0%D0%BA%D0%B0%D0%B7%D0%B0%D1%82%D1%8C%20%D0%BA%D0%BE%D0%BC%D0%BF%D0%BB%D0%B5%D0%BA%D1%82%20%C2%AB%D0%A8%D0%BA%D0%BE%D0%BB%D0%B0%20%D0%B1%D0%B5%D0%B7%D0%BE%D0%BF%D0%B0%D1%81%D0%BD%D0%BE%D0%B3%D0%BE%20%D0%98%D0%98%C2%BB" target="_blank" rel="noopener">Заказать комплект в WhatsApp</a>
+    <div class="contacts">
+      <a href="https://www.instagram.com/skaibynadezhda/" target="_blank" rel="noopener">Instagram @skaibynadezhda</a>
+      <a href="https://wa.me/77760221292" target="_blank" rel="noopener">WhatsApp +7 776 022 12 92</a>
+    </div>
+    <p class="author">Автор: SKAi | Instagram @skaibynadezhda | WhatsApp +7 776 022 12 92</p>
+    <p class="legal">Авторский методический комплект SKAi. Шаблоны предназначены для адаптации и сверки с действующими нормативными правовыми актами РК, не заменяют утверждённые государственные формы.</p>
+  </div>
+</footer>
+
+<script>
+(function(){
+"use strict";
+var tabs = Array.prototype.slice.call(document.querySelectorAll(".tab"));
+var panels = Array.prototype.slice.call(document.querySelectorAll(".panel"));
+function showTab(id){
+  tabs.forEach(function(t){ t.setAttribute("aria-selected", t.dataset.tab === id ? "true" : "false"); });
+  panels.forEach(function(p){ p.classList.toggle("active", p.id === id); });
+}
+tabs.forEach(function(t){ t.addEventListener("click", function(){ showTab(t.dataset.tab); }); });
+document.querySelectorAll("[data-go]").forEach(function(b){ b.addEventListener("click", function(){ showTab(b.dataset.go); document.querySelector(".tabs").scrollIntoView({behavior:"smooth"}); }); });
+
+var kit = [
+ {n:"01", t:"Политика безопасного и этичного использования ИИ в школе", f:["Документ Word"], items:["цели, задачи и принципы","допустимые и запрещённые сценарии для педагогов и учеников","академическая честность: три режима использования ИИ","защита персональных данных и ответственность","лист ознакомления работников"]},
+ {n:"02", t:"Правила работы с фотографиями и персональными данными учащихся в ИИ-сервисах", f:["Документ Word"], items:["восемь правил для работников школы","что нельзя загружать в публичные ИИ-сервисы","чек-лист обезличивания из десяти пунктов","форма согласия законного представителя","журнал учёта согласий"]},
+ {n:"03", t:"Памятка для педагогов", f:["Документ Word","Файл PDF для печати"], items:["светофор «Можно / Осторожно / Запрещено»","семь правил проверки материалов ИИ","что делать при инциденте","одна страница для учительской"]},
+ {n:"04", t:"Памятка для родителей", f:["Документ Word","Файл PDF для рассылки"], items:["как говорить с ребёнком про ИИ","защита фото и голоса ребёнка","пять домашних правил семьи","что делать при дипфейке или травле"]},
+ {n:"05", t:"Сценарии профилактических занятий", f:["Документ Word"], items:["для 5-7 классов: «ИИ-помощник или ловушка?»","для 8-11 классов: «Дипфейки, приватность и честная учёба с ИИ»","игра, карточки ситуаций и интерактивные кейсы","вопросы для обсуждения и рефлексия"]},
+ {n:"06", t:"Алгоритм реагирования и журнал инцидентов", f:["Документ Word"], items:["общий порядок действий из девяти шагов","действия при утечке данных, дипфейке, травле и плагиате","журнал учёта инцидентов цифровой безопасности","подробная карточка инцидента"]},
+ {n:"07", t:"Программа обучения коллектива", f:["Документ Word"], items:["три модуля по 45 минут","практикумы «Светофор ИИ», «Обезличь запрос», «Что делать, если...»","итоговый чек-лист завуча","лист регистрации участников"]}
+];
+var grid = document.getElementById("kitGrid");
+kit.forEach(function(d){
+  var el = document.createElement("article"); el.className = "card";
+  el.innerHTML = '<div class="doc-num">' + d.n + '</div><h3>' + d.t + '</h3><ul>' + d.items.map(function(i){return '<li>' + i + '</li>';}).join('') + '</ul>' + d.f.map(function(x){return '<span class="fmt">' + x + '</span>';}).join('');
+  grid.appendChild(el);
+});
+
+var qs = [
+ {q:"Утверждена ли в школе политика безопасного и этичного использования ИИ?", r:"Утвердите политику безопасного ИИ и ознакомьте с ней работников под подпись (документ 01 комплекта)."},
+ {q:"Назначено ли ответственное лицо за цифровую безопасность и использование ИИ?", r:"Назначьте приказом ответственное лицо, например заместителя директора по информатизации."},
+ {q:"Есть ли утверждённый перечень ИИ-сервисов, рекомендованных школой?", r:"Составьте и утвердите перечень ИИ-сервисов, проверенных школой, и пересматривайте его раз в год."},
+ {q:"Знают ли педагоги, какие данные и фото нельзя загружать в публичные ИИ-сервисы?", r:"Проведите инструктаж по правилам работы с фото и данными детей и раздайте памятку педагогам (документы 02 и 03)."},
+ {q:"Собирает ли школа письменные согласия законных представителей на использование фото и данных детей?", r:"Организуйте сбор согласий законных представителей и ведите журнал учёта согласий (документ 02)."},
+ {q:"Объясняют ли учителя ученикам правила честного использования ИИ в заданиях?", r:"Введите три режима заданий: «ИИ запрещён», «ИИ разрешён как помощник», «ИИ является частью задания»."},
+ {q:"Информированы ли родители о правилах безопасного ИИ?", r:"Разошлите памятку для родителей в родительские чаты и обсудите тему на родительском собрании (документ 04)."},
+ {q:"Проводятся ли профилактические занятия для учеников о безопасном ИИ?", r:"Запланируйте классные часы по готовым сценариям для 5-7 и 8-11 классов (документ 05)."},
+ {q:"Есть ли порядок действий и журнал учёта инцидентов цифровой безопасности?", r:"Утвердите алгоритм реагирования и заведите журнал учёта инцидентов (документ 06)."},
+ {q:"Проходил ли педагогический коллектив обучение по безопасному использованию ИИ?", r:"Проведите мини-обучение коллектива из трёх модулей и заполните итоговый чек-лист завуча (документ 07)."}
+];
+var answers = new Array(qs.length).fill(null);
+var qBox = document.getElementById("questions");
+qs.forEach(function(item, i){
+  var row = document.createElement("div"); row.className = "q";
+  var t = document.createElement("div"); t.className = "qt"; t.innerHTML = '<span class="qn">' + (i+1) + '.</span>' + item.q;
+  var o = document.createElement("div"); o.className = "opts";
+  [["Да",2],["Частично",1],["Нет",0]].forEach(function(p){
+    var b = document.createElement("button"); b.type = "button"; b.className = "opt"; b.dataset.v = p[1]; b.textContent = p[0];
+    b.addEventListener("click", function(){
+      answers[i] = p[1];
+      o.querySelectorAll(".opt").forEach(function(x){ x.classList.remove("sel"); });
+      b.classList.add("sel"); updateProgress();
+    });
+    o.appendChild(b);
+  });
+  row.appendChild(t); row.appendChild(o); qBox.appendChild(row);
+});
+function updateProgress(){
+  var done = answers.filter(function(a){return a !== null;}).length;
+  document.getElementById("prog").style.width = (done / qs.length * 100) + "%";
+}
+var result = document.getElementById("result");
+document.getElementById("calcBtn").addEventListener("click", function(){
+  var missing = answers.filter(function(a){return a === null;}).length;
+  if (missing > 0) { alert("Ответьте на все вопросы. Осталось без ответа: " + missing + "."); return; }
+  var sum = answers.reduce(function(s,a){return s + a;}, 0);
+  var pct = Math.round(sum / (qs.length * 2) * 100);
+  var level, text, color;
+  if (pct >= 80) { level = "Высокая готовность"; text = "В школе выстроена система безопасного ИИ. Поддерживайте её: пересматривайте правила раз в год и после серьёзных изменений."; color = "#2E8B57"; }
+  else if (pct >= 50) { level = "Средняя готовность"; text = "Основа заложена, но есть пробелы. Закройте их по рекомендациям ниже, чтобы правила работали одинаково у всех педагогов."; color = "#D4A017"; }
+  else { level = "Начальный уровень"; text = "Системных правил пока мало. Начните с назначения ответственного лица и утверждения политики, затем переходите к обучению коллектива."; color = "#B23A48"; }
+  document.getElementById("scorePct").textContent = pct + "%";
+  document.getElementById("ring").style.background = "conic-gradient(" + color + " " + (pct * 3.6) + "deg, #eee4cf 0deg)";
+  document.getElementById("level").textContent = level;
+  document.getElementById("levelText").textContent = text;
+  document.getElementById("scoreLine").textContent = "Набрано баллов: " + sum + " из " + (qs.length * 2) + ".";
+  var recs = document.getElementById("recs"); recs.innerHTML = "";
+  var list = [];
+  qs.forEach(function(item, i){ if (answers[i] < 2) list.push({p: answers[i], t: item.r}); });
+  list.sort(function(a,b){return a.p - b.p;});
+  if (!list.length) { recs.innerHTML = '<div class="rec">Все пункты выполнены. Отличная работа! Поделитесь опытом с коллегами и запланируйте ежегодный пересмотр правил.</div>'; }
+  list.forEach(function(x){ var d = document.createElement("div"); d.className = "rec"; d.innerHTML = (x.p === 0 ? "<b>Важно: </b>" : "<b>Доработать: </b>") + x.t; recs.appendChild(d); });
+  result.classList.add("show");
+  result.scrollIntoView({behavior:"smooth", block:"start"});
+});
+document.getElementById("resetBtn").addEventListener("click", function(){
+  answers = new Array(qs.length).fill(null);
+  qBox.querySelectorAll(".opt").forEach(function(x){ x.classList.remove("sel"); });
+  result.classList.remove("show"); updateProgress();
+});
+document.getElementById("printBtn").addEventListener("click", function(){ window.print(); });
+
+document.querySelectorAll("[data-light]").forEach(function(h){
+  h.addEventListener("click", function(){
+    var ul = h.parentNode.querySelector("ul");
+    ul.style.display = (ul.style.display === "none") ? "" : "none";
+  });
+});
+
+var sits = [
+ {t:"Утечка данных", d:"Данные учеников попали в ИИ-сервис или открытый доступ", s:[
+  "Остановите распространение: удалите публикацию или файл, ограничьте доступ.",
+  "Зафиксируйте, какие данные, где, когда и кому стали доступны.",
+  "Сообщите администрации и ответственному за защиту данных.",
+  "Если данные попали в ИИ-сервис, удалите историю запросов и файлы, смените пароли.",
+  "Уведомите законных представителей затронутых обучающихся.",
+  "Оцените необходимость уведомления уполномоченных органов по законодательству РК.",
+  "Проведите разбор причин и инструктаж педагогов, внесите запись в журнал."]},
+ {t:"Дипфейк", d:"Поддельные фото, видео или голос ученика или педагога", s:[
+  "Поддержите пострадавшего и объясните, что он не виноват.",
+  "Сохраните доказательства: скриншоты, ссылки, дату и время, не пересылая материал другим.",
+  "Попросите удалить материал, подайте жалобу на платформе или администраторам чата.",
+  "Сообщите администрации и законным представителям пострадавшего.",
+  "Проведите беседу с распространителями и разъясните последствия.",
+  "При угрозах или вымогательстве обратитесь в правоохранительные органы.",
+  "Проведите профилактическую беседу в классе без показа самого материала."]},
+ {t:"Травля", d:"Оскорбления, угрозы и унижения в сети, в том числе с помощью ИИ", s:[
+  "Выслушайте ребёнка, признайте его чувства, обеспечьте ощущение безопасности.",
+  "Подключите педагога-психолога.",
+  "Сохраните доказательства травли.",
+  "Сообщите администрации и законным представителям пострадавшего и участников.",
+  "Остановите травлю: работа с участниками, наблюдателями и классом.",
+  "Организуйте наблюдение за состоянием ребёнка и длительную поддержку.",
+  "При угрозах жизни и здоровью действуйте по законодательству РК."]},
+ {t:"Академический плагиат", d:"Работа ИИ выдана за самостоятельную", s:[
+  "Спокойно побеседуйте с обучающимся и попросите объяснить ход работы.",
+  "Предложите выполнить аналогичное задание или ответить на вопросы по работе.",
+  "Не опирайтесь только на автоматические «детекторы ИИ»: они могут ошибаться.",
+  "Выясните, был ли заранее объявлен режим использования ИИ для задания.",
+  "При первом нарушении проведите разъяснительную работу, при повторных действуйте по правилам школы.",
+  "Обсудите с классом правила честного использования ИИ и внесите запись в журнал."]}
+];
+var sitsBox = document.getElementById("sits"), nav = document.getElementById("nav");
+var curSit = -1, curStep = 0;
+sits.forEach(function(s, i){
+  var b = document.createElement("button"); b.type = "button"; b.className = "sit";
+  b.innerHTML = "<b>" + s.t + "</b>" + s.d;
+  b.addEventListener("click", function(){
+    curSit = i; curStep = 0;
+    sitsBox.querySelectorAll(".sit").forEach(function(x){ x.classList.remove("sel"); });
+    b.classList.add("sel"); nav.classList.add("show"); renderStep();
+  });
+  sitsBox.appendChild(b);
+});
+function renderStep(){
+  var s = sits[curSit];
+  document.getElementById("navTitle").textContent = s.t;
+  var dots = document.getElementById("dots"); dots.innerHTML = "";
+  s.s.forEach(function(_, k){
+    var d = document.createElement("button"); d.type = "button"; d.className = "dot" + (k === curStep ? " cur" : (k < curStep ? " done" : "")); d.textContent = k + 1;
+    d.addEventListener("click", function(){ curStep = k; renderStep(); });
+    dots.appendChild(d);
+  });
+  document.getElementById("stepK").textContent = "Шаг " + (curStep + 1) + " из " + s.s.length;
+  document.getElementById("stepT").textContent = s.s[curStep];
+  document.getElementById("prevBtn").disabled = curStep === 0;
+  document.getElementById("nextBtn").textContent = curStep === s.s.length - 1 ? "Сначала" : "Далее";
+}
+document.getElementById("prevBtn").addEventListener("click", function(){ if (curStep > 0) { curStep--; renderStep(); } });
+document.getElementById("nextBtn").addEventListener("click", function(){ var n = sits[curSit].s.length; curStep = (curStep + 1) % n; renderStep(); });
+})();
+</script>
+</body>
+</html>
