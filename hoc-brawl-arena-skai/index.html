@@ -1,0 +1,1184 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#3b1d8f">
+<title>Код-Арена: Битва героев (Час кода, 1-11 классы) | SKAi</title>
+<meta name="description" content="Тактическая игра-программирование в стиле боевой мультяшной арены: 10 уровней, визуальные блоки и код Python, выбор бойца, именной сертификат. Автор: SKAi | @skaibynadezhda.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Код-Арена: Битва героев (Час кода, 1-11 классы) | SKAi">
+<meta property="og:description" content="Программируй бойца на мультяшной арене: блоки и Python, кусты-укрытия, кристаллы, турели и Супер-удар. 10 тактических уровней для 1-11 классов. Автор: SKAi.">
+<meta property="og:image" content="https://sn208824-maker.github.io/igry/hoc-brawl-arena-skai/media/banner.webp">
+<meta property="og:url" content="https://sn208824-maker.github.io/igry/hoc-brawl-arena-skai/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%233b1d8f'/%3E%3Cpath d='M36 6 16 36h12l-4 22 22-32H33z' fill='%23ffd23f' stroke='%23fff' stroke-width='2'/%3E%3C/svg%3E">
+<style>
+@font-face{font-family:"Unbounded";src:url("fonts/unbounded.woff") format("woff");font-weight:200 900;font-display:swap}
+@font-face{font-family:"Onest";src:url("fonts/onest.woff") format("woff");font-weight:100 900;font-display:swap}
+:root{
+  --bg1:#2a1166; --bg2:#1a0a45; --bg3:#0e0529;
+  --pur:#7b3ff2; --pur-d:#4b1fa8; --pink:#ff4fa3; --cyan:#2ee6ff;
+  --gold:#ffd23f; --gold-d:#d99a00; --green:#4cd964; --green-d:#1f9a3a;
+  --red:#ff4d4d; --cream:#fff8ea; --ink:#1b0d3d;
+  --card:rgba(30,14,74,.86); --border:rgba(255,210,63,.35);
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;overflow-x:hidden;max-width:100%}
+body{
+  min-height:100dvh;color:var(--cream);
+  font-family:"Onest",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  background:
+    radial-gradient(900px 520px at 10% -10%, rgba(255,79,163,.35), transparent 60%),
+    radial-gradient(800px 500px at 100% 0%, rgba(46,230,255,.22), transparent 60%),
+    radial-gradient(700px 420px at 50% 110%, rgba(255,210,63,.18), transparent 65%),
+    linear-gradient(165deg,var(--bg1) 0%,var(--bg2) 55%,var(--bg3) 100%);
+  background-attachment:fixed;-webkit-tap-highlight-color:transparent;
+  display:flex;flex-direction:column;
+}
+button,select,textarea,input{font-family:inherit}
+img{max-width:100%}
+.wrap{width:100%;max-width:1320px;margin:0 auto;padding:12px 14px}
+
+header.topbar{background:rgba(14,5,41,.88);border-bottom:3px solid var(--gold);backdrop-filter:blur(10px);position:sticky;top:0;z-index:40}
+.topbar-in{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;max-width:1320px;margin:0 auto;padding:9px 14px}
+.brand{display:flex;align-items:center;gap:10px;min-width:0}
+.brand-ico{width:42px;height:42px;border-radius:12px;flex:0 0 auto;background:linear-gradient(160deg,#ff4fa3,#7b3ff2);border:2px solid var(--gold);display:grid;place-items:center;font-size:22px;box-shadow:0 3px 0 #0e0529}
+.brand h1{margin:0;font-family:"Unbounded",sans-serif;font-size:clamp(14px,2.2vw,20px);line-height:1.15;letter-spacing:-.01em}
+.brand h1 span{color:var(--gold)}
+.brand .sub{font-size:12px;color:#ffd8f0;font-weight:600;margin-top:2px}
+.top-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.btn-top{display:inline-flex;align-items:center;gap:6px;min-height:38px;padding:7px 12px;border-radius:12px;border:2px solid rgba(255,248,234,.25);background:rgba(75,31,168,.7);color:var(--cream);font-weight:700;font-size:13px;cursor:pointer}
+.btn-top:hover{border-color:var(--gold)}
+.hero-chip{padding:3px 10px 3px 3px}
+.hero-chip img{width:32px;height:32px;border-radius:50%;object-fit:cover;border:2px solid var(--gold)}
+
+.levels{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin:4px 0 12px}
+.lvl-btn{min-width:46px;height:44px;border-radius:12px;border:2px solid rgba(255,255,255,.18);background:rgba(30,14,74,.8);color:var(--cream);font-weight:800;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:15px;line-height:1;padding:2px 6px}
+.lvl-btn .st{font-size:9px;color:var(--gold);letter-spacing:1px;margin-top:2px}
+.lvl-btn.active{background:linear-gradient(180deg,#ffd23f,#ff9f1c);color:#3b1d00;border-color:#fff}
+.lvl-btn.active .st{color:#7a3b00}
+.lvl-btn.locked{opacity:.45;cursor:not-allowed}
+.btn-unlock{margin-left:auto}
+
+.layout{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:14px;align-items:start}
+.panel{background:var(--card);border:2px solid var(--border);border-radius:18px;padding:12px;box-shadow:0 8px 0 rgba(0,0,0,.25)}
+.mission{display:flex;gap:10px;align-items:flex-start;margin-bottom:10px}
+.mission .coach{width:74px;height:74px;border-radius:50%;object-fit:cover;border:3px solid var(--gold);flex:0 0 auto;background:#5fd3e8}
+.mission h2{margin:0 0 4px;font-family:"Unbounded",sans-serif;font-size:clamp(15px,1.8vw,19px);color:var(--gold)}
+.mission p{margin:0;font-size:14px;line-height:1.4}
+.mission .meta{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
+.tag{font-size:11px;font-weight:800;padding:3px 8px;border-radius:999px;background:rgba(123,63,242,.7);border:1px solid rgba(255,255,255,.2)}
+.tag.gold{background:rgba(255,210,63,.2);border-color:var(--gold);color:var(--gold)}
+.bubble{margin-top:6px;font-size:13px;font-style:italic;color:#d9f7ff}
+
+.canvas-box{position:relative;border-radius:16px;overflow:hidden;border:3px solid #1b0d3d;background:#163a2a}
+canvas#gameCanvas{display:block;width:100%;height:auto}
+.super-row{display:flex;align-items:center;gap:8px;margin-top:8px;font-size:13px;font-weight:700}
+.super-bar{flex:1;height:14px;border-radius:999px;background:rgba(0,0,0,.4);border:2px solid rgba(255,255,255,.25);overflow:hidden}
+.super-fill{height:100%;width:0;background:linear-gradient(90deg,#ffd23f,#ff4fa3);transition:width .3s}
+.goals{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.goal{font-size:12px;font-weight:800;padding:4px 9px;border-radius:10px;background:rgba(0,0,0,.3);border:1px solid rgba(255,255,255,.18)}
+.goal.done{background:rgba(76,217,100,.25);border-color:var(--green);color:#c9ffd3}
+.status{margin-top:8px;min-height:40px;padding:8px 10px;border-radius:12px;background:rgba(0,0,0,.3);font-size:14px;line-height:1.35;border-left:5px solid var(--cyan)}
+.status.ok{border-color:var(--green)}
+.status.err{border-color:var(--red);background:rgba(255,77,77,.15)}
+.status.win{border-color:var(--gold);background:rgba(255,210,63,.15)}
+.legend{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px;font-size:11.5px;color:#e8dcff}
+.legend span{display:inline-flex;align-items:center;gap:4px}
+.legend i{width:14px;height:14px;border-radius:4px;display:inline-block;border:1px solid rgba(0,0,0,.4)}
+
+.mode-tabs{display:flex;gap:6px;margin-bottom:10px}
+.mode-tab{flex:1;min-height:42px;border-radius:12px;border:2px solid rgba(255,255,255,.2);background:rgba(0,0,0,.25);color:var(--cream);font-weight:800;cursor:pointer;font-size:14px}
+.mode-tab.active{background:linear-gradient(180deg,#ff4fa3,#c7247a);border-color:#fff}
+.palette-title{font-size:12px;font-weight:800;color:#d9c8ff;margin:6px 0 6px;text-transform:uppercase;letter-spacing:.04em}
+.palette{display:flex;flex-wrap:wrap;gap:6px}
+.blk{border:none;border-radius:10px;padding:8px 10px;font-weight:800;font-size:13px;color:#fff;cursor:pointer;box-shadow:0 3px 0 rgba(0,0,0,.35);text-shadow:0 1px 0 rgba(0,0,0,.3)}
+.blk:active{transform:translateY(2px);box-shadow:0 1px 0 rgba(0,0,0,.35)}
+.c-move{background:linear-gradient(180deg,#3d8bff,#1f5fd1)}
+.c-turn{background:linear-gradient(180deg,#2ec4d6,#168a99)}
+.c-attack{background:linear-gradient(180deg,#ff6b4a,#c9351a)}
+.c-super{background:linear-gradient(180deg,#ffd23f,#e08a00);color:#3b1d00;text-shadow:none}
+.c-loop{background:linear-gradient(180deg,#a45cff,#6d2bd1)}
+.c-if{background:linear-gradient(180deg,#ff7ac0,#c93a86)}
+.c-def{background:linear-gradient(180deg,#4cd964,#1f9a3a)}
+.c-call{background:linear-gradient(180deg,#7be08a,#2fa347)}
+.loop-n{display:inline-flex;align-items:center;gap:4px;font-size:13px;font-weight:700}
+.loop-n select,.if-cond select,.mini-sel{border-radius:8px;border:2px solid rgba(255,255,255,.3);background:#1b0d3d;color:#fff;padding:4px 6px;font-weight:700}
+
+.prog-head{display:flex;justify-content:space-between;align-items:center;margin-top:10px;gap:8px;flex-wrap:wrap}
+.prog-head b{font-size:14px}
+.counter{font-size:12px;font-weight:800;color:var(--gold)}
+.target-bar{font-size:12px;margin:6px 0;padding:5px 8px;border-radius:8px;background:rgba(255,210,63,.12);color:#ffe9a3}
+.link-btn{background:none;border:none;color:#ffd8f0;text-decoration:underline;cursor:pointer;font-size:12px;font-weight:700}
+.prog{min-height:120px;max-height:420px;overflow:auto;border:2px dashed rgba(255,255,255,.22);border-radius:12px;padding:8px;background:rgba(0,0,0,.22)}
+.prog-empty{color:#b9a8e6;font-size:13px;padding:10px;text-align:center}
+.pitem{display:flex;align-items:center;gap:6px;margin:4px 0;border-radius:10px;padding:5px 8px;font-weight:800;font-size:13px;color:#fff;box-shadow:0 2px 0 rgba(0,0,0,.3)}
+.pitem.active-step{outline:3px solid #fff;box-shadow:0 0 14px #fff}
+.pitem .tools{margin-left:auto;display:flex;gap:3px}
+.pitem .tools button{width:26px;height:26px;border-radius:7px;border:none;background:rgba(0,0,0,.28);color:#fff;cursor:pointer;font-weight:900}
+.pcont{margin:4px 0;border-radius:12px;padding:6px;border:2px solid rgba(255,255,255,.25)}
+.pcont.sel{border-color:var(--gold);box-shadow:0 0 0 2px rgba(255,210,63,.35)}
+.pcont .head{display:flex;align-items:center;gap:6px;font-weight:800;font-size:13px;flex-wrap:wrap}
+.pcont .body{margin:6px 0 2px 14px;padding:4px 4px 4px 8px;border-left:3px solid rgba(255,255,255,.35);min-height:30px;border-radius:6px;cursor:pointer}
+.pcont .body.sel{background:rgba(255,210,63,.12)}
+.pcont .lbl{font-size:11px;color:#ffe9a3;font-weight:700}
+.body-empty{font-size:12px;color:#d8ccff;padding:3px 0}
+.cont-loop{background:rgba(123,63,242,.45)}
+.cont-if,.cont-ifsuper{background:rgba(255,79,163,.32)}
+.cont-def{background:rgba(76,217,100,.25)}
+
+.py-chips{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:8px}
+.py-chips button{font-size:12px;padding:6px 8px}
+textarea#codeEditor{width:100%;min-height:260px;resize:vertical;border-radius:12px;border:2px solid rgba(255,255,255,.25);background:#0d0526;color:#e8fff1;font-family:"JetBrains Mono",Consolas,"Courier New",monospace;font-size:14px;line-height:1.5;padding:10px;tab-size:4}
+.py-help{font-size:12px;color:#cfc1f5;margin-top:6px;line-height:1.45}
+.py-preview{margin-top:8px;background:#0d0526;border-radius:10px;padding:8px;font-family:Consolas,"Courier New",monospace;font-size:12.5px;white-space:pre;overflow:auto;color:#b9ffd0;max-height:180px}
+
+.exec{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.btn-exec{flex:1 1 auto;min-height:46px;border-radius:14px;border:none;font-weight:900;font-size:15px;cursor:pointer;color:#fff;box-shadow:0 4px 0 rgba(0,0,0,.35);padding:8px 12px}
+.btn-exec:disabled{opacity:.5;cursor:not-allowed}
+.btn-run{background:linear-gradient(180deg,#5be36f,#1f9a3a);flex:1.4}
+.btn-step{background:linear-gradient(180deg,#3d8bff,#1f5fd1)}
+.btn-reset{background:linear-gradient(180deg,#ffb13d,#d97400)}
+.btn-hint{background:linear-gradient(180deg,#c07bff,#7b3ff2)}
+.btn-speed{background:rgba(0,0,0,.35);border:2px solid rgba(255,255,255,.2)}
+
+footer.site-footer{margin-top:auto;text-align:center;padding:16px 12px;font-size:14px;color:#f3e8ff;border-top:2px solid var(--border);background:rgba(14,5,41,.7)}
+footer a,.cert-foot a{color:var(--gold);font-weight:800;text-decoration:none}
+footer a:hover{text-decoration:underline}
+
+.modal-bg{position:fixed;inset:0;background:rgba(8,3,24,.78);display:none;align-items:center;justify-content:center;z-index:100;padding:12px;overflow:auto}
+.modal-bg.open{display:flex}
+.modal{background:linear-gradient(170deg,#3b1d8f,#1c0c4d);border:3px solid var(--gold);border-radius:22px;max-width:760px;width:100%;padding:18px;box-shadow:0 20px 60px rgba(0,0,0,.6);max-height:96dvh;overflow:auto}
+.modal h2{margin:0 0 8px;font-family:"Unbounded",sans-serif;color:var(--gold);font-size:clamp(18px,3vw,26px)}
+.modal p{margin:0 0 10px;line-height:1.45}
+.banner{width:100%;border-radius:14px;border:3px solid rgba(255,255,255,.25);display:block;margin-bottom:12px}
+.heroes-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.hero-card{border:3px solid rgba(255,255,255,.2);border-radius:16px;background:rgba(0,0,0,.25);padding:6px;cursor:pointer;text-align:center;color:#fff}
+.hero-card img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:12px;display:block}
+.hero-card b{display:block;margin-top:6px;font-size:14px}
+.hero-card small{display:block;font-size:11px;color:#d9c8ff;margin-top:2px;line-height:1.25}
+.hero-card.sel{border-color:var(--gold);box-shadow:0 0 18px rgba(255,210,63,.6)}
+.modal-actions{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap;margin-top:14px}
+.stars-big{font-size:46px;letter-spacing:6px;color:var(--gold);text-shadow:0 3px 0 #7a3b00;margin:4px 0}
+.win-stats{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:8px 0}
+.win-stat{background:rgba(0,0,0,.3);border-radius:12px;padding:8px 14px;min-width:120px}
+.win-stat b{display:block;font-size:22px;color:var(--gold)}
+.win-stat span{font-size:12px}
+.win-hero{width:110px;height:110px;border-radius:50%;object-fit:cover;border:4px solid var(--gold)}
+.name-in{width:100%;max-width:360px;padding:10px 12px;border-radius:12px;border:2px solid var(--gold);font-size:16px;background:#fff;color:#1b0d3d;font-weight:700}
+#certCanvas{width:100%;max-width:640px;height:auto;border-radius:12px;border:3px solid var(--gold);display:block;margin:10px auto}
+
+@media (max-width:900px){
+  .layout{grid-template-columns:minmax(0,1fr)}
+  .heroes-grid{grid-template-columns:repeat(2,1fr)}
+  .btn-unlock{margin-left:0}
+}
+@media (max-width:480px){
+  .wrap{padding:8px}
+  .panel{padding:9px}
+  .mission .coach{width:58px;height:58px}
+  .lvl-btn{min-width:40px;height:40px}
+  .brand .sub{font-size:11px}
+}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-in">
+    <div class="brand">
+      <div class="brand-ico" aria-hidden="true">⚡</div>
+      <div>
+        <h1>Код-Арена: <span>Битва героев</span></h1>
+        <div class="sub">Час кода · 1-11 классы · блоки и Python</div>
+      </div>
+    </div>
+    <div class="top-actions">
+      <button class="btn-top hero-chip" id="btnHeroOpen" type="button" title="Сменить бойца"><img id="heroMini" src="media/spike.webp" alt=""><span id="heroChipName">Спайк-Бот</span></button>
+      <button class="btn-top" id="btnSound" type="button">🔊 Звук: вкл</button>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <nav class="levels" id="levelsBar" aria-label="Уровни"></nav>
+
+  <div class="layout">
+    <section class="panel" aria-label="Арена">
+      <div class="mission">
+        <img class="coach" id="coachImg" src="media/spike.webp" alt="Боец">
+        <div style="min-width:0">
+          <h2 id="missionTitle">Уровень 1</h2>
+          <p id="missionDesc"></p>
+          <div class="meta"><span class="tag" id="gradeTag"></span><span class="tag" id="topicTag"></span><span class="tag gold" id="optBadge"></span></div>
+          <div class="bubble" id="coachLine"></div>
+        </div>
+      </div>
+      <div class="canvas-box"><canvas id="gameCanvas" width="900" height="700" aria-label="Поле арены"></canvas></div>
+      <div class="super-row"><span>⚡ Супер:</span><div class="super-bar"><div class="super-fill" id="superFill"></div></div><span id="superText">0 из 3</span></div>
+      <div class="goals" id="goalBadges"></div>
+      <div class="status" id="statusBanner">Собери программу и нажми «Запуск».</div>
+      <div class="legend">
+        <span><i style="background:#b44dff"></i>гем-кристалл</span>
+        <span><i style="background:#b5793a"></i>ящик (ломается атакой)</span>
+        <span><i style="background:#6b6f8a"></i>стена</span>
+        <span><i style="background:#2f9e44"></i>куст-укрытие</span>
+        <span><i style="background:#ffd23f"></i>трамплин</span>
+        <span><i style="background:#ff3b3b"></i>турель и её луч</span>
+        <span><i style="background:#ff9f1c"></i>заряд Супера</span>
+        <span><i style="background:#2ee6ff"></i>финиш</span>
+      </div>
+    </section>
+
+    <section class="panel" aria-label="Программа">
+      <div class="mode-tabs" id="modeTabs" role="tablist">
+        <button class="mode-tab active" id="tabBlocks" type="button" role="tab">🧩 Визуальные блоки</button>
+        <button class="mode-tab" id="tabCode" type="button" role="tab">💻 Python-код</button>
+      </div>
+
+      <div id="blocksPane">
+        <div class="palette-title">Команды (нажми, чтобы добавить)</div>
+        <div class="palette" id="palette"></div>
+        <div class="prog-head"><b>Моя программа</b><span class="counter" id="cmdCounter">Блоков: 0</span></div>
+        <div class="target-bar">Добавление: <b id="targetName">основная программа</b> <button class="link-btn" id="btnMainTarget" type="button">в основную программу</button></div>
+        <div class="prog" id="progList"></div>
+        <div style="margin-top:6px"><button class="link-btn" id="btnClearProg" type="button">Очистить программу</button></div>
+        <div class="palette-title">Так это выглядит на Python</div>
+        <div class="py-preview" id="pyPreview"></div>
+      </div>
+
+      <div id="codePane" hidden>
+        <div class="palette-title">Вставить команду</div>
+        <div class="py-chips" id="codeChips"></div>
+        <textarea id="codeEditor" spellcheck="false" aria-label="Редактор Python-кода"></textarea>
+        <div class="py-help" id="pyHelp">Пиши команды по одной в строке. Внутри цикла, условия и функции ставь отступ в 4 пробела. Для 3 звёзд считаются строки кода, поэтому циклы и функции помогают.</div>
+        <div style="margin-top:6px;display:flex;gap:10px;flex-wrap:wrap"><button class="link-btn" id="btnClearCode" type="button">Очистить код</button><button class="link-btn" id="btnFromBlocks" type="button">Перенести блоки в код</button><span class="counter" id="codeCounter">Строк: 0</span></div>
+      </div>
+
+      <div class="exec">
+        <button class="btn-exec btn-run" id="btnRun" type="button">▶ Запуск</button>
+        <button class="btn-exec btn-step" id="btnStep" type="button">⏭ Шаг</button>
+        <button class="btn-exec btn-reset" id="btnReset" type="button">↺ Сброс</button>
+        <button class="btn-exec btn-hint" id="btnHint" type="button">💡 Подсказка</button>
+        <button class="btn-exec btn-speed" id="btnSpeed" type="button">⏩ x1</button>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer class="site-footer">
+  Автор: SKAi | <a href="https://www.instagram.com/skaibynadezhda/" target="_blank" rel="noopener">Instagram @skaibynadezhda</a> | <a href="https://wa.me/77760221292" target="_blank" rel="noopener">WhatsApp +7 776 022 12 92</a>
+</footer>
+
+<div class="modal-bg" id="heroModal" role="dialog" aria-modal="true" aria-labelledby="heroModalTitle">
+  <div class="modal">
+    <img class="banner" src="media/banner.webp" alt="Мультяшная арена Код-Арены с кристаллами, ящиками и кустами">
+    <h2 id="heroModalTitle">Выбери бойца Код-Арены</h2>
+    <p>Запрограммируй своего бойца и пройди 10 тактических уровней Часа кода: собирай гемы, ломай ящики, прячься в кустах и заряжай Супер-удар! Бойца можно сменить в любой момент.</p>
+    <div class="heroes-grid" id="heroesGrid"></div>
+    <div class="modal-actions"><button class="btn-exec btn-run" id="btnStartPlay" type="button" style="flex:0 0 auto;min-width:200px">На арену!</button></div>
+  </div>
+</div>
+
+<div class="modal-bg" id="winModal" role="dialog" aria-modal="true" aria-labelledby="winModalTitle">
+  <div class="modal" style="text-align:center">
+    <img class="win-hero" id="winHero" src="media/spike.webp" alt="Боец">
+    <h2 id="winModalTitle">Уровень пройден!</h2>
+    <div class="stars-big" id="winStars">★★★</div>
+    <p id="winText"></p>
+    <div class="win-stats">
+      <div class="win-stat"><b id="winCmds">0</b><span id="winCmdsLbl">Блоков в программе</span></div>
+      <div class="win-stat"><b id="winOpt">0</b><span>Нужно для 3 звёзд</span></div>
+    </div>
+    <div class="modal-actions" style="justify-content:center">
+      <button class="btn-exec btn-reset" id="btnWinReplay" type="button" style="flex:0 0 auto">↺ Улучшить результат</button>
+      <button class="btn-exec btn-run" id="btnWinNext" type="button" style="flex:0 0 auto;min-width:200px">Следующий уровень →</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal-bg" id="certModal" role="dialog" aria-modal="true" aria-labelledby="certTitle">
+  <div class="modal" style="text-align:center">
+    <h2 id="certTitle">🏆 Ты чемпион Код-Арены!</h2>
+    <p>Все 10 уровней пройдены. Впиши имя и скачай именной сертификат.</p>
+    <input class="name-in" id="certName" maxlength="40" placeholder="Имя и фамилия" aria-label="Имя для сертификата">
+    <canvas id="certCanvas" width="1400" height="990"></canvas>
+    <p class="cert-foot" style="font-size:13px">Автор: SKAi | <a href="https://www.instagram.com/skaibynadezhda/" target="_blank" rel="noopener">Instagram @skaibynadezhda</a> | <a href="https://wa.me/77760221292" target="_blank" rel="noopener">WhatsApp +7 776 022 12 92</a></p>
+    <div class="modal-actions" style="justify-content:center">
+      <button class="btn-exec btn-reset" id="btnCertClose" type="button" style="flex:0 0 auto">Закрыть</button>
+      <button class="btn-exec btn-run" id="btnCertDownload" type="button" style="flex:0 0 auto;min-width:220px">⬇ Скачать сертификат (PNG)</button>
+    </div>
+  </div>
+</div>
+
+<script>
+(function(){
+  "use strict";
+  const STORAGE_KEY = "skai_kod_arena_brawl_v1";
+  const HEROES = [
+    { id: "spike", name: "Спайк-Бот", role: "Кибербоец-кактус, меткий стрелок", img: "media/spike.webp", color: "#4cd964",
+      lines: ["Заряжаю шипы! Составим алгоритм вместе.", "Мой сканер видит гемы. Вперёд по плану!", "Точный код бьёт сильнее любой атаки!", "Я прикрою, а ты командуй!"] },
+    { id: "lightning", name: "Молния", role: "Быстрая лучница с фиолетовым сиянием", img: "media/lightning.webp", color: "#b44dff",
+      lines: ["Быстрее молнии! Но сначала подумаем.", "Мои стрелы летят точно по алгоритму.", "Цикл сэкономит нам кучу команд!", "Прицел, программа, выстрел!"] },
+    { id: "titan", name: "Титан", role: "Добрый и сильный защитник с молотом", img: "media/titan.webp", color: "#3d8bff",
+      lines: ["Мой молот крушит любые ящики!", "Не бойся турелей, укрытия рядом.", "Сила в порядке команд!", "Держимся вместе, боец!"] },
+    { id: "spark", name: "Искра", role: "Огненная фокусница арены", img: "media/spark.webp", color: "#ff6b4a",
+      lines: ["Фокус-покус, и код оживает!", "Супер-удар уже почти заряжен!", "Магия любит точные инструкции.", "Зажжём эту арену!"] }
+  ];
+  const DR = [-1, 0, 1, 0], DC = [0, 1, 0, -1];
+  const ROWS = 7, COLS = 9;
+  const SOLID = "#BLM";
+
+  const LEVELS = [
+    { id: 1, title: "Выход на арену", grade: "1-2 классы", topic: "Последовательность команд",
+      desc: "Первый бой! Проведи бойца по прямой и собери кристалл-гем командой «Вперёд».",
+      hint: "Гем лежит через 3 клетки впереди. Добавь 3 блока «Вперёд» и нажми «Запуск».",
+      optimal: 3, start: { r: 3, c: 1, dir: 1 }, goals: { gems: 1 }, cmds: ["move"],
+      map: ["#########","#.......#","#.......#","#..G....#","#.......#","#.......#","#########"],
+      solB: [["move"],["move"],["move"]], solPy: "вперёд()\nвперёд()\nвперёд()" },
+    { id: 2, title: "Кристальная дорожка", grade: "1-3 классы", topic: "Повороты",
+      desc: "Собери 2 гема. Дорожка поворачивает, поэтому пригодятся команды поворота.",
+      hint: "Вперёд, Вперёд (первый гем), Повернуть направо, Вперёд, Вперёд (второй гем).",
+      optimal: 5, start: { r: 1, c: 1, dir: 1 }, goals: { gems: 2 }, cmds: ["move","left","right"],
+      map: ["#########","#..G....#","#..G....#","#.......#","#.......#","#.......#","#########"],
+      solB: [["move"],["move"],["right"],["move"],["move"]], solPy: "вперёд()\nвперёд()\nнаправо()\nвперёд()\nвперёд()" },
+    { id: 3, title: "Ящики на пути", grade: "2-4 классы", topic: "Команда атака()",
+      desc: "Путь к гемам закрыт деревянными ящиками. Ломай ящик прямо перед собой командой «Атака», затем иди вперёд.",
+      hint: "Атака (ящик), Вперёд, Вперёд (гем), Атака (ящик), Вперёд, Вперёд (гем).",
+      optimal: 6, start: { r: 3, c: 1, dir: 1 }, goals: { gems: 2 }, cmds: ["move","left","right","attack"],
+      map: ["#########","#.......#","#.......#","#.BGBG..#","#.......#","#.......#","#########"],
+      solB: [["attack"],["move"],["move"],["attack"],["move"],["move"]],
+      solPy: "атака()\nвперёд()\nвперёд()\nатака()\nвперёд()\nвперёд()" },
+    { id: 4, title: "Кусты-укрытия", grade: "3-5 классы", topic: "Укрытия и лазерные турели",
+      desc: "Турель пускает красный лазер вдоль ряда. На луче боец получает урон, но в кустах-укрытиях лазер не страшен. Перейди опасный ряд через куст и собери 2 гема.",
+      hint: "Дойди до клетки над кустом, повернись вниз и пройди через ряд с лазером прямо по кусту. Под кустом лежат 2 гема.",
+      optimal: 8, start: { r: 1, c: 1, dir: 1 }, goals: { gems: 2 }, cmds: ["move","left","right","attack"], beamDirs: [1, 3],
+      map: ["#########","#.......#","#.......#","#...K...L","#...G...#","#...G...#","#########"],
+      solB: [["move"],["move"],["move"],["right"],["move"],["move"],["move"],["move"]],
+      solPy: "for i in range(3):\n    вперёд()\nнаправо()\nfor i in range(4):\n    вперёд()" },
+    { id: 5, title: "Прыжок с трамплина", grade: "3-6 классы", topic: "Цикл «повторить N раз»",
+      desc: "Длинная прямая к финишу, а посередине трамплин! Он перебрасывает бойца через 2 клетки вперёд. Используй цикл «повторить N раз», чтобы получить 3 звезды.",
+      hint: "Хватит 5 шагов вперёд, но один из них станет прыжком. Блок «повторить 5 раз» с командой «Вперёд» внутри: всего 2 блока.",
+      optimal: 2, start: { r: 3, c: 1, dir: 1 }, goals: { finish: true }, cmds: ["move","left","right","attack","loop"],
+      map: ["#########","#.......#","#.......#","#...J..F#","#.......#","#.......#","#########"],
+      solB: [[["loop",5],[["move"]]]], solPy: "for i in range(5):\n    вперёд()" },
+    { id: 6, title: "Снос укреплений", grade: "4-7 классы", topic: "Цикл с несколькими командами",
+      desc: "Три укрепления из ящиков закрывают дорогу к финишу. Перед каждым ящиком повторяется одно и то же: Атака, Вперёд, Вперёд. Повтори это циклом.",
+      hint: "Повторить 3 раза: Атака, Вперёд, Вперёд. Всего 4 блока.",
+      optimal: 4, start: { r: 3, c: 1, dir: 1 }, goals: { finish: true }, cmds: ["move","left","right","attack","loop"],
+      map: ["#########","#.......#","#.......#","#.B.BF..#","#.......#","#.......#","#########"],
+      solB: [[["loop",3],[["attack"],["move"],["move"]]]], solPy: "for i in range(3):\n    атака()\n    вперёд()\n    вперёд()" },
+    { id: 7, title: "Лабиринт турелей", grade: "5-8 классы", topic: "Условие «если стена»",
+      desc: "Собери 3 гема и дойди до финиша. Боец идёт вдоль стены из турелей и поворачивает, когда впереди стена. Используй цикл и условие «если впереди стена», иначе «вперёд».",
+      hint: "Повторить 12 раз: если впереди стена, повернуть направо, иначе вперёд. Всего 5 блоков.",
+      optimal: 5, start: { r: 1, c: 1, dir: 1 }, goals: { gems: 3, finish: true }, cmds: ["move","left","right","attack","loop","if"],
+      map: ["#########","#G......#","#......G#","#.......#","#.......#","#F.....G#","#########"],
+      solB: [[["loop",20],[[["if","wall"],[["right"]],[["move"]]]]]],
+      solPy: "for i in range(20):\n    if стена():\n        направо()\n    else:\n        вперёд()" },
+    { id: 8, title: "Охота за турелями", grade: "6-9 классы", topic: "Условие «если турель»",
+      desc: "Собери 2 гема и уничтожь 3 лазерные турели, которые стоят на пути. Атакуй только тогда, когда турель прямо перед бойцом: поможет условие «если впереди турель».",
+      hint: "Повторить 10 раз: если впереди турель, атака, иначе вперёд. Всего 5 блоков.",
+      optimal: 5, start: { r: 3, c: 1, dir: 1 }, goals: { gems: 2, turrets: 3 }, beamDirs: [0, 2], cmds: ["move","left","right","attack","loop","if"],
+      map: ["#########","#.......#","#.......#","#.LGLGL.#","#.......#","#.......#","#########"],
+      solB: [[["loop",10],[[["if","turret"],[["attack"]],[["move"]]]]]],
+      solPy: "for i in range(10):\n    if турель():\n        атака()\n    else:\n        вперёд()" },
+    { id: 9, title: "Супер-удар", grade: "7-10 классы", topic: "Заряд Супера, условия и цикл",
+      desc: "Роботы-стражи охраняют гемы, а на арене лежат оранжевые заряды Супера. Собери заряды и применяй Супер-удар, когда впереди враг: условие «если впереди враг». Супер-удар сметает всё по прямой!",
+      hint: "Повторить 8 раз: если впереди враг, супер, иначе вперёд. Всего 5 блоков.",
+      optimal: 5, start: { r: 3, c: 1, dir: 1 }, goals: { gems: 2, finish: true }, cmds: ["move","left","right","attack","super","loop","if"],
+      map: ["#########","#.......#","#.......#","#.SMGSGF#","#.......#","#.......#","#########"],
+      solB: [[["loop",8],[[["if","enemy"],[["super"]],[["move"]]]]]],
+      solPy: "for i in range(8):\n    if враг():\n        супер()\n    else:\n        вперёд()" },
+    { id: 10, title: "Финал чемпионов", grade: "8-11 классы", topic: "Функции def",
+      desc: "Решающая битва! Собери 4 гема и дойди до финиша. Верхний и нижний проходы устроены одинаково: ящик и гемы. Опиши один проход функцией «def проход():» и вызови её два раза.",
+      hint: "def проход(): атака, повторить 6 раз (вперёд). Затем: проход(), направо, повторить 4 раза (вперёд), направо, проход().",
+      optimal: 10, start: { r: 1, c: 1, dir: 1 }, goals: { gems: 4, finish: true }, cmds: ["move","left","right","attack","super","loop","if","def"],
+      map: ["#########","#.B.G.G.#","#.......#","#.......#","#.......#","#FG.G.B.#","#########"],
+      solB: [[["def"],[["attack"],[["loop",6],[["move"]]]]],["call"],["right"],[["loop",4],[["move"]]],["right"],["call"]],
+      solPy: "def проход():\n    атака()\n    for i in range(6):\n        вперёд()\n\nпроход()\nнаправо()\nfor i in range(4):\n    вперёд()\nнаправо()\nпроход()" }
+  ];
+
+  const CMD_INFO = {
+    move:  { label: "⬆ Вперёд", cls: "c-move", py: "вперёд()" },
+    left:  { label: "↺ Налево", cls: "c-turn", py: "налево()" },
+    right: { label: "↻ Направо", cls: "c-turn", py: "направо()" },
+    attack:{ label: "💥 Атака", cls: "c-attack", py: "атака()" },
+    super: { label: "⚡ Супер-удар", cls: "c-super", py: "супер()" },
+    call:  { label: "📣 проход()", cls: "c-call", py: "проход()" }
+  };
+  const CONDS = { wall: "впереди стена", gem: "впереди гем", turret: "впереди турель", enemy: "впереди враг", charge: "впереди заряд" };
+
+  let progress = { hero: "spike", unlockedMax: 1, stars: {}, welcomed: false, sound: true, name: "" };
+  try { const s = JSON.parse(localStorage.getItem(STORAGE_KEY) || "null"); if (s && typeof s === "object") progress = Object.assign(progress, s); } catch(e){}
+  function saveProgress(){ try { localStorage.setItem(STORAGE_KEY, JSON.stringify(progress)); } catch(e){} }
+  const heroDef = () => HEROES.find(h => h.id === progress.hero) || HEROES[0];
+  const heroImages = {};
+  HEROES.forEach(h => { const im = new Image(); im.src = h.img; heroImages[h.id] = im; });
+
+  const $ = id => document.getElementById(id);
+  const canvas = $("gameCanvas"), ctx = canvas.getContext("2d");
+  const ui = {};
+  ["missionTitle","missionDesc","gradeTag","topicTag","optBadge","coachImg","coachLine","levelsBar","goalBadges","statusBanner","superFill","superText",
+   "palette","progList","cmdCounter","targetName","pyPreview","blocksPane","codePane","codeEditor","codeChips","codeCounter","tabBlocks","tabCode",
+   "btnRun","btnStep","btnReset","btnHint","btnSpeed","btnSound","heroModal","heroesGrid","winModal","certModal","heroMini","heroChipName"].forEach(k => ui[k] = $(k));
+
+  let actx = null;
+  function ensureAudio(){ if (!progress.sound) return null; try { if (!actx) { const AC = window.AudioContext || window.webkitAudioContext; actx = new AC(); } if (actx.state === "suspended") actx.resume(); } catch(e){} return actx; }
+  function tone(freq, dur, type, vol, end, delay){
+    const a = ensureAudio(); if (!a) return;
+    const t0 = a.currentTime + (delay || 0);
+    const o = a.createOscillator(), g = a.createGain();
+    o.type = type || "sine"; o.frequency.setValueAtTime(freq, t0);
+    if (end) o.frequency.exponentialRampToValueAtTime(Math.max(30, end), t0 + dur);
+    g.gain.setValueAtTime(0.0001, t0); g.gain.exponentialRampToValueAtTime(vol || 0.08, t0 + 0.01); g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+    o.connect(g); g.connect(a.destination); o.start(t0); o.stop(t0 + dur + 0.02);
+  }
+  function noise(dur, vol){
+    const a = ensureAudio(); if (!a) return;
+    const n = Math.floor(a.sampleRate * dur), buf = a.createBuffer(1, n, a.sampleRate), d = buf.getChannelData(0);
+    for (let i = 0; i < n; i++) d[i] = (Math.random() * 2 - 1) * (1 - i / n);
+    const src = a.createBufferSource(), g = a.createGain(); src.buffer = buf; g.gain.value = vol || 0.2;
+    const f = a.createBiquadFilter(); f.type = "lowpass"; f.frequency.value = 900;
+    src.connect(f); f.connect(g); g.connect(a.destination); src.start();
+  }
+  const sfx = {
+    step: () => tone(240, 0.07, "triangle", 0.07, 170),
+    turn: () => tone(420, 0.06, "square", 0.035, 560),
+    gem: () => { tone(880, 0.09, "sine", 0.09, 1320); tone(1320, 0.12, "sine", 0.07, 1760, 0.08); },
+    charge: () => { tone(520, 0.1, "sawtooth", 0.05, 1040); },
+    attack: () => { tone(180, 0.12, "square", 0.08, 70); noise(0.18, 0.22); },
+    boom: () => { noise(0.45, 0.35); tone(90, 0.45, "sawtooth", 0.12, 35); },
+    jump: () => tone(300, 0.3, "sine", 0.08, 900),
+    error: () => { tone(200, 0.2, "sawtooth", 0.08, 90); },
+    click: () => tone(660, 0.05, "sine", 0.05),
+    win: () => { [523, 659, 784, 1046].forEach((f, i) => tone(f, 0.18, "triangle", 0.09, null, i * 0.12)); }
+  };
+
+  let levelIdx = 0, mode = "blocks";
+  let grid = [], hero = { r: 0, c: 0, dir: 1 }, stats = {};
+  let program = [], codeText = {}, blockPrograms = {};
+  let target = { list: null, label: "основная программа" };
+  let levelWon = false, failed = false, speed = 1, hintIdx = 0;
+  let particles = [], floats = [], shake = 0, anim = null, heroFlash = 0, superFx = null;
+  let uid = 1;
+  const level = () => LEVELS[levelIdx];
+
+  function setStatus(text, kind){ ui.statusBanner.textContent = text; ui.statusBanner.className = "status" + (kind ? " " + kind : ""); }
+
+  function resetLevelState(){
+    const L = level();
+    grid = L.map.map(row => row.split(""));
+    hero = { r: L.start.r, c: L.start.c, dir: L.start.dir };
+    stats = { gems: 0, crates: 0, turrets: 0, enemies: 0, super: 0, finish: false, steps: 0, jumps: 0 };
+    levelWon = false; failed = false; particles = []; floats = []; anim = null; superFx = null;
+    collectHere();
+    renderGoals(); updateSuper();
+  }
+
+  const inside = (r, c) => r >= 0 && r < ROWS && c >= 0 && c < COLS;
+  function front(){ return { r: hero.r + DR[hero.dir], c: hero.c + DC[hero.dir] }; }
+
+  function beamCells(){
+    const set = new Set(); const list = [];
+    for (let r = 0; r < ROWS; r++) for (let c = 0; c < COLS; c++) if (grid[r][c] === "L") {
+      for (const d of (level().beamDirs || [0, 1, 2, 3])) {
+        let rr = r + DR[d], cc = c + DC[d]; const path = [];
+        while (inside(rr, cc) && !SOLID.includes(grid[rr][cc]) && grid[rr][cc] !== "G") { path.push([rr, cc]); set.add(rr + "," + cc); rr += DR[d]; cc += DC[d]; }
+        if (path.length) list.push({ r, c, d, path });
+      }
+    }
+    return { set, list };
+  }
+
+  function checkLaser(){
+    if (grid[hero.r][hero.c] === "K") return true;
+    if (beamCells().set.has(hero.r + "," + hero.c)) {
+      failed = true; heroFlash = 1; shake = 1; sfx.error();
+      spawnParticles(hero.r, hero.c, "#ff3b3b", 26);
+      setStatus("Боец попал под лазер турели! Спрячься в кустах-укрытиях или уничтожь турель. Нажми «Сброс».", "err");
+      return false;
+    }
+    return true;
+  }
+
+  function collectHere(){
+    const t = grid[hero.r][hero.c];
+    if (t === "G") { grid[hero.r][hero.c] = "."; stats.gems++; sfx.gem(); spawnParticles(hero.r, hero.c, "#c86bff", 18); floatText(hero.r, hero.c, "+1 гем", "#e6b3ff"); setStatus("Кристалл-гем собран!", "ok"); }
+    else if (t === "S") { grid[hero.r][hero.c] = "."; stats.super = Math.min(3, stats.super + 1); sfx.charge(); spawnParticles(hero.r, hero.c, "#ff9f1c", 18); floatText(hero.r, hero.c, "+заряд", "#ffd23f"); setStatus("Заряд Супер-удара получен!", "ok"); }
+    else if (t === "F") { if (!stats.finish) { stats.finish = true; spawnParticles(hero.r, hero.c, "#2ee6ff", 22); } }
+    renderGoals(); updateSuper();
+  }
+
+  function spawnParticles(r, c, color, n, power){
+    const ts = canvas.width / COLS, cx = (c + 0.5) * ts, cy = (r + 0.5) * ts;
+    for (let i = 0; i < n; i++) { const a = Math.random() * Math.PI * 2, sp = (1 + Math.random() * 3.2) * (power || 1); particles.push({ x: cx, y: cy, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp - 1, life: 1, color, size: 3 + Math.random() * 6 }); }
+  }
+  function floatText(r, c, text, color){ const ts = canvas.width / COLS; floats.push({ x: (c + 0.5) * ts, y: (r + 0.3) * ts, text, color, life: 1 }); }
+
+  function isGoalMet(){
+    const g = level().goals;
+    if (g.gems && stats.gems < g.gems) return false;
+    if (g.turrets && stats.turrets < g.turrets) return false;
+    if (g.finish && !stats.finish) return false;
+    return true;
+  }
+  function renderGoals(){
+    const g = level().goals; const out = [];
+    if (g.gems) out.push(["💎 Гемы: " + Math.min(stats.gems, g.gems) + " из " + g.gems, stats.gems >= g.gems]);
+    if (g.turrets) out.push(["🎯 Турели: " + Math.min(stats.turrets, g.turrets) + " из " + g.turrets, stats.turrets >= g.turrets]);
+    if (g.finish) out.push(["🏁 Дойти до финиша", stats.finish]);
+    ui.goalBadges.innerHTML = out.map(x => '<span class="goal' + (x[1] ? " done" : "") + '">' + x[0] + (x[1] ? " ✓" : "") + "</span>").join("");
+  }
+  function updateSuper(){ ui.superFill.style.width = (stats.super / 3 * 100) + "%"; ui.superText.textContent = stats.super + " из 3"; }
+
+  function execCmd(cmd){
+    const f = front();
+    if (cmd === "left") { hero.dir = (hero.dir + 3) % 4; sfx.turn(); setStatus("Поворот налево."); return { ok: true }; }
+    if (cmd === "right") { hero.dir = (hero.dir + 1) % 4; sfx.turn(); setStatus("Поворот направо."); return { ok: true }; }
+    if (cmd === "move") {
+      if (!inside(f.r, f.c)) { shake = .6; sfx.error(); return { ok: false, msg: "Впереди край арены! Поверни бойца." }; }
+      const t = grid[f.r][f.c];
+      if (SOLID.includes(t)) {
+        shake = .6; sfx.error();
+        const names = { "#": "стена", "B": "ящик (сломай его командой «Атака»)", "L": "лазерная турель (уничтожь её атакой или обойди)", "M": "робот-страж (его уничтожает только Супер-удар)" };
+        return { ok: false, msg: "Путь закрыт: " + names[t] + "." };
+      }
+      const from = { r: hero.r, c: hero.c };
+      if (t === "J") {
+        const lr = f.r + DR[hero.dir] * 2, lc = f.c + DC[hero.dir] * 2;
+        if (!inside(lr, lc) || SOLID.includes(grid[lr][lc])) { shake = .6; sfx.error(); return { ok: false, msg: "Трамплин не может перебросить бойца: место приземления занято." }; }
+        hero.r = lr; hero.c = lc; stats.jumps++; sfx.jump();
+        anim = { type: "jump", from, to: { r: lr, c: lc }, t: 0 };
+        setStatus("Прыжок с трамплина!", "ok");
+      } else {
+        hero.r = f.r; hero.c = f.c; sfx.step();
+        anim = { type: "move", from, to: { r: hero.r, c: hero.c }, t: 0 };
+        setStatus("Шаг вперёд.");
+      }
+      stats.steps++;
+      collectHere();
+      if (!checkLaser()) return { ok: false, silent: true };
+      return { ok: true };
+    }
+    if (cmd === "attack") {
+      const t = inside(f.r, f.c) ? grid[f.r][f.c] : "#";
+      shake = .35;
+      if (t === "B") { grid[f.r][f.c] = "."; stats.crates++; sfx.attack(); spawnParticles(f.r, f.c, "#c98a45", 26, 1.3); floatText(f.r, f.c, "Бах!", "#ffd23f"); setStatus("Ящик разбит!", "ok"); return { ok: true }; }
+      if (t === "L") { grid[f.r][f.c] = "."; stats.turrets++; sfx.boom(); spawnParticles(f.r, f.c, "#ff5a3b", 34, 1.6); floatText(f.r, f.c, "Турель уничтожена!", "#ffd23f"); setStatus("Лазерная турель уничтожена!", "ok"); return { ok: true }; }
+      if (t === "M") { sfx.error(); return { ok: false, msg: "Обычная атака не берёт робота-стража! Нужен Супер-удар." }; }
+      sfx.attack(); setStatus("Атака в пустоту. Перед бойцом нет цели.");
+      return { ok: true };
+    }
+    if (cmd === "super") {
+      if (stats.super <= 0) { sfx.error(); return { ok: false, msg: "Супер-удар не заряжен! Сначала собери оранжевый заряд Супера." }; }
+      stats.super--; updateSuper(); sfx.boom(); shake = 1;
+      let rr = f.r, cc = f.c, hits = 0; const line = [];
+      while (inside(rr, cc) && grid[rr][cc] !== "#") {
+        const t = grid[rr][cc]; line.push([rr, cc]);
+        if (t === "B") { grid[rr][cc] = "."; stats.crates++; hits++; spawnParticles(rr, cc, "#c98a45", 22, 1.4); }
+        else if (t === "L") { grid[rr][cc] = "."; stats.turrets++; hits++; spawnParticles(rr, cc, "#ff5a3b", 30, 1.6); }
+        else if (t === "M") { grid[rr][cc] = "."; stats.enemies++; hits++; spawnParticles(rr, cc, "#ff3bd1", 36, 1.8); floatText(rr, cc, "Страж повержен!", "#ffd23f"); }
+        rr += DR[hero.dir]; cc += DC[hero.dir];
+      }
+      superFx = { line, life: 1 };
+      renderGoals();
+      setStatus(hits ? "Супер-удар! Целей поражено: " + hits + "." : "Супер-удар прошёл по пустой линии.", "ok");
+      return { ok: true };
+    }
+    return { ok: true };
+  }
+
+  function evalCond(name){
+    const f = front();
+    if (!inside(f.r, f.c)) return name === "wall";
+    const t = grid[f.r][f.c];
+    if (name === "wall") return SOLID.includes(t);
+    if (name === "gem") return t === "G";
+    if (name === "turret") return t === "L";
+    if (name === "enemy") return t === "M";
+    if (name === "charge") return t === "S";
+    return false;
+  }
+
+  function mk(t, extra){ return Object.assign({ id: uid++, t }, extra || {}); }
+  function fromSpec(spec){
+    return spec.map(s => {
+      if (typeof s === "string") return mk(s);
+      if (typeof s[0] === "string") return mk(s[0]);
+      if (s[0][0] === "loop") return mk("loop", { n: s[0][1], body: fromSpec(s[1]) });
+      if (s[0][0] === "if") return mk("if", { cond: s[0][1], body: fromSpec(s[1]), els: fromSpec(s[2] || []) });
+      if (s[0][0] === "def") return mk("def", { body: fromSpec(s[1]) });
+      return mk("move");
+    });
+  }
+  function countNodes(list){ let n = 0; for (const x of list) { n++; if (x.body) n += countNodes(x.body); if (x.els) n += countNodes(x.els); } return n; }
+  function eachList(list, fn){ fn(list); for (const x of list) { if (x.body) eachList(x.body, fn); if (x.els) eachList(x.els, fn); } }
+  function pyCond(c){ return { wall: "стена()", gem: "гем()", turret: "турель()", enemy: "враг()", charge: "заряд()" }[c]; }
+  function blocksToPy(list, ind){
+    ind = ind || ""; let out = "";
+    for (const x of list) {
+      if (CMD_INFO[x.t]) out += ind + CMD_INFO[x.t].py + "\n";
+      else if (x.t === "loop") { out += ind + "for i in range(" + x.n + "):\n" + (x.body.length ? blocksToPy(x.body, ind + "    ") : ind + "    pass\n"); }
+      else if (x.t === "if") { out += ind + "if " + pyCond(x.cond) + ":\n" + (x.body.length ? blocksToPy(x.body, ind + "    ") : ind + "    pass\n"); if (x.els.length) out += ind + "else:\n" + blocksToPy(x.els, ind + "    "); }
+      else if (x.t === "def") { out += ind + "def проход():\n" + (x.body.length ? blocksToPy(x.body, ind + "    ") : ind + "    pass\n"); }
+    }
+    return out;
+  }
+
+  function buildPalette(){
+    const a = level().cmds; const p = ui.palette; p.innerHTML = "";
+    const add = (label, cls, fn) => { const b = document.createElement("button"); b.type = "button"; b.className = "blk " + cls; b.textContent = label; b.addEventListener("click", () => { sfx.click(); fn(); }); p.appendChild(b); };
+    ["move","left","right","attack","super"].forEach(c => { if (a.includes(c)) add(CMD_INFO[c].label, CMD_INFO[c].cls, () => addNode(mk(c))); });
+    if (a.includes("loop")) {
+      const w = document.createElement("span"); w.className = "loop-n";
+      const b = document.createElement("button"); b.type = "button"; b.className = "blk c-loop"; b.textContent = "🔁 Повторить";
+      const sel = document.createElement("select"); sel.id = "loopCountSel"; sel.setAttribute("aria-label", "Сколько раз повторить");
+      for (let i = 2; i <= 12; i++) { const o = document.createElement("option"); o.value = i; o.textContent = i; if (i === 4) o.selected = true; sel.appendChild(o); }
+      const tail = document.createElement("span"); tail.textContent = "раз"; tail.style.color = "#fff";
+      b.addEventListener("click", () => { sfx.click(); const node = mk("loop", { n: Number(sel.value), body: [] }); addNode(node); selectTarget(node.body, "тело цикла"); });
+      w.appendChild(b); w.appendChild(sel); w.appendChild(tail); p.appendChild(w);
+    }
+    if (a.includes("if")) {
+      const w = document.createElement("span"); w.className = "loop-n";
+      const b = document.createElement("button"); b.type = "button"; b.className = "blk c-if"; b.textContent = "❓ Если";
+      const sel = document.createElement("select"); sel.id = "ifCondSel"; sel.setAttribute("aria-label", "Условие");
+      Object.keys(CONDS).forEach(k => { const o = document.createElement("option"); o.value = k; o.textContent = CONDS[k]; sel.appendChild(o); });
+      b.addEventListener("click", () => { sfx.click(); const node = mk("if", { cond: sel.value, body: [], els: [] }); addNode(node); selectTarget(node.body, "ветка «то»"); });
+      const tail = document.createElement("span"); tail.textContent = ", иначе ..."; tail.style.color = "#fff";
+      w.appendChild(b); w.appendChild(sel); w.appendChild(tail); p.appendChild(w);
+    }
+    if (a.includes("def")) {
+      add("📦 Функция def проход()", "c-def", () => { if (program.some(x => x.t === "def")) { setStatus("Функция «проход» уже создана. Добавь её команды внутрь функции."); return; } const node = mk("def", { body: [] }); program.unshift(node); selectTarget(node.body, "тело функции"); renderProgram(); });
+      add(CMD_INFO.call.label, "c-call", () => addNode(mk("call")));
+    }
+  }
+  function selectTarget(list, label){ target = { list, label }; renderProgram(); }
+  function addNode(node){
+    if (!target.list) target = { list: program, label: "основная программа" };
+    target.list.push(node); renderProgram();
+  }
+
+  let activeNodeId = null;
+  function renderProgram(){
+    if (target.list) { let found = target.list === program; eachList(program, l => { if (l === target.list) found = true; }); if (!found) target = { list: program, label: "основная программа" }; }
+    ui.targetName.textContent = target.label;
+    const root = ui.progList; root.innerHTML = "";
+    if (!program.length) { root.innerHTML = '<div class="prog-empty">Программа пуста. Нажимай команды сверху, чтобы собрать алгоритм.</div>'; }
+    else root.appendChild(renderList(program));
+    const n = countNodes(program);
+    ui.cmdCounter.textContent = "Блоков: " + n + " · для 3 звёзд: не больше " + level().optimal;
+    ui.pyPreview.textContent = program.length ? blocksToPy(program) : "# здесь появится код Python";
+  }
+  function toolBtn(txt, title, fn){ const b = document.createElement("button"); b.type = "button"; b.textContent = txt; b.title = title; b.addEventListener("click", e => { e.stopPropagation(); fn(); renderProgram(); }); return b; }
+  function renderList(list){
+    const frag = document.createDocumentFragment();
+    list.forEach((x, i) => {
+      const tools = el => {
+        const t = document.createElement("span"); t.className = "tools";
+        t.appendChild(toolBtn("↑", "Выше", () => { if (i > 0) { [list[i-1], list[i]] = [list[i], list[i-1]]; } }));
+        t.appendChild(toolBtn("↓", "Ниже", () => { if (i < list.length - 1) { [list[i+1], list[i]] = [list[i], list[i+1]]; } }));
+        t.appendChild(toolBtn("✕", "Удалить", () => { list.splice(i, 1); }));
+        el.appendChild(t);
+      };
+      if (CMD_INFO[x.t]) {
+        const d = document.createElement("div"); d.className = "pitem blk " + CMD_INFO[x.t].cls; d.dataset.nid = x.id;
+        if (x.id === activeNodeId) d.classList.add("active-step");
+        d.textContent = CMD_INFO[x.t].label;
+        tools(d); frag.appendChild(d);
+      } else {
+        const c = document.createElement("div"); c.dataset.nid = x.id;
+        const head = document.createElement("div"); head.className = "head";
+        const mkBody = (body, label, caption) => {
+          const b = document.createElement("div"); b.className = "body" + (target.list === body ? " sel" : "");
+          if (caption) { const l = document.createElement("div"); l.className = "lbl"; l.textContent = caption; b.appendChild(l); }
+          b.addEventListener("click", e => { e.stopPropagation(); selectTarget(body, label); });
+          if (!body.length) { const e0 = document.createElement("div"); e0.className = "body-empty"; e0.textContent = "нажми сюда и добавляй команды внутрь"; b.appendChild(e0); }
+          else b.appendChild(renderList(body));
+          return b;
+        };
+        if (x.t === "loop") {
+          c.className = "pcont cont-loop";
+          head.innerHTML = "<span>🔁 Повторить</span>";
+          const sel = document.createElement("select"); sel.className = "mini-sel"; for (let k = 2; k <= 12; k++) { const o = document.createElement("option"); o.value = k; o.textContent = k; if (k === x.n) o.selected = true; sel.appendChild(o); }
+          sel.addEventListener("click", e => e.stopPropagation()); sel.addEventListener("change", () => { x.n = Number(sel.value); renderProgram(); });
+          head.appendChild(sel); const s = document.createElement("span"); s.textContent = "раз:"; head.appendChild(s);
+          tools(head); c.appendChild(head); c.appendChild(mkBody(x.body, "тело цикла"));
+        } else if (x.t === "if") {
+          c.className = "pcont cont-if";
+          head.innerHTML = "<span>❓ Если</span>";
+          const sel = document.createElement("select"); sel.className = "mini-sel"; Object.keys(CONDS).forEach(k => { const o = document.createElement("option"); o.value = k; o.textContent = CONDS[k]; if (k === x.cond) o.selected = true; sel.appendChild(o); });
+          sel.addEventListener("click", e => e.stopPropagation()); sel.addEventListener("change", () => { x.cond = sel.value; renderProgram(); });
+          head.appendChild(sel); const s = document.createElement("span"); s.textContent = ":"; head.appendChild(s);
+          tools(head); c.appendChild(head);
+          c.appendChild(mkBody(x.body, "ветка «то»", "то:"));
+          c.appendChild(mkBody(x.els, "ветка «иначе»", "иначе:"));
+        } else if (x.t === "def") {
+          c.className = "pcont cont-def";
+          head.innerHTML = "<span>📦 def проход():</span>";
+          tools(head); c.appendChild(head); c.appendChild(mkBody(x.body, "тело функции"));
+        }
+        if (x.id === activeNodeId) c.style.outline = "3px solid #fff";
+        frag.appendChild(c);
+      }
+    });
+    return frag;
+  }
+
+  const PY_CMDS = {
+    "вперёд": "move", "вперед": "move", "vpered": "move",
+    "налево": "left", "nalevo": "left", "направо": "right", "napravo": "right",
+    "атака": "attack", "ataka": "attack", "супер": "super", "super": "super"
+  };
+  const PY_CONDS = { "стена": "wall", "stena": "wall", "гем": "gem", "gem": "gem", "турель": "turret", "turel": "turret", "враг": "enemy", "заряд": "charge" };
+  function parsePython(src){
+    const raw = src.replace(/\t/g, "    ").split("\n");
+    const lines = [];
+    raw.forEach((ln, i) => { const nc = ln.replace(/#.*$/, "").replace(/\s+$/, ""); if (!nc.trim()) return; lines.push({ no: i + 1, ind: nc.length - nc.trimStart().length, text: nc.trim() }); });
+    if (!lines.length) return { error: "Редактор кода пуст. Напиши хотя бы одну команду, например вперёд()." };
+    let count = 0; const funcs = {};
+    const norm = s => s.replace(/\s+/g, "").toLowerCase();
+    function block(start, end, baseInd){
+      const out = []; let i = start;
+      while (i < end) {
+        const ln = lines[i];
+        if (ln.ind < baseInd) break;
+        if (ln.ind > baseInd) throw new Error("Строка " + ln.no + ": лишний отступ.");
+        const t = ln.text;
+        const bodyOf = () => {
+          let j = i + 1;
+          if (j >= end || lines[j].ind <= baseInd) throw new Error("Строка " + ln.no + ": после двоеточия нужна команда с отступом.");
+          const ci = lines[j].ind;
+          while (j < end && lines[j].ind >= ci) j++;
+          return { nodes: block(i + 1, j, ci), next: j };
+        };
+        let m;
+        if ((m = t.match(/^for\s+\S+\s+in\s+range\(\s*(\d+)\s*\)\s*:$/))) {
+          const n = Number(m[1]); if (n < 1 || n > 30) throw new Error("Строка " + ln.no + ": в range() нужно число от 1 до 30.");
+          count++; const b = bodyOf(); out.push({ t: "loop", n, body: b.nodes, id: uid++ }); i = b.next; continue;
+        }
+        if ((m = t.match(/^if\s+(not\s+)?([A-Za-zА-Яа-яЁё_]+)\s*\(\s*\)\s*:$/))) {
+          const cnd = PY_CONDS[m[2].toLowerCase()]; if (!cnd) throw new Error("Строка " + ln.no + ": неизвестное условие «" + m[2] + "()». Доступны: стена(), гем(), турель(), враг().");
+          count++; const b = bodyOf(); const node = { t: "if", cond: cnd, neg: !!m[1], body: b.nodes, els: [], id: uid++ }; i = b.next;
+          if (i < end && lines[i].ind === baseInd && /^else\s*:$/.test(lines[i].text)) {
+            count++;
+            let j = i + 1;
+            if (j >= end || lines[j].ind <= baseInd) throw new Error("Строка " + lines[i].no + ": после else: нужна команда с отступом.");
+            const ci = lines[j].ind; while (j < end && lines[j].ind >= ci) j++; node.els = block(i + 1, j, ci); i = j;
+          }
+          out.push(node); continue;
+        }
+        if (/^else\s*:$/.test(t)) throw new Error("Строка " + ln.no + ": else без if.");
+        if ((m = t.match(/^def\s+([A-Za-zА-Яа-яЁё_][\wА-Яа-яЁё]*)\s*\(\s*\)\s*:$/))) {
+          count++; const b = bodyOf(); const name = m[1].toLowerCase(); funcs[name] = b.nodes; out.push({ t: "def", name, body: b.nodes, id: uid++ }); i = b.next; continue;
+        }
+        if (/^pass$/.test(t)) { i++; continue; }
+        if ((m = norm(t).match(/^([a-zа-яё_]+)\(\)$/))) {
+          const nm = m[1];
+          if (PY_CMDS[nm]) { count++; out.push({ t: PY_CMDS[nm], id: uid++ }); i++; continue; }
+          count++; out.push({ t: "call", name: nm, id: uid++ }); i++; continue;
+        }
+        throw new Error("Строка " + ln.no + ": не понимаю «" + t + "». Пример команды: вперёд().");
+      }
+      return out;
+    }
+    try {
+      const ast = block(0, lines.length, lines[0].ind);
+      const check = list => { for (const x of list) { if (x.t === "call" && !funcs[x.name]) throw new Error("Функция «" + x.name + "()» не определена. Сначала создай её: def " + x.name + "():"); if (x.body) check(x.body); if (x.els) check(x.els); } };
+      check(ast);
+      return { ast, funcs, count };
+    } catch (e) { return { error: e.message }; }
+  }
+
+  function* runList(list, funcs, depth){
+    if (depth > 20) throw new Error("Слишком глубокая вложенность вызовов функций.");
+    for (const x of list) {
+      if (CMD_INFO[x.t] && x.t !== "call") { yield { cmd: x.t, id: x.id }; }
+      else if (x.t === "loop") { for (let k = 0; k < x.n; k++) yield* runList(x.body, funcs, depth); }
+      else if (x.t === "if") { let v = evalCond(x.cond); if (x.neg) v = !v; if (v) yield* runList(x.body, funcs, depth); else yield* runList(x.els || [], funcs, depth); }
+      else if (x.t === "def") { /* только определение */ }
+      else if (x.t === "call") {
+        let body = funcs ? funcs[x.name] : null;
+        if (!funcs) { const d = program.find(n => n.t === "def"); body = d ? d.body : null; }
+        if (!body) throw new Error("Функция «проход» ещё не создана.");
+        yield* runList(body, funcs, depth + 1);
+      }
+    }
+  }
+
+  let runner = null, runTimer = null, running = false, progCount = 0, execSteps = 0, stepPrimed = false;
+  function buildRunner(){
+    if (mode === "blocks") {
+      if (!countNodes(program)) { setStatus("Сначала добавь команды в программу!", "err"); sfx.error(); return null; }
+      return { gen: runList(program, null, 0), count: countNodes(program) };
+    }
+    const res = parsePython(ui.codeEditor.value);
+    if (res.error) { setStatus("Ошибка в коде Python: " + res.error, "err"); sfx.error(); return null; }
+    return { gen: runList(res.ast, res.funcs, 0), count: res.count };
+  }
+  function stopRun(){ if (runTimer) { clearTimeout(runTimer); runTimer = null; } running = false; ui.btnRun.disabled = false; activeNodeId = null; if (mode === "blocks") renderProgram(); }
+  function prepareRun(){
+    stopRun(); resetLevelState();
+    const b = buildRunner(); if (!b) return false;
+    runner = b.gen; progCount = b.count; execSteps = 0;
+    return true;
+  }
+  function advance(){
+    let nx;
+    try { nx = runner.next(); } catch (e) { stopRun(); setStatus("Ошибка: " + e.message, "err"); return "stop"; }
+    if (nx.done) { activeNodeId = null; if (!levelWon) setStatus("Программа закончилась, но цель уровня ещё не выполнена. Измени алгоритм и попробуй снова!", "err"); return "done"; }
+    execSteps++;
+    activeNodeId = nx.value.id || null; if (mode === "blocks") renderProgram();
+    const r = execCmd(nx.value.cmd);
+    if (!r.ok) { if (!r.silent) setStatus(r.msg + " Нажми «Сброс» и исправь программу.", "err"); failed = true; return "fail"; }
+    if (execSteps > 400) { setStatus("Слишком много шагов. Проверь циклы.", "err"); return "fail"; }
+    if (isGoalMet()) return "win";
+    return "cont";
+  }
+  function starsFor(count){ return count <= level().optimal ? 3 : (count <= level().optimal + 3 ? 2 : 1); }
+  function finishWin(){
+    levelWon = true; stopRun();
+    const stars = starsFor(progCount);
+    const key = String(level().id);
+    progress.stars[key] = Math.max(progress.stars[key] || 0, stars);
+    if (levelIdx + 2 > progress.unlockedMax) progress.unlockedMax = Math.min(10, levelIdx + 2);
+    saveProgress(); renderLevels(); sfx.win(); spawnConfetti();
+    setStatus("Победа! Уровень пройден на " + stars + " из 3 звёзд.", "win");
+    setTimeout(() => showWin(stars), 700 / speed + 300);
+  }
+  function showWin(stars){
+    $("winHero").src = heroDef().img;
+    $("winModalTitle").textContent = "Уровень " + level().id + " пройден!";
+    $("winStars").textContent = "★★★".slice(0, stars) + "☆☆☆".slice(0, 3 - stars);
+    const h = heroDef();
+    $("winText").textContent = stars === 3 ? h.name + ": идеальный алгоритм! Все 3 звезды твои." : h.name + ": победа! Попробуй уложиться в " + level().optimal + " " + (mode === "blocks" ? "блоков" : "строк") + ", чтобы получить 3 звезды.";
+    $("winCmds").textContent = progCount; $("winCmdsLbl").textContent = mode === "blocks" ? "Блоков в программе" : "Строк кода";
+    $("winOpt").textContent = level().optimal;
+    $("btnWinNext").textContent = levelIdx < 9 ? "Следующий уровень →" : "🏆 Получить сертификат";
+    ui.winModal.classList.add("open");
+  }
+  function runProgram(){
+    if (running) return;
+    if (!runner || stepPrimed || levelWon || failed) { if (!prepareRun()) return; }
+    stepPrimed = false;
+    running = true; ui.btnRun.disabled = true;
+    const tick = () => {
+      const s = advance();
+      if (s === "win") { finishWin(); return; }
+      if (s !== "cont") { stopRun(); return; }
+      runTimer = setTimeout(tick, 520 / speed);
+    };
+    runTimer = setTimeout(tick, 80);
+  }
+  function stepProgram(){
+    if (running) return;
+    if (!runner || levelWon || failed) { if (!prepareRun()) return; }
+    stepPrimed = true;
+    const s = advance();
+    if (s === "win") finishWin(); else if (s !== "cont") stopRun();
+  }
+  function resetAll(){
+    stopRun(); runner = null; stepPrimed = false; resetLevelState();
+    setStatus("Собери программу и нажми «Запуск».");
+  }
+
+  function instant(opts){
+    stopRun(); resetLevelState();
+    let b;
+    if (opts && opts.py !== undefined) { b = parsePython(opts.py); if (b.error) return { error: b.error }; b = { gen: runList(b.ast, b.funcs, 0), count: b.count }; }
+    else { b = buildRunner(); if (!b) return { error: "нет программы" }; }
+    runner = b.gen; progCount = b.count; execSteps = 0;
+    let s = "cont";
+    while (s === "cont") s = advance();
+    if (runTimer) { clearTimeout(runTimer); runTimer = null; }
+    const stars = s === "win" ? starsFor(progCount) : 0;
+    const out = { result: s, stars, count: progCount, stats: Object.assign({}, stats), status: ui.statusBanner.textContent };
+    runner = null; stepPrimed = false; return out;
+  }
+
+  function renderLevels(){
+    ui.levelsBar.innerHTML = "";
+    LEVELS.forEach((L, i) => {
+      const b = document.createElement("button"); b.type = "button";
+      const locked = L.id > progress.unlockedMax;
+      b.className = "lvl-btn" + (i === levelIdx ? " active" : "") + (locked ? " locked" : "");
+      const st = progress.stars[String(L.id)] || 0;
+      b.innerHTML = (locked ? "🔒" : L.id) + '<span class="st">' + (st ? "★".repeat(st) : "☆☆☆") + "</span>";
+      b.title = "Уровень " + L.id + ": " + L.title;
+      b.setAttribute("aria-label", b.title);
+      b.addEventListener("click", () => { if (locked) { setStatus("Этот уровень пока закрыт. Пройди предыдущий или нажми «Открыть все уровни».", "err"); return; } saveCurrentProgram(); loadLevel(i); });
+      ui.levelsBar.appendChild(b);
+    });
+    const u = document.createElement("button"); u.type = "button"; u.className = "btn-top btn-unlock"; u.id = "btnTeacherUnlock";
+    u.textContent = progress.unlockedMax >= 10 ? "🔓 Все уровни открыты" : "🔓 Открыть все уровни (для учителя)";
+    u.addEventListener("click", () => { progress.unlockedMax = 10; saveProgress(); renderLevels(); });
+    ui.levelsBar.appendChild(u);
+  }
+  function saveCurrentProgram(){ blockPrograms[levelIdx] = program; codeText[levelIdx] = ui.codeEditor.value; }
+  function loadLevel(i){
+    levelIdx = i; hintIdx = 0;
+    program = blockPrograms[i] || [];
+    target = { list: program, label: "основная программа" };
+    ui.codeEditor.value = codeText[i] !== undefined ? codeText[i] : "# Уровень " + level().id + ": " + level().title + "\n";
+    const L = level();
+    ui.missionTitle.textContent = "Уровень " + L.id + ". " + L.title;
+    ui.missionDesc.textContent = L.desc;
+    ui.gradeTag.textContent = L.grade; ui.topicTag.textContent = L.topic;
+    const h = heroDef();
+    ui.coachLine.textContent = h.name + ": «" + h.lines[i % h.lines.length] + "»";
+    ui.coachImg.src = h.img;
+    buildPalette(); renderProgram(); updateCodeCounter(); renderLevels(); resetAll();
+    updateOptBadge();
+  }
+  function updateOptBadge(){ ui.optBadge.textContent = "3 звезды: до " + level().optimal + (mode === "blocks" ? " блоков" : " строк"); }
+  function updateCodeCounter(){ const res = parsePython(ui.codeEditor.value); ui.codeCounter.textContent = res.error ? "Строк: ..." : "Строк: " + res.count + " · для 3 звёзд: не больше " + level().optimal; }
+
+  function setMode(m){
+    mode = m;
+    ui.tabBlocks.classList.toggle("active", m === "blocks"); ui.tabCode.classList.toggle("active", m === "code");
+    ui.blocksPane.hidden = m !== "blocks"; ui.codePane.hidden = m !== "code";
+    resetAll(); updateOptBadge();
+  }
+
+  function rr(c, x, y, w, h, r){ c.beginPath(); c.moveTo(x + r, y); c.arcTo(x + w, y, x + w, y + h, r); c.arcTo(x + w, y + h, x, y + h, r); c.arcTo(x, y + h, x, y, r); c.arcTo(x, y, x + w, y, r); c.closePath(); }
+  function drawTile(r, c, ts, t){
+    const x = c * ts, y = r * ts;
+    const checker = (r + c) % 2 === 0;
+    ctx.fillStyle = checker ? "#5fbf5a" : "#55b251"; ctx.fillRect(x, y, ts, ts);
+    ctx.strokeStyle = "rgba(255,255,255,.08)"; ctx.lineWidth = 2; ctx.strokeRect(x, y, ts, ts);
+    const cx = x + ts / 2, cy = y + ts / 2;
+    if (t === "#") {
+      ctx.fillStyle = "rgba(0,0,0,.25)"; rr(ctx, x + 8, y + 12, ts - 12, ts - 14, 12); ctx.fill();
+      const g = ctx.createLinearGradient(x, y, x, y + ts); g.addColorStop(0, "#9aa0c4"); g.addColorStop(1, "#5b6085");
+      ctx.fillStyle = g; rr(ctx, x + 5, y + 5, ts - 10, ts - 12, 12); ctx.fill();
+      ctx.strokeStyle = "#3b3e5c"; ctx.lineWidth = 3; ctx.stroke();
+      ctx.fillStyle = "rgba(255,255,255,.25)"; rr(ctx, x + 12, y + 10, ts - 24, 8, 4); ctx.fill();
+    } else if (t === "B") {
+      ctx.fillStyle = "rgba(0,0,0,.25)"; rr(ctx, x + 12, y + 16, ts - 18, ts - 20, 8); ctx.fill();
+      const g = ctx.createLinearGradient(x, y, x, y + ts); g.addColorStop(0, "#e0a05a"); g.addColorStop(1, "#9a5f28");
+      ctx.fillStyle = g; rr(ctx, x + 9, y + 9, ts - 18, ts - 20, 8); ctx.fill();
+      ctx.strokeStyle = "#6b3d14"; ctx.lineWidth = 4; ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(x + 14, y + 14); ctx.lineTo(x + ts - 14, y + ts - 16); ctx.moveTo(x + ts - 14, y + 14); ctx.lineTo(x + 14, y + ts - 16); ctx.stroke();
+    } else if (t === "G") {
+      const p = 1 + Math.sin(tNow / 300 + r + c) * 0.06;
+      ctx.save(); ctx.translate(cx, cy); ctx.scale(p, p);
+      ctx.shadowColor = "#d070ff"; ctx.shadowBlur = 22;
+      ctx.fillStyle = "#b44dff"; ctx.beginPath(); ctx.moveTo(0, -ts * .32); ctx.lineTo(ts * .22, -ts * .08); ctx.lineTo(ts * .15, ts * .3); ctx.lineTo(-ts * .15, ts * .3); ctx.lineTo(-ts * .22, -ts * .08); ctx.closePath(); ctx.fill();
+      ctx.shadowBlur = 0; ctx.fillStyle = "#e3a8ff"; ctx.beginPath(); ctx.moveTo(0, -ts * .32); ctx.lineTo(ts * .22, -ts * .08); ctx.lineTo(0, ts * .02); ctx.closePath(); ctx.fill();
+      ctx.fillStyle = "#8a2bd1"; ctx.beginPath(); ctx.moveTo(0, ts * .02); ctx.lineTo(ts * .15, ts * .3); ctx.lineTo(-ts * .15, ts * .3); ctx.closePath(); ctx.fill();
+      ctx.restore();
+    } else if (t === "S") {
+      ctx.save(); ctx.translate(cx, cy); ctx.rotate(tNow / 900);
+      ctx.shadowColor = "#ff9f1c"; ctx.shadowBlur = 20;
+      ctx.fillStyle = "#ff9f1c"; ctx.beginPath();
+      for (let i = 0; i < 10; i++) { const a = i * Math.PI / 5 - Math.PI / 2, rad = i % 2 ? ts * .14 : ts * .32; ctx.lineTo(Math.cos(a) * rad, Math.sin(a) * rad); }
+      ctx.closePath(); ctx.fill(); ctx.restore();
+      ctx.fillStyle = "#fff3c4"; ctx.font = "bold " + ts * .26 + "px Onest, sans-serif"; ctx.textAlign = "center"; ctx.textBaseline = "middle"; ctx.fillText("⚡", cx, cy + 2);
+    } else if (t === "J") {
+      ctx.fillStyle = "#3a3f6b"; ctx.beginPath(); ctx.ellipse(cx, cy, ts * .4, ts * .34, 0, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = "#ffd23f"; ctx.beginPath(); ctx.ellipse(cx, cy, ts * .33, ts * .27, 0, 0, Math.PI * 2); ctx.fill();
+      ctx.strokeStyle = "#c97d00"; ctx.lineWidth = 4; ctx.stroke();
+      const b = Math.sin(tNow / 200) * 4;
+      ctx.fillStyle = "#fff"; ctx.beginPath(); ctx.moveTo(cx, cy - ts * .18 + b); ctx.lineTo(cx + ts * .15, cy + b); ctx.lineTo(cx + ts * .06, cy + b); ctx.lineTo(cx + ts * .06, cy + ts * .17 + b); ctx.lineTo(cx - ts * .06, cy + ts * .17 + b); ctx.lineTo(cx - ts * .06, cy + b); ctx.lineTo(cx - ts * .15, cy + b); ctx.closePath(); ctx.fill();
+    } else if (t === "L") {
+      ctx.fillStyle = "rgba(0,0,0,.3)"; ctx.beginPath(); ctx.ellipse(cx, cy + ts * .28, ts * .32, ts * .1, 0, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = "#4a4f70"; rr(ctx, cx - ts * .26, cy - ts * .05, ts * .52, ts * .34, 8); ctx.fill();
+      const g = ctx.createRadialGradient(cx - 6, cy - 10, 4, cx, cy - 4, ts * .28); g.addColorStop(0, "#9aa3d6"); g.addColorStop(1, "#3a3e60");
+      ctx.fillStyle = g; ctx.beginPath(); ctx.arc(cx, cy - ts * .04, ts * .25, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = "#ff2d2d"; ctx.shadowColor = "#ff2d2d"; ctx.shadowBlur = 16; ctx.beginPath(); ctx.arc(cx, cy - ts * .04, ts * .1, 0, Math.PI * 2); ctx.fill(); ctx.shadowBlur = 0;
+    } else if (t === "M") {
+      ctx.fillStyle = "rgba(0,0,0,.3)"; ctx.beginPath(); ctx.ellipse(cx, cy + ts * .3, ts * .3, ts * .1, 0, 0, Math.PI * 2); ctx.fill();
+      const g = ctx.createLinearGradient(x, y, x, y + ts); g.addColorStop(0, "#ff5a7a"); g.addColorStop(1, "#a3123c");
+      ctx.fillStyle = g; rr(ctx, cx - ts * .3, cy - ts * .28, ts * .6, ts * .56, 16); ctx.fill();
+      ctx.strokeStyle = "#5c0820"; ctx.lineWidth = 3; ctx.stroke();
+      ctx.fillStyle = "#1b0d3d"; rr(ctx, cx - ts * .22, cy - ts * .16, ts * .44, ts * .18, 8); ctx.fill();
+      ctx.fillStyle = "#ffe14d"; ctx.beginPath(); ctx.arc(cx - ts * .1, cy - ts * .07, ts * .045, 0, Math.PI * 2); ctx.arc(cx + ts * .1, cy - ts * .07, ts * .045, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = "#ffd0dc"; ctx.fillRect(cx - ts * .12, cy + ts * .1, ts * .24, ts * .06);
+    } else if (t === "F") {
+      const p = 1 + Math.sin(tNow / 250) * 0.05;
+      ctx.save(); ctx.translate(cx, cy); ctx.scale(p, p);
+      ctx.strokeStyle = "#2ee6ff"; ctx.lineWidth = 6; ctx.shadowColor = "#2ee6ff"; ctx.shadowBlur = 20;
+      ctx.beginPath(); ctx.ellipse(0, 0, ts * .34, ts * .34, 0, 0, Math.PI * 2); ctx.stroke();
+      ctx.shadowBlur = 0; ctx.fillStyle = "rgba(46,230,255,.25)"; ctx.fill();
+      ctx.fillStyle = "#fff"; ctx.font = "bold " + ts * .34 + "px sans-serif"; ctx.textAlign = "center"; ctx.textBaseline = "middle"; ctx.fillText("🏁", 0, 2);
+      ctx.restore();
+    }
+  }
+  function drawBush(r, c, ts, over){
+    const cx = (c + 0.5) * ts, cy = (r + 0.5) * ts;
+    ctx.save();
+    ctx.globalAlpha = over ? 0.62 : 1;
+    ctx.fillStyle = "rgba(0,0,0,.18)"; ctx.beginPath(); ctx.ellipse(cx, cy + ts * .36, ts * .4, ts * .1, 0, 0, Math.PI * 2); ctx.fill();
+    const blobs = [[-.22,.1,.24],[.22,.1,.24],[0,-.16,.27],[-.2,-.12,.2],[.2,-.12,.2],[0,.14,.28]];
+    blobs.forEach((p, i) => {
+      ctx.fillStyle = i % 2 ? "#37b24d" : "#2b8a3e";
+      ctx.beginPath(); ctx.arc(cx + p[0] * ts, cy + p[1] * ts, p[2] * ts, 0, Math.PI * 2); ctx.fill();
+    });
+    ctx.fillStyle = "rgba(255,255,255,.18)";
+    [[-.1,-.22],[.12,-.1],[-.18,.08]].forEach(p => { ctx.beginPath(); ctx.arc(cx + p[0] * ts, cy + p[1] * ts, ts * .05, 0, Math.PI * 2); ctx.fill(); });
+    ctx.restore();
+  }
+  function drawHero(ts){
+    let hr = hero.r, hc = hero.c, hop = 0;
+    if (anim) {
+      const k = Math.min(1, anim.t);
+      hr = anim.from.r + (anim.to.r - anim.from.r) * k; hc = anim.from.c + (anim.to.c - anim.from.c) * k;
+      hop = Math.sin(k * Math.PI) * (anim.type === "jump" ? ts * 0.9 : ts * 0.08);
+    }
+    const cx = (hc + 0.5) * ts, cy = (hr + 0.5) * ts;
+    ctx.fillStyle = "rgba(0,0,0,.32)"; ctx.beginPath(); ctx.ellipse(cx, cy + ts * .36, ts * .3, ts * .1, 0, 0, Math.PI * 2); ctx.fill();
+    const dx = DC[hero.dir], dy = DR[hero.dir];
+    ctx.save(); ctx.translate(cx + dx * ts * .44, cy + dy * ts * .44 - hop); ctx.rotate(Math.atan2(dy, dx));
+    ctx.fillStyle = "#ffd23f"; ctx.strokeStyle = "#7a3b00"; ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.moveTo(ts * .12, 0); ctx.lineTo(-ts * .05, -ts * .09); ctx.lineTo(-ts * .05, ts * .09); ctx.closePath(); ctx.fill(); ctx.stroke(); ctx.restore();
+    const R = ts * .36;
+    ctx.save(); ctx.beginPath(); ctx.arc(cx, cy - hop - ts * .02, R, 0, Math.PI * 2); ctx.closePath(); ctx.clip();
+    const im = heroImages[heroDef().id];
+    if (im && im.complete && im.naturalWidth) ctx.drawImage(im, cx - R, cy - hop - ts * .02 - R - R * 0.3, R * 2, R * 2);
+    else { ctx.fillStyle = heroDef().color; ctx.fillRect(cx - R, cy - R - hop, R * 2, R * 2); }
+    ctx.restore();
+    ctx.lineWidth = 5; ctx.strokeStyle = failed && heroFlash > 0 ? "#ff2d2d" : "#ffd23f";
+    ctx.beginPath(); ctx.arc(cx, cy - hop - ts * .02, R, 0, Math.PI * 2); ctx.stroke();
+    ctx.lineWidth = 2; ctx.strokeStyle = "#fff"; ctx.beginPath(); ctx.arc(cx, cy - hop - ts * .02, R + 3, 0, Math.PI * 2); ctx.stroke();
+  }
+  let tNow = 0, lastT = 0;
+  function spawnConfetti(){ for (let i = 0; i < 120; i++) particles.push({ x: Math.random() * canvas.width, y: -20 - Math.random() * 200, vx: (Math.random() - .5) * 3, vy: 2 + Math.random() * 3, life: 2.2, color: ["#ffd23f","#ff4fa3","#2ee6ff","#4cd964","#b44dff"][i % 5], size: 5 + Math.random() * 6, conf: true }); }
+  function renderLoop(now){
+    const dt = Math.min(50, now - lastT || 16); lastT = now; tNow = now;
+    const ts = canvas.width / COLS;
+    ctx.save();
+    if (shake > 0) { ctx.translate((Math.random() - .5) * 14 * shake, (Math.random() - .5) * 14 * shake); shake = Math.max(0, shake - dt / 400); }
+    for (let r = 0; r < ROWS; r++) for (let c = 0; c < COLS; c++) drawTile(r, c, ts, grid[r][c] === "K" ? "." : grid[r][c]);
+    const bl = beamCells().list;
+    bl.forEach(b => {
+      const last = b.path[b.path.length - 1];
+      const x1 = (b.c + .5) * ts + DC[b.d] * ts * .25, y1 = (b.r + .5) * ts - ts * .04 + DR[b.d] * ts * .25;
+      const x2 = (last[1] + .5) * ts + DC[b.d] * ts * .5, y2 = (last[0] + .5) * ts + DR[b.d] * ts * .5;
+      ctx.save(); ctx.globalAlpha = .55 + Math.sin(now / 90) * .15; ctx.strokeStyle = "#ff2d2d"; ctx.shadowColor = "#ff2d2d"; ctx.shadowBlur = 14;
+      ctx.lineWidth = 7; ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke();
+      ctx.globalAlpha = .9; ctx.strokeStyle = "#ffd0d0"; ctx.lineWidth = 2; ctx.stroke(); ctx.restore();
+    });
+    for (let r = 0; r < ROWS; r++) for (let c = 0; c < COLS; c++) if (grid[r][c] === "K" && !(hero.r === r && hero.c === c)) drawBush(r, c, ts, false);
+    if (superFx) {
+      ctx.save(); ctx.globalAlpha = Math.max(0, superFx.life); ctx.fillStyle = "#ffe66d"; ctx.shadowColor = "#ff9f1c"; ctx.shadowBlur = 30;
+      superFx.line.forEach(p => { ctx.beginPath(); ctx.arc((p[1] + .5) * ts, (p[0] + .5) * ts, ts * .36, 0, Math.PI * 2); ctx.fill(); });
+      ctx.restore(); superFx.life -= dt / 600; if (superFx.life <= 0) superFx = null;
+    }
+    drawHero(ts);
+    for (let r = 0; r < ROWS; r++) for (let c = 0; c < COLS; c++) if (grid[r][c] === "K" && hero.r === r && hero.c === c) drawBush(r, c, ts, true);
+    if (anim) { anim.t += dt / ((anim.type === "jump" ? 520 : 340) / speed); if (anim.t >= 1) anim = null; }
+    particles = particles.filter(p => p.life > 0);
+    particles.forEach(p => { p.x += p.vx * dt / 16; p.y += p.vy * dt / 16; p.vy += (p.conf ? 0.03 : 0.12) * dt / 16; p.life -= dt / (p.conf ? 1800 : 700); ctx.globalAlpha = Math.max(0, Math.min(1, p.life)); ctx.fillStyle = p.color; ctx.fillRect(p.x, p.y, p.size, p.size); });
+    ctx.globalAlpha = 1;
+    floats = floats.filter(f => f.life > 0);
+    floats.forEach(f => { f.y -= dt / 30; f.life -= dt / 1100; ctx.globalAlpha = Math.max(0, f.life); ctx.font = "900 " + ts * .22 + "px Unbounded, Onest, sans-serif"; ctx.textAlign = "center"; ctx.lineWidth = 4; ctx.strokeStyle = "#1b0d3d"; ctx.strokeText(f.text, f.x, f.y); ctx.fillStyle = f.color; ctx.fillText(f.text, f.x, f.y); });
+    ctx.globalAlpha = 1;
+    ctx.restore();
+    requestAnimationFrame(renderLoop);
+  }
+
+  function buildHeroModal(){
+    ui.heroesGrid.innerHTML = "";
+    HEROES.forEach(h => {
+      const b = document.createElement("button"); b.type = "button"; b.className = "hero-card" + (h.id === progress.hero ? " sel" : ""); b.dataset.hero = h.id;
+      b.innerHTML = '<img src="' + h.img + '" alt="' + h.name + '"><b>' + h.name + "</b><small>" + h.role + "</small>";
+      b.addEventListener("click", () => { progress.hero = h.id; saveProgress(); sfx.click(); buildHeroModal(); updateHeroChip(); ui.coachLine.textContent = h.name + ": «" + h.lines[levelIdx % h.lines.length] + "»"; });
+      ui.heroesGrid.appendChild(b);
+    });
+  }
+  function updateHeroChip(){ ui.heroMini.src = heroDef().img; ui.heroChipName.textContent = heroDef().name; ui.coachImg.src = heroDef().img; }
+  function updateSoundBtn(){ ui.btnSound.textContent = progress.sound ? "🔊 Звук: вкл" : "🔇 Звук: выкл"; }
+
+  function drawCert(){
+    const cv = $("certCanvas"), c = cv.getContext("2d"), W = cv.width, H = cv.height;
+    const g = c.createLinearGradient(0, 0, W, H); g.addColorStop(0, "#3b1d8f"); g.addColorStop(.5, "#7b2fd1"); g.addColorStop(1, "#c7247a");
+    c.fillStyle = g; c.fillRect(0, 0, W, H);
+    c.fillStyle = "rgba(255,210,63,.12)";
+    for (let i = 0; i < 40; i++) { const x = (i * 173) % W, y = (i * 97) % H; c.beginPath(); c.arc(x, y, 6 + (i % 4) * 3, 0, Math.PI * 2); c.fill(); }
+    c.strokeStyle = "#ffd23f"; c.lineWidth = 14; rr(c, 30, 30, W - 60, H - 60, 30); c.stroke();
+    c.strokeStyle = "#fff"; c.lineWidth = 3; rr(c, 52, 52, W - 104, H - 104, 22); c.stroke();
+    c.textAlign = "center";
+    c.fillStyle = "#ffd23f"; c.font = "900 44px Unbounded, Onest, sans-serif"; c.fillText("СЕРТИФИКАТ", W / 2, 140);
+    c.fillStyle = "#fff"; c.font = "900 70px Unbounded, Onest, sans-serif"; c.fillText("Чемпион Код-Арены", W / 2, 225);
+    c.font = "600 30px Onest, sans-serif"; c.fillStyle = "#ffe9a3"; c.fillText("Час кода · Битва героев · 1-11 классы", W / 2, 275);
+    c.fillStyle = "#fff"; c.font = "600 32px Onest, sans-serif"; c.fillText("Награждается", W / 2, 345);
+    const nm = ($("certName").value || "").trim() || "Юный программист";
+    c.fillStyle = "#ffd23f"; c.font = "900 60px Unbounded, Onest, sans-serif"; c.fillText(nm, W / 2, 420);
+    const im = heroImages[heroDef().id];
+    if (im && im.complete && im.naturalWidth) {
+      c.save(); c.beginPath(); c.arc(W / 2, 600, 130, 0, Math.PI * 2); c.clip(); c.drawImage(im, W / 2 - 130, 440, 260, 260); c.restore();
+      c.strokeStyle = "#ffd23f"; c.lineWidth = 8; c.beginPath(); c.arc(W / 2, 600, 130, 0, Math.PI * 2); c.stroke();
+    }
+    let total = 0; LEVELS.forEach(L => total += progress.stars[String(L.id)] || 0);
+    c.fillStyle = "#fff"; c.font = "700 32px Onest, sans-serif";
+    c.fillText("Боец: " + heroDef().name + "  ·  Звёзд: " + total + " из 30", W / 2, 790);
+    c.font = "600 28px Onest, sans-serif"; c.fillText("Пройдены все 10 тактических уровней: блоки и код Python", W / 2, 835);
+    const d = new Date(); c.fillText("Дата: " + String(d.getDate()).padStart(2, "0") + "." + String(d.getMonth() + 1).padStart(2, "0") + "." + d.getFullYear(), W / 2, 878);
+    c.fillStyle = "#ffe9a3"; c.font = "700 26px Onest, sans-serif"; c.fillText("Автор: SKAi | Instagram @skaibynadezhda | WhatsApp +7 776 022 12 92", W / 2, 930);
+  }
+  function openCert(){ $("certName").value = progress.name || ""; ui.winModal.classList.remove("open"); ui.certModal.classList.add("open"); const im = heroImages[heroDef().id]; if (im && !im.complete) im.addEventListener("load", drawCert, { once: true }); drawCert(); }
+
+  ui.btnRun.addEventListener("click", () => { ensureAudio(); runProgram(); });
+  ui.btnStep.addEventListener("click", () => { ensureAudio(); stepProgram(); });
+  ui.btnReset.addEventListener("click", () => resetAll());
+  ui.btnHint.addEventListener("click", () => {
+    const L = level(); hintIdx++;
+    if (hintIdx === 1) setStatus("Подсказка: " + L.hint);
+    else if (hintIdx === 2) setStatus("Подсказка: " + L.hint + " Нажми «Подсказка» ещё раз, чтобы увидеть решение.");
+    else if (mode === "blocks") { program = fromSpec(L.solB); target = { list: program, label: "основная программа" }; renderProgram(); setStatus("Решение собрано из блоков. Нажми «Запуск» и посмотри, как оно работает!"); }
+    else { ui.codeEditor.value = L.solPy + "\n"; updateCodeCounter(); setStatus("Решение вставлено в редактор. Нажми «Запуск» и посмотри, как оно работает!"); }
+  });
+  ui.btnSpeed.addEventListener("click", () => { speed = speed === 1 ? 2 : (speed === 2 ? 4 : 1); ui.btnSpeed.textContent = "⏩ x" + speed; });
+  ui.btnSound.addEventListener("click", () => { progress.sound = !progress.sound; saveProgress(); updateSoundBtn(); if (progress.sound) { ensureAudio(); sfx.click(); } });
+  $("btnHeroOpen").addEventListener("click", () => { buildHeroModal(); ui.heroModal.classList.add("open"); });
+  $("btnStartPlay").addEventListener("click", () => { progress.welcomed = true; saveProgress(); ui.heroModal.classList.remove("open"); ensureAudio(); });
+  $("btnMainTarget").addEventListener("click", () => selectTarget(program, "основная программа"));
+  $("btnClearProg").addEventListener("click", () => { program = []; blockPrograms[levelIdx] = program; target = { list: program, label: "основная программа" }; renderProgram(); resetAll(); });
+  $("btnClearCode").addEventListener("click", () => { ui.codeEditor.value = ""; updateCodeCounter(); resetAll(); });
+  $("btnFromBlocks").addEventListener("click", () => { ui.codeEditor.value = blocksToPy(program); updateCodeCounter(); });
+  ui.codeEditor.addEventListener("input", updateCodeCounter);
+  ui.codeEditor.addEventListener("keydown", e => { if (e.key === "Tab") { e.preventDefault(); const s = ui.codeEditor.selectionStart; ui.codeEditor.setRangeText("    ", s, ui.codeEditor.selectionEnd, "end"); } });
+  ui.tabBlocks.addEventListener("click", () => setMode("blocks"));
+  ui.tabCode.addEventListener("click", () => setMode("code"));
+  $("btnWinReplay").addEventListener("click", () => { ui.winModal.classList.remove("open"); resetAll(); });
+  $("btnWinNext").addEventListener("click", () => { ui.winModal.classList.remove("open"); saveCurrentProgram(); if (levelIdx < 9) loadLevel(levelIdx + 1); else openCert(); });
+  $("btnCertClose").addEventListener("click", () => ui.certModal.classList.remove("open"));
+  $("certName").addEventListener("input", () => { progress.name = $("certName").value; saveProgress(); drawCert(); });
+  $("btnCertDownload").addEventListener("click", () => {
+    drawCert();
+    const a = document.createElement("a"); a.href = $("certCanvas").toDataURL("image/png"); a.download = "sertifikat_chempion_kod_areny.png"; document.body.appendChild(a); a.click(); setTimeout(() => a.remove(), 1000);
+  });
+
+  function buildChips(){
+    const chips = ["вперёд()", "налево()", "направо()", "атака()", "супер()", "for i in range(4):", "if стена():", "if гем():", "if турель():", "if враг():", "else:", "def проход():", "проход()"];
+    ui.codeChips.innerHTML = "";
+    chips.forEach(ch => {
+      const b = document.createElement("button"); b.type = "button"; b.className = "blk c-turn"; b.textContent = ch;
+      b.addEventListener("click", () => {
+        const ta = ui.codeEditor; const s = ta.selectionStart; const v = ta.value;
+        let ins = ch;
+        if (s > 0 && v[s - 1] !== "\n") ins = "\n" + ins;
+        if (ch.endsWith(":")) ins += "\n    "; else ins += "\n";
+        ta.setRangeText(ins, s, ta.selectionEnd, "end"); ta.focus(); updateCodeCounter();
+      });
+      ui.codeChips.appendChild(b);
+    });
+  }
+
+  window.__KODARENA__ = {
+    loadLevel: i => { saveCurrentProgram(); loadLevel(i); },
+    setMode,
+    setBlocks: spec => { program = fromSpec(spec); target = { list: program, label: "основная программа" }; renderProgram(); },
+    setCode: txt => { ui.codeEditor.value = txt; updateCodeCounter(); },
+    instant,
+    solutions: () => LEVELS.map(L => ({ id: L.id, solB: L.solB, solPy: L.solPy, optimal: L.optimal })),
+    openCert,
+    state: () => ({ level: levelIdx + 1, mode, hero: Object.assign({}, hero), stats: Object.assign({}, stats), levelWon, failed, blocks: countNodes(program) })
+  };
+
+  buildChips(); updateSoundBtn(); updateHeroChip(); buildHeroModal();
+  loadLevel(0);
+  if (!progress.welcomed) ui.heroModal.classList.add("open");
+  requestAnimationFrame(renderLoop);
+})();
+</script>
+</body>
+</html>
