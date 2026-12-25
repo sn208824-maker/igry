@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Код будущего: Информатика и ИИ — печатная настольная игра · SkAi</title>
+<meta name="description" content="Печатная настольная игра-ходилка «Код будущего: Информатика и ИИ» для 5–8 классов. PDF, 9 страниц А4. Автор и разработчик: SkAi Сагидуллина Надежда Юрьевна.">
+<link rel="icon" href="../favicon.svg">
+<style>
+:root{--sap:#0D3B66;--sap2:#08294a;--teal:#0E8A8A;--teal2:#17b3a3;--gold:#D4A017;--gold2:#f3c64d;--ink:#12304f}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{font-family:"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;color:#fff;min-height:100vh;
+ background:radial-gradient(circle at 8% 0%,rgba(14,138,138,.45),transparent 42%),radial-gradient(circle at 95% 8%,rgba(212,160,23,.30),transparent 40%),linear-gradient(165deg,var(--sap) 0%,#0a3158 60%,var(--sap2) 100%);
+ background-attachment:fixed}
+.orn{height:26px;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='80' height='26' viewBox='0 0 80 26'><path d='M40 3c-6 0-9 5-6 9 2 3 6 3 6-1 0-2-2-3-3-2M40 3c6 0 9 5 6 9-2 3-6 3-6-1 0-2 2-3 3-2' fill='none' stroke='%23f3c64d' stroke-width='1.6'/><path d='M0 13h22M58 13h22M26 13l4-5 4 5-4 5zM46 13l4-5 4 5-4 5z' fill='none' stroke='%23D4A017' stroke-width='1.4'/><circle cx='40' cy='22' r='1.6' fill='%23f3c64d'/></svg>");background-repeat:repeat-x;background-position:center;opacity:.9}
+.wrap{max-width:1120px;margin:0 auto;padding:18px 16px 30px}
+.brand{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+.logo{background:linear-gradient(135deg,var(--gold2),var(--gold));color:var(--sap2);font-weight:800;padding:6px 16px;border-radius:999px;letter-spacing:.5px;box-shadow:0 4px 14px rgba(0,0,0,.25)}
+.pill{border:1px solid rgba(243,198,77,.6);color:#ffe9a8;padding:6px 14px;border-radius:999px;font-size:14px;background:rgba(255,255,255,.06)}
+.hero{display:grid;grid-template-columns:1.05fr .95fr;gap:26px;align-items:center;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);border-radius:26px;padding:28px;backdrop-filter:blur(6px);box-shadow:0 18px 50px rgba(0,0,0,.3)}
+h1{margin:0 0 6px;font-size:clamp(30px,5vw,52px);line-height:1.05;background:linear-gradient(180deg,#fff3b0,#f3c64d 55%,#d99a10);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 2px 0 rgba(0,0,0,.25))}
+.sub{font-size:clamp(19px,2.6vw,28px);font-weight:700;margin:0 0 14px}
+.lead{font-size:17px;line-height:1.5;color:#e6f1fb;margin:0 0 16px}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px}
+.tag{padding:6px 13px;border-radius:999px;font-weight:700;font-size:14px;color:var(--sap2)}
+.t1{background:#ffd45c}.t2{background:#8ff0d8}.t3{background:#ffb3d1}.t4{background:#bcd8ff}
+.dl{display:inline-flex;align-items:center;gap:12px;background:linear-gradient(135deg,#f7cf55,#d99a10);color:#1b2a3d;font-weight:800;font-size:clamp(18px,2.4vw,24px);padding:16px 30px;border-radius:18px;text-decoration:none;box-shadow:0 10px 26px rgba(212,160,23,.45),inset 0 -3px 0 rgba(0,0,0,.15);transition:transform .15s}
+.dl:hover,.dl:focus-visible{transform:translateY(-2px) scale(1.02)}
+.dl svg{width:28px;height:28px;flex:none}
+.dlnote{margin-top:10px;font-size:14px;color:#cfe3f5}
+.heroimg{display:block;width:100%;border-radius:18px;border:3px solid var(--gold2);box-shadow:0 14px 34px rgba(0,0,0,.35);cursor:zoom-in;background:#fff}
+section.block{margin-top:26px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);border-radius:24px;padding:24px}
+h2{margin:0 0 16px;font-size:clamp(22px,3vw,30px);color:#ffe9a8;display:flex;align-items:center;gap:10px}
+h2::before{content:"";width:10px;height:28px;border-radius:4px;background:linear-gradient(var(--teal2),var(--gold))}
+.kit{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.k{background:rgba(255,255,255,.92);color:var(--ink);border-radius:16px;padding:16px;border-top:5px solid var(--teal)}
+.k:nth-child(2n){border-top-color:var(--gold)}
+.k b{display:block;font-size:17px;margin-bottom:6px;color:var(--sap)}
+.k span{font-size:15px;line-height:1.45}
+.k .pg{display:inline-block;font-size:12px;font-weight:800;color:#fff;background:var(--teal);border-radius:999px;padding:2px 9px;margin-bottom:8px}
+.gal{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.gal figure{margin:0;background:rgba(255,255,255,.92);border-radius:16px;padding:8px;cursor:zoom-in;transition:transform .15s}
+.gal figure:hover{transform:translateY(-3px)}
+.gal img{display:block;width:100%;height:auto;border-radius:10px}
+.gal figcaption{color:var(--ink);font-weight:700;text-align:center;padding:8px 4px 4px;font-size:15px}
+.gal .wide{grid-column:span 2}
+.steps{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:0;padding:0;list-style:none;counter-reset:s}
+.steps li{counter-increment:s;background:rgba(255,255,255,.92);color:var(--ink);border-radius:14px;padding:14px 14px 14px 56px;position:relative;line-height:1.45;font-size:15.5px}
+.steps li::before{content:counter(s);position:absolute;left:14px;top:12px;width:30px;height:30px;border-radius:50%;background:linear-gradient(135deg,var(--teal2),var(--teal));color:#fff;font-weight:800;display:flex;align-items:center;justify-content:center}
+footer{margin-top:28px;text-align:center;color:#ffe9a8;font-weight:600;font-size:15px;padding:10px}
+dialog{border:none;padding:0;background:transparent;max-width:96vw;max-height:96vh}
+dialog::backdrop{background:rgba(4,16,30,.86)}
+dialog img{display:block;max-width:96vw;max-height:88vh;border-radius:12px;background:#fff}
+dialog .x{position:fixed;top:12px;right:14px;width:46px;height:46px;border-radius:50%;border:none;background:var(--gold2);color:var(--sap2);font-size:26px;font-weight:800;cursor:pointer}
+@media (max-width:860px){.hero{grid-template-columns:1fr;padding:20px}.kit{grid-template-columns:1fr 1fr}.gal{grid-template-columns:1fr 1fr}.steps{grid-template-columns:1fr}}
+@media (max-width:480px){.kit{grid-template-columns:1fr}.wrap{padding:12px 10px 24px}.dl{width:100%;justify-content:center;padding:16px 14px}}
+@media print{body{background:#fff;color:#000}.dl{display:none}}
+</style>
+</head>
+<body>
+<div class="orn" aria-hidden="true"></div>
+<div class="wrap">
+  <div class="brand"><span class="logo">SkAi</span><span class="pill">Настольная игра · print-and-play · PDF для печати</span></div>
+
+  <header class="hero">
+    <div>
+      <h1>Код будущего</h1>
+      <p class="sub">Информатика и искусственный интеллект</p>
+      <p class="lead">Печатная настольная игра-ходилка для 5–8 классов. Бросайте кубик, отвечайте на вопросы и первыми дойдите до финиша! Комплект готов к печати на обычном принтере: 9 страниц А4.</p>
+      <div class="tags"><span class="tag t1">5–8 классы</span><span class="tag t2">2–6 игроков</span><span class="tag t3">25–35 минут</span><span class="tag t4">38 клеток · 36 карточек</span></div>
+      <a class="dl" href="nastolnaya-igra-informatika-ii-skai.pdf" download>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="M7 10l5 5 5-5"/><path d="M4 20h16"/></svg>
+        Скачать PDF (9 страниц А4)</a>
+      <div class="dlnote">Файл откроется или сохранится на ваше устройство. Можно распечатать сразу или показать на экране.</div>
+    </div>
+    <img class="heroimg" src="img/preview-cover.webp" alt="Обложка игры «Код будущего: Информатика и ИИ»" data-full="img/preview-cover.webp">
+  </header>
+
+  <section class="block">
+    <h2>Что входит в комплект</h2>
+    <div class="kit">
+      <div class="k"><span class="pg">Стр. 1</span><b>Обложка и правила</b><span>Правила игры в 5 шагов, описание специальных клеток и памятка учителю.</span></div>
+      <div class="k"><span class="pg">Стр. 2–3</span><b>Игровое поле А3</b><span>Два листа А4, которые склеиваются встык: 38 клеток, 3 телепорта, клетки «Вопрос», «ИИ-челлендж», «Бонус +2» и «Баг −2».</span></div>
+      <div class="k"><span class="pg">Стр. 4–7</span><b>36 карточек с заданиями</b><span>По 12 карточек в категориях «Алгоритмы и Код», «Искусственный интеллект» и «Кибербезопасность», с пунктирными линиями разреза.</span></div>
+      <div class="k"><span class="pg">Стр. 8</span><b>Фишки, кубик и жетоны</b><span>6 фишек-персонажей на подставках (школьники, робот-помощник и барс Барыс), развёртка кубика и 6 бонусных жетонов.</span></div>
+      <div class="k"><span class="pg">Стр. 9</span><b>Лист ответов</b><span>Ответы с пояснениями для ведущего (учителя или ученика-помощника).</span></div>
+      <div class="k"><span class="pg">Темы</span><b>По школьной программе</b><span>Алгоритмы, двоичная система, блок-схемы, основы искусственного интеллекта и безопасное поведение в сети.</span></div>
+    </div>
+  </section>
+
+  <section class="block">
+    <h2>Превью страниц</h2>
+    <div class="gal">
+      <figure data-full="img/preview-cover.webp"><img src="img/preview-cover.webp" alt="Обложка и правила" loading="lazy"><figcaption>Обложка и правила</figcaption></figure>
+      <figure class="wide" data-full="img/preview-board.webp"><img src="img/preview-board.webp" alt="Игровое поле А3" loading="lazy"><figcaption>Игровое поле А3 (стр. 2–3)</figcaption></figure>
+      <figure data-full="img/preview-cards.webp"><img src="img/preview-cards.webp" alt="Карточки с заданиями" loading="lazy"><figcaption>Карточки с заданиями</figcaption></figure>
+      <figure data-full="img/preview-cutout.webp"><img src="img/preview-cutout.webp" alt="Фишки, кубик и жетоны" loading="lazy"><figcaption>Фишки, кубик и жетоны</figcaption></figure>
+    </div>
+    <p class="dlnote">Нажмите на любую картинку, чтобы увеличить её.</p>
+  </section>
+
+  <section class="block">
+    <h2>Памятка по печати и склейке</h2>
+    <ol class="steps">
+      <li>Распечатайте стр. 2–3 (поле), стр. 4–7 (карточки), можно на плотной бумаге, и стр. 8 (фишки, кубик, жетоны). Стр. 9 — только для ведущего.</li>
+      <li><b>Склейте поле:</b> обрежьте правое поле стр. 2 по пунктиру, приложите стр. 3 встык и закрепите скотчем с обратной стороны — получится лист А3.</li>
+      <li>Карточки разрежьте по пунктиру. Стопка «А» — для клеток «Вопрос», стопка «И» — для клеток «ИИ-челлендж».</li>
+      <li>Фишки вырежьте по пунктиру, согните подставку назад по синей линии сгиба, боковые клапаны загните внутрь и склейте их между собой.</li>
+      <li>Кубик: вырежьте развёртку по пунктиру, согните по синим линиям, склейте клапаны и дайте клею высохнуть.</li>
+      <li>На уроке: 5 минут — подготовка и правила, 25–30 минут — игра в группах по 2–6 человек, 5 минут — итог: какие вопросы были самыми трудными.</li>
+    </ol>
+  </section>
+
+  <footer>
+    <div class="orn" aria-hidden="true" style="margin-bottom:12px"></div>
+    Автор и разработчик: SkAi Сагидуллина Надежда Юрьевна · @skaibynadezhda
+  </footer>
+</div>
+
+<dialog id="lb" aria-label="Увеличенное превью">
+  <button class="x" type="button" aria-label="Закрыть">×</button>
+  <img id="lbimg" src="img/preview-cover.webp" alt="">
+</dialog>
+<script>
+(function(){
+  var lb=document.getElementById('lb'), img=document.getElementById('lbimg');
+  function open(src,alt){img.src=src;img.alt=alt||'';if(typeof lb.showModal==='function'){lb.showModal();}else{window.open(src,'_blank');}}
+  document.querySelectorAll('[data-full]').forEach(function(el){
+    el.addEventListener('click',function(){var i=el.querySelector('img')||el;open(el.getAttribute('data-full'),i.getAttribute('alt'));});
+  });
+  lb.querySelector('.x').addEventListener('click',function(){lb.close();});
+  lb.addEventListener('click',function(e){if(e.target===lb||e.target===img)lb.close();});
+})();
+</script>
+</body>
+</html>

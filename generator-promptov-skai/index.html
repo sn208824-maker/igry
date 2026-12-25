@@ -1,0 +1,1170 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Генератор промптов SkAi для педагогов</title>
+<meta name="description" content="Мультиформатный генератор промптов SkAi: HTML-квест, командный квиз, тренажёр, виммельбух, печатная настольная игра.">
+<style>
+:root{
+  --navy:#071a3d; --sapphire:#0d2f6b; --sapphire2:#16468f;
+  --turq:#14b8b0; --turq2:#0e8f8a; --turq-soft:#e3f7f6;
+  --gold:#d4a93a; --gold2:#f2cf6b; --gold-soft:#fbf3dc;
+  --ink:#14213d; --muted:#5b6b86; --line:#d9e2f0;
+  --card:#ffffff; --bg:#eef3fb;
+  --radius:18px;
+  --shadow:0 14px 40px rgba(7,26,61,.14);
+  --font:"Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", "DejaVu Sans", sans-serif;
+  --mono:"Cascadia Mono", Consolas, "DejaVu Sans Mono", "Courier New", monospace;
+}
+*{box-sizing:border-box}
+[hidden]{display:none !important}
+html,body{margin:0;padding:0}
+body{
+  font-family:var(--font); color:var(--ink); min-height:100vh;
+  background-color:#0a2350;
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='96' viewBox='0 0 96 96'%3E%3Cg fill='none' stroke='%23f2cf6b' stroke-opacity='.16' stroke-width='1.4'%3E%3Cpath d='M48 6 L60 30 L84 30 L66 46 L74 70 L48 56 L22 70 L30 46 L12 30 L36 30 Z'/%3E%3Cpath d='M48 20 L54 34 L68 34 L57 43 L61 57 L48 49 L35 57 L39 43 L28 34 L42 34 Z'/%3E%3Cpath d='M0 48 L10 38 L20 48 L10 58 Z M76 48 L86 38 L96 48 L86 58 Z M48 86 L58 76 L48 66 L38 76 Z'/%3E%3C/g%3E%3Cg fill='%2314b8b0' fill-opacity='.10'%3E%3Ccircle cx='48' cy='48' r='2.2'/%3E%3Ccircle cx='0' cy='0' r='2'/%3E%3Ccircle cx='96' cy='0' r='2'/%3E%3Ccircle cx='0' cy='96' r='2'/%3E%3Ccircle cx='96' cy='96' r='2'/%3E%3C/g%3E%3C/svg%3E"),
+    radial-gradient(1200px 600px at 10% -10%, #1b4f9c 0%, rgba(27,79,156,0) 60%),
+    radial-gradient(900px 500px at 100% 0%, #0f7f86 0%, rgba(15,127,134,0) 55%),
+    linear-gradient(160deg, #0b2a5e 0%, #071a3d 60%, #06142f 100%);
+  background-attachment:fixed;
+}
+button,input,select,textarea{font-family:inherit}
+.wrap{max-width:1320px;margin:0 auto;padding:22px 18px 40px}
+
+/* ---------- header ---------- */
+.hero{
+  position:relative; overflow:hidden; border-radius:26px; color:#fff;
+  padding:30px 32px 26px;
+  background:linear-gradient(135deg, rgba(13,47,107,.92), rgba(10,35,80,.88) 55%, rgba(14,110,120,.85));
+  border:1px solid rgba(242,207,107,.35);
+  box-shadow:var(--shadow);
+}
+.hero::after{
+  content:""; position:absolute; right:-60px; top:-80px; width:340px; height:340px; border-radius:50%;
+  background:radial-gradient(circle, rgba(242,207,107,.28), rgba(242,207,107,0) 70%); pointer-events:none;
+}
+.brand-row{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.logo{
+  width:58px;height:58px;border-radius:16px;flex:none;display:grid;place-items:center;
+  background:linear-gradient(145deg,var(--gold2),var(--gold)); color:#0b2a5e; font-weight:900; font-size:20px; letter-spacing:.5px;
+  box-shadow:0 8px 20px rgba(212,169,58,.35), inset 0 0 0 2px rgba(255,255,255,.45);
+}
+.eyebrow{font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold2);font-weight:700}
+h1{margin:2px 0 0;font-size:32px;line-height:1.15;font-weight:800}
+.hero p.lead{margin:12px 0 0;max-width:820px;font-size:16px;line-height:1.5;color:#e6eefc}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+.chip{font-size:13px;padding:6px 12px;border-radius:999px;background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.22);color:#f3f7ff}
+.hero-sign{margin-top:16px;font-size:13.5px;color:#f6e7b4}
+
+/* ---------- presets ---------- */
+.presets{
+  margin-top:18px; background:rgba(255,255,255,.96); border-radius:var(--radius); padding:16px 18px;
+  box-shadow:var(--shadow); border:1px solid rgba(255,255,255,.6);
+}
+.presets h2{margin:0 0 4px;font-size:17px;color:var(--sapphire)}
+.presets .sub{margin:0 0 12px;font-size:13.5px;color:var(--muted)}
+.preset-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.preset{
+  text-align:left; cursor:pointer; border-radius:14px; padding:12px 14px; min-height:84px;
+  border:2px solid var(--line); background:linear-gradient(180deg,#fff,#f4f8ff); color:var(--ink);
+  transition:transform .15s, border-color .15s, box-shadow .15s;
+}
+.preset:hover{transform:translateY(-2px);border-color:var(--turq);box-shadow:0 8px 18px rgba(20,184,176,.18)}
+.preset:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.preset .p-ico{font-size:22px;line-height:1}
+.preset .p-title{display:block;font-weight:700;font-size:14.5px;margin-top:6px;color:var(--sapphire)}
+.preset .p-desc{display:block;font-size:12.5px;color:var(--muted);margin-top:2px}
+
+/* ---------- layout ---------- */
+.layout{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);gap:18px;margin-top:18px;align-items:start}
+.panel{background:rgba(255,255,255,.97);border-radius:22px;box-shadow:var(--shadow);border:1px solid rgba(255,255,255,.65)}
+.form-panel{padding:18px 20px 22px}
+.out-panel{padding:18px 18px 20px;position:sticky;top:14px}
+
+/* ---------- tabs ---------- */
+.tabs-label{font-size:13px;font-weight:700;color:var(--muted);letter-spacing:.06em;text-transform:uppercase;margin:2px 0 10px}
+.tabs{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+.tab{
+  cursor:pointer;border:2px solid var(--line);background:#f6f9fe;border-radius:16px;padding:12px 6px 10px;
+  display:flex;flex-direction:column;align-items:center;gap:6px;color:var(--sapphire);font-weight:700;font-size:13px;line-height:1.2;text-align:center;
+  transition:transform .15s, box-shadow .15s, background .15s, border-color .15s; min-height:92px;
+}
+.tab .t-ico{font-size:26px;line-height:1}
+.tab:hover{transform:translateY(-2px);border-color:#9fd9d6}
+.tab[aria-selected="true"]{
+  color:#fff;border-color:transparent;
+  background:linear-gradient(160deg,var(--sapphire2),var(--sapphire) 60%, #0e7f86);
+  box-shadow:0 10px 22px rgba(13,47,107,.32), inset 0 -3px 0 var(--gold);
+}
+.tab:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.format-note{
+  margin:12px 0 4px;padding:10px 14px;border-radius:12px;background:var(--turq-soft);border-left:4px solid var(--turq);
+  font-size:14px;color:#0d4f55;line-height:1.45;
+}
+
+/* ---------- sections ---------- */
+fieldset{border:0;margin:0;padding:0;min-width:0}
+.section{margin-top:18px;padding-top:16px;border-top:1px dashed var(--line)}
+.section h3{margin:0 0 12px;font-size:16.5px;color:var(--sapphire);display:flex;align-items:center;gap:8px}
+.section h3 .num{width:26px;height:26px;border-radius:8px;display:inline-grid;place-items:center;font-size:13px;color:#0b2a5e;background:linear-gradient(145deg,var(--gold2),var(--gold));flex:none}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px 14px}
+.field{display:flex;flex-direction:column;gap:6px;min-width:0}
+.field.full{grid-column:1 / -1}
+label,.lbl{font-weight:650;font-size:14px;color:#243454}
+.hint{font-size:12.5px;color:var(--muted);line-height:1.35}
+input[type=text],input[type=number],select,textarea{
+  width:100%;padding:11px 13px;border:2px solid var(--line);border-radius:12px;font-size:15px;color:var(--ink);background:#fff;
+  transition:border-color .15s, box-shadow .15s;
+}
+textarea{resize:vertical;min-height:76px;line-height:1.45}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--turq);box-shadow:0 0 0 4px rgba(20,184,176,.16)}
+input.invalid{border-color:#d9534f;box-shadow:0 0 0 4px rgba(217,83,79,.14)}
+.checks{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.check{
+  display:flex;align-items:flex-start;gap:10px;padding:10px 12px;border:2px solid var(--line);border-radius:12px;background:#fbfdff;cursor:pointer;
+  font-size:14px;line-height:1.3;font-weight:500;color:#243454;transition:border-color .15s, background .15s;
+}
+.check:hover{border-color:#9fd9d6}
+.check input{width:20px;height:20px;margin:0;accent-color:var(--turq2);flex:none}
+.check:has(input:checked){border-color:var(--turq);background:var(--turq-soft)}
+.check small{display:block;color:var(--muted);font-size:12px;margin-top:2px}
+.inline-check{margin-top:2px}
+.dyn{animation:fadein .28s ease}
+@keyframes fadein{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
+.btn{
+  cursor:pointer;border:0;border-radius:14px;padding:13px 18px;font-size:15.5px;font-weight:750;min-height:48px;
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;transition:transform .12s, box-shadow .15s, filter .15s;
+}
+.btn:active{transform:translateY(1px)}
+.btn:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.btn-primary{flex:1 1 220px;color:#0b2a5e;background:linear-gradient(135deg,var(--gold2),var(--gold));box-shadow:0 10px 22px rgba(212,169,58,.35)}
+.btn-primary:hover{filter:brightness(1.04)}
+.btn-ghost{background:#eef3fb;color:var(--sapphire);border:2px solid var(--line)}
+.btn-ghost:hover{border-color:var(--turq)}
+.btn-copy{background:linear-gradient(135deg,var(--turq),var(--turq2));color:#fff;box-shadow:0 8px 18px rgba(20,184,176,.3)}
+.btn-dl{background:linear-gradient(135deg,var(--sapphire2),var(--sapphire));color:#fff}
+.btn-clear{background:#fff;color:#8a3b3b;border:2px solid #f0d4d4}
+
+/* ---------- output ---------- */
+.out-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.out-head h2{margin:0;font-size:19px;color:var(--sapphire)}
+.live{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;color:var(--turq2);font-weight:700}
+.live i{width:9px;height:9px;border-radius:50%;background:var(--turq);box-shadow:0 0 0 4px rgba(20,184,176,.18);display:inline-block}
+.stats{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+.stat{font-size:12.5px;padding:5px 10px;border-radius:999px;background:#f1f5fc;border:1px solid var(--line);color:#33456a}
+.stat b{color:var(--sapphire)}
+#promptOut{
+  width:100%;height:560px;resize:vertical;font-family:var(--mono);font-size:13px;line-height:1.55;
+  background:#071a3d;color:#e8f0ff;border:2px solid #12305f;border-radius:14px;padding:14px 16px;white-space:pre-wrap;
+}
+#promptOut::placeholder{color:#8fa3c7}
+.out-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.out-actions .btn{flex:1 1 140px;font-size:15px}
+.how{margin-top:12px;font-size:13px;color:var(--muted);line-height:1.45}
+.how b{color:var(--sapphire)}
+
+footer{margin-top:22px;text-align:center;color:#f6e7b4;font-size:14px;line-height:1.6}
+footer .small{color:#c9d6ee;font-size:12.5px}
+
+/* toast */
+#toast{
+  position:fixed;left:50%;bottom:26px;transform:translate(-50%,20px);opacity:0;pointer-events:none;
+  background:linear-gradient(135deg,#0e8f8a,#0b6f74);color:#fff;padding:13px 22px;border-radius:999px;font-weight:700;font-size:15px;
+  box-shadow:0 14px 30px rgba(0,0,0,.28);transition:opacity .2s, transform .2s;z-index:50;border:1px solid rgba(242,207,107,.6);
+}
+#toast.show{opacity:1;transform:translate(-50%,0)}
+
+/* mobile jump */
+.jump{display:none}
+.jump[hidden]{display:none !important}
+
+@media (max-width:1080px){
+  .layout{grid-template-columns:1fr}
+  .out-panel{position:static}
+  #promptOut{height:460px}
+  .preset-grid{grid-template-columns:repeat(2,1fr)}
+}
+@media (max-width:640px){
+  .wrap{padding:12px 10px 90px}
+  .hero{padding:20px 16px 18px;border-radius:20px}
+  h1{font-size:24px}
+  .logo{width:48px;height:48px;font-size:17px;border-radius:14px}
+  .hero p.lead{font-size:14.5px}
+  .form-panel,.out-panel{padding:14px 12px 16px;border-radius:18px}
+  .tabs{grid-template-columns:repeat(6,1fr);gap:7px}
+  .tab{grid-column:span 2;min-height:78px;padding:9px 4px 8px;font-size:12.5px;border-radius:14px}
+  .tab:nth-child(4){grid-column:2 / span 2}
+  .tab:nth-child(5){grid-column:4 / span 2}
+  .tab .t-ico{font-size:23px}
+  .grid2,.checks{grid-template-columns:1fr}
+  .preset-grid{grid-template-columns:1fr 1fr}
+  .preset{min-height:0;padding:10px}
+  input[type=text],input[type=number],select,textarea{font-size:16px}
+  #promptOut{height:420px;font-size:12.5px}
+  .jump{
+    display:flex;position:fixed;right:12px;bottom:14px;z-index:40;border:0;border-radius:999px;padding:12px 16px;min-height:48px;
+    background:linear-gradient(135deg,var(--gold2),var(--gold));color:#0b2a5e;font-weight:800;font-size:14px;box-shadow:0 10px 24px rgba(0,0,0,.3);
+    align-items:center;gap:6px;cursor:pointer;
+  }
+}
+@media print{
+  body{background:#fff}
+  .presets,.form-panel,.jump,#toast,.hero .chips{display:none}
+  .out-panel{box-shadow:none}
+  #promptOut{height:auto;color:#000;background:#fff;border:1px solid #999}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="hero">
+    <div class="brand-row">
+      <div class="logo" aria-hidden="true">SkAi</div>
+      <div>
+        <div class="eyebrow">Инструмент для педагогов · работает офлайн</div>
+        <h1>Мультиформатный генератор промптов</h1>
+      </div>
+    </div>
+    <p class="lead">Выберите формат, заполните поля — и получите готовый подробный промпт для нейросети (ChatGPT, Claude, Grok, Gemini). Пять форматов учебных материалов в одном файле, с учётом школьной программы Казахстана.</p>
+    <div class="chips">
+      <span class="chip">🗺 HTML-квест</span>
+      <span class="chip">🏆 Командный квиз</span>
+      <span class="chip">🎯 Тренажёр / тест</span>
+      <span class="chip">🔍 Виммельбух</span>
+      <span class="chip">🎲 Настольная игра PDF</span>
+    </div>
+    <div class="hero-sign">Автор и разработчик: SkAi Сагидуллина Надежда Юрьевна · @skaibynadezhda</div>
+  </header>
+
+  <section class="presets" aria-label="Быстрые примеры">
+    <h2>⚡ Быстрые примеры для демонстрации</h2>
+    <p class="sub">Один клик — форма заполняется, и готовый промпт появляется сразу.</p>
+    <div class="preset-grid" id="presetGrid"></div>
+  </section>
+
+  <main class="layout">
+    <form class="panel form-panel" id="genForm" autocomplete="off" novalidate>
+      <div class="tabs-label">1 · Выберите формат материала</div>
+      <div class="tabs" role="tablist" aria-label="Формат материала" id="tabs"></div>
+      <div class="format-note" id="formatNote"></div>
+
+      <div class="section">
+        <h3><span class="num">2</span>Предмет, тема и класс</h3>
+        <div class="grid2">
+          <div class="field">
+            <label for="subject">Предмет</label>
+            <select id="subject"></select>
+          </div>
+          <div class="field" id="subjectCustomWrap" hidden>
+            <label for="subjectCustom">Свой предмет</label>
+            <input type="text" id="subjectCustom" placeholder="Например: Робототехника">
+          </div>
+          <div class="field full">
+            <label for="topic">Тема урока *</label>
+            <input type="text" id="topic" placeholder="Например: Алгоритмы с ветвлением">
+            <span class="hint">Единственное поле, которое желательно заполнить. Остальное можно оставить по умолчанию.</span>
+          </div>
+          <div class="field">
+            <label for="grade">Класс / возраст</label>
+            <select id="grade"></select>
+          </div>
+          <div class="field">
+            <label for="lang">Язык игры / материала</label>
+            <select id="lang">
+              <option value="ru">Русский</option>
+              <option value="kk">Қазақша</option>
+              <option value="bi">Двуязычный (РУС + ҚАЗ)</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="duration">Длительность</label>
+            <select id="duration">
+              <option>10–15 мин</option>
+              <option selected>20–30 мин</option>
+              <option>40–45 мин</option>
+              <option>Свободный формат</option>
+            </select>
+          </div>
+          <div class="field" style="justify-content:flex-end">
+            <label class="check inline-check"><input type="checkbox" id="goso" checked><span>С учётом школьной программы РК (ГОСО)<small>Задания по программе Казахстана, только проверенные факты</small></span></label>
+          </div>
+          <div class="field full">
+            <label for="goals">Учебные цели / ожидаемые результаты</label>
+            <textarea id="goals" placeholder="Например: ученик объясняет, что такое цикл, и составляет алгоритм с повторением. Если оставить пустым — нейросеть сформулирует цели сама."></textarea>
+          </div>
+        </div>
+      </div>
+
+      <div class="section dyn" id="dynSection">
+        <h3><span class="num">3</span><span id="dynTitle">Настройки формата</span></h3>
+        <div id="dynFields"></div>
+      </div>
+
+      <div class="section">
+        <h3><span class="num">4</span>Функции и возможности</h3>
+        <div class="checks" id="optChecks"></div>
+      </div>
+
+      <div class="section">
+        <h3><span class="num">5</span>Дизайн и оформление</h3>
+        <div class="grid2">
+          <div class="field full">
+            <label for="style">Стиль дизайна</label>
+            <select id="style"></select>
+            <span class="hint" id="styleHint"></span>
+          </div>
+          <div class="field full">
+            <label for="wishes">Дополнительные пожелания</label>
+            <textarea id="wishes" placeholder="Например: добавить персонажа-помощника, казахские пословицы, кнопку печати"></textarea>
+          </div>
+          <div class="field full">
+            <label for="author">Подпись автора в игре <span style="font-weight:400;color:var(--muted)">(необязательно)</span></label>
+            <input type="text" id="author" placeholder="Впишите своё имя, например: Иванова Айгуль Сериковна">
+            <span class="hint">Если оставить пустым, в материале будет место для подписи учителя.</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="actions">
+        <button type="submit" class="btn btn-primary" id="genBtn">✨ Сгенерировать промпт</button>
+        <button type="button" class="btn btn-ghost" id="resetBtn">↺ Сбросить форму</button>
+      </div>
+    </form>
+
+    <section class="panel out-panel" id="outPanel" aria-label="Готовый промпт">
+      <div class="out-head">
+        <h2>📋 Готовый промпт</h2>
+        <span class="live"><i></i>обновляется автоматически</span>
+      </div>
+      <div class="stats">
+        <span class="stat">Формат: <b id="stFormat">—</b></span>
+        <span class="stat">Символов: <b id="stChars">0</b></span>
+        <span class="stat">Слов: <b id="stWords">0</b></span>
+      </div>
+      <textarea id="promptOut" readonly spellcheck="false" aria-label="Текст готового промпта" placeholder="Заполните тему урока и нажмите «Сгенерировать промпт» — или выберите быстрый пример выше."></textarea>
+      <div class="out-actions">
+        <button type="button" class="btn btn-copy" id="copyBtn">📄 Скопировать</button>
+        <button type="button" class="btn btn-dl" id="dlBtn">⬇ Скачать .txt</button>
+        <button type="button" class="btn btn-clear" id="clearBtn">✖ Очистить</button>
+      </div>
+      <p class="how"><b>Как использовать:</b> нажмите «Скопировать» и вставьте промпт в нейросеть. Полученный HTML-файл сохраните с расширением .html и откройте в браузере; для настольной игры попросите нейросеть или программу вёрстки сделать PDF A4.</p>
+    </section>
+  </main>
+
+  <footer>
+    Автор и разработчик: SkAi Сагидуллина Надежда Юрьевна · @skaibynadezhda
+    <div class="small">Генератор работает без интернета. Введённые данные никуда не отправляются и сохраняются только в этом браузере.</div>
+  </footer>
+</div>
+
+<button type="button" class="jump" id="jumpBtn" hidden>📋 К промпту ↓</button>
+<div id="toast" role="status" aria-live="polite">Скопировано!</div>
+
+<script>
+(function(){
+"use strict";
+
+/* ======================= DATA ======================= */
+var FORMATS = [
+  {id:"quest", ico:"🗺", name:"HTML-квест", note:"Сюжетное прохождение по этапам или локациям: ученик решает задания, собирает ключи и доходит до финала."},
+  {id:"quiz", ico:"🏆", name:"Командный квиз для доски", note:"Игра для интерактивной доски: команды по очереди отвечают на вопросы раундов, очки видны на табло."},
+  {id:"trainer", ico:"🎯", name:"Интерактивный тренажёр / тест", note:"Тренировка и проверка знаний: режим с подсказками, экзамен с таймером, разбор ошибок и результат в процентах."},
+  {id:"wimmel", ico:"🔍", name:"Игра-виммельбух", note:"Одна большая иллюстрированная сцена: ученик ищет объекты по теме и выполняет мини-задания при клике."},
+  {id:"board", ico:"🎲", name:"Печатная настольная игра (PDF A4)", note:"Комплект для печати и вырезания: правила, игровое поле, карточки с вопросами, фишки, кубик и лист ответов."}
+];
+
+var SUBJECTS = ["Информатика и искусственный интеллект","Цифровая грамотность и искусственный интеллект","Математика","Алгебра","Геометрия","Русский язык","Русская литература","Казахский язык и литература","Английский язык","История Казахстана","Всемирная история","География","Биология","Физика","Химия","Естествознание","Познание мира","Художественный труд","Музыка","Физическая культура","Начальная школа (смешанные предметы)","Классный час / воспитательная работа"];
+
+var GRADES = ["1 класс","2 класс","3 класс","4 класс","5 класс","6 класс","7 класс","8 класс","9 класс","10 класс","11 класс","Студенты колледжа / вуза","Взрослые (педагоги)"];
+
+var STYLES = [
+  {v:"auto", t:"Авто — по возрасту (рекомендуется)"},
+  {v:"pixar", t:"3D-иллюстрация Pixar с казахским национальным колоритом"},
+  {v:"bright", t:"Яркий игровой"},
+  {v:"theme", t:"Тематический (под тему урока)"},
+  {v:"minimal", t:"Минималистичный"},
+  {v:"future", t:"Футуристичный"},
+  {v:"strict", t:"Строгий современный стиль Казахстана (для 8–11 классов)"}
+];
+
+var OPTIONS = [
+  {id:"timer", t:"⏱ Таймер", on:true},
+  {id:"score", t:"⭐ Очки и рейтинг", on:true},
+  {id:"hints", t:"💡 Подсказки", on:true},
+  {id:"progress", t:"📊 Прогресс-бар", on:true},
+  {id:"sound", t:"🔊 Звуковые эффекты (Web Audio API)", on:true},
+  {id:"anim", t:"✨ Анимации", on:true},
+  {id:"adaptive", t:"📱 Адаптивный дизайн (доска + телефон + планшет)", on:true},
+  {id:"save", t:"💾 Сохранение прогресса (localStorage)", on:false},
+  {id:"print", t:"🖨 Режим печати / грамота", on:true},
+  {id:"modes", t:"🧭 Два режима: «На доске» + «Каждый на своём телефоне» (PIN учителя)", on:true}
+];
+
+/* dynamic field definitions */
+var DYN = {
+  quest: [
+    {id:"qType", type:"select", label:"Тип квеста", opts:["Детектив (расследование, улики)","Путешествие (маршрут по локациям)","Лабиринт (выбор пути)","Головоломка (загадки, шифры)","Соревнование (командное соперничество)","Симуляция (ролевая игра, решения)"]},
+    {id:"qStages", type:"number", label:"Количество этапов / локаций", min:3, max:12, val:5, hint:"Оптимально 4–6 этапов"},
+    {id:"qPlot", type:"textarea", label:"Сюжет / легенда", ph:"Если пусто — нейросеть придумает сюжет сама", full:true},
+    {id:"qInv", type:"check", label:"Инвентарь и ключи: за верные ответы ученик получает предметы или ключи, которые открывают финал", on:true, full:true}
+  ],
+  quiz: [
+    {id:"zTeams", type:"select", label:"Количество команд", opts:["2 команды","3 команды","4 команды"]},
+    {id:"zRounds", type:"number", label:"Количество раундов", min:1, max:8, val:4},
+    {id:"zTypes", type:"checks", label:"Типы раундов", opts:["Блиц","Выбор ответа","«Чёрный ящик»","Супер-финал"], on:[true,true,true,true], full:true},
+    {id:"zBoard", type:"check", label:"Табло счёта команд", on:true},
+    {id:"zSound", type:"check", label:"Звуки через Web Audio API", on:true},
+    {id:"zSalute", type:"check", label:"Финальный салют для победителей", on:true}
+  ],
+  trainer: [
+    {id:"tGoal", type:"select", label:"Цель тренажёра", opts:["Подготовка к ЕНТ","Подготовка к МОДО","Подготовка к СОР","Подготовка к СОЧ","Закрепление темы"]},
+    {id:"tCount", type:"number", label:"Количество вопросов", min:5, max:60, val:15},
+    {id:"tTrain", type:"check", label:"Режим «Тренировка» с подсказками и объяснениями", on:true},
+    {id:"tExam", type:"check", label:"Режим «Экзамен» с таймером", on:true},
+    {id:"tReview", type:"check", label:"Разбор ошибок после прохождения", on:true},
+    {id:"tResult", type:"check", label:"Процент выполнения и оценка / грамота", on:true}
+  ],
+  wimmel: [
+    {id:"wCount", type:"select", label:"Количество объектов поиска", opts:["8 объектов","10 объектов","12 объектов"], val:"10 объектов"},
+    {id:"wScene", type:"textarea", label:"Сюжет сцены", ph:"Например: большой двор казахской школы во время праздника Наурыз", full:true},
+    {id:"wMini", type:"check", label:"Мини-задание при клике на найденный объект (вопрос, сопоставление, выбор)", on:true},
+    {id:"wCounter", type:"check", label:"Счётчик находок и список заданий сбоку", on:true}
+  ],
+  board: [
+    {id:"bField", type:"select", label:"Формат игрового поля", opts:["A3 из 2 листов A4 (склейка встык)","A4 (один лист)"]},
+    {id:"bCells", type:"number", label:"Количество клеток", min:20, max:60, val:36},
+    {id:"bCards", type:"number", label:"Количество карточек", min:9, max:72, val:36, hint:"По 9 карточек на лист A4"},
+    {id:"bCats", type:"text", label:"Категории карточек (через запятую)", val:"Алгоритмы и код, Искусственный интеллект, Кибербезопасность", full:true},
+    {id:"bCut", type:"check", label:"Вырезной лист: фишки с подставками, кубик D6 с клапанами, жетоны", on:true},
+    {id:"bAns", type:"check", label:"Лист ответов для учителя", on:true},
+    {id:"bSpecial", type:"check", label:"Спецклетки: вопрос, челлендж, бонус, ловушка, телепорт", on:true}
+  ]
+};
+
+var PRESETS = [
+  {ico:"🗺", title:"Квест по информатике", desc:"6 класс · «Тайна цифрового лабиринта и ИИ»", data:{
+    format:"quest", subject:"Информатика и искусственный интеллект", topic:"Тайна цифрового лабиринта и ИИ", grade:"6 класс", lang:"ru", duration:"40–45 мин", goso:true,
+    goals:"Ученик объясняет понятия «алгоритм», «цикл», «ветвление»; различает данные и информацию; понимает, что такое искусственный интеллект и где он помогает человеку; применяет знания при решении практических заданий.",
+    dyn:{qType:"Лабиринт (выбор пути)", qStages:6, qPlot:"В школьной лаборатории пропал главный ключ от цифрового архива. ИИ-помощник подсказывает: ключ спрятан в лабиринте из шести залов, и пройти дальше можно, только решив задание по информатике. Каждый верный ответ даёт фрагмент ключа.", qInv:true},
+    style:"pixar"}},
+  {ico:"🏆", title:"Командный квиз для доски", desc:"8 класс · «Кибербезопасность и алгоритмы»", data:{
+    format:"quiz", subject:"Информатика и искусственный интеллект", topic:"Кибербезопасность и алгоритмы", grade:"8 класс", lang:"ru", duration:"20–30 мин", goso:true,
+    goals:"Ученик распознаёт признаки фишинга, составляет надёжный пароль, объясняет назначение двухфакторной аутентификации; читает и составляет алгоритмы с ветвлением и циклами.",
+    dyn:{zTeams:"2 команды", zRounds:4, zTypes:[true,true,true,true], zBoard:true, zSound:true, zSalute:true},
+    style:"strict"}},
+  {ico:"🎲", title:"Печатная настольная игра PDF", desc:"5–7 классы · «Код будущего: Информатика и ИИ»", data:{
+    format:"board", subject:"Информатика и искусственный интеллект", topic:"Код будущего: Информатика и ИИ", grade:"5–7 классы", lang:"ru", duration:"20–30 мин", goso:true,
+    goals:"Ученик повторяет алгоритмы, циклы и условия; понимает, как обучается искусственный интеллект; знает правила безопасного поведения в интернете.",
+    dyn:{bField:"A3 из 2 листов A4 (склейка встык)", bCells:36, bCards:36, bCats:"Алгоритмы и код, Искусственный интеллект, Кибербезопасность", bCut:true, bAns:true, bSpecial:true},
+    style:"pixar"}},
+  {ico:"🎯", title:"Тренажёр для подготовки", desc:"9 класс · «Системы счисления» · СОЧ", data:{
+    format:"trainer", subject:"Информатика и искусственный интеллект", topic:"Системы счисления: перевод чисел и арифметика", grade:"9 класс", lang:"ru", duration:"20–30 мин", goso:true,
+    goals:"Ученик переводит числа между двоичной, восьмеричной, десятичной и шестнадцатеричной системами счисления; выполняет сложение в двоичной системе; проверяет результат.",
+    dyn:{tGoal:"Подготовка к СОЧ", tCount:20, tTrain:true, tExam:true, tReview:true, tResult:true},
+    style:"strict"}}
+];
+
+/* ======================= HELPERS ======================= */
+var $ = function(id){ return document.getElementById(id); };
+function esc(s){ return String(s).replace(/[&<>"']/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]; }); }
+function gradeNum(g){ var m = /^(\d+)/.exec(g || ""); return m ? parseInt(m[1], 10) : null; }
+function isSenior(g){
+  if (/Студенты|Взрослые/.test(g || "")) return true;
+  if (/^5–7/.test(g || "")) return false;
+  var n = gradeNum(g); return n !== null && n >= 8;
+}
+
+var state = { format: "quest" };
+var dynValues = {}; // per format stored values
+
+/* ======================= BUILD UI ======================= */
+function buildTabs(){
+  $("tabs").innerHTML = FORMATS.map(function(f){
+    return '<button type="button" class="tab" role="tab" id="tab-' + f.id + '" data-format="' + f.id + '" aria-selected="false"><span class="t-ico" aria-hidden="true">' + f.ico + '</span><span>' + esc(f.name) + '</span></button>';
+  }).join("");
+}
+function buildPresets(){
+  $("presetGrid").innerHTML = PRESETS.map(function(p, i){
+    return '<button type="button" class="preset" data-preset="' + i + '"><span class="p-ico" aria-hidden="true">' + p.ico + '</span><span class="p-title">' + esc(p.title) + '</span><span class="p-desc">' + esc(p.desc) + '</span></button>';
+  }).join("");
+}
+function buildSubjects(){
+  $("subject").innerHTML = SUBJECTS.map(function(s){ return '<option>' + esc(s) + '</option>'; }).join("") + '<option value="__custom">Другой предмет (вписать)</option>';
+}
+function buildGrades(){
+  $("grade").innerHTML = GRADES.map(function(s){ return '<option' + (s === "6 класс" ? " selected" : "") + '>' + esc(s) + '</option>'; }).join("") + '<option>5–7 классы</option>';
+}
+function buildStyles(){
+  $("style").innerHTML = STYLES.map(function(s){ return '<option value="' + s.v + '">' + esc(s.t) + '</option>'; }).join("");
+}
+function buildOptions(){
+  $("optChecks").innerHTML = OPTIONS.map(function(o){
+    return '<label class="check"><input type="checkbox" id="opt-' + o.id + '"' + (o.on ? " checked" : "") + '><span>' + esc(o.t) + '</span></label>';
+  }).join("");
+}
+
+function renderDyn(fmt){
+  var defs = DYN[fmt];
+  var saved = dynValues[fmt] || {};
+  var html = '<div class="grid2">';
+  defs.forEach(function(d){
+    var full = d.full ? " full" : "";
+    if (d.type === "select"){
+      var cur = saved[d.id] !== undefined ? saved[d.id] : (d.val || d.opts[0]);
+      html += '<div class="field' + full + '"><label for="dyn-' + d.id + '">' + esc(d.label) + '</label><select id="dyn-' + d.id + '" data-dyn="' + d.id + '">' +
+        d.opts.map(function(o){ return '<option' + (o === cur ? " selected" : "") + '>' + esc(o) + '</option>'; }).join("") + '</select></div>';
+    } else if (d.type === "number"){
+      var nv = saved[d.id] !== undefined ? saved[d.id] : d.val;
+      html += '<div class="field' + full + '"><label for="dyn-' + d.id + '">' + esc(d.label) + '</label><input type="number" id="dyn-' + d.id + '" data-dyn="' + d.id + '" min="' + d.min + '" max="' + d.max + '" value="' + esc(nv) + '">' + (d.hint ? '<span class="hint">' + esc(d.hint) + '</span>' : '') + '</div>';
+    } else if (d.type === "text"){
+      var tv = saved[d.id] !== undefined ? saved[d.id] : (d.val || "");
+      html += '<div class="field' + full + '"><label for="dyn-' + d.id + '">' + esc(d.label) + '</label><input type="text" id="dyn-' + d.id + '" data-dyn="' + d.id + '" value="' + esc(tv) + '"></div>';
+    } else if (d.type === "textarea"){
+      var av = saved[d.id] !== undefined ? saved[d.id] : "";
+      html += '<div class="field' + full + '"><label for="dyn-' + d.id + '">' + esc(d.label) + '</label><textarea id="dyn-' + d.id + '" data-dyn="' + d.id + '" placeholder="' + esc(d.ph || "") + '">' + esc(av) + '</textarea></div>';
+    } else if (d.type === "check"){
+      var cv = saved[d.id] !== undefined ? saved[d.id] : d.on;
+      html += '<div class="field' + full + '"><label class="check"><input type="checkbox" id="dyn-' + d.id + '" data-dyn="' + d.id + '"' + (cv ? " checked" : "") + '><span>' + esc(d.label) + '</span></label></div>';
+    } else if (d.type === "checks"){
+      var arr = saved[d.id] !== undefined ? saved[d.id] : d.on;
+      html += '<div class="field' + full + '"><span class="lbl">' + esc(d.label) + '</span><div class="checks">' +
+        d.opts.map(function(o, i){ return '<label class="check"><input type="checkbox" data-dyn="' + d.id + '" data-idx="' + i + '"' + (arr[i] ? " checked" : "") + '><span>' + esc(o) + '</span></label>'; }).join("") + '</div></div>';
+    }
+  });
+  html += '</div>';
+  $("dynFields").innerHTML = html;
+  var f = FORMATS.filter(function(x){ return x.id === fmt; })[0];
+  $("dynTitle").textContent = "Настройки формата: " + f.name;
+  $("formatNote").textContent = f.note;
+  FORMATS.forEach(function(x){ $("tab-" + x.id).setAttribute("aria-selected", x.id === fmt ? "true" : "false"); });
+  var sec = $("dynSection"); sec.classList.remove("dyn"); void sec.offsetWidth; sec.classList.add("dyn");
+}
+
+function readDyn(fmt){
+  var out = {};
+  DYN[fmt].forEach(function(d){
+    if (d.type === "checks"){
+      out[d.id] = d.opts.map(function(_, i){
+        var el = document.querySelector('[data-dyn="' + d.id + '"][data-idx="' + i + '"]');
+        return el ? el.checked : false;
+      });
+    } else {
+      var el = $("dyn-" + d.id);
+      if (!el) { out[d.id] = undefined; return; }
+      out[d.id] = d.type === "check" ? el.checked : el.value;
+    }
+  });
+  dynValues[fmt] = out;
+  return out;
+}
+
+function setFormat(fmt){
+  if (DYN[state.format] && $("dynFields").children.length) readDyn(state.format);
+  state.format = fmt;
+  renderDyn(fmt);
+}
+
+/* ======================= COLLECT ======================= */
+function collect(){
+  var subj = $("subject").value;
+  if (subj === "__custom") subj = $("subjectCustom").value.trim() || "Другой предмет";
+  var opts = {};
+  OPTIONS.forEach(function(o){ opts[o.id] = $("opt-" + o.id).checked; });
+  return {
+    format: state.format,
+    subject: subj,
+    topic: $("topic").value.trim(),
+    grade: $("grade").value,
+    lang: $("lang").value,
+    duration: $("duration").value,
+    goso: $("goso").checked,
+    goals: $("goals").value.trim(),
+    style: $("style").value,
+    wishes: $("wishes").value.trim(),
+    author: $("author").value.trim(),
+    opts: opts,
+    dyn: readDyn(state.format)
+  };
+}
+
+/* ======================= PROMPT ======================= */
+var LANG_TEXT = {
+  ru: "русский. Все надписи, задания, кнопки, подсказки и сообщения — на русском языке, грамотно и без ошибок.",
+  kk: "казахский. Барлық жазулар, тапсырмалар, батырмалар, кеңестер мен хабарламалар — қазақ тілінде, сауатты әрі қатесіз. Используй казахскую кириллицу (ә, ғ, қ, ң, ө, ұ, ү, һ, і).",
+  bi: "двуязычный (русский + казахский). Сделай переключатель языка «РУС | ҚАЗ» на стартовом экране и в шапке; переводятся все надписи, задания, варианты ответов, подсказки, сообщения и грамота. Казахский текст — грамотный, на казахской кириллице."
+};
+var SIGN_RU = "Автор и разработчик: SkAi Сагидуллина Надежда Юрьевна";
+var SIGN_KK = "Авторы және әзірлеушісі: Сагидуллина Надежда Юрьевна SkAi";
+
+function styleText(d){
+  var senior = isSenior(d.grade);
+  var s = d.style;
+  if (s === "auto") s = senior ? "strict" : "pixar";
+  var map = {
+    pixar: "современная 3D-иллюстрация в стиле Pixar с казахским национальным колоритом: объёмные игрушечные персонажи, мягкий свет, выразительные лица; современные казахстанские школьники, элементы национального орнамента (қошқар мүйіз), юрта, домбра, степь, горы. Дружелюбный нарисованный ведущий персонаж сопровождает ученика.",
+    bright: "яркий игровой стиль: насыщенные цвета, крупные кнопки, понятные иконки, праздничное настроение, подходящее школьникам.",
+    theme: "тематический стиль: палитра, фоны и декоративные элементы соответствуют теме «" + (d.topic || "урока") + "», при этом интерфейс остаётся чистым и читаемым.",
+    minimal: "минималистичный современный стиль: много воздуха, спокойная палитра, аккуратная типографика, без лишнего декора, но не скучный белый фон.",
+    future: "футуристичный стиль: тёмно-синие и бирюзовые градиенты, неоновые акценты, сетка, элементы интерфейсов будущего, связанные с технологиями и ИИ.",
+    strict: "строгий современный стиль Казахстана для старших классов: реалистичные фоны Астаны и Казахстана, благородная палитра (глубокий синий, бирюзовый, золотые акценты), без мультяшных персонажей и детских фонов."
+  };
+  var t = map[s] || map.bright;
+  if (senior && (s === "pixar" || s === "bright")) t += " Учти: для 8–11 классов стиль должен оставаться сдержанным и взрослым, без излишней «мультяшности».";
+  if (!senior && s === "strict") t += " Учти возраст: для младших и средних классов допустимы более тёплые и игровые детали.";
+  return t;
+}
+
+function signatureText(d, isPdf){
+  if (d.author) return "Подпись автора: «" + d.author + "». Размести её на стартовом, финальном экранах и на грамоте (для печатной игры — на обложке).";
+  var t = "Подпись автора не указана: оставь внизу стартового и финального экранов аккуратную строку-место для подписи учителя «Автор: ____________», без чужих имён и логотипов.";
+  if (isPdf) t = "Подпись автора не указана: оставь на обложке аккуратную строку-место для подписи учителя «Автор: ____________», без чужих имён и логотипов.";
+  return t;
+}
+
+function optionsList(d, skip){
+  skip = skip || {};
+  var o = d.opts, L = [];
+  if (o.timer && !skip.timer) L.push("Таймер: видимый отсчёт времени, мягкое предупреждение, когда время заканчивается.");
+  if (o.score && !skip.score) L.push("Очки и рейтинг: начисление баллов за верные ответы, таблица результатов" + (o.save ? " с сохранением лучших результатов." : "."));
+  if (o.hints && !skip.hints) L.push("Подсказки: кнопка «Подсказка» с наводящим объяснением (не выдаёт готовый ответ сразу); использование подсказки можно учитывать в баллах.");
+  if (o.progress && !skip.progress) L.push("Прогресс-бар: показывает, сколько заданий выполнено из общего числа.");
+  if (o.sound && !skip.sound) L.push("Звуковые эффекты: синтезируй звуки кодом через Web Audio API (верный ответ, ошибка, клик, победа), без внешних аудиофайлов; обязательна кнопка включения/выключения звука.");
+  if (o.anim && !skip.anim) L.push("Анимации: плавные переходы между экранами, появление карточек, лёгкая анимация при верном и неверном ответе; уважай настройку prefers-reduced-motion.");
+  if (o.adaptive && !skip.adaptive) L.push("Адаптивный дизайн: корректная работа на интерактивной доске и проекторе (1280×800 и больше), планшете и телефоне (360×640, 390×844); крупные цели нажатия не меньше 44×44 px, текст читается с доски.");
+  if (o.save && !skip.save) L.push("Сохранение прогресса в localStorage: после перезагрузки страницы ученик может продолжить с того же места; есть кнопка «Начать заново».");
+  if (o.print && !skip.print) L.push("Грамота: в конце выдаётся именная грамота (ученик вводит имя), её можно распечатать; добавь стили @media print.");
+  if (o.modes && !skip.modes) L.push("Два режима на стартовом экране: «На доске» — играет весь класс или команды, без штрафов за выход со страницы и без WhatsApp, большая кнопка «Играть снова»; «Каждый на своём телефоне» — таймер, игра считает, сколько раз ученик покинул страницу, предупреждает его и показывает это число в результате, отправка результата учителю в WhatsApp, повтор только по PIN учителя. Всегда есть кнопки «Играть снова» и «В начало» и одна строка о том, как отправить результат учителю.");
+  if (o.modes && !skip.modes) L.push("Панель «Учитель» с PIN (по умолчанию 1234): учитель может сменить PIN и ввести номер WhatsApp для получения результатов; поле номера по умолчанию пустое, чужие номера не вписывать.");
+  if (!L.length) L.push("Базовый функционал без дополнительных функций.");
+  return L;
+}
+
+function commonHeader(d, role, product){
+  var fmt = FORMATS.filter(function(x){ return x.id === d.format; })[0];
+  var L = [];
+  L.push("РОЛЬ");
+  L.push(role);
+  L.push("");
+  L.push("ЗАДАЧА");
+  L.push("Создай " + product + " по теме «" + (d.topic || "[укажите тему]") + "». Формат: " + fmt.name + ".");
+  L.push("");
+  L.push("1. ИСХОДНЫЕ ДАННЫЕ");
+  L.push("• Предмет: " + d.subject);
+  L.push("• Тема: " + (d.topic || "[укажите тему]"));
+  L.push("• Класс / возраст: " + d.grade);
+  L.push("• Язык: " + LANG_TEXT[d.lang]);
+  L.push("• Длительность: " + d.duration);
+  L.push("• Учебные цели: " + (d.goals || "сформулируй 2–4 конкретные учебные цели и ожидаемые результаты сам, исходя из темы и класса."));
+  if (d.goso){
+    L.push("• Программа: школьная программа Республики Казахстан (ГОСО). Содержание и формулировки заданий должны соответствовать учебной программе предмета для указанного класса. Используй только проверенные факты; если в факте нет уверенности — не включай его. Примеры и контекст делай близкими казахстанским школьникам.");
+  } else {
+    L.push("• Программа: используй только проверенные факты; если в факте нет уверенности — не включай его.");
+  }
+  return L;
+}
+
+function designBlock(d, n, extra, isPdf){
+  var L = [];
+  L.push(n + ". ДИЗАЙН И ОФОРМЛЕНИЕ");
+  L.push("• Стиль: " + styleText(d));
+  if (!isPdf) L.push("• Каждый экран имеет иллюстрированный фон (не белый); задания размещаются на цветных полупрозрачных панелях с хорошей читаемостью текста.");
+  else L.push("• Каждая страница имеет цветной иллюстрированный фон или декоративную рамку (не пустой белый лист); текст размещается на светлых плашках с хорошей читаемостью.");
+  L.push("• Все изображения создавай кодом (SVG, CSS-графика, Canvas) или встраивай как data:URI, чтобы файл работал без интернета. Не подключай внешние картинки, шрифты и библиотеки.");
+  L.push("• Государственные символы и официальные объекты (флаг, герб, известные здания, банкноты), если они нужны, показывай только точными официальными изображениями; не рисуй их приблизительно.");
+  L.push("• " + signatureText(d, isPdf));
+  if (extra) extra.forEach(function(x){ L.push("• " + x); });
+  return L;
+}
+
+function htmlTechBlock(n){
+  return [
+    n + ". ТЕХНИЧЕСКИЕ ТРЕБОВАНИЯ",
+    "• Один полностью автономный HTML-файл: HTML, CSS и JavaScript внутри, без внешних библиотек, CDN, шрифтов и запросов в интернет.",
+    "• Чистый ванильный JavaScript, понятные имена, комментарии к основным блокам; задания хранятся в одном массиве/объекте в начале скрипта, чтобы учитель мог легко их заменить.",
+    "• Работает в актуальных Chrome, Edge, Firefox, Safari, а также в браузере интерактивной доски; без ошибок в консоли.",
+    "• Корректная работа мышью, касанием и стилусом; управление с клавиатуры там, где это уместно.",
+    "• Никаких заглушек вида «добавьте сюда код»: весь функционал реализован и работает сразу после открытия файла."
+  ];
+}
+
+function contentBlock(n, items){
+  var L = [n + ". СОДЕРЖАНИЕ И ЗАДАНИЯ"];
+  items.forEach(function(x){ L.push("• " + x); });
+  L.push("• Разнообразные типы заданий: выбор одного и нескольких ответов, верно/неверно, сопоставление, упорядочивание, ввод короткого ответа, перетаскивание — выбирай подходящие теме.");
+  L.push("• Мгновенная обратная связь: верно/неверно с коротким объяснением; доброжелательные мотивирующие сообщения.");
+  L.push("• Сложность постепенно растёт; язык заданий понятен ученикам указанного класса.");
+  return L;
+}
+
+function checkBlock(n, items, isPdf){
+  var L = [n + ". КРИТЕРИИ ПРОВЕРКИ ПЕРЕД СДАЧЕЙ"];
+  L.push("• Все задания соответствуют теме, классу и " + "учебным целям; фактических ошибок нет.");
+  items.forEach(function(x){ L.push("• " + x); });
+  if (!isPdf){
+    L.push("• Файл открывается двойным щелчком без интернета, в консоли браузера нет ошибок.");
+    L.push("• Проверено на экранах: компьютер/доска 1280×800, планшет, телефон 390×844 — ничего не обрезано, кнопки нажимаются пальцем.");
+    L.push("• Кнопки «Играть снова» и «В начало» работают; звук можно выключить.");
+  } else {
+    L.push("• Все страницы — A4, поля не меньше 8 мм, ничего не выходит за край листа; пунктирные линии реза видны при печати.");
+    L.push("• Ответы на листе учителя совпадают с карточками по номерам.");
+  }
+  L.push("• Нет чужих имён, логотипов и водяных знаков.");
+  return L;
+}
+
+function wishesBlock(d, n){
+  if (!d.wishes) return [];
+  return [n + ". ДОПОЛНИТЕЛЬНЫЕ ПОЖЕЛАНИЯ УЧИТЕЛЯ", d.wishes, ""];
+}
+
+function answerHtml(what){
+  return [
+    "ФОРМАТ ОТВЕТА",
+    "Дай полный готовый код " + what + " одним блоком кода. После кода коротко напиши инструкцию для учителя: 1) как открыть файл; 2) где в коде заменить задания (укажи название массива); 3) как использовать материал на уроке.",
+    "",
+    "Начинай прямо сейчас. Результат должен быть профессионального качества и готов к использованию на уроке."
+  ];
+}
+
+/* ---------- format blocks ---------- */
+function questPrompt(d){
+  var q = d.dyn, L = commonHeader(d, "Ты — опытный методист, геймдизайнер и веб-разработчик образовательных HTML-квестов для школ Казахстана.", "интерактивный обучающий HTML-квест в одном HTML-файле");
+  var stages = parseInt(q.qStages, 10) || 5;
+  L.push("", "2. ПАРАМЕТРЫ КВЕСТА");
+  L.push("• Тип квеста: " + q.qType);
+  L.push("• Количество этапов / локаций: " + stages);
+  L.push("• Сюжет / легенда: " + ((q.qPlot || "").trim() || "придумай увлекательный сюжет сам, подходящий возрасту и теме, с казахстанским контекстом."));
+  L.push("• Инвентарь и ключи: " + (q.qInv ? "да — за каждый пройденный этап ученик получает предмет или фрагмент ключа; собранный инвентарь виден на экране, а в финале ключи открывают «хранилище» или развязку сюжета." : "не требуется — переход между этапами после верного ответа."));
+  var type = q.qType || "";
+  L.push("", "3. МЕХАНИКА ПО ТИПУ КВЕСТА");
+  if (/Детектив/.test(type)) L.push("• Атмосфера расследования: на каждом этапе ученик находит улику, сопоставляет факты, исключает неверные версии; в финале — вывод и «раскрытие тайны».");
+  else if (/Путешествие/.test(type)) L.push("• Карта маршрута: каждый этап — новая локация со своим оформлением; пройденные точки отмечаются на карте.");
+  else if (/Лабиринт/.test(type)) L.push("• Выбор пути: на развилках ученик выбирает направление; неверный выбор ведёт к дополнительному заданию или возврату, верный — дальше. Показывай схему пройденного пути.");
+  else if (/Головоломка/.test(type)) L.push("• Логические задачи: шифры, ребусы, закономерности, поиск соответствия; каждая головоломка проверяет знание по теме.");
+  else if (/Соревнование/.test(type)) L.push("• Соревнование: очки, таймер, бонусы за скорость и точность; возможность играть командами и сравнивать результаты.");
+  else L.push("• Симуляция: ученик играет роль специалиста и принимает решения в учебных ситуациях; показывай последствия выбора и объясняй правильное решение.");
+  L.push("• Квест не должен быть обычным тестом: чередуй механики, добавляй сюрпризы, бонусный этап или «колесо удачи».");
+  L.push("", "4. СТРУКТУРА ЭКРАНОВ");
+  L.push("• Стартовый экран: название, сюжет, выбор режима, кнопка «Начать».");
+  L.push("• " + stages + " экранов этапов: сюжетная связка, задание, обратная связь, переход дальше; индикатор этапа (например, «Этап 3 из " + stages + "»).");
+  L.push("• Финальный экран: развязка сюжета, результат (верные ответы, время, процент), краткое резюме изученного, грамота.");
+  L.push("");
+  L = L.concat(contentBlock(5, ["Каждый этап проверяет конкретное знание или навык из учебных целей."]));
+  L.push("");
+  L = L.concat(designBlock(d, 6));
+  L.push("");
+  L.push("7. ФУНКЦИИ");
+  optionsList(d).forEach(function(x){ L.push("• " + x); });
+  L.push("");
+  L = L.concat(htmlTechBlock(8));
+  L.push("");
+  var w = wishesBlock(d, 9); if (w.length){ L = L.concat(w); }
+  L = L.concat(checkBlock(w.length ? 10 : 9, ["Все " + stages + " этапов проходятся до финала, сюжет логично завершается." + (q.qInv ? " Инвентарь и ключи работают." : "")], false));
+  L.push("");
+  L = L.concat(answerHtml("HTML-квеста"));
+  return L.join("\n");
+}
+
+function quizPrompt(d){
+  var z = d.dyn, L = commonHeader(d, "Ты — опытный методист, геймдизайнер и веб-разработчик командных игр-квизов для интерактивной доски в школах Казахстана.", "интерактивный командный квиз для интерактивной доски в одном HTML-файле");
+  var rounds = parseInt(z.zRounds, 10) || 4;
+  var types = ["Блиц","Выбор ответа","«Чёрный ящик»","Супер-финал"].filter(function(_, i){ return z.zTypes && z.zTypes[i]; });
+  if (!types.length) types = ["Выбор ответа"];
+  L.push("", "2. ПАРАМЕТРЫ КВИЗА");
+  L.push("• Количество команд: " + z.zTeams + ". Команды могут ввести свои названия и выбрать цвет/эмблему.");
+  L.push("• Количество раундов: " + rounds);
+  L.push("• Типы раундов: " + types.join(", ") + ". Распредели эти типы по " + rounds + " раундам по порядку; если раундов больше, чем типов, повторяй типы, повышая сложность.");
+  L.push("• Табло счёта: " + (z.zBoard ? "да — крупное табло с названиями и очками команд, всегда видно во время игры, анимация изменения очков." : "не обязательно, достаточно итогового счёта."));
+  L.push("• Звуки: " + (z.zSound ? "да — через Web Audio API (выбор вопроса, верно, неверно, тиканье таймера, фанфары), с кнопкой выключения звука." : "без звука."));
+  L.push("• Финальный салют: " + (z.zSalute ? "да — анимация салюта (Canvas) и поздравление команды-победителя." : "нет."));
+  L.push("", "3. МЕХАНИКА РАУНДОВ");
+  if (types.indexOf("Блиц") >= 0) L.push("• Блиц: серия коротких вопросов на время, команда отвечает как можно быстрее.");
+  if (types.indexOf("Выбор ответа") >= 0) L.push("• Выбор ответа: вопрос и 3–4 варианта, команда выбирает ответ на доске касанием.");
+  if (types.indexOf("«Чёрный ящик»") >= 0) L.push("• «Чёрный ящик»: по подсказкам-описаниям нужно угадать, какой предмет, термин или понятие «спрятано в ящике»; подсказки открываются по одной, чем раньше ответ — тем больше баллов.");
+  if (types.indexOf("Супер-финал") >= 0) L.push("• Супер-финал: команды делают «ставку» из своих очков и отвечают на сложный вопрос; верный ответ удваивает ставку.");
+  L.push("• Ход команд по очереди; учитель или ведущий отмечает ответ крупными кнопками «Верно» / «Неверно», если ответ устный. Предусмотри передачу хода и возможность исправить очки (+/−).");
+  L.push("• Добавь игровой элемент: «Кот в мешке», бонусный вопрос или колесо удачи.");
+  L.push("", "4. СТРУКТУРА ЭКРАНОВ");
+  L.push("• Стартовый экран: название, правила в 3–4 строках, ввод названий команд, выбор режима, кнопка «Начать игру».");
+  L.push("• Экран раунда: сетка вопросов или текущий вопрос, таймер, табло.");
+  L.push("• Экран итогов раунда и финальный экран: победитель, итоговый счёт, грамоты командам, кнопки «Играть снова» и «В начало».");
+  L.push("");
+  L = L.concat(contentBlock(5, ["Не меньше 4–5 вопросов в каждом раунде; вопросы не повторяются."]));
+  L.push("");
+  L = L.concat(designBlock(d, 6, ["Крупный шрифт вопросов (не меньше 32 px на доске), кнопки ответов большие и контрастные."]));
+  L.push("");
+  L.push("7. ФУНКЦИИ");
+  optionsList(d, {sound: !!z.zSound}).forEach(function(x){ L.push("• " + x); });
+  L.push("• Управление без клавиатуры: всё делается касанием по доске.");
+  L.push("");
+  L = L.concat(htmlTechBlock(8));
+  L.push("");
+  var w = wishesBlock(d, 9); if (w.length){ L = L.concat(w); }
+  L = L.concat(checkBlock(w.length ? 10 : 9, ["Все раунды (" + rounds + ") проходят по порядку, счёт команд считается верно, победитель определяется правильно (включая ничью)."], false));
+  L.push("");
+  L = L.concat(answerHtml("командного квиза"));
+  return L.join("\n");
+}
+
+function trainerPrompt(d){
+  var t = d.dyn, L = commonHeader(d, "Ты — опытный методист, разработчик тестовых заданий и веб-разработчик интерактивных тренажёров для школ Казахстана.", "интерактивный тренажёр / тест в одном HTML-файле");
+  var cnt = parseInt(t.tCount, 10) || 15;
+  L.push("", "2. ПАРАМЕТРЫ ТРЕНАЖЁРА");
+  L.push("• Цель: " + t.tGoal);
+  L.push("• Количество вопросов: " + cnt);
+  L.push("• Режим «Тренировка»: " + (t.tTrain ? "да — без жёсткого таймера, после каждого ответа сразу видно, верно ли, и даётся объяснение; есть подсказки." : "не требуется."));
+  L.push("• Режим «Экзамен»: " + (t.tExam ? "да — с таймером, без подсказок и без показа правильности до конца; результат и разбор — после завершения." : "не требуется."));
+  L.push("• Разбор ошибок: " + (t.tReview ? "да — после прохождения список вопросов с ответом ученика, правильным ответом и объяснением; кнопка «Повторить ошибки»." : "не требуется."));
+  L.push("• Результат: " + (t.tResult ? "процент выполнения, количество верных ответов, оценка и именная грамота/сертификат." : "количество верных ответов."));
+  if (/ЕНТ/.test(t.tGoal)) L.push("• Формат ЕНТ: ориентируйся на структуру тестовых заданий НЦТ — задания с одним правильным ответом, задания с несколькими правильными ответами и контекстные задания (один текст/ситуация и несколько вопросов к нему). Указывай уровень сложности.");
+  if (/МОДО/.test(t.tGoal)) L.push("• Формат МОДО: задания на проверку функциональной грамотности — работа с текстом, таблицей или схемой, применение знаний в жизненной ситуации.");
+  if (/СОР|СОЧ/.test(t.tGoal)) L.push("• Формат " + (/СОР/.test(t.tGoal) ? "СОР" : "СОЧ") + ": задания по целям обучения раздела, разного уровня сложности (базовый, средний, высокий), с критериями оценивания в баллах.");
+  L.push("", "3. СТРУКТУРА ЭКРАНОВ");
+  L.push("• Стартовый экран: название, краткая инструкция, выбор режима" + (d.opts.modes ? " и формата участия" : "") + ", поле для имени ученика.");
+  L.push("• Экран вопроса: номер вопроса, прогресс, текст задания, варианты или поле ответа, кнопки «Ответить» и «Далее».");
+  L.push("• Экран результата: процент, оценка, разбор ошибок, грамота, кнопки «Играть снова» и «В начало».");
+  L.push("");
+  L = L.concat(contentBlock(5, ["Подготовь " + cnt + " вопросов; варианты ответов перемешиваются при каждом запуске.", "Для вычисляемых заданий (если они есть) ответ должен быть проверен расчётом."]));
+  L.push("");
+  L = L.concat(designBlock(d, 6));
+  L.push("");
+  L.push("7. ФУНКЦИИ");
+  optionsList(d).forEach(function(x){ L.push("• " + x); });
+  L.push("");
+  L = L.concat(htmlTechBlock(8));
+  L.push("");
+  var w = wishesBlock(d, 9); if (w.length){ L = L.concat(w); }
+  L = L.concat(checkBlock(w.length ? 10 : 9, ["Процент и оценка считаются верно; разбор ошибок показывает правильные ответы."], false));
+  L.push("");
+  L = L.concat(answerHtml("тренажёра"));
+  return L.join("\n");
+}
+
+function wimmelPrompt(d){
+  var m = d.dyn, L = commonHeader(d, "Ты — опытный методист, иллюстратор и веб-разработчик интерактивных игр-виммельбухов для школ Казахстана.", "интерактивную игру-виммельбух в одном HTML-файле");
+  var cnt = parseInt(m.wCount, 10) || 10;
+  L.push("", "2. ПАРАМЕТРЫ ВИММЕЛЬБУХА");
+  L.push("• Одна большая интерактивная сцена, на которой размещена вся тема урока.");
+  L.push("• Количество объектов поиска: " + cnt);
+  L.push("• Сюжет сцены: " + ((m.wScene || "").trim() || "придумай яркую сцену сам, связанную с темой и близкую казахстанским школьникам."));
+  L.push("• Мини-задания при клике: " + (m.wMini ? "да — при нажатии на найденный объект открывается небольшое задание по теме (вопрос, выбор, сопоставление); объект засчитывается после верного ответа." : "нет — объект засчитывается сразу при нажатии."));
+  L.push("• Счётчик находок: " + (m.wCounter ? "да — «Найдено: 3 из " + cnt + "» и список заданий, где выполненные отмечаются." : "не обязателен."));
+  L.push("", "3. МЕХАНИКА");
+  L.push("• Список заданий формулируется как поиск: «Найди …», «Где спрятался …?». Объекты логично связаны с темой.");
+  L.push("• Найденный объект подсвечивается и отмечается; при неверном нажатии — мягкая подсказка без штрафа или с небольшим штрафом.");
+  L.push("• Объекты достаточно крупные для нажатия пальцем (не меньше 44×44 px), на телефоне допускается увеличение сцены без неудобного вращения.");
+  L.push("• Добавь 1–2 секретных бонусных объекта или сюрприз.");
+  L.push("", "4. СТРУКТУРА ЭКРАНОВ");
+  L.push("• Стартовый экран: название, сюжет, правила, выбор режима, кнопка «Начать».");
+  L.push("• Игровой экран: сцена, панель заданий, счётчик, таймер (если включён), кнопки звука и подсказки.");
+  L.push("• Финальный экран: все объекты найдены, результат, резюме темы, грамота, кнопки «Играть снова» и «В начало».");
+  L.push("");
+  L = L.concat(contentBlock(5, ["Каждый из " + cnt + " объектов и мини-заданий проверяет знание по теме."]));
+  L.push("");
+  L = L.concat(designBlock(d, 6, ["Сцена — детальная, цельная иллюстрация, нарисованная кодом (SVG) в выбранном стиле; объекты поиска хорошо различимы, но не бросаются в глаза."]));
+  L.push("");
+  L.push("7. ФУНКЦИИ");
+  optionsList(d).forEach(function(x){ L.push("• " + x); });
+  L.push("");
+  L = L.concat(htmlTechBlock(8));
+  L.push("");
+  var w = wishesBlock(d, 9); if (w.length){ L = L.concat(w); }
+  L = L.concat(checkBlock(w.length ? 10 : 9, ["Все " + cnt + " объектов можно найти, счётчик доходит до " + cnt + " и открывает финал."], false));
+  L.push("");
+  L = L.concat(answerHtml("игры-виммельбуха"));
+  return L.join("\n");
+}
+
+function boardPrompt(d){
+  var b = d.dyn, L = commonHeader(d, "Ты — опытный методист, дизайнер печатных настольных игр и специалист по вёрстке PDF для печати.", "печатную настольную игру-ходилку (print-and-play) в формате PDF A4 для печати и вырезания");
+  var cells = parseInt(b.bCells, 10) || 36;
+  var cards = parseInt(b.bCards, 10) || 36;
+  var cats = (b.bCats || "").split(/[,;]/).map(function(s){ return s.trim(); }).filter(Boolean);
+  if (!cats.length) cats = ["Основные вопросы по теме"];
+  var perCat = Math.floor(cards / cats.length), rest = cards % cats.length;
+  var pages = Math.ceil(cards / 9);
+  L.push("", "2. ПАРАМЕТРЫ НАСТОЛЬНОЙ ИГРЫ");
+  L.push("• Игроки: 2–6; время партии соответствует длительности: " + d.duration + ".");
+  L.push("• Игровое поле: " + b.bField + (/A3/.test(b.bField) ? ". Поле печатается на двух листах A4 и склеивается встык; на краях — метки склейки и линия совмещения." : "."));
+  L.push("• Количество клеток: " + cells + " (от «СТАРТ» до «ФИНИШ»), путь читается по номерам, клетки достаточно крупные для фишек.");
+  L.push("• Спецклетки: " + (b.bSpecial ? "да — цветные клетки «❓ Вопрос», «🤖 Челлендж», «⚡ Бонус +2», «🐞 Ловушка −2 или пропуск хода», «🔀 Телепорт»; легенда спецклеток на листе правил." : "без спецклеток, на каждой клетке — вопрос."));
+  L.push("• Карточки: " + cards + " шт., по 9 карточек на листе A4 (" + pages + " л.), с пунктирными линиями реза.");
+  L.push("• Категории карточек (" + cats.length + "): " + cats.map(function(c, i){ return c + " — " + (perCat + (i < rest ? 1 : 0)) + " шт."; }).join("; ") + " Каждая категория — свой цвет и значок.");
+  L.push("• На карточке печатаются только категория, номер и вопрос; ответы на карточках не печатаются — они есть только на листе учителя.");
+  L.push("• Вырезной лист: " + (b.bCut ? "да — 6 фишек-персонажей с подставками (сгиб и клапаны), развёртка кубика D6 с клапанами для склейки, жетоны бонусов и переброса хода; пунктир — резать, тонкая линия — сгибать." : "не требуется."));
+  L.push("• Лист ответов для учителя: " + (b.bAns ? "да — все " + cards + " ответов с короткими пояснениями на отдельной странице, компактно, чтобы игроки не подглядывали." : "не требуется, но правильные ответы укажи в конце отдельным списком."));
+  L.push("", "3. СОСТАВ КОМПЛЕКТА (ПО СТРАНИЦАМ)");
+  var p = 1;
+  L.push("• Стр. " + (p++) + ": обложка и правила — яркий титул, правила в 5 шагов, легенда спецклеток, короткая памятка учителю.");
+  if (/A3/.test(b.bField)) { L.push("• Стр. " + (p++) + "–" + (p++) + ": игровое поле (две половины A3)."); }
+  else { L.push("• Стр. " + (p++) + ": игровое поле A4."); }
+  L.push("• Далее " + pages + " стр.: карточки с вопросами.");
+  if (b.bCut) L.push("• Далее 1 стр.: вырезной лист (фишки, кубик, жетоны).");
+  if (b.bAns) L.push("• Последняя стр.: лист ответов для учителя.");
+  L.push("");
+  L = L.concat(contentBlock(4, ["Вопросы на карточках рассчитаны на устный ответ за 20–40 секунд.", "Карточки категорий распределены равномерно."]).filter(function(x){ return !/Мгновенная обратная связь|Разнообразные типы/.test(x); }));
+  L.push("");
+  L = L.concat(designBlock(d, 5, ["Яркий, красочный дизайн для печати: цветные клетки, декоративные рамки, иллюстрации в выбранном стиле.", "Текст крупный и читаемый после печати: вопросы на карточках не меньше 12 pt, правила не меньше 11 pt."], true));
+  L.push("");
+  L.push("6. ТЕХНИЧЕСКИЕ ТРЕБОВАНИЯ К PDF");
+  L.push("• Формат страниц A4 (210×297 мм), книжная или альбомная ориентация — выбери удобную для поля и укажи её в инструкции по печати.");
+  L.push("• Подготовь макет так, чтобы его можно было сохранить в PDF: готовый PDF или один HTML-файл для печати (со стилями @page { size: A4; margin: 8mm; } и разрывами страниц), который открывается в браузере и печатается в PDF.");
+  L.push("• Без внешних шрифтов и картинок из интернета; все иллюстрации — SVG или встроенные изображения.");
+  L.push("• Печать в цвете и в оттенках серого: категории различаются не только цветом, но и значком.");
+  if (d.opts.print) L.push("• Если делаешь HTML для печати — добавь кнопку «Печать / Сохранить PDF».");
+  L.push("");
+  var w = wishesBlock(d, 7); if (w.length){ L = L.concat(w); }
+  L = L.concat(checkBlock(w.length ? 8 : 7, ["Поле содержит ровно " + cells + " клеток, карточек ровно " + cards + "."], true));
+  L.push("");
+  L.push("ФОРМАТ ОТВЕТА");
+  L.push("Дай готовый макет комплекта: PDF или полный код HTML для печати одним блоком. После этого коротко напиши инструкцию для учителя: 1) как распечатать и собрать игру (склейка поля, вырезание); 2) как заменить вопросы; 3) как провести игру на уроке.");
+  L.push("");
+  L.push("Начинай прямо сейчас. Результат должен быть профессионального качества и готов к печати.");
+  return L.join("\n");
+}
+
+function buildPrompt(d){
+  switch (d.format){
+    case "quiz": return quizPrompt(d);
+    case "trainer": return trainerPrompt(d);
+    case "wimmel": return wimmelPrompt(d);
+    case "board": return boardPrompt(d);
+    default: return questPrompt(d);
+  }
+}
+
+/* ======================= OUTPUT ======================= */
+var currentPrompt = "";
+var cleared = false;
+
+function updateStats(){
+  var txt = $("promptOut").value;
+  $("stChars").textContent = txt.length.toLocaleString("ru-RU");
+  var words = txt.trim() ? txt.trim().split(/\s+/).length : 0;
+  $("stWords").textContent = words.toLocaleString("ru-RU");
+  var f = FORMATS.filter(function(x){ return x.id === state.format; })[0];
+  $("stFormat").textContent = f.ico + " " + f.name;
+}
+
+function generate(force){
+  if (cleared && !force) { updateStats(); return; }
+  var d = collect();
+  currentPrompt = buildPrompt(d);
+  $("promptOut").value = currentPrompt;
+  updateStats();
+  saveState();
+}
+
+var toastTimer = null;
+function toast(msg){
+  var t = $("toast"); t.textContent = msg; t.classList.add("show");
+  clearTimeout(toastTimer); toastTimer = setTimeout(function(){ t.classList.remove("show"); }, 2200);
+}
+
+function fallbackCopy(text){
+  var ta = document.createElement("textarea");
+  ta.value = text; ta.setAttribute("readonly", "");
+  ta.style.position = "fixed"; ta.style.left = "-9999px"; ta.style.top = "0";
+  document.body.appendChild(ta); ta.select(); ta.setSelectionRange(0, text.length);
+  var ok = false;
+  try { ok = document.execCommand("copy"); } catch(e){ ok = false; }
+  document.body.removeChild(ta);
+  return ok;
+}
+
+function copyPrompt(){
+  var text = $("promptOut").value;
+  if (!text){ toast("Сначала сгенерируйте промпт"); return; }
+  if (navigator.clipboard && window.isSecureContext){
+    navigator.clipboard.writeText(text).then(function(){ toast("Скопировано!"); }, function(){ toast(fallbackCopy(text) ? "Скопировано!" : "Не удалось скопировать — выделите текст вручную"); });
+  } else {
+    toast(fallbackCopy(text) ? "Скопировано!" : "Не удалось скопировать — выделите текст вручную");
+  }
+}
+
+var TR = {"а":"a","б":"b","в":"v","г":"g","д":"d","е":"e","ё":"e","ж":"zh","з":"z","и":"i","й":"y","к":"k","л":"l","м":"m","н":"n","о":"o","п":"p","р":"r","с":"s","т":"t","у":"u","ф":"f","х":"h","ц":"c","ч":"ch","ш":"sh","щ":"sch","ъ":"","ы":"y","ь":"","э":"e","ю":"yu","я":"ya","ә":"a","ғ":"g","қ":"q","ң":"n","ө":"o","ұ":"u","ү":"u","һ":"h","і":"i"};
+function slug(s){
+  s = (s || "").toLowerCase();
+  var out = "";
+  for (var i = 0; i < s.length; i++){ var c = s[i]; out += (TR[c] !== undefined ? TR[c] : c); }
+  out = out.replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "");
+  return out.slice(0, 60) || "bez-temy";
+}
+var FMT_SLUG = {quest:"kvest", quiz:"kviz", trainer:"trenazher", wimmel:"vimmelbuh", board:"nastolnaya-igra"};
+
+function downloadPrompt(){
+  var text = $("promptOut").value;
+  if (!text){ toast("Сначала сгенерируйте промпт"); return; }
+  var name = "prompt-skai_" + FMT_SLUG[state.format] + "_" + slug($("topic").value) + ".txt";
+  var blob = new Blob(["\ufeff" + text], {type:"text/plain;charset=utf-8"});
+  var url = URL.createObjectURL(blob);
+  var a = document.createElement("a");
+  a.href = url; a.download = name; document.body.appendChild(a); a.click();
+  setTimeout(function(){ document.body.removeChild(a); URL.revokeObjectURL(url); }, 200);
+  toast("Файл скачан: " + name);
+}
+
+function clearOutput(){
+  cleared = true;
+  $("promptOut").value = "";
+  currentPrompt = "";
+  updateStats();
+  toast("Промпт очищен");
+}
+
+/* ======================= STATE SAVE ======================= */
+var KEY = "skai_prompt_generator_v1";
+function saveState(){
+  try {
+    var data = {format: state.format, dyn: dynValues, fields: {}, opts: {}};
+    ["subject","subjectCustom","topic","grade","lang","duration","goals","style","wishes","author"].forEach(function(id){ data.fields[id] = $(id).value; });
+    data.fields.goso = $("goso").checked;
+    OPTIONS.forEach(function(o){ data.opts[o.id] = $("opt-" + o.id).checked; });
+    localStorage.setItem(KEY, JSON.stringify(data));
+  } catch(e){}
+}
+function loadState(){
+  try {
+    var raw = localStorage.getItem(KEY); if (!raw) return false;
+    var data = JSON.parse(raw);
+    if (!data || !data.fields) return false;
+    Object.keys(data.fields).forEach(function(id){
+      var el = $(id); if (!el) return;
+      if (id === "goso") el.checked = !!data.fields[id]; else el.value = data.fields[id];
+    });
+    if (data.opts) OPTIONS.forEach(function(o){ if (data.opts[o.id] !== undefined) $("opt-" + o.id).checked = !!data.opts[o.id]; });
+    if (data.dyn) dynValues = data.dyn;
+    if (data.format && DYN[data.format]) state.format = data.format;
+    toggleCustom();
+    return true;
+  } catch(e){ return false; }
+}
+
+function toggleCustom(){
+  $("subjectCustomWrap").hidden = $("subject").value !== "__custom";
+}
+
+function updateStyleHint(){
+  var g = $("grade").value;
+  var senior = isSenior(g);
+  if ($("style").value === "auto"){
+    $("styleHint").textContent = senior ? "Для этого возраста будет предложен строгий современный стиль Казахстана." : "Для этого возраста будет предложена 3D-иллюстрация Pixar с казахским национальным колоритом.";
+  } else $("styleHint").textContent = "";
+}
+
+/* ======================= PRESETS ======================= */
+function applyPreset(i){
+  var p = PRESETS[i]; if (!p) return;
+  var d = p.data;
+  $("subject").value = d.subject; toggleCustom();
+  $("topic").value = d.topic;
+  if (![].some.call($("grade").options, function(o){ return o.value === d.grade; })){
+    var op = document.createElement("option"); op.textContent = d.grade; $("grade").appendChild(op);
+  }
+  $("grade").value = d.grade;
+  $("lang").value = d.lang; $("duration").value = d.duration; $("goso").checked = d.goso;
+  $("goals").value = d.goals; $("style").value = d.style; $("wishes").value = ""; $("author").value = "";
+  OPTIONS.forEach(function(o){ $("opt-" + o.id).checked = o.on || o.id === "save"; });
+  if (DYN[state.format] && $("dynFields").children.length) readDyn(state.format);
+  dynValues[d.format] = JSON.parse(JSON.stringify(d.dyn));
+  state.format = d.format;
+  renderDyn(d.format);
+  $("topic").classList.remove("invalid");
+  updateStyleHint();
+  cleared = false;
+  generate(true);
+  toast("Пример загружен: " + p.title);
+  if (window.innerWidth <= 1080) $("outPanel").scrollIntoView({behavior:"smooth", block:"start"});
+}
+
+function resetForm(){
+  $("genForm").reset();
+  dynValues = {};
+  state.format = "quest";
+  renderDyn("quest");
+  toggleCustom(); updateStyleHint();
+  cleared = false;
+  generate(true);
+  try { localStorage.removeItem(KEY); } catch(e){}
+  toast("Форма сброшена");
+}
+
+/* ======================= INIT ======================= */
+buildTabs(); buildPresets(); buildSubjects(); buildGrades(); buildStyles(); buildOptions();
+var restored = loadState();
+renderDyn(state.format);
+toggleCustom(); updateStyleHint();
+generate(true);
+
+$("tabs").addEventListener("click", function(e){
+  var b = e.target.closest(".tab"); if (!b) return;
+  setFormat(b.getAttribute("data-format"));
+  cleared = false; generate(true);
+});
+$("tabs").addEventListener("keydown", function(e){
+  if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return;
+  var idx = FORMATS.map(function(f){ return f.id; }).indexOf(state.format);
+  idx = (idx + (e.key === "ArrowRight" ? 1 : FORMATS.length - 1)) % FORMATS.length;
+  setFormat(FORMATS[idx].id); $("tab-" + FORMATS[idx].id).focus();
+  cleared = false; generate(true);
+});
+$("presetGrid").addEventListener("click", function(e){
+  var b = e.target.closest(".preset"); if (!b) return;
+  applyPreset(parseInt(b.getAttribute("data-preset"), 10));
+});
+
+var debounce = null;
+function onChange(){
+  clearTimeout(debounce);
+  debounce = setTimeout(function(){
+    toggleCustom(); updateStyleHint();
+    if ($("topic").value.trim()) $("topic").classList.remove("invalid");
+    cleared = false;
+    generate(true);
+  }, 120);
+}
+$("genForm").addEventListener("input", onChange);
+$("genForm").addEventListener("change", onChange);
+
+$("genForm").addEventListener("submit", function(e){
+  e.preventDefault();
+  if (!$("topic").value.trim()){
+    $("topic").classList.add("invalid");
+    $("topic").focus();
+    toast("Впишите тему урока");
+    return;
+  }
+  cleared = false; generate(true);
+  toast("Промпт готов!");
+  if (window.innerWidth <= 1080) $("outPanel").scrollIntoView({behavior:"smooth", block:"start"});
+});
+$("resetBtn").addEventListener("click", resetForm);
+$("copyBtn").addEventListener("click", copyPrompt);
+$("dlBtn").addEventListener("click", downloadPrompt);
+$("clearBtn").addEventListener("click", clearOutput);
+$("jumpBtn").addEventListener("click", function(){ $("outPanel").scrollIntoView({behavior:"smooth", block:"start"}); });
+(function(){
+  var jb = $("jumpBtn"), panel = $("outPanel");
+  function upd(){
+    if (window.innerWidth > 640) { jb.hidden = true; return; }
+    var r = panel.getBoundingClientRect();
+    var panelVisible = r.top < window.innerHeight - 80;
+    jb.hidden = window.scrollY < 260 || panelVisible;
+  }
+  window.addEventListener("scroll", upd, {passive:true});
+  window.addEventListener("resize", upd);
+  setInterval(upd, 600);
+  upd();
+})();
+
+/* for testing */
+window.SkAiGenerator = { buildPrompt: buildPrompt, collect: collect, applyPreset: applyPreset, getPrompt: function(){ return $("promptOut").value; } };
+})();
+</script>
+</body>
+</html>
