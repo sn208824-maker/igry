@@ -1,0 +1,596 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
+<title>Профессии цифровой эпохи — Интерактивная игра-одевалка | SkAi</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22><rect width=%2264%22 height=%2264%22 rx=%2216%22 fill=%22%230D3B66%22/><text x=%2232%22 y=%2244%22 text-anchor=%22middle%22 font-size=%2234%22>🤖</text></svg>">
+<meta name="theme-color" content="#0D3B66">
+<style>
+:root{--sap:#0D3B66;--sap2:#082746;--teal:#0E8A8A;--teal2:#0b6e6e;--gold:#E5A817;--gold2:#ffd666;--cream:#FFFDF7;--ink:#162636;--muted:#4b5f73;--ok:#16a34a;--bad:#dc2626;--purple:#7c3aed;--glass:rgba(255,253,247,.92);--glass-dark:rgba(10,36,66,.84);--shadow:0 14px 36px rgba(8,29,56,.28);}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+html,body{margin:0;padding:0;min-height:100%;font-family:"Segoe UI",Roboto,"Noto Sans",Arial,sans-serif;color:var(--ink);}
+body{background:url("./assets/bg_studio.webp") center center / cover no-repeat fixed;overflow-x:hidden;}
+body::before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;background:linear-gradient(180deg,rgba(8,35,66,.34) 0%,rgba(13,59,102,.18) 50%,rgba(8,35,66,.46) 100%);}
+.app{position:relative;z-index:1;min-height:100vh;display:flex;flex-direction:column;max-width:1320px;margin:0 auto;padding:10px 12px 16px;}
+.kz-orn{width:100%;height:14px;opacity:.9;flex-shrink:0;background-repeat:repeat-x;background-position:center;background-size:auto 14px;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='80' height='28' viewBox='0 0 80 28'><g fill='none' stroke='%23ffd666' stroke-width='2.6' stroke-linecap='round'><path d='M40 26C40 14 30 12 26 6c-2-3 1-5 3-3 2 2 1 6-3 7-6 1-12-2-16-6'/><path d='M40 26C40 14 50 12 54 6c2-3-1-5-3-3-2 2-1 6 3 7 6 1 12-2 16-6'/><circle cx='40' cy='24' r='2.2' fill='%23ffd666'/></g></svg>");}
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;background:var(--glass-dark);color:#fff;border:1.5px solid rgba(255,214,102,.6);border-radius:18px;padding:8px 12px;backdrop-filter:blur(10px);box-shadow:var(--shadow);margin-bottom:8px;}
+.brand-left{display:flex;align-items:center;gap:9px;min-width:0;}
+.brand-pill{background:linear-gradient(135deg,var(--gold),#f59e0b);color:#291a00;font-weight:900;font-size:13px;padding:4px 10px;border-radius:999px;letter-spacing:.03em;flex-shrink:0;}
+.brand-title{font-weight:900;font-size:clamp(14px,2.2vw,18px);line-height:1.15;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.top-actions{display:flex;align-items:center;gap:6px;flex-wrap:wrap;}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;border:none;border-radius:12px;padding:9px 13px;font-weight:800;font-size:13.5px;cursor:pointer;font-family:inherit;text-decoration:none;transition:transform .12s,filter .15s,box-shadow .15s;min-height:40px;user-select:none;}
+.btn:hover{filter:brightness(1.06);}
+.btn:active{transform:scale(.96);}
+.btn-primary{background:linear-gradient(135deg,#0E8A8A,#0D3B66);color:#fff;box-shadow:0 6px 16px rgba(13,59,102,.32);}
+.btn-gold{background:linear-gradient(135deg,#f6c343,#d99008);color:#2b1b00;box-shadow:0 6px 16px rgba(217,144,8,.3);}
+.btn-ghost{background:rgba(255,255,255,.14);color:#fff;border:1px solid rgba(255,255,255,.3);}
+.btn-light{background:#fff;color:var(--sap);border:1.5px solid #cbd5e1;}
+.btn-ok{background:linear-gradient(135deg,#16a34a,#15803d);color:#fff;box-shadow:0 6px 16px rgba(22,163,74,.32);}
+.btn-purple{background:linear-gradient(135deg,#8b5cf6,#6d28d9);color:#fff;box-shadow:0 6px 16px rgba(109,40,217,.32);}
+.btn-lg{padding:12px 18px;font-size:15.5px;border-radius:15px;min-height:48px;}
+.btn-sm{padding:6px 10px;font-size:12.5px;min-height:34px;border-radius:10px;}
+.send-hint{background:rgba(10,36,66,.74);color:#e2f5f3;border:1px solid rgba(255,214,102,.38);border-radius:12px;padding:6px 12px;font-size:12.5px;font-weight:600;text-align:center;margin-bottom:10px;backdrop-filter:blur(6px);}
+.send-hint b{color:#ffd666;}
+.screen{display:none;flex:1;flex-direction:column;}
+.screen.active{display:flex;}
+.start-card{background:var(--glass);border:2px solid var(--gold);border-radius:26px;padding:clamp(16px,2.5vw,26px);box-shadow:var(--shadow);backdrop-filter:blur(12px);display:grid;grid-template-columns:1.15fr .85fr;gap:20px;align-items:center;margin:auto 0;}
+@media (max-width:860px){.start-card{grid-template-columns:1fr;gap:14px;}}
+.start-kicker{display:inline-flex;align-items:center;gap:6px;background:#e6f7f7;color:var(--teal2);border:1.5px solid var(--teal);border-radius:999px;padding:4px 12px;font-size:12.5px;font-weight:800;}
+.start-h1{margin:8px 0 6px;font-size:clamp(24px,4vw,38px);line-height:1.1;color:var(--sap);font-weight:900;}
+.start-sub{margin:0 0 14px;font-size:15px;line-height:1.45;color:#334155;}
+.mode-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px;}
+@media (max-width:520px){.mode-grid{grid-template-columns:1fr;}}
+.mode-box{border:2px solid #cbd5e1;border-radius:18px;padding:12px;background:#fff;cursor:pointer;transition:all .15s;text-align:left;}
+.mode-box:hover{border-color:var(--teal);}
+.mode-box.selected{border-color:var(--teal);background:linear-gradient(135deg,#f0fdfa,#fffbeb);box-shadow:0 8px 20px rgba(14,138,138,.18);}
+.mode-box .m-ico{font-size:22px;margin-bottom:3px;}
+.mode-box .m-title{font-size:15.5px;font-weight:900;color:var(--sap);}
+.mode-box .m-desc{font-size:12.5px;color:#475569;margin-top:3px;line-height:1.35;}
+.sub-panel{background:#f8fafc;border:1.5px solid #e2e8f0;border-radius:16px;padding:11px 13px;margin-bottom:12px;}
+.sub-label{font-size:12.5px;font-weight:800;color:var(--sap);margin-bottom:7px;display:block;}
+.chips-row{display:flex;gap:7px;flex-wrap:wrap;}
+.chip{border:2px solid #cbd5e1;background:#fff;color:var(--sap);border-radius:12px;padding:7px 12px;font-size:13.5px;font-weight:800;cursor:pointer;font-family:inherit;}
+.chip.active{background:var(--sap);color:#fff;border-color:var(--sap);}
+.inp-row{display:grid;grid-template-columns:1.3fr .8fr;gap:8px;}
+@media (max-width:480px){.inp-row{grid-template-columns:1fr;}}
+.inp{width:100%;padding:10px 12px;border:2px solid #cbd5e1;border-radius:12px;font-size:15px;font-weight:700;font-family:inherit;outline:none;background:#fff;}
+.inp:focus{border-color:var(--teal);}
+.start-cta{display:flex;gap:10px;flex-wrap:wrap;margin-top:6px;}
+.start-visual{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;background:radial-gradient(circle at 50% 60%,rgba(14,138,138,.22),rgba(229,168,23,.12) 60%,transparent 75%);border-radius:22px;padding:10px;}
+.start-doll-wrap{position:relative;width:min(280px,68vw);aspect-ratio:3/4;}
+.start-doll-wrap img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 12px 22px rgba(13,59,102,.24));}
+.start-tools-ring{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin-top:4px;}
+.start-tools-ring img{width:42px;height:42px;object-fit:contain;background:#fff;border-radius:12px;padding:3px;box-shadow:0 4px 10px rgba(0,0,0,.12);}
+.hud{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;background:var(--glass);border:2px solid var(--gold);border-radius:18px;padding:8px 12px;margin-bottom:10px;box-shadow:0 8px 20px rgba(8,29,56,.18);}
+.hud-tabs{display:flex;gap:6px;flex-wrap:wrap;}
+.hud-tab{border:2px solid #cbd5e1;background:#fff;color:var(--sap);border-radius:12px;padding:8px 13px;font-size:13.5px;font-weight:900;cursor:pointer;font-family:inherit;}
+.hud-tab.active{background:linear-gradient(135deg,var(--teal),var(--sap));color:#fff;border-color:transparent;}
+.hud-stats{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:13.5px;font-weight:800;}
+.pill{display:inline-flex;align-items:center;gap:5px;padding:5px 10px;border-radius:999px;background:#e6f7f7;color:var(--sap);border:1px solid #99d5d5;}
+.pill.gold{background:#fef3c7;color:#78350f;border-color:#f59e0b;}
+.pill.warn{background:#fee2e2;color:#991b1b;border-color:#f87171;}
+.teams-bar{display:none;gap:8px;flex-wrap:wrap;margin-bottom:10px;}
+.teams-bar.show{display:flex;}
+.team-chip{flex:1 1 130px;background:var(--glass);border:2px solid #cbd5e1;border-radius:14px;padding:7px 11px;display:flex;align-items:center;justify-content:space-between;font-weight:900;}
+.team-chip.turn{border-color:var(--gold);background:linear-gradient(135deg,#fffbeb,#f0fdfa);box-shadow:0 0 0 3px rgba(229,168,23,.28);}
+.team-chip .t-pts{background:var(--sap);color:#ffd666;padding:3px 9px;border-radius:999px;font-size:13px;}
+.play-grid{display:grid;grid-template-columns:310px minmax(270px,1fr) 340px;gap:12px;align-items:stretch;flex:1;}
+@media (max-width:1040px){.play-grid{grid-template-columns:280px 1fr;}.play-grid>.panel:last-child{grid-column:1 / -1;}}
+@media (max-width:740px){.play-grid{grid-template-columns:1fr;}}
+.panel{background:var(--glass);border:2px solid rgba(229,168,23,.85);border-radius:22px;padding:12px;box-shadow:var(--shadow);backdrop-filter:blur(10px);display:flex;flex-direction:column;}
+.panel-h{display:flex;align-items:center;justify-content:space-between;gap:6px;font-size:15px;font-weight:900;color:var(--sap);margin:0 0 8px;padding-bottom:6px;border-bottom:1.5px solid rgba(14,138,138,.2);}
+.wardrobe-tabs{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:8px;}
+.w-tab{padding:8px;border-radius:11px;border:2px solid #cbd5e1;background:#fff;font-weight:900;font-size:13px;color:var(--sap);cursor:pointer;font-family:inherit;}
+.w-tab.active{background:var(--teal);color:#fff;border-color:var(--teal);}
+.items-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;overflow-y:auto;max-height:430px;padding-right:2px;}
+@media (max-width:740px){.items-grid{grid-template-columns:repeat(3,1fr);max-height:none;}}
+.item-card{background:#fff;border:2px solid #e2e8f0;border-radius:15px;padding:7px 6px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:4px;cursor:grab;touch-action:none;transition:transform .14s,border-color .14s,box-shadow .14s;position:relative;user-select:none;}
+.item-card:hover{transform:translateY(-2px);border-color:var(--teal);box-shadow:0 6px 14px rgba(14,138,138,.18);}
+.item-card.selected{border-color:var(--gold);background:#fffbeb;box-shadow:0 0 0 3px rgba(229,168,23,.32);}
+.item-card.equipped{border-color:var(--ok);background:#f0fdf4;}
+.item-card.equipped::after{content:"✓";position:absolute;top:5px;right:5px;width:20px;height:20px;border-radius:50%;background:var(--ok);color:#fff;font-size:12px;font-weight:900;display:flex;align-items:center;justify-content:center;}
+.item-card img{width:76px;height:86px;object-fit:contain;pointer-events:none;}
+.item-card.tool-item img{width:68px;height:68px;}
+.item-name{font-size:11.5px;font-weight:800;color:var(--ink);line-height:1.2;}
+.board-controls{display:flex;gap:6px;margin-top:8px;padding-top:8px;border-top:1.5px dashed #cbd5e1;}
+.board-controls .btn{flex:1;padding:10px 8px;font-size:13.5px;}
+.stage-panel{background:rgba(255,253,247,.76);border:2.5px solid var(--gold);border-radius:24px;padding:12px;box-shadow:var(--shadow);backdrop-filter:blur(6px);display:flex;flex-direction:column;align-items:center;justify-content:space-between;position:relative;min-height:460px;}
+.stage-panel.drag-over{border-color:#16a34a;background:rgba(240,253,244,.88);box-shadow:0 0 0 5px rgba(22,163,74,.32),var(--shadow);}
+.stage-badge{background:linear-gradient(135deg,var(--sap),var(--teal));color:#fff;padding:6px 14px;border-radius:999px;font-size:13.5px;font-weight:800;text-align:center;box-shadow:0 4px 12px rgba(13,59,102,.25);}
+.doll-dropzone{position:relative;width:min(320px,78vw);aspect-ratio:3/4;margin:4px auto;display:flex;align-items:center;justify-content:center;}
+.podium-glow{position:absolute;bottom:4px;left:50%;transform:translateX(-50%);width:78%;height:26px;border-radius:50%;background:radial-gradient(ellipse at center,rgba(14,138,138,.45),rgba(229,168,23,.25) 55%,transparent 75%);pointer-events:none;}
+.doll-layer{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;pointer-events:none;}
+.costume-layer{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;pointer-events:none;transition:transform .25s cubic-bezier(.34,1.56,.64,1),opacity .2s;}
+.costume-layer.pop{animation:equipPop .36s cubic-bezier(.34,1.56,.64,1);}
+@keyframes equipPop{0%{transform:scale(.88);opacity:.4;}65%{transform:scale(1.04);}100%{transform:scale(1);opacity:1;}}
+.tool-slot{position:absolute;right:2%;bottom:18%;width:92px;height:92px;border-radius:20px;background:rgba(255,255,255,.88);border:2.5px dashed var(--teal);display:flex;flex-direction:column;align-items:center;justify-content:center;box-shadow:0 8px 20px rgba(13,59,102,.18);transition:all .2s;pointer-events:none;}
+.tool-slot.filled{border-style:solid;border-color:var(--gold);background:#fff;animation:equipPop .32s ease;}
+.tool-slot img{width:76px;height:76px;object-fit:contain;}
+.tool-slot span{font-size:10.5px;font-weight:800;color:var(--muted);text-align:center;padding:0 4px;}
+.stage-footer-row{display:flex;gap:8px;width:100%;justify-content:center;flex-wrap:wrap;}
+.info-card-box{display:flex;flex-direction:column;gap:9px;flex:1;}
+.prof-banner{background:linear-gradient(135deg,var(--sap),var(--teal));color:#fff;border-radius:16px;padding:11px 13px;}
+.prof-banner .pb-kicker{font-size:11px;font-weight:800;color:#ffd666;text-transform:uppercase;letter-spacing:.05em;}
+.prof-banner h3{margin:2px 0 0;font-size:17px;line-height:1.2;}
+.fact-box{background:#fff;border:1.5px solid #e2e8f0;border-radius:14px;padding:9px 11px;font-size:13.5px;line-height:1.4;}
+.fact-box b{color:var(--sap);display:block;font-size:12px;text-transform:uppercase;letter-spacing:.03em;margin-bottom:2px;}
+.fact-kz{background:#f0fdfa;border-color:#5eead4;border-left:4px solid var(--teal);}
+.mission-box{background:linear-gradient(135deg,#fffbeb,#f0fdfa);border:2px solid var(--gold);border-radius:16px;padding:12px;font-size:14.5px;line-height:1.45;font-weight:700;color:var(--ink);}
+.mission-step{font-size:12px;font-weight:900;color:var(--teal2);text-transform:uppercase;margin-bottom:4px;}
+.checklist{display:flex;flex-direction:column;gap:6px;}
+.chk-row{display:flex;align-items:center;justify-content:space-between;gap:8px;background:#fff;border:1.5px solid #cbd5e1;border-radius:12px;padding:8px 10px;font-size:13px;font-weight:800;}
+.chk-row.done{border-color:var(--ok);background:#f0fdf4;color:#166534;}
+.feedback-msg{border-radius:14px;padding:10px 12px;font-size:13.5px;font-weight:800;display:none;}
+.feedback-msg.ok{display:block;background:#dcfce7;color:#166534;border:1.5px solid #16a34a;}
+.feedback-msg.bad{display:block;background:#fee2e2;color:#991b1b;border:1.5px solid #dc2626;}
+#dragGhost{position:fixed;z-index:9999;pointer-events:none;display:none;width:110px;height:110px;transform:translate(-50%,-50%) scale(1.08);filter:drop-shadow(0 14px 20px rgba(0,0,0,.35));}
+#dragGhost img{width:100%;height:100%;object-fit:contain;}
+.modal-bg{position:fixed;inset:0;z-index:5000;background:rgba(8,27,50,.68);display:none;align-items:center;justify-content:center;padding:16px;backdrop-filter:blur(5px);}
+.modal-bg.open{display:flex;}
+.modal{background:#fffdf7;border:2.5px solid var(--gold);border-radius:24px;width:min(480px,100%);max-height:92vh;overflow-y:auto;padding:20px;box-shadow:0 24px 60px rgba(0,0,0,.45);position:relative;}
+.modal h3{margin:0 0 8px;font-size:20px;color:var(--sap);}
+.modal p{margin:0 0 12px;font-size:14px;color:#334155;line-height:1.45;}
+.wheel-wrap{position:relative;width:240px;height:240px;margin:12px auto;}
+.wheel-ptr{position:absolute;top:-10px;left:50%;transform:translateX(-50%);z-index:3;width:0;height:0;border-left:14px solid transparent;border-right:14px solid transparent;border-top:24px solid #dc2626;filter:drop-shadow(0 3px 4px rgba(0,0,0,.3));}
+.wheel-disc{width:100%;height:100%;border-radius:50%;border:6px solid var(--sap);transition:transform 3.2s cubic-bezier(.17,.67,.18,1);background:conic-gradient(#0E8A8A 0 60deg,#E5A817 60deg 120deg,#7C3AED 120deg 180deg,#16A34A 180deg 240deg,#2563EB 240deg 300deg,#EA580C 300deg 360deg);position:relative;box-shadow:0 12px 26px rgba(13,59,102,.32);}
+.wheel-labels{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;}
+.wheel-center{width:64px;height:64px;border-radius:50%;background:#fff;border:4px solid var(--gold);display:flex;align-items:center;justify-content:center;font-weight:900;color:var(--sap);font-size:15px;box-shadow:0 4px 10px rgba(0,0,0,.2);}
+.final-card{background:var(--glass);border:3px solid var(--gold);border-radius:26px;padding:clamp(16px,3vw,28px);max-width:780px;width:100%;margin:auto;box-shadow:var(--shadow);text-align:center;}
+.diploma{background:linear-gradient(160deg,#fffef9 0%,#f0fdfa 52%,#fffbeb 100%);border:4px double var(--gold);border-radius:20px;padding:18px;margin:12px 0;position:relative;}
+.diploma h2{margin:4px 0;font-size:clamp(22px,4vw,32px);color:var(--sap);letter-spacing:.04em;}
+.diploma .dip-name{font-size:clamp(19px,3.2vw,26px);font-weight:900;color:var(--teal2);margin:8px 0;}
+.dip-stats{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:10px 0;}
+.dip-stat{background:#fff;border:1.5px solid #cbd5e1;border-radius:12px;padding:7px 13px;font-weight:800;font-size:13.5px;}
+.site-footer{margin-top:12px;text-align:center;color:#fff;font-size:12.5px;font-weight:700;background:rgba(10,36,66,.76);border:1px solid rgba(255,214,102,.4);border-radius:14px;padding:8px 12px;backdrop-filter:blur(6px);}
+.site-footer b{color:#ffd666;}
+.exit-banner{position:fixed;top:14px;left:50%;transform:translateX(-50%);z-index:6000;background:#991b1b;color:#fff;border:2px solid #fca5a5;border-radius:14px;padding:10px 16px;font-weight:800;font-size:13.5px;box-shadow:0 12px 30px rgba(0,0,0,.4);display:none;max-width:92vw;text-align:center;}
+.exit-banner.show{display:block;}
+@media print{body::before,.topbar,.send-hint,.site-footer,.no-print{display:none !important;}.final-card{border:none;box-shadow:none;background:#fff;}}
+</style>
+</head>
+<body>
+<div class="exit-banner" id="exitBanner"></div>
+<div id="dragGhost"><img id="dragGhostImg" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt=""></div>
+<div class="app">
+  <div class="kz-orn"></div>
+  <header class="topbar">
+    <div class="brand-left">
+      <span class="brand-pill">SkAi · 3D</span>
+      <div class="brand-title">Профессии цифровой эпохи</div>
+    </div>
+    <div class="top-actions">
+      <button class="btn btn-ghost btn-sm" id="btnHome" type="button">🏠 В начало</button>
+      <button class="btn btn-gold btn-sm" id="btnReplayTop" type="button">🔄 Играть снова</button>
+      <a class="btn btn-ok btn-sm" href="./professii-cifrovoy-epohi-pechat.pdf" target="_blank" download>🖨 Версия для печати (PDF)</a>
+      <button class="btn btn-ghost btn-sm" id="btnTeacher" type="button">👩‍🏫 Учитель</button>
+      <button class="btn btn-ghost btn-sm" id="btnSound" type="button" title="Звук">🔊</button>
+    </div>
+  </header>
+  <div class="send-hint">Как отправить результат учителю: выберите режим <b>«Каждый на своём телефоне»</b>, пройдите миссию и нажмите <b>«Отправить в WhatsApp»</b> (номер задаёт учитель в меню <b>«Учитель»</b>).</div>
+  <section class="screen active" id="screenStart">
+    <div class="start-card">
+      <div>
+        <span class="start-kicker">🇰🇿 Цифровая грамотность и ИИ · Информатика · 3–7 классы</span>
+        <h1 class="start-h1">Игра-одевалка «Профессии цифровой эпохи»</h1>
+        <p class="start-sub">Перетаскивай 3D-костюмы и цифровые инструменты на куклу, узнавай, чем занимаются специалисты будущего в Казахстане, и проходи миссию «Подбери образ под задачу»!</p>
+        <div class="mode-grid">
+          <button type="button" class="mode-box selected" id="modeBoardBtn">
+            <div class="m-ico">🖥️</div>
+            <div class="m-title">На доске</div>
+            <div class="m-desc">Играет весь класс: 1 игрок, 2 команды или 3–4 команды. Без штрафов и WhatsApp.</div>
+          </button>
+          <button type="button" class="mode-box" id="modePhoneBtn">
+            <div class="m-ico">📱</div>
+            <div class="m-title">Каждый на своём телефоне</div>
+            <div class="m-desc">Таймер, контроль выходов со страницы, отправка в WhatsApp, грамота и повтор по PIN.</div>
+          </button>
+        </div>
+        <div class="sub-panel" id="boardOptions">
+          <span class="sub-label">Участники на доске:</span>
+          <div class="chips-row" id="teamCountRow">
+            <button type="button" class="chip active" data-teams="1">1 игрок (весь класс)</button>
+            <button type="button" class="chip" data-teams="2">2 команды</button>
+            <button type="button" class="chip" data-teams="3">3 команды</button>
+            <button type="button" class="chip" data-teams="4">4 команды</button>
+          </div>
+        </div>
+        <div class="sub-panel" id="phoneOptions" style="display:none">
+          <span class="sub-label">Данные ученика (для грамоты и отчёта учителю):</span>
+          <div class="inp-row">
+            <input class="inp" id="studentName" type="text" placeholder="Имя и фамилия (например, Алина)">
+            <input class="inp" id="studentClass" type="text" placeholder="Класс (5Б)">
+          </div>
+        </div>
+        <div class="start-cta">
+          <button type="button" class="btn btn-primary btn-lg" id="startTryonBtn">👗 Примерочная профессий</button>
+          <button type="button" class="btn btn-gold btn-lg" id="startMissionBtn">🎯 Миссия: Подбери образ</button>
+        </div>
+      </div>
+      <div class="start-visual">
+        <div class="start-doll-wrap">
+          <img src="./assets/doll_base.png" alt="3D кукла SkAi">
+          <img id="previewCostumeImg" src="./assets/costume_ai.png" alt="Костюм Инженера ИИ" style="transition:opacity .4s">
+        </div>
+        <div class="start-tools-ring">
+          <img src="./assets/tool_ai.png" alt="Планшет ИИ">
+          <img src="./assets/tool_robotics.png" alt="Робот">
+          <img src="./assets/tool_cyber.png" alt="Щит">
+          <img src="./assets/tool_designer3d.png" alt="VR">
+          <img src="./assets/tool_drone.png" alt="Дрон">
+          <img src="./assets/tool_med.png" alt="Стетоскоп">
+        </div>
+      </div>
+    </div>
+  </section>
+  <section class="screen" id="screenGame">
+    <div class="hud">
+      <div class="hud-tabs">
+        <button type="button" class="hud-tab active" id="tabTryon">👗 Примерочная (изучение)</button>
+        <button type="button" class="hud-tab" id="tabMission">🎯 Миссия (6 задач)</button>
+      </div>
+      <div class="hud-stats">
+        <span class="pill" id="hudModePill">🖥️ На доске</span>
+        <span class="pill gold" id="hudScorePill">⭐ Очки: 0</span>
+        <span class="pill" id="hudTimerPill" style="display:none">⏱ 00:00</span>
+        <span class="pill warn" id="hudExitPill" style="display:none">🚪 Выходы: 0</span>
+      </div>
+    </div>
+    <div class="teams-bar" id="teamsBar"></div>
+    <div class="play-grid">
+      <div class="panel">
+        <div class="panel-h"><span>🎒 Гардероб и инструменты</span><span style="font-size:11.5px;color:var(--teal2);font-weight:800;">Тяни или нажми!</span></div>
+        <div class="wardrobe-tabs">
+          <button type="button" class="w-tab active" id="wTabCostumes">🧥 Костюмы (6)</button>
+          <button type="button" class="w-tab" id="wTabTools">🛠️ Инструменты (6)</button>
+        </div>
+        <div class="items-grid" id="wardrobeGrid"></div>
+        <div class="board-controls">
+          <button type="button" class="btn btn-primary" id="btnEquipSelected">✨ Надеть на куклу</button>
+          <button type="button" class="btn btn-light" id="btnClearDoll">↺ Снять</button>
+        </div>
+      </div>
+      <div class="stage-panel" id="stageDropzone">
+        <div class="stage-badge" id="stageTitle">Перетащи костюм и инструмент на куклу!</div>
+        <div class="doll-dropzone">
+          <div class="podium-glow"></div>
+          <img class="doll-layer" src="./assets/doll_base.png" alt="Кукла">
+          <img class="costume-layer" id="equippedCostumeImg" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="" style="opacity:0">
+          <div class="tool-slot" id="toolSlot"><span>Инструмент</span></div>
+        </div>
+        <div class="stage-footer-row">
+          <button type="button" class="btn btn-ok btn-lg" id="btnCheckMission" style="display:none">✅ Проверить образ</button>
+          <button type="button" class="btn btn-purple" id="btnHintMission" style="display:none">💡 Подсказка</button>
+          <button type="button" class="btn btn-gold" id="btnGoMissionFromTryon">🎯 Перейти к Миссии →</button>
+        </div>
+      </div>
+      <div class="panel">
+        <div class="panel-h" id="rightPanelTitle">📖 Карточка профессии</div>
+        <div class="info-card-box" id="rightPanelBody"></div>
+      </div>
+    </div>
+  </section>
+  <section class="screen" id="screenFinal">
+    <div class="final-card">
+      <div class="diploma">
+        <div class="kz-orn" style="margin-bottom:6px"></div>
+        <span class="start-kicker">SkAi · ОБРАЗОВАТЕЛЬНАЯ ИГРА</span>
+        <h2>🏆 ГРАМОТА 🏆</h2>
+        <p style="margin:4px 0;font-size:14.5px;color:#334155;">Награждается за отличное прохождение игры «Профессии цифровой эпохи»</p>
+        <div class="dip-name" id="dipWinner">Юный исследователь будущего</div>
+        <div class="dip-stats" id="dipStats"></div>
+        <p id="dipSummary" style="font-size:13.5px;color:#475569;margin:6px 0 8px;"></p>
+        <div style="font-size:12px;color:#0D3B66;font-weight:800;border-top:1px dashed #cbd5e1;padding-top:8px;">Автор и разработчик: SkAi Сагидуллина Надежда Юрьевна · @skaibynadezhda</div>
+      </div>
+      <div class="no-print" style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:12px;">
+        <button type="button" class="btn btn-ok btn-lg" id="btnSendWA" style="display:none">📲 Отправить в WhatsApp</button>
+        <button type="button" class="btn btn-primary btn-lg" onclick="window.print()">🖨 Сохранить / Печать грамоты</button>
+        <button type="button" class="btn btn-gold btn-lg" id="btnReplayFinal">🔄 Играть снова</button>
+        <button type="button" class="btn btn-light btn-lg" id="btnHomeFinal">🏠 В начало</button>
+      </div>
+    </div>
+  </section>
+  <footer class="site-footer">Автор и разработчик: <b>SkAi Сагидуллина Надежда Юрьевна</b> · @skaibynadezhda · Цифровая грамотность и ИИ</footer>
+</div>
+<div class="modal-bg" id="teacherModal">
+  <div class="modal">
+    <h3>👩‍🏫 Панель учителя</h3>
+    <div id="pinGate">
+      <p>Введите PIN-код учителя (по умолчанию <b>1234</b>):</p>
+      <input class="inp" id="pinInput" type="password" inputmode="numeric" placeholder="PIN-код" style="margin-bottom:10px;">
+      <div id="pinErr" style="color:var(--bad);font-size:13px;font-weight:800;margin-bottom:8px;display:none;">Неверный PIN-код!</div>
+      <div style="display:flex;gap:8px;">
+        <button type="button" class="btn btn-primary" id="btnPinOk" style="flex:1">Войти</button>
+        <button type="button" class="btn btn-light" id="btnPinCancel">Отмена</button>
+      </div>
+    </div>
+    <div id="teacherSettings" style="display:none">
+      <p>Настройте номер WhatsApp, на который ученики будут отправлять результаты в режиме «Каждый на своём телефоне». По умолчанию поле пустое.</p>
+      <label class="sub-label">Номер WhatsApp учителя (только цифры, например 77011234567):</label>
+      <input class="inp" id="waNumberInput" type="tel" placeholder="Например: 77011234567" style="margin-bottom:10px;">
+      <label class="sub-label">Новый PIN-код (необязательно):</label>
+      <input class="inp" id="newPinInput" type="password" inputmode="numeric" placeholder="Оставьте пустым, чтобы не менять" style="margin-bottom:12px;">
+      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        <button type="button" class="btn btn-ok" id="btnSaveTeacher" style="flex:1">💾 Сохранить</button>
+        <button type="button" class="btn btn-gold" id="btnUnlockReplay">🔓 Разрешить повтор</button>
+        <button type="button" class="btn btn-light" id="btnCloseTeacher">Закрыть</button>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="modal-bg" id="wheelModal">
+  <div class="modal" style="text-align:center;">
+    <h3>🎡 Колесо бонусов SkAi!</h3>
+    <p>Половина миссии пройдена! Крути колесо и забери супербонус для команды или игрока!</p>
+    <div class="wheel-wrap"><div class="wheel-ptr"></div><div class="wheel-disc" id="wheelDisc"><div class="wheel-labels"><div class="wheel-center">SkAi</div></div></div></div>
+    <div id="wheelResult" style="font-size:17px;font-weight:900;color:var(--teal2);min-height:28px;margin-bottom:10px;"></div>
+    <button type="button" class="btn btn-gold btn-lg" id="btnSpinWheel">🎲 Крутить колесо!</button>
+    <button type="button" class="btn btn-primary btn-lg" id="btnCloseWheel" style="display:none">Продолжить миссию →</button>
+  </div>
+</div>
+<script>
+const PROFESSIONS = [
+  {id:"ai",name:"Инженер ИИ (промпт-дизайнер)",short:"Инженер ИИ",toolName:"Планшет с нейросетью",costumeImg:"./assets/costume_ai.png",cardCostumeImg:"./assets/card_costume_ai.png",toolImg:"./assets/tool_ai.png",does:"Обучает нейросети помогать людям, составляет точные промпты и настраивает умных цифровых помощников.",why:"Помогает экономить время, переводить языки, анализировать большие данные и находить идеи быстрее.",kz:"В Казахстане специалисты по ИИ развивают проекты в Astana Hub, умных школах и сервисах перевода на казахский язык.",mission:"Школе нужен умный чат-бот, который поможет ученикам готовиться к урокам на русском и казахском языках. Подбери костюм и инструмент специалиста!"},
+  {id:"robotics",name:"Робототехник",short:"Робототехник",toolName:"Мини-робот",costumeImg:"./assets/costume_robotics.png",cardCostumeImg:"./assets/card_costume_robotics.png",toolImg:"./assets/tool_robotics.png",does:"Проектирует, собирает и программирует роботов с датчиками для школ, медицины, логистики и заводов.",why:"Роботы берут на себя точную, сложную или опасную работу и помогают людям в науке и производстве.",kz:"Казахстанские школьники регулярно побеждают на международных олимпиадах FIRST и KazRobotics.",mission:"Для школьной теплицы нужно собрать и запрограммировать робота-помощника с датчиками влажности и полива. Кто справится с задачей?"},
+  {id:"cyber",name:"Специалист по кибербезопасности",short:"Кибербезопасность",toolName:"Цифровой щит",costumeImg:"./assets/costume_cyber.png",cardCostumeImg:"./assets/card_costume_cyber.png",toolImg:"./assets/tool_cyber.png",does:"Защищает аккаунты, школьные сети, сайты и личные данные от хакеров, вирусов и интернет-мошенников.",why:"Обеспечивает надёжную и безопасную работу банков, госуслуг, школ и личных смартфонов каждый день.",kz:"В Казахстане специалисты защищают портал eGov, банковские приложения и учат школьников цифровой гигиене.",mission:"Мошенники пытаются взломать школьный портал и похитить пароли учеников. Срочно экипируй защитника цифровой сети!"},
+  {id:"designer3d",name:"3D-дизайнер и разработчик игр",short:"3D-дизайнер",toolName:"VR-очки и стилус",costumeImg:"./assets/costume_designer3d.png",cardCostumeImg:"./assets/card_costume_designer3d.png",toolImg:"./assets/tool_designer3d.png",does:"Создаёт 3D-персонажей, виртуальные миры, мультфильмы и интерактивные обучающие игры.",why:"Делает учёбу, архитектуру, научные модели и симуляторы яркими, наглядными и увлекательными.",kz:"Студии и школьники Казахстана создают 3D-туры по Байтереку, Чарынскому каньону и обучающие игры.",mission:"К школьному фестивалю нужно создать красочную 3D-игру с виртуальным путешествием по достопримечательностям Казахстана. Кого одеваем?"},
+  {id:"drone",name:"Оператор дронов и геоинформатик",short:"Оператор дронов",toolName:"Квадрокоптер",costumeImg:"./assets/costume_drone.png",cardCostumeImg:"./assets/card_costume_drone.png",toolImg:"./assets/tool_drone.png",does:"Управляет умными дронами и строит точные цифровые карты полей, лесов, дорог и горных маршрутов.",why:"Помогает спасателям искать потерявшихся людей, аграриям следить за урожаем, а экологам — беречь природу.",kz:"В Казахстане дроны помогают фермерам Костанайской области и спасателям в степях и горах.",mission:"Нужно облететь пшеничные поля Костанайской области с воздуха и составить цифровую карту полива. Подбери нужный образ!"},
+  {id:"med",name:"Цифровой врач (биоинформатик)",short:"Цифровой врач",toolName:"Умный стетоскоп",costumeImg:"./assets/costume_med.png",cardCostumeImg:"./assets/card_costume_med.png",toolImg:"./assets/tool_med.png",does:"Использует ИИ, умные датчики и анализ данных для быстрой и точной диагностики здоровья пациентов.",why:"Помогает вовремя заметить болезнь, подобрать лечение и консультировать даже в самых отдалённых аулах.",kz:"Телемедицина и ИИ-анализ снимков помогают врачам Казахстана быстрее ставить точный диагноз.",mission:"В отдалённом ауле пациенту нужна быстрая онлайн-диагностика сердца с помощью умных датчиков и ИИ. Выбери костюм и инструмент!"}
+];
+const LS_WA="skai_prof_wa_v1", LS_PIN="skai_prof_pin_v1", LS_LOCK="skai_prof_replay_lock_v1";
+const state={playMode:"board",gameMode:"tryon",wardrobeTab:"costumes",teamCount:1,teams:[{name:"Весь класс",score:0}],turnIdx:0,score:0,correctCount:0,equippedCostume:null,equippedTool:null,selectedItem:null,explored:new Set(),missionOrder:[],missionIdx:0,wheelShown:false,hintsLeft:2,soundOn:true,studentName:"",studentClass:"",seconds:0,timerId:null,tabExits:0,phoneFinished:false,pinPurpose:"teacher"};
+let actx=null;
+function playTone(freqs,dur,type,vol){
+  dur=dur||0.14; type=type||"triangle"; vol=vol||0.14;
+  if(!state.soundOn) return;
+  try{
+    if(!actx) actx=new (window.AudioContext||window.webkitAudioContext)();
+    if(actx.state==="suspended") actx.resume();
+    freqs.forEach(function(f,i){
+      const osc=actx.createOscillator(), g=actx.createGain();
+      osc.type=type; osc.frequency.setValueAtTime(f,actx.currentTime+i*0.08);
+      g.gain.setValueAtTime(vol,actx.currentTime+i*0.08);
+      g.gain.exponentialRampToValueAtTime(0.001,actx.currentTime+i*0.08+dur);
+      osc.connect(g); g.connect(actx.destination);
+      osc.start(actx.currentTime+i*0.08); osc.stop(actx.currentTime+i*0.08+dur);
+    });
+  }catch(e){}
+}
+function $(id){return document.getElementById(id);}
+function getPin(){return localStorage.getItem(LS_PIN)||"1234";}
+function getWa(){return localStorage.getItem(LS_WA)||"";}
+function fmtTime(s){return String(Math.floor(s/60)).padStart(2,"0")+":"+String(s%60).padStart(2,"0");}
+function showScreen(id){["screenStart","screenGame","screenFinal"].forEach(function(s){$(s).classList.toggle("active",s===id);});}
+let prevIdx=0;
+setInterval(function(){
+  if(!$("screenStart").classList.contains("active")) return;
+  prevIdx=(prevIdx+1)%PROFESSIONS.length;
+  const img=$("previewCostumeImg"); img.style.opacity="0";
+  setTimeout(function(){img.src=PROFESSIONS[prevIdx].costumeImg; img.style.opacity="1";},220);
+},2600);
+$("modeBoardBtn").onclick=function(){state.playMode="board";$("modeBoardBtn").classList.add("selected");$("modePhoneBtn").classList.remove("selected");$("boardOptions").style.display="block";$("phoneOptions").style.display="none";};
+$("modePhoneBtn").onclick=function(){state.playMode="phone";$("modePhoneBtn").classList.add("selected");$("modeBoardBtn").classList.remove("selected");$("boardOptions").style.display="none";$("phoneOptions").style.display="block";};
+$("teamCountRow").querySelectorAll(".chip").forEach(function(btn){btn.onclick=function(){$("teamCountRow").querySelectorAll(".chip").forEach(function(b){b.classList.remove("active");});btn.classList.add("active");state.teamCount=Number(btn.dataset.teams);};});
+function startGame(targetMode){
+  if(state.playMode==="phone"&&localStorage.getItem(LS_LOCK)==="1"){openPinModal("unlockReplay");return;}
+  state.gameMode=targetMode; state.score=0; state.correctCount=0; state.equippedCostume=null; state.equippedTool=null; state.selectedItem=null; state.explored.clear();
+  state.missionOrder=PROFESSIONS.slice().sort(function(){return Math.random()-0.5;});
+  state.missionIdx=0; state.wheelShown=false; state.hintsLeft=2; state.tabExits=0; state.seconds=0; state.phoneFinished=false; state.turnIdx=0;
+  if(state.playMode==="board"){
+    if(state.teamCount===1){state.teams=[{name:"Весь класс",score:0}];}
+    else{const names=["Команда 1 ⚡","Команда 2 🚀","Команда 3 🌟","Команда 4 🛡️"];state.teams=[];for(let i=0;i<state.teamCount;i++)state.teams.push({name:names[i],score:0});}
+    $("hudModePill").textContent="🖥️ На доске"; $("hudTimerPill").style.display="none"; $("hudExitPill").style.display="none";
+  }else{
+    state.studentName=($("studentName").value||"").trim()||"Ученик"; state.studentClass=($("studentClass").value||"").trim();
+    state.teams=[{name:state.studentName,score:0}];
+    $("hudModePill").textContent="📱 "+state.studentName+(state.studentClass?" ("+state.studentClass+")":"");
+    $("hudTimerPill").style.display="inline-flex"; $("hudExitPill").style.display="inline-flex"; $("hudExitPill").textContent="🚪 Выходы: 0";
+  }
+  clearInterval(state.timerId);
+  if(state.playMode==="phone"){state.timerId=setInterval(function(){state.seconds++;$("hudTimerPill").textContent="⏱ "+fmtTime(state.seconds);},1000);}
+  showScreen("screenGame"); renderTeamsBar(); switchGameMode(targetMode); playTone([523,659,784],0.14);
+}
+$("startTryonBtn").onclick=function(){startGame("tryon");};
+$("startMissionBtn").onclick=function(){startGame("mission");};
+function switchGameMode(mode){
+  state.gameMode=mode; $("tabTryon").classList.toggle("active",mode==="tryon"); $("tabMission").classList.toggle("active",mode==="mission");
+  $("btnCheckMission").style.display=mode==="mission"?"inline-flex":"none";
+  $("btnHintMission").style.display=mode==="mission"?"inline-flex":"none";
+  $("btnGoMissionFromTryon").style.display=mode==="tryon"?"inline-flex":"none";
+  if(mode==="mission"){clearDoll(false);$("stageTitle").textContent="Подбери костюм и инструмент под задачу!";}
+  else{$("stageTitle").textContent="Перетащи костюм и инструмент на куклу!";}
+  renderWardrobe(); renderDoll(false); renderRightPanel(); updateHudScore();
+}
+$("tabTryon").onclick=function(){switchGameMode("tryon");};
+$("tabMission").onclick=function(){switchGameMode("mission");};
+$("btnGoMissionFromTryon").onclick=function(){switchGameMode("mission");};
+$("wTabCostumes").onclick=function(){state.wardrobeTab="costumes";$("wTabCostumes").classList.add("active");$("wTabTools").classList.remove("active");renderWardrobe();};
+$("wTabTools").onclick=function(){state.wardrobeTab="tools";$("wTabTools").classList.add("active");$("wTabCostumes").classList.remove("active");renderWardrobe();};
+function renderTeamsBar(){
+  const bar=$("teamsBar");
+  if(state.playMode==="board"&&state.teamCount>1){
+    bar.classList.add("show");
+    bar.innerHTML=state.teams.map(function(t,i){return '<div class="team-chip '+(i===state.turnIdx?"turn":"")+'"><span>'+(i===state.turnIdx?"👉 ":"")+t.name+'</span><span class="t-pts">'+t.score+' б.</span></div>';}).join("");
+  }else{bar.classList.remove("show");bar.innerHTML="";}
+}
+function updateHudScore(){
+  const total=(state.playMode==="board"&&state.teamCount>1)?state.teams.reduce(function(a,b){return a+b.score;},0):state.score;
+  $("hudScorePill").textContent="⭐ Очки: "+total; renderTeamsBar();
+}
+function renderWardrobe(){
+  const grid=$("wardrobeGrid"), isC=state.wardrobeTab==="costumes"; grid.innerHTML="";
+  PROFESSIONS.forEach(function(p){
+    const card=document.createElement("div");
+    card.className="item-card"+(isC?"":" tool-item");
+    const isSel=state.selectedItem&&state.selectedItem.type===(isC?"costume":"tool")&&state.selectedItem.id===p.id;
+    const isEq=isC?(state.equippedCostume===p.id):(state.equippedTool===p.id);
+    if(isSel) card.classList.add("selected"); if(isEq) card.classList.add("equipped");
+    card.innerHTML='<img src="'+(isC?p.cardCostumeImg:p.toolImg)+'" alt="'+(isC?p.short:p.toolName)+'"><div class="item-name">'+(isC?p.short:p.toolName)+'</div>';
+    card.addEventListener("pointerdown",function(e){startDrag(e,isC?"costume":"tool",p.id,isC?p.cardCostumeImg:p.toolImg);});
+    grid.appendChild(card);
+  });
+}
+let dragInfo=null;
+function startDrag(e,type,id,imgSrc){
+  e.preventDefault(); dragInfo={type:type,id:id,imgSrc:imgSrc,startX:e.clientX,startY:e.clientY,moved:false};
+  window.addEventListener("pointermove",onDragMove); window.addEventListener("pointerup",onDragEnd); window.addEventListener("pointercancel",onDragEnd);
+}
+function onDragMove(e){
+  if(!dragInfo) return;
+  if(!dragInfo.moved&&(Math.abs(e.clientX-dragInfo.startX)>8||Math.abs(e.clientY-dragInfo.startY)>8)){dragInfo.moved=true;$("dragGhostImg").src=dragInfo.imgSrc;$("dragGhost").style.display="block";}
+  if(dragInfo.moved){
+    const g=$("dragGhost"); g.style.left=e.clientX+"px"; g.style.top=e.clientY+"px";
+    const dz=$("stageDropzone").getBoundingClientRect();
+    $("stageDropzone").classList.toggle("drag-over",e.clientX>=dz.left&&e.clientX<=dz.right&&e.clientY>=dz.top&&e.clientY<=dz.bottom);
+  }
+}
+function onDragEnd(e){
+  if(!dragInfo) return;
+  const info=dragInfo; dragInfo=null;
+  window.removeEventListener("pointermove",onDragMove); window.removeEventListener("pointerup",onDragEnd); window.removeEventListener("pointercancel",onDragEnd);
+  $("dragGhost").style.display="none"; $("stageDropzone").classList.remove("drag-over");
+  if(info.moved){
+    const dz=$("stageDropzone").getBoundingClientRect();
+    if(e.clientX>=dz.left&&e.clientX<=dz.right&&e.clientY>=dz.top&&e.clientY<=dz.bottom) equipItem(info.type,info.id);
+  }else{equipItem(info.type,info.id);}
+}
+$("btnEquipSelected").onclick=function(){
+  if(state.selectedItem){equipItem(state.selectedItem.type,state.selectedItem.id);}
+  else{const isC=state.wardrobeTab==="costumes";const next=PROFESSIONS.find(function(p){return isC?p.id!==state.equippedCostume:p.id!==state.equippedTool;})||PROFESSIONS[0];equipItem(isC?"costume":"tool",next.id);}
+};
+$("btnClearDoll").onclick=function(){clearDoll(true);};
+function equipItem(type,id){
+  if(type==="costume"){state.equippedCostume=id;if(state.gameMode==="tryon")state.explored.add(id);}
+  else{state.equippedTool=id;}
+  state.selectedItem={type:type,id:id}; playTone([480,680],0.12,"sine",0.12);
+  renderDoll(true); renderWardrobe(); renderRightPanel();
+}
+function clearDoll(sound){
+  state.equippedCostume=null; state.equippedTool=null;
+  if(sound) playTone([360,260],0.1,"sine",0.08);
+  renderDoll(false); renderWardrobe(); renderRightPanel();
+}
+function renderDoll(animate){
+  const cImg=$("equippedCostumeImg");
+  if(state.equippedCostume){
+    const p=PROFESSIONS.find(function(x){return x.id===state.equippedCostume;});
+    cImg.src=p.costumeImg; cImg.style.opacity="1";
+    if(animate){cImg.classList.remove("pop");void cImg.offsetWidth;cImg.classList.add("pop");}
+  }else{cImg.style.opacity="0";}
+  const slot=$("toolSlot");
+  if(state.equippedTool){
+    const p=PROFESSIONS.find(function(x){return x.id===state.equippedTool;});
+    slot.className="tool-slot filled"; slot.innerHTML='<img src="'+p.toolImg+'" alt="'+p.toolName+'">';
+  }else{slot.className="tool-slot"; slot.innerHTML="<span>Инструмент</span>";}
+  if(state.gameMode==="tryon"){
+    if(state.equippedCostume){const p=PROFESSIONS.find(function(x){return x.id===state.equippedCostume;});$("stageTitle").textContent="Образ: "+p.name;}
+    else{$("stageTitle").textContent="Перетащи костюм и инструмент на куклу!";}
+  }
+}
+function renderRightPanel(){
+  const title=$("rightPanelTitle"), body=$("rightPanelBody");
+  if(state.gameMode==="tryon"){
+    title.textContent="📖 Карточка профессии (Изучено: "+state.explored.size+"/6)";
+    const activeId=state.equippedCostume||state.equippedTool;
+    if(!activeId){
+      body.innerHTML='<div class="mission-box"><div class="mission-step">С чего начать?</div>Перетащи любой <b>3D-костюм</b> и <b>инструмент</b> на куклу — или просто нажми на карточку слева и кнопку <b>«Надеть на куклу»</b>!</div><div class="fact-box"><b>Зачем нужна примерочная?</b>Здесь можно спокойно изучить все 6 профессий цифровой эпохи, узнать их инструменты и примеры из Казахстана, а потом пройти миссию на очки!</div>';
+    }else{
+      const p=PROFESSIONS.find(function(x){return x.id===activeId;});
+      const pair=state.equippedCostume&&state.equippedTool&&state.equippedCostume===state.equippedTool;
+      body.innerHTML='<div class="prof-banner"><div class="pb-kicker">'+(pair?"✨ Идеальный комплект собран!":"Профессия цифровой эпохи")+'</div><h3>'+p.name+'</h3></div><div class="fact-box"><b>Что делает специалист</b>'+p.does+'</div><div class="fact-box"><b>Зачем нужна эта профессия</b>'+p.why+'</div><div class="fact-box"><b>Главный инструмент</b>'+p.toolName+'</div><div class="fact-box fact-kz"><b>🇰🇿 Пример в Казахстане</b>'+p.kz+'</div>';
+    }
+  }else{
+    const m=state.missionOrder[state.missionIdx];
+    const tl=(state.playMode==="board"&&state.teamCount>1)?(" · Ход: "+state.teams[state.turnIdx].name):"";
+    title.textContent="🎯 Задача "+(state.missionIdx+1)+" из 6"+tl;
+    const cP=state.equippedCostume?PROFESSIONS.find(function(x){return x.id===state.equippedCostume;}):null;
+    const tP=state.equippedTool?PROFESSIONS.find(function(x){return x.id===state.equippedTool;}):null;
+    body.innerHTML='<div class="mission-box"><div class="mission-step">Ситуация для решения</div>'+m.mission+'</div><div class="checklist"><div class="chk-row '+(cP?"done":"")+'"><span>🧥 Костюм: '+(cP?cP.short:"не выбран")+'</span><span>'+(cP?"✓":"…")+'</span></div><div class="chk-row '+(tP?"done":"")+'"><span>🛠️ Инструмент: '+(tP?tP.toolName:"не выбран")+'</span><span>'+(tP?"✓":"…")+'</span></div></div><div class="feedback-msg" id="missionFeedback"></div><div style="font-size:12.5px;color:var(--muted);font-weight:700;">💡 Осталось подсказок: '+state.hintsLeft+'</div>';
+  }
+}
+$("btnCheckMission").onclick=function(){
+  const m=state.missionOrder[state.missionIdx], fb=$("missionFeedback");
+  if(!state.equippedCostume||!state.equippedTool){fb.className="feedback-msg bad";fb.textContent="Сначала надень на куклу и костюм, и инструмент!";playTone([240,200],0.14,"sawtooth",0.09);return;}
+  const okC=state.equippedCostume===m.id, okT=state.equippedTool===m.id;
+  if(okC&&okT){
+    const pts=20; state.score+=pts; state.correctCount++; state.teams[state.turnIdx].score+=pts; updateHudScore();
+    fb.className="feedback-msg ok"; fb.textContent="🎉 Верно! +"+pts+" очков! Это "+m.name+" ("+m.toolName+").";
+    playTone([523,659,784,1046],0.16,"triangle",0.14);
+    setTimeout(function(){
+      state.missionIdx++; if(state.playMode==="board"&&state.teamCount>1) state.turnIdx=(state.turnIdx+1)%state.teamCount;
+      if(state.missionIdx===3&&!state.wheelShown){state.wheelShown=true;openBonusWheel();}
+      else if(state.missionIdx>=state.missionOrder.length){finishMission();}
+      else{clearDoll(false);renderTeamsBar();renderRightPanel();}
+    },1150);
+  }else{
+    fb.className="feedback-msg bad";
+    if(okC&&!okT) fb.textContent="Костюм верный, а вот инструмент нужен другой! Попробуй заменить инструмент.";
+    else if(!okC&&okT) fb.textContent="Инструмент верный, а костюм от другой профессии! Подбери нужный костюм.";
+    else fb.textContent="Не совсем тот образ! Прочитай задачу внимательнее и попробуй ещё раз.";
+    playTone([220,175],0.16,"sawtooth",0.1);
+  }
+};
+$("btnHintMission").onclick=function(){
+  const fb=$("missionFeedback");
+  if(state.hintsLeft<=0){fb.className="feedback-msg bad";fb.textContent="Подсказки закончились — ты точно справишься сам!";return;}
+  state.hintsLeft--; const m=state.missionOrder[state.missionIdx]; equipItem("costume",m.id);
+  const fb2=$("missionFeedback"); fb2.className="feedback-msg ok"; fb2.textContent="💡 Подсказка ИИ: надет правильный костюм («"+m.short+"»). Теперь подбери к нему инструмент!";
+};
+const WHEEL_PRIZES=[{label:"+15 бонусных очков!",pts:15,hint:0},{label:"+25 супер-очков!",pts:25,hint:0},{label:"+1 подсказка ИИ и +10 очков!",pts:10,hint:1},{label:"+20 бонусных очков!",pts:20,hint:0},{label:"+30 джекпот SkAi!",pts:30,hint:0},{label:"+15 очков и +1 подсказка!",pts:15,hint:1}];
+let wheelDeg=0;
+function openBonusWheel(){$("wheelResult").textContent="";$("btnSpinWheel").style.display="inline-flex";$("btnCloseWheel").style.display="none";$("wheelModal").classList.add("open");}
+$("btnSpinWheel").onclick=function(){
+  $("btnSpinWheel").style.display="none"; const idx=Math.floor(Math.random()*WHEEL_PRIZES.length); wheelDeg+=1080+idx*60+25;
+  $("wheelDisc").style.transform="rotate("+wheelDeg+"deg)"; playTone([330,440,554,659,880],0.12,"triangle",0.12);
+  setTimeout(function(){const pr=WHEEL_PRIZES[idx];state.score+=pr.pts;state.teams[state.turnIdx].score+=pr.pts;state.hintsLeft+=pr.hint;updateHudScore();$("wheelResult").textContent="🎁 Выпало: "+pr.label;$("btnCloseWheel").style.display="inline-flex";playTone([523,659,784,1046],0.18,"triangle",0.15);},3300);
+};
+$("btnCloseWheel").onclick=function(){$("wheelModal").classList.remove("open");clearDoll(false);renderTeamsBar();renderRightPanel();};
+function finishMission(){
+  clearInterval(state.timerId); showScreen("screenFinal"); playTone([523,659,784,1046,1318],0.2,"triangle",0.15);
+  if(state.playMode==="phone"){
+    state.phoneFinished=true; localStorage.setItem(LS_LOCK,"1");
+    $("dipWinner").textContent=state.studentName+(state.studentClass?" · "+state.studentClass:"");
+    $("dipStats").innerHTML='<div class="dip-stat">⭐ Очки: '+state.score+'</div><div class="dip-stat">✅ Задачи: '+state.correctCount+' / 6</div><div class="dip-stat">⏱ Время: '+fmtTime(state.seconds)+'</div><div class="dip-stat">🚪 Выходы со страницы: '+state.tabExits+'</div>';
+    $("dipSummary").textContent="Отличный результат! Все 6 профессий цифровой эпохи успешно определены.";
+    $("btnSendWA").style.display="inline-flex";
+  }else{
+    const sorted=state.teams.slice().sort(function(a,b){return b.score-a.score;});
+    $("dipWinner").textContent=state.teamCount>1?("Победитель: "+sorted[0].name):"Весь класс — молодцы!";
+    $("dipStats").innerHTML=sorted.map(function(t){return '<div class="dip-stat">🏅 '+t.name+': '+t.score+' б.</div>';}).join("");
+    $("dipSummary").textContent="Командная миссия выполнена! Можно распечатать грамоту или сыграть ещё раз.";
+    $("btnSendWA").style.display="none";
+  }
+}
+$("btnSendWA").onclick=function(){
+  const wa=getWa().replace(/\D/g,"");
+  if(!wa){alert("Номер WhatsApp учителя ещё не задан. Нажмите кнопку «Учитель» (PIN по умолчанию 1234) и введите номер учителя.");return;}
+  const msg=["Игра «Профессии цифровой эпохи» (SkAi)","Ученик: "+state.studentName+(state.studentClass?" ("+state.studentClass+")":""),"Очки: "+state.score+" | Задачи: "+state.correctCount+"/6","Время: "+fmtTime(state.seconds),"Выходов со страницы: "+state.tabExits].join("\n");
+  window.open("https://wa.me/"+wa+"?text="+encodeURIComponent(msg),"_blank");
+};
+function recordExit(){
+  if(state.playMode!=="phone"||!$("screenGame").classList.contains("active")) return;
+  state.tabExits++; $("hudExitPill").textContent="🚪 Выходы: "+state.tabExits;
+  const b=$("exitBanner"); b.textContent="⚠️ Внимание! Вы покинули страницу игры (зафиксировано: "+state.tabExits+"). Число выходов передаётся учителю."; b.classList.add("show");
+  setTimeout(function(){b.classList.remove("show");},4500);
+}
+document.addEventListener("visibilitychange",function(){if(document.hidden)recordExit();});
+function handleReplay(){if(state.playMode==="phone"&&localStorage.getItem(LS_LOCK)==="1"){openPinModal("unlockReplay");return;}startGame(state.gameMode);}
+$("btnReplayTop").onclick=handleReplay; $("btnReplayFinal").onclick=handleReplay;
+$("btnHome").onclick=function(){clearInterval(state.timerId);showScreen("screenStart");};
+$("btnHomeFinal").onclick=function(){clearInterval(state.timerId);showScreen("screenStart");};
+$("btnSound").onclick=function(){state.soundOn=!state.soundOn;$("btnSound").textContent=state.soundOn?"🔊":"🔇";};
+function openPinModal(purpose){state.pinPurpose=purpose;$("pinGate").style.display="block";$("teacherSettings").style.display="none";$("pinInput").value="";$("pinErr").style.display="none";$("teacherModal").classList.add("open");setTimeout(function(){$("pinInput").focus();},50);}
+$("btnTeacher").onclick=function(){openPinModal("teacher");};
+$("btnPinCancel").onclick=function(){$("teacherModal").classList.remove("open");};
+$("btnCloseTeacher").onclick=function(){$("teacherModal").classList.remove("open");};
+$("btnPinOk").onclick=function(){
+  if($("pinInput").value.trim()===getPin()){
+    if(state.pinPurpose==="unlockReplay"){localStorage.removeItem(LS_LOCK);$("teacherModal").classList.remove("open");startGame(state.gameMode);}
+    else{$("pinGate").style.display="none";$("teacherSettings").style.display="block";$("waNumberInput").value=getWa();$("newPinInput").value="";}
+  }else{$("pinErr").style.display="block";}
+};
+$("btnSaveTeacher").onclick=function(){localStorage.setItem(LS_WA,$("waNumberInput").value.trim());const np=$("newPinInput").value.trim();if(np.length>=4)localStorage.setItem(LS_PIN,np);alert("Настройки учителя сохранены!");$("teacherModal").classList.remove("open");};
+$("btnUnlockReplay").onclick=function(){localStorage.removeItem(LS_LOCK);alert("Повторное прохождение в режиме «На телефоне» разблокировано!");};
+</script>
+</body>
+</html>
