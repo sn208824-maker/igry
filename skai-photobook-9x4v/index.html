@@ -1,0 +1,687 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>SkAi Studio — Личный конструктор фотокниг</title>
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Cormorant+Garamond:ital,wght@0,500;0,700;1,500&family=Inter:wght@400;500;600;700&family=Montserrat:wght@400;600;700;800&family=Nunito:wght@500;700;800&family=Playfair+Display:ital,wght@0,600;0,800;1,500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-logo">SkAi</div>
+      <div class="brand-text">
+        <h1>SkAi Studio <span class="badge-private">Личный</span></h1>
+        <p>Конструктор фотокниг · 300 DPI · Костанай / КЗ / Китай</p>
+      </div>
+    </div>
+
+    <nav class="main-tabs" role="tablist">
+      <button class="tab-btn active" data-tab="studio" role="tab">📐 Конструктор</button>
+      <button class="tab-btn" data-tab="ai-qr" role="tab">✨ ИИ-фишки и QR</button>
+      <button class="tab-btn" data-tab="guide" role="tab">🖨️ Инструкция: Печать и заказ</button>
+    </nav>
+
+    <div class="topbar-actions">
+      <div class="quick-format">
+        <select id="bindingSelect" title="Тип переплёта">
+          <option value="soft">Мягкий (по страницам)</option>
+          <option value="hard">Твёрдый (по разворотам)</option>
+        </select>
+        <select id="formatSelect" title="Формат книги">
+          <option value="a4p">A4 верт. (210×297 мм)</option>
+          <option value="a4l">A4 альб. (297×210 мм)</option>
+          <option value="sq20">Квадрат (200×200 мм)</option>
+          <option value="usletter">Карты 8.5×11" (216×279 мм)</option>
+        </select>
+      </div>
+      <button class="btn btn-primary" id="openExportModalBtn">⬇ Экспорт 300 DPI</button>
+    </div>
+  </header>
+
+  <!-- ==================== TAB 1: STUDIO ==================== -->
+  <main id="tab-studio" class="tab-panel active">
+    <div class="studio-layout">
+      <!-- LEFT PANEL -->
+      <aside class="panel panel-left">
+        <div class="subtabs">
+          <button class="subtab-btn active" data-lefttab="photos">📷 Фото (<span id="photoCountBadge">0</span>)</button>
+          <button class="subtab-btn" data-lefttab="themes">🎨 Шаблоны</button>
+          <button class="subtab-btn" data-lefttab="custom">✨ Свой стиль</button>
+        </div>
+
+        <!-- LEFT SUBTAB: PHOTOS -->
+        <div class="subtab-content active" id="lefttab-photos">
+          <div class="dropzone" id="photoDropzone">
+            <input type="file" id="photoFileInput" multiple accept="image/*" hidden>
+            <div class="dropzone-icon">📂</div>
+            <div class="dropzone-title">Загрузить пачку фото</div>
+            <div class="dropzone-sub">Перетащите 10–60 фото сюда или нажмите</div>
+            <button class="btn btn-sm btn-outline" id="pickPhotosBtn" type="button">Выбрать файлы</button>
+          </div>
+
+          <div class="action-stack">
+            <button class="btn btn-accent btn-full" id="autoLayoutBtn" type="button">⚡ Автораскладка по шаблону</button>
+            <div class="btn-row">
+              <button class="btn btn-sm btn-outline" id="loadDemoBtn" type="button" title="Заполнить тестовыми кадрами для пробы">🌅 Демо-фото</button>
+              <button class="btn btn-sm btn-ghost-danger" id="clearPhotosBtn" type="button">Очистить фото</button>
+            </div>
+          </div>
+
+          <div class="hint-box">
+            <strong>Подсказка:</strong> нажмите на фото в ленте ниже, чтобы вставить его в выбранный слот, или ⭐ чтобы назначить на обложку.
+          </div>
+
+          <div class="photo-grid" id="photoLibraryGrid"></div>
+        </div>
+
+        <!-- LEFT SUBTAB: THEMES -->
+        <div class="subtab-content" id="lefttab-themes">
+          <div class="section-label">Готовые тематические коллекции</div>
+          <div class="theme-list" id="builtinThemeList"></div>
+
+          <div class="section-label" style="margin-top:14px;display:flex;justify-content:space-between;align-items:center;">
+            <span>Мои сохранённые шаблоны</span>
+            <button class="btn-link" id="goCustomStyleBtn" type="button">+ Создать</button>
+          </div>
+          <div class="theme-list" id="customThemeList"></div>
+        </div>
+
+        <!-- LEFT SUBTAB: CUSTOM TEMPLATE EDITOR -->
+        <div class="subtab-content" id="lefttab-custom">
+          <div class="custom-header">
+            <h3>✨ Свой шаблон / Своё оформление</h3>
+            <p>Настройте цвета, шрифты, рамки и фон — изменения видны сразу на макете и в экспорте 300 DPI.</p>
+          </div>
+
+          <div class="form-group">
+            <label>Название вашего шаблона</label>
+            <input type="text" id="customNameInput" placeholder="Например: Выпускной 2027 или Семейный архив">
+          </div>
+
+          <div class="color-grid">
+            <label class="color-field">
+              <span>Фон обложки</span>
+              <input type="color" id="custCoverBg" value="#1e293b">
+            </label>
+            <label class="color-field">
+              <span>Фон страниц</span>
+              <input type="color" id="custPageBg" value="#faf8f5">
+            </label>
+            <label class="color-field">
+              <span>Текст и заголовки</span>
+              <input type="color" id="custTextColor" value="#1f2937">
+            </label>
+            <label class="color-field">
+              <span>Акцентный цвет</span>
+              <input type="color" id="custAccentColor" value="#c28e3a">
+            </label>
+            <label class="color-field">
+              <span>Цвет рамок</span>
+              <input type="color" id="custFrameColor" value="#e2d9c8">
+            </label>
+          </div>
+
+          <div class="form-group">
+            <label>Шрифтовая пара (кириллица)</label>
+            <select id="custFontPair">
+              <option value="magazine">Журнальный (Montserrat + Inter)</option>
+              <option value="classic">Классика с засечками (Playfair + Cormorant)</option>
+              <option value="minimal">Современный минимализм (Inter + Inter)</option>
+              <option value="kids">Детский округлый (Nunito + Nunito)</option>
+              <option value="handwritten">Рукописный акцент (Caveat + Montserrat)</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label>Декор оформления</label>
+            <select id="custDecorStyle">
+              <option value="minimal">Чистый минимализм</option>
+              <option value="travel">Travel (штампы, линии маршрута)</option>
+              <option value="maps">Карты (сетка координат, маршрут)</option>
+              <option value="kids">Детский (звёздочки, облачка)</option>
+              <option value="wedding">Свадебный (тонкие золотые рамки)</option>
+              <option value="collage">Коллаж (геометрия)</option>
+            </select>
+          </div>
+
+          <div class="slider-row">
+            <label>Толщина рамки: <strong id="custFrameWidthVal">4</strong> px</label>
+            <input type="range" id="custFrameWidth" min="0" max="16" value="4">
+          </div>
+
+          <div class="slider-row">
+            <label>Скругление углов: <strong id="custFrameRadiusVal">6</strong> px</label>
+            <input type="range" id="custFrameRadius" min="0" max="32" value="6">
+          </div>
+
+          <div class="form-row-2">
+            <div class="form-group">
+              <label>Поля страницы</label>
+              <select id="custMarginPreset">
+                <option value="narrow">Узкие</option>
+                <option value="medium" selected>Средние</option>
+                <option value="wide">Широкие</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>Стиль подписей</label>
+              <select id="custCaptionStyle">
+                <option value="below">Снизу</option>
+                <option value="pill">На плашке</option>
+                <option value="none">Без подписи</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="bg-upload-block">
+            <div class="section-label">Своё фоновое изображение / текстура</div>
+            <div class="btn-row">
+              <label class="btn btn-sm btn-outline file-btn">
+                🖼 Фон обложки
+                <input type="file" id="custCoverBgFile" accept="image/*" hidden>
+              </label>
+              <button class="btn btn-sm btn-ghost" id="clearCoverBgImgBtn" type="button" title="Убрать фон обложки">✕</button>
+            </div>
+            <div class="btn-row" style="margin-top:6px;">
+              <label class="btn btn-sm btn-outline file-btn">
+                📄 Фон страниц
+                <input type="file" id="custPageBgFile" accept="image/*" hidden>
+              </label>
+              <button class="btn btn-sm btn-ghost" id="clearPageBgImgBtn" type="button" title="Убрать фон страниц">✕</button>
+            </div>
+            <div class="slider-row" style="margin-top:8px;">
+              <label>Прозрачность оверлея (читаемость текста): <strong id="custOverlayVal">35</strong>%</label>
+              <input type="range" id="custOverlayOpacity" min="0" max="85" value="35">
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label>Любимые раскладки для автораскладки</label>
+            <div class="layout-checks" id="custFavoriteLayouts"></div>
+          </div>
+
+          <div class="action-stack">
+            <button class="btn btn-primary btn-full" id="saveCustomThemeBtn" type="button">💾 Сохранить как свой шаблон</button>
+            <div class="btn-row">
+              <button class="btn btn-sm btn-outline" id="exportThemeJsonBtn" type="button">⬇ Экспорт .json</button>
+              <label class="btn btn-sm btn-outline file-btn">
+                ⬆ Импорт .json
+                <input type="file" id="importThemeJsonInput" accept=".json,application/json" hidden>
+              </label>
+            </div>
+          </div>
+        </div>
+      </aside>
+
+      <!-- CENTER STAGE -->
+      <section class="stage-area">
+        <div class="stage-toolbar">
+          <div class="stage-info">
+            <span id="pageIndicator" class="pill-info">Страница 1 / 1 (Обложка)</span>
+            <span id="dimensionsInfo" class="muted-text">210×297 мм · 2480×3508 px (300 DPI)</span>
+          </div>
+          <div class="stage-controls">
+            <label class="toggle-chip" title="Показать вылеты 3 мм, безопасные поля и зону сгиба">
+              <input type="checkbox" id="showGuidesToggle" checked>
+              <span>Линии обреза и сгиба</span>
+            </label>
+            <label class="toggle-chip" title="Нумерация страниц">
+              <input type="checkbox" id="showPageNumsToggle" checked>
+              <span>Номера стр.</span>
+            </label>
+            <button class="btn btn-sm btn-outline" id="newProjectBtn" type="button">🔄 Новый проект</button>
+          </div>
+        </div>
+
+        <div class="canvas-viewport" id="canvasViewport">
+          <div class="canvas-wrapper">
+            <canvas id="previewCanvas"></canvas>
+          </div>
+          <div class="canvas-hint" id="canvasHint">Кликните по любому фото на странице, чтобы настроить масштаб, сдвиг или фильтры. Зажмите и тяните фото для кадрирования.</div>
+        </div>
+
+        <!-- PAGE FILMSTRIP -->
+        <div class="filmstrip-bar">
+          <div class="filmstrip-actions">
+            <button class="btn btn-sm btn-primary" id="addPageBtn" type="button">+ Страница</button>
+            <button class="btn btn-sm btn-outline" id="dupPageBtn" type="button" title="Дублировать текущую">⧉ Дубль</button>
+            <button class="btn btn-sm btn-outline" id="movePageUpBtn" type="button" title="Переместить левее">◀</button>
+            <button class="btn btn-sm btn-outline" id="movePageDownBtn" type="button" title="Переместить правее">▶</button>
+            <button class="btn btn-sm btn-ghost-danger" id="delPageBtn" type="button" title="Удалить страницу">🗑</button>
+          </div>
+          <div class="filmstrip-list" id="filmstripList"></div>
+        </div>
+      </section>
+
+      <!-- RIGHT PANEL: INSPECTOR -->
+      <aside class="panel panel-right">
+        <div class="subtabs">
+          <button class="subtab-btn active" data-righttab="page">📄 Страница</button>
+          <button class="subtab-btn" data-righttab="slot">🖼 Слот фото</button>
+        </div>
+
+        <!-- RIGHT SUBTAB: PAGE SETTINGS -->
+        <div class="subtab-content active" id="righttab-page">
+          <div class="form-group">
+            <label>Раскладка страницы</label>
+            <div class="layout-picker" id="pageLayoutPicker"></div>
+          </div>
+
+          <div class="form-group">
+            <label id="titleFieldLabel">Заголовок (обложка / страница)</label>
+            <input type="text" id="pageTitleInput" placeholder="Например: КАЗАХСТАН 2026">
+          </div>
+
+          <div class="form-group">
+            <label id="subtitleFieldLabel">Подзаголовок / даты / маршрут</label>
+            <input type="text" id="pageSubtitleInput" placeholder="Август 2026 · Костанай → Алматы">
+          </div>
+
+          <div class="form-group">
+            <label>Заметка / подпись на странице</label>
+            <textarea id="pageNoteInput" rows="2" placeholder="Короткая подпись или тёплые воспоминания..."></textarea>
+          </div>
+
+          <div class="form-row-2">
+            <label class="color-field">
+              <span>Фон этой стр.</span>
+              <input type="color" id="pageBgOverrideInput">
+            </label>
+            <div class="form-group" style="display:flex;align-items:flex-end;">
+              <button class="btn btn-sm btn-outline btn-full" id="resetPageBgBtn" type="button">По теме</button>
+            </div>
+          </div>
+
+          <div class="divider"></div>
+
+          <div class="section-label">QR-код видео на этой странице</div>
+          <div id="pageQrStatus" class="muted-text" style="margin-bottom:8px;font-size:12px;">QR-код не добавлен</div>
+          <div class="form-group">
+            <input type="url" id="quickQrUrl" placeholder="Ссылка на видео (YouTube / Google Диск)">
+          </div>
+          <div class="form-group">
+            <input type="text" id="quickQrCaption" placeholder="Подпись: Наведи камеру — фото оживёт ✨">
+          </div>
+          <div class="btn-row">
+            <button class="btn btn-sm btn-accent" id="applyPageQrBtn" type="button">Добавить / Обновить QR</button>
+            <button class="btn btn-sm btn-ghost-danger" id="removePageQrBtn" type="button">Убрать</button>
+          </div>
+        </div>
+
+        <!-- RIGHT SUBTAB: SLOT SETTINGS -->
+        <div class="subtab-content" id="righttab-slot">
+          <div id="noSlotSelected" class="empty-inspector">
+            <div style="font-size:28px;margin-bottom:8px;">👆</div>
+            <p>Кликните по любой рамке с фото на странице, чтобы настроить кадрирование, поворот и фильтры.</p>
+          </div>
+
+          <div id="slotControls" style="display:none;">
+            <div class="slot-header-badge">
+              <span>Выбран слот #<strong id="selectedSlotNum">1</strong></span>
+              <div class="btn-row">
+                <label class="btn btn-xs btn-outline file-btn">
+                  Заменить
+                  <input type="file" id="replaceSlotFileInput" accept="image/*" hidden>
+                </label>
+                <button class="btn btn-xs btn-outline" id="swapSlotBtn" type="button" title="Поменять местами с другим слотом">⇄</button>
+                <button class="btn btn-xs btn-ghost-danger" id="clearSlotBtn" type="button" title="Очистить слот">✕</button>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label>Подпись под этим фото</label>
+              <input type="text" id="slotCaptionInput" placeholder="Необязательно...">
+            </div>
+
+            <div class="slider-row">
+              <label>Масштаб (Zoom): <strong id="slotZoomVal">100</strong>%</label>
+              <input type="range" id="slotZoom" min="100" max="250" value="100">
+            </div>
+            <div class="slider-row">
+              <label>Сдвиг по X: <strong id="slotPanXVal">0</strong>%</label>
+              <input type="range" id="slotPanX" min="-50" max="50" value="0">
+            </div>
+            <div class="slider-row">
+              <label>Сдвиг по Y: <strong id="slotPanYVal">0</strong>%</label>
+              <input type="range" id="slotPanY" min="-50" max="50" value="0">
+            </div>
+            <div class="btn-row" style="margin-bottom:10px;">
+              <button class="btn btn-xs btn-outline" id="slotRotateLeftBtn" type="button">↺ -90°</button>
+              <button class="btn btn-xs btn-outline" id="slotRotateRightBtn" type="button">↻ +90°</button>
+              <button class="btn btn-xs btn-ghost" id="slotResetCropBtn" type="button">Сброс кропа</button>
+            </div>
+
+            <div class="divider"></div>
+            <div class="section-label">Быстрые фото-фильтры</div>
+            <div class="preset-chips">
+              <button class="chip-btn" data-filter-preset="auto" type="button">✨ Автоулучшение</button>
+              <button class="chip-btn" data-filter-preset="warm" type="button">☀️ Тёплое лето</button>
+              <button class="chip-btn" data-filter-preset="film" type="button">🎞 Киноплёнка</button>
+              <button class="chip-btn" data-filter-preset="bw" type="button">🖤 Ч/Б классика</button>
+              <button class="chip-btn" data-filter-preset="reset" type="button">↺ Сброс</button>
+            </div>
+
+            <div class="slider-row">
+              <label>Яркость: <strong id="fBrightVal">100</strong>%</label>
+              <input type="range" id="fBright" min="60" max="150" value="100">
+            </div>
+            <div class="slider-row">
+              <label>Контраст: <strong id="fContrastVal">100</strong>%</label>
+              <input type="range" id="fContrast" min="60" max="150" value="100">
+            </div>
+            <div class="slider-row">
+              <label>Насыщенность: <strong id="fSatVal">100</strong>%</label>
+              <input type="range" id="fSat" min="0" max="180" value="100">
+            </div>
+            <div class="slider-row">
+              <label>Теплота / Ретро: <strong id="fWarmVal">0</strong>%</label>
+              <input type="range" id="fWarm" min="0" max="60" value="0">
+            </div>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <!-- ==================== TAB 2: AI & QR ==================== -->
+  <main id="tab-ai-qr" class="tab-panel">
+    <div class="content-container">
+      <div class="page-hero">
+        <h2>✨ ИИ-фишки и QR-коды для «оживающих» фотокниг</h2>
+        <p>Реставрация старых снимков без искажения лиц, оживление фото в видео и мгновенная встройка QR-кодов прямо на страницы вашей книги.</p>
+      </div>
+
+      <div class="cards-grid-2">
+        <!-- QR GENERATOR CARD -->
+        <div class="card">
+          <h3>📱 Генератор QR-кода для «оживлённого» видео</h3>
+          <p class="card-sub">Вставьте ссылку на видео (YouTube с доступом по ссылке или Google Диск) — QR-код сразу появится на превью и встроится в печатный макет 300 DPI.</p>
+          <div class="form-group">
+            <label>Ссылка на видео</label>
+            <input type="url" id="qrTabUrl" placeholder="https://youtu.be/... или https://drive.google.com/...">
+          </div>
+          <div class="form-group">
+            <label>Подпись под QR-кодом</label>
+            <input type="text" id="qrTabCaption" value="Наведи камеру — фото оживёт ✨">
+          </div>
+          <div class="qr-preview-box">
+            <canvas id="qrStandaloneCanvas" width="220" height="260"></canvas>
+          </div>
+          <div class="btn-row" style="margin-top:12px;">
+            <button class="btn btn-primary" id="qrAddToPageBtn" type="button">➕ Добавить на текущую страницу</button>
+            <button class="btn btn-outline" id="qrDownloadPngBtn" type="button">⬇ Скачать QR в PNG</button>
+          </div>
+        </div>
+
+        <!-- HOW TO ANIMATE + LINK -->
+        <div class="card">
+          <h3>🎬 Как сделать «оживающую» страницу за 5 минут</h3>
+          <ol class="step-list">
+            <li><strong>Отреставрируйте фото</strong> (если оно старое или размытое) с помощью промпта Camera RAW 8K ниже — в ChatGPT, Gemini или Nano Banana.</li>
+            <li><strong>Оживите фото в видео (5 сек)</strong> в Kling AI, Hailuo (MiniMax), Runway, Grok Imagine или Pika, используя мягкие промпты (улыбка, взгляд, лёгкий ветер).</li>
+            <li><strong>Загрузите видео в облако:</strong>
+              <ul>
+                <li><em>Google Диск:</em> загрузите видео → ПКМ → «Поделиться» → <strong>«Все, у кого есть ссылка» (Читатель)</strong> → скопируйте ссылку.</li>
+                <li><em>YouTube:</em> загрузите ролик с доступом <strong>«Доступ по ссылке»</strong> (Unlisted) — открывается быстро без скачивания!</li>
+              </ul>
+            </li>
+            <li><strong>Сгенерируйте QR-код</strong> слева, нажмите «Добавить на текущую страницу» и обязательно <strong>проверьте его камерой телефона</strong> перед отправкой в типографию!</li>
+          </ol>
+        </div>
+      </div>
+
+      <!-- RESTORATION PROMPT -->
+      <div class="card prompt-card">
+        <div class="card-head-row">
+          <div>
+            <h3>💎 Промпт для реставрации и колоризации фото (Camera RAW 8K, из курса)</h3>
+            <p class="card-sub">100% сохранение черт лица, без beauty-фильтров и «пластиковой» кожи.</p>
+          </div>
+          <button class="btn btn-accent copy-btn" data-copy-target="restorePromptText" type="button">📋 Скопировать</button>
+        </div>
+        <pre class="prompt-box" id="restorePromptText">Ты работаешь только с прикрепленным фото.
+НИКОГДА не сглаживай кожу, не убирай морщины, поры, текстуру кожи, родинки, веснушки, шрамы и любые мелкие детали лица. НЕ применяй beauty-фильтры, не делай кожу идеальной, не меняй форму лица, глаз, носа, губ, подбородка. Лицо должно выглядеть в точности как на оригинальном фото — 100 % идентично по всем деталям, освещению и цвету кожи.
+НЕ искажай пропорции лица и тела.
+Качество фотографии - Camera RAW 8K
+200 Мп с высокой четкостью, детализацией резкостью с учётом текстуры кожи, одежды и бликов на коже.
+Полная реставрация и колоризация фотографии с учётом черт лиц всех людей в кадре. Сделай фото цифровым, будто снято на современную камеру Canon EOS</pre>
+      </div>
+
+      <!-- VIDEO ANIMATION PROMPTS -->
+      <div class="cards-grid-3">
+        <div class="card">
+          <div class="card-head-row">
+            <h4>😊 Портрет: мягкая улыбка</h4>
+            <button class="btn btn-xs btn-outline copy-btn" data-copy-target="vidPrompt1" type="button">Копировать</button>
+          </div>
+          <pre class="prompt-box small" id="vidPrompt1">Gentle natural animation of the portrait: the person slowly blinks, turns their head slightly toward the camera and smiles warmly. Natural skin texture, steady camera, soft natural light, preserve exact facial features, realistic 5-second video.</pre>
+        </div>
+        <div class="card">
+          <div class="card-head-row">
+            <h4>🌊 Travel: море, ветер, облака</h4>
+            <button class="btn btn-xs btn-outline copy-btn" data-copy-target="vidPrompt2" type="button">Копировать</button>
+          </div>
+          <pre class="prompt-box small" id="vidPrompt2">Subtle cinematic motion: light breeze gently moves hair and clothes, soft waves ripple on the water, clouds drift slowly across the sky. Keep people's faces completely natural and unchanged, smooth handheld cinema look.</pre>
+        </div>
+        <div class="card">
+          <div class="card-head-row">
+            <h4>💞 Семья / Свадьба: тёплые объятия</h4>
+            <button class="btn btn-xs btn-outline copy-btn" data-copy-target="vidPrompt3" type="button">Копировать</button>
+          </div>
+          <pre class="prompt-box small" id="vidPrompt3">Warm nostalgic home-movie motion: the couple/family gently look at each other with tender smiles, slight natural breathing and subtle movement, golden sunlight bokeh softly shimmers in the background, 100% consistent faces.</pre>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- ==================== TAB 3: PRINTING GUIDE ==================== -->
+  <main id="tab-guide" class="tab-panel">
+    <div class="content-container">
+      <div class="page-hero">
+        <h2>🖨️ Подробная инструкция: Печать и заказ фотокниг</h2>
+        <p>Костанай, Казахстан и Китай (Pinduoduo) · Требования типографий · Калькулятор прибыли · Поиск первых клиентов</p>
+      </div>
+
+      <!-- CHECKLIST -->
+      <div class="card">
+        <h3>✅ 1. Чек-лист подготовки макета перед отправкой в печать</h3>
+        <div class="checklist-grid">
+          <div class="check-item">
+            <strong>Мягкий переплёт (журнал / термоклей)</strong>
+            <p>В верхней панели выберите <em>«Мягкий (по страницам)»</em> и экспортируйте в <strong>PDF</strong> или <strong>ZIP (PNG 300 DPI)</strong> — каждая страница идёт отдельным файлом/листом.</p>
+          </div>
+          <div class="check-item">
+            <strong>Твёрдый переплёт (развороты на 180°)</strong>
+            <p>Выберите <em>«Твёрдый (по разворотам)»</em>. Включите «Линии обреза и сгиба» и проверьте, чтобы <strong>лица не попадали в центральную зону сгиба (12 мм)</strong>!</p>
+          </div>
+          <div class="check-item">
+            <strong>Вылеты и поля</strong>
+            <p>Не ставьте тексты и края лиц ближе 8–10 мм к краю листа (под обрез уходит 3 мм). Фон заливается на вылет автоматически.</p>
+          </div>
+          <div class="check-item">
+            <strong>Финальная проверка</strong>
+            <p>Проверьте орфографию на обложке, даты, нумерацию страниц и <strong>отсканируйте каждый QR-код камерой телефона</strong> прямо с экрана!</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- KOSTANAY & KZ PRINT SHOPS -->
+      <div class="cards-grid-2">
+        <div class="card">
+          <h3>📍 2. Проверенные типографии в Костанае (ближе всего)</h3>
+          <div class="shop-list">
+            <div class="shop-item">
+              <div class="shop-title">Foto Book Костанай <span class="tag tag-gold">Рекомендуем · Фотопечать Fuji</span></div>
+              <p><strong>Адрес:</strong> ул. Амангельды, 79 | <strong>Тел:</strong> <a href="tel:+77769997590">+7 (776) 999-75-90</a></p>
+              <p><strong>Сайт:</strong> <a href="https://fotobook.com.kz/" target="_blank" rel="noopener">fotobook.com.kz</a> · <strong>Instagram:</strong> @shef_foto_book</p>
+              <p class="shop-note">Собственное производство в Костанае, химическая фотопечать на оригинальной фотобумаге Fuji (300 DPI), мягкий и твёрдый переплёт (страницы пластик 0.5 мм, 5–15 разворотов), экокожа, форматы от 10×10 до 40×30 см, срок от 4 дней, цены от 1 500–3 000 ₸.</p>
+            </div>
+            <div class="shop-item">
+              <div class="shop-title">New Line Media Костанай</div>
+              <p><strong>Адрес:</strong> пр. Аль-Фараби, 115, оф. 413 | <strong>Тел:</strong> <a href="tel:+77471298899">+7 747 129-88-99</a></p>
+              <p><strong>Сайт:</strong> <a href="https://nlmedia.kz/" target="_blank" rel="noopener">nlmedia.kz</a> · <strong>Instagram:</strong> @new.line.media_kst</p>
+              <p class="shop-note">Цифровая печать книг А4/А5 от 1 экземпляра, мягкий и жёсткий переплёт.</p>
+            </div>
+            <div class="shop-item">
+              <div class="shop-title">WebPrint Костанай</div>
+              <p><strong>WhatsApp:</strong> <a href="tel:+77051927063">+7 (705) 192-70-63</a> · <strong>Сайт:</strong> <a href="https://www.webprint.kz/product3/pechat-knig-kostanay.html" target="_blank" rel="noopener">webprint.kz</a></p>
+              <p class="shop-note">ПВЗ в Костанае: 8 мкр, 15; 9 мкр, 13; ул. Гоголя, 110. Печать книг и журналов от 1 экз., мягкий и твёрдый переплёт, без предоплаты.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>🇰🇿 3. Типографии по Казахстану (из курса)</h3>
+          <div class="shop-list">
+            <div class="shop-item">
+              <div class="shop-title">Петропавловск — CityPrint</div>
+              <p><strong>Instagram:</strong> <a href="https://instagram.com/cityprint.kz" target="_blank" rel="noopener">instagram.com/cityprint.kz</a></p>
+              <p class="shop-note">Быстрая печать за 2 дня, отправка по всему Казахстану (удобно и близко к Костанайской области).</p>
+            </div>
+            <div class="shop-item">
+              <div class="shop-title">Астана — FF Poligrafiya</div>
+              <p><strong>Instagram:</strong> <a href="https://instagram.com/ffpoligrafiya" target="_blank" rel="noopener">instagram.com/ffpoligrafiya</a></p>
+              <p class="shop-note">Печать фотокниг, отправка в регионы РК.</p>
+            </div>
+            <div class="shop-item">
+              <div class="shop-title">Алматы — Твёрдый переплёт</div>
+              <p><strong>Ссылка из курса:</strong> <a href="https://search.app/mzUxT7prcZh5fDaD8" target="_blank" rel="noopener">Открыть контакт типографии</a></p>
+              <p class="shop-note">Ориентир по Казахстану: печать ~6 000–7 000 ₸ (срок 2–5 дней), рекомендуемая цена продажи от 14 000 ₸.</p>
+            </div>
+          </div>
+
+          <div class="divider"></div>
+          <div class="card-head-row">
+            <h4>💬 Шаблон сообщения в типографию</h4>
+            <button class="btn btn-xs btn-accent copy-btn" data-copy-target="shopMsgText" type="button">📋 Скопировать</button>
+          </div>
+          <pre class="prompt-box small" id="shopMsgText">Добрый день! Подскажите, пожалуйста, печатаете ли вы фотокниги в твёрдом и мягком переплёте? У меня полностью готовый макет (300 DPI, PNG/PDF), нужна только печать. Планирую заказывать на постоянной основе — какие будут цены, сроки и точные технические требования к разворотам?</pre>
+        </div>
+      </div>
+
+      <!-- CHINA PINDUODUO -->
+      <div class="card">
+        <h3>🇨🇳 4. Пошаговая схема заказа печати в Китае (Pinduoduo)</h3>
+        <p class="card-sub">Выгодно при заказах с запасом по времени (10–15 дней): печать обходится ~20–40 юаней (≈ 2 500 ₸), продажа клиенту от 10 000 ₸.</p>
+        <div class="china-prep">
+          <strong>Подготовьте заранее:</strong> установите <em>Pinduoduo</em>, <em>Google Переводчик</em> (удобно переводить скриншоты экрана), <em>VPN</em> (и при необходимости <em>WeChat</em>). Заранее обработайте все фото и экспортируйте книгу в <strong>ZIP (PNG 300 DPI)</strong> в отдельную папку на телефоне/ПК.
+        </div>
+        <ol class="step-list steps-2col">
+          <li><strong>Выберите магазин на Pinduoduo:</strong> найдите магазин фотокниг по поиску «照片书定制» (фотокнига на заказ) или перейдите по проверенным ссылкам из вашего Telegram-канала курса.</li>
+          <li><strong>Выберите размер и материал:</strong> A4 вертикальный/альбомный или квадрат, мягкий переплёт (журнал) или твёрдый (уточните число страниц, например 24/32/40).</li>
+          <li><strong>Оплатите заказ:</strong> обычно ~20–40 юаней (≈ 2 500 ₸ + доставка карго до КЗ).</li>
+          <li><strong>Получите код заказа и ссылку на загрузку:</strong> поставщик пришлёт в чат ссылку на веб-конструктор (например, <a href="https://www.ushejiok.com/ws/uu/106496/1" target="_blank" rel="noopener">ushejiok.com/ws/uu/106496/1</a>).</li>
+          <li><strong>Загрузите макет за 3 часа:</strong> загрузите готовые PNG-страницы по порядку в конструктор поставщика <em>или отправьте PNG по одной прямо в чат продавцу</em>.</li>
+          <li><strong>Если не успели за 3 часа:</strong> не переживайте — нажмите красную кнопку «Возврат» (退款), деньги вернутся на карту за 2–3 дня, после чего можно оформить заказ заново.</li>
+        </ol>
+      </div>
+
+      <!-- PROFIT CALCULATOR + 10 WAYS -->
+      <div class="cards-grid-2">
+        <div class="card">
+          <h3>🧮 5. Калькулятор прибыли и сроков</h3>
+          <div class="form-group">
+            <label>Где печатаете?</label>
+            <select id="calcSource">
+              <option value="kostanay">Костанай (от ~3 500–5 500 ₸ · 4–5 дней)</option>
+              <option value="kz">Казахстан: Петропавловск / Астана / Алматы (~6 500 ₸ · 2–5 дней + доставка)</option>
+              <option value="china">Китай: Pinduoduo (~2 500 ₸ + карго ~1 000 ₸ · 10–15 дней)</option>
+            </select>
+          </div>
+          <div class="form-row-3">
+            <div class="form-group">
+              <label>Себестоимость (₸)</label>
+              <input type="number" id="calcCost" value="5000" min="500" step="500">
+            </div>
+            <div class="form-group">
+              <label>Цена продажи (₸)</label>
+              <input type="number" id="calcPrice" value="14000" min="1000" step="500">
+            </div>
+            <div class="form-group">
+              <label>Кол-во книг</label>
+              <input type="number" id="calcQty" value="1" min="1" max="200">
+            </div>
+          </div>
+          <div class="calc-results">
+            <div class="calc-stat">
+              <span>Выручка</span>
+              <strong id="calcRevOut">14 000 ₸</strong>
+            </div>
+            <div class="calc-stat">
+              <span>Чистая прибыль</span>
+              <strong id="calcProfitOut" class="text-green">9 000 ₸</strong>
+            </div>
+            <div class="calc-stat">
+              <span>Маржа / Срок</span>
+              <strong id="calcMarginOut">64% · 4–5 дн.</strong>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>🚀 6. 10 способов найти первых клиентов (из курса)</h3>
+          <ol class="compact-list">
+            <li><strong>Сделайте 1–2 образца для себя</strong> (своё путешествие, семья или школьный выпускной) — снимите живое видео, как листаете книгу и сканируете QR-код.</li>
+            <li><strong>WhatsApp-статусы и чаты знакомых/коллег</strong> — самый быстрый первый заказ в Костанае и районе.</li>
+            <li><strong>Родительские чаты и выпускные классы</strong> (детсад, 4, 9, 11 классы) — групповой заказ сразу на 15–25 книг.</li>
+            <li><strong>Instagram Reels / TikTok с «оживающим» фото</strong> — момент наведения камеры на QR вызывает вау-эффект.</li>
+            <li><strong>Подарок к праздникам</strong> (8 Марта, День учителя, Новый год, юбилей родителей, свадьба).</li>
+            <li><strong>Партнёрство с местными фотографами и турагентами</strong> — им нужны красивые книги, а собирать макеты некогда.</li>
+            <li><strong>Локальные паблики и OLX / Kaspi Объявления</strong> по Костанаю и Костанайской области.</li>
+            <li><strong>Предложение «Реставрация + семейная книга памяти»</strong> для старых бабушкиных альбомов с ИИ-восстановлением.</li>
+            <li><strong>Скидка 10–15% за видео-отзыв</strong> с отметкой вашей страницы.</li>
+            <li><strong>Повторные заказы:</strong> напоминайте клиентам перед Новым годом собрать «Итоги года в фотокниге».</li>
+          </ol>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- ==================== EXPORT MODAL ==================== -->
+  <div class="modal-backdrop" id="exportModal" hidden>
+    <div class="modal">
+      <div class="modal-head">
+        <h3>⬇ Экспорт фотокниги для типографии</h3>
+        <button class="btn-icon" id="closeExportModalBtn" type="button">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="export-summary" id="exportSummaryBox"></div>
+
+        <div class="form-group">
+          <label>Качество (DPI)</label>
+          <select id="exportDpiSelect">
+            <option value="300" selected>300 DPI — типографское качество (рекомендуется для печати)</option>
+            <option value="150">150 DPI — быстрый экспорт для согласования с клиентом</option>
+          </select>
+        </div>
+
+        <div class="export-buttons">
+          <button class="btn btn-primary btn-full" id="expCurrentPngBtn" type="button">🖼 Скачать текущую страницу / разворот (PNG)</button>
+          <button class="btn btn-accent btn-full" id="expAllZipBtn" type="button">📦 Скачать ВСЕ страницы в ZIP (PNG, по порядку)</button>
+          <button class="btn btn-dark btn-full" id="expPdfBtn" type="button">📕 Скачать готовый PDF для типографии</button>
+        </div>
+
+        <div class="progress-wrap" id="exportProgressWrap" hidden>
+          <div class="progress-bar"><div class="progress-fill" id="exportProgressFill"></div></div>
+          <div class="progress-text" id="exportProgressText">Подготовка...</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST -->
+  <div class="toast" id="toastEl" hidden></div>
+
+  <!-- CDN LIBRARIES -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
