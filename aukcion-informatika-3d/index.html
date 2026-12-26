@@ -1,0 +1,750 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#10152f">
+<title>3D-Аукцион по информатике | SkAi</title>
+<meta name="description" content="Интерактивный аукцион по информатике для 1–11 классов.">
+<link rel="icon" type="image/png" sizes="64x64" href="favicon.png">
+<style>
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;min-height:100vh;color:#fff8e9;font-family:"Trebuchet MS","Segoe UI",Arial,sans-serif;background:#10152f;font-size:16px;line-height:1.4}
+body:before{content:"";position:fixed;inset:0;background:linear-gradient(180deg,rgba(9,14,43,.55),rgba(10,14,42,.82) 55%,rgba(9,12,35,.94)),url("media/bg-hall.webp") center/cover no-repeat;z-index:-1}
+button,input,select{font:inherit}
+button{cursor:pointer;color:inherit}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #7ef5ff;outline-offset:3px}
+button:disabled{cursor:not-allowed;opacity:.43;filter:saturate(.5)}
+img{max-width:100%;display:block}
+h1,h2,h3,p{margin-top:0}
+h1,h2,h3{line-height:1.12}
+.wrap{width:min(1240px,100%);margin:auto;padding:0 24px}
+header{padding:16px 0 12px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:.04em;font-size:18px}
+.brand img{width:42px;height:42px;border-radius:13px;object-fit:cover;border:2px solid #f5cb70}
+.brand small{display:block;font-size:11px;color:#f4d79e;letter-spacing:.16em}
+.actions{display:flex;gap:9px;flex-wrap:wrap;align-items:center}
+.btn{position:relative;border:1px solid rgba(255,255,255,.22);border-radius:16px;padding:11px 17px;background:linear-gradient(180deg,#354479,#202b5b);box-shadow:0 4px 0 #111838,0 8px 18px rgba(0,0,0,.2),inset 0 1px 0 rgba(255,255,255,.2);font-weight:800;transition:transform .12s,box-shadow .12s,filter .12s;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:7px;text-align:center}
+.btn:hover:not(:disabled){transform:translateY(-2px);filter:brightness(1.12)}
+.btn:active:not(:disabled){transform:translateY(3px);box-shadow:0 1px 0 #111838}
+.gold{background:linear-gradient(180deg,#ffe58d 0%,#ffc94e 48%,#f5a623 100%);color:#35200b;border-color:#ffe9a8;box-shadow:0 5px 0 #a85d10,0 10px 22px rgba(0,0,0,.3),inset 0 2px 0 rgba(255,255,255,.65);text-shadow:0 1px 0 rgba(255,255,255,.3)}
+.gold:active:not(:disabled){box-shadow:0 1px 0 #a85d10}
+.teal{background:linear-gradient(180deg,#65e6d2,#20b5ad);color:#062e36;border-color:#a0fff0;box-shadow:0 4px 0 #117b7c,0 8px 18px rgba(0,0,0,.2)}
+.purple{background:linear-gradient(180deg,#a78afa,#7654db);border-color:#cbb8ff;box-shadow:0 4px 0 #49318f}
+.big{padding:16px 26px;font-size:19px;border-radius:20px}
+.small{padding:7px 11px;border-radius:12px;font-size:13px}
+.full{width:100%}
+.panel{background:linear-gradient(145deg,rgba(28,38,87,.94),rgba(15,21,54,.95));border:1px solid rgba(255,218,145,.28);border-radius:26px;box-shadow:0 18px 45px rgba(0,0,0,.32),inset 0 1px 0 rgba(255,255,255,.1);padding:22px}
+.hero{display:grid;grid-template-columns:1.35fr .65fr;align-items:center;gap:10px;padding:4px 0 16px;min-height:245px}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;padding:6px 13px;border-radius:99px;background:rgba(12,18,51,.7);border:1px solid rgba(255,220,145,.4);color:#ffe29a;font-size:12px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;margin-bottom:12px}
+h1{font-size:clamp(38px,5vw,68px);letter-spacing:-.035em;margin-bottom:12px;font-weight:900;text-shadow:0 4px 0 #392044,0 8px 24px rgba(0,0,0,.6)}
+.gradient{display:block;color:#ffd45e;background:linear-gradient(180deg,#fff4b0,#ffcf4d 55%,#ff9f32);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;padding-bottom:5px;text-shadow:none;filter:drop-shadow(0 3px 2px rgba(30,15,30,.8))}
+.hero p{font-size:18px;max-width:620px;color:#fff4df;margin:0;text-shadow:0 2px 8px #000}
+.hero-art{position:relative;height:250px;display:flex;justify-content:center;align-items:center}
+.hero-art img{width:250px;height:250px;object-fit:cover;border-radius:36px;border:3px solid #f6d27e;box-shadow:0 0 0 8px rgba(255,210,110,.12),0 18px 40px rgba(0,0,0,.5);transform:rotate(3deg);animation:float 5s ease-in-out infinite}
+.speech{position:absolute;left:-65px;bottom:15px;background:#fff5dc;color:#302448;padding:10px 15px;border-radius:18px 18px 4px 18px;font-weight:800;max-width:180px;box-shadow:0 8px 20px #0006;font-size:14px}
+.section-title{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 13px}
+.section-title h2{font-size:22px;margin:0}
+.muted{color:#c5cbe5}
+.levels{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:18px}
+.level{padding:0;overflow:hidden;text-align:left;border-radius:22px;border:2px solid rgba(255,255,255,.16);background:linear-gradient(180deg,#263365,#17204b);box-shadow:0 6px 0 #0c112e,0 12px 24px #0004;position:relative;transition:.15s}
+.level img{width:100%;aspect-ratio:16/8.5;object-fit:cover}
+.level .lt{padding:11px 14px 13px}
+.level b{display:block;font-size:21px}
+.level span{display:block;color:#d0d5ed;font-size:14px}
+.level:hover{transform:translateY(-3px);border-color:#ffe29a}
+.level.active{border-color:#ffd45e;box-shadow:0 0 0 3px rgba(255,212,94,.25),0 6px 0 #a86b16,0 12px 28px #0005;background:linear-gradient(180deg,#3b4380,#20295d)}
+.level.active:after{content:"✓";position:absolute;right:10px;top:10px;width:28px;height:28px;border-radius:50%;background:#ffd45e;color:#30200b;display:grid;place-items:center;font-weight:900}
+.setup{display:grid;grid-template-columns:1.5fr 1fr;gap:18px}
+.setup h2{font-size:20px;margin-bottom:14px}
+.segmented{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.segmented .btn.active{background:linear-gradient(180deg,#ffe58d,#f5b83b);color:#35200b;border-color:#ffe9a8}
+.team-inputs{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.team-input{display:flex;align-items:center;gap:8px;min-width:0}
+.avatar{width:34px;height:34px;border-radius:12px;display:inline-grid;place-items:center;flex:none;font-size:18px;background:var(--c,#5d6db0);box-shadow:inset 0 2px 0 #ffffff55,0 3px 0 #0003}
+input,select{width:100%;min-width:0;background:#0e1538;border:1px solid #59638f;border-radius:12px;color:white;padding:10px 12px;outline:none}
+label.field{display:block;font-size:13px;font-weight:700;color:#dce0f4;margin-bottom:12px}
+label.field input,label.field select{margin-top:5px}
+.options{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}
+.check{display:flex;align-items:center;gap:9px;font-size:14px;cursor:pointer;margin:4px 0}
+.check input{width:18px;height:18px;accent-color:#ffcc50}
+.startbar{display:flex;align-items:center;justify-content:space-between;gap:16px;margin:22px 0 8px}
+.error{color:#ffb4a8;font-weight:700;min-height:0}
+footer{text-align:center;padding:25px 12px 22px;color:#e5d8bd;font-size:13px;letter-spacing:.03em}
+.rules-layout{display:grid;grid-template-columns:300px 1fr;gap:20px;align-items:start}
+.rules-side{text-align:center;position:sticky;top:16px}
+.rules-side img{width:100%;border-radius:20px;margin-bottom:14px}
+.rules-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.rule{background:rgba(255,255,255,.055);border:1px solid rgba(255,255,255,.1);border-radius:18px;padding:15px}
+.rule h3{font-size:17px;margin-bottom:7px;color:#ffe08a}
+.rule p,.rule li{font-size:14px;color:#edf0ff;margin-bottom:0}
+.rule ul{padding-left:19px;margin:6px 0 0}
+.rule li+li{margin-top:4px}
+.rule.span{grid-column:1/-1}
+.rule-num{display:inline-grid;place-items:center;width:27px;height:27px;border-radius:9px;background:#ffcf55;color:#30200b;margin-right:7px;font-size:14px}
+.rules-bottom{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:18px;flex-wrap:wrap}
+.scoreboard{position:sticky;top:0;z-index:20;padding:9px 0;background:linear-gradient(180deg,rgba(12,17,48,.97),rgba(12,17,48,.92));backdrop-filter:blur(12px);margin-bottom:16px}
+.teams{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:10px}
+.team{--c:#5d6db0;background:linear-gradient(160deg,#29366e,#18214e);border:2px solid rgba(255,255,255,.12);border-bottom:4px solid var(--c);border-radius:17px;padding:10px 12px;min-width:0;position:relative}
+.team.leader{border-color:#ffd45e;background:linear-gradient(160deg,#51472f,#302b45);box-shadow:0 0 20px rgba(255,207,80,.25)}
+.team-name{display:flex;align-items:center;gap:8px;font-weight:800;font-size:14px;min-width:0}
+.team-name .avatar{width:29px;height:29px;font-size:15px;border-radius:9px}
+.name{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.stats{display:flex;justify-content:space-between;align-items:center;gap:5px;margin-top:7px;font-size:13px}
+.balance{font-size:19px;font-weight:900;color:#ffe08a;white-space:nowrap}
+.team-tag{font-size:11px;color:#ffe08a;min-height:15px;margin-top:2px}
+.game-meta{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:13px;flex-wrap:wrap;font-size:14px}
+.progress{height:7px;background:#ffffff20;border-radius:9px;overflow:hidden;flex:1;min-width:100px}
+.progress i{display:block;height:100%;background:linear-gradient(90deg,#ffcf55,#ff9f43);border-radius:9px}
+.auction{display:grid;grid-template-columns:1.08fr .92fr;gap:18px;align-items:start}
+.lot-image{position:relative;border-radius:20px;overflow:hidden;border:2px solid rgba(255,218,145,.4);background:#111838}
+.lot-image img{width:100%;aspect-ratio:16/9;object-fit:cover}
+.lot-number{position:absolute;top:12px;left:12px;background:#101638e8;padding:6px 12px;border-radius:99px;font-weight:800;font-size:13px;border:1px solid #ffffff30}
+.badges{display:flex;gap:7px;flex-wrap:wrap;margin:15px 0 10px}
+.badge{display:inline-flex;align-items:center;gap:5px;padding:5px 10px;border-radius:99px;background:#ffffff12;border:1px solid #ffffff20;font-size:13px;font-weight:700}
+.type-normal{background:#245c78}
+.type-blitz{background:#9b4c27}
+.type-blackbox{background:#5d3d9b}
+.type-super{background:#8b6416}
+.lot h2{font-size:30px;margin:0 0 8px}
+.hidden-q{display:flex;gap:10px;align-items:center;padding:12px 14px;background:#0c1335aa;border:1px dashed #ffffff35;border-radius:14px;color:#d6dcf4;font-size:14px;margin-top:14px}
+.pricebox{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px}
+.price{background:linear-gradient(180deg,#0f173d,#172052);border:1px solid #ffffff18;border-radius:18px;padding:13px}
+.price span{display:block;font-size:12px;color:#cbd1eb;text-transform:uppercase;letter-spacing:.06em;font-weight:700}
+.price strong{display:block;font-size:32px;color:#ffdc75;line-height:1.2;margin-top:3px}
+.price.current{background:linear-gradient(135deg,#5b4322,#30264a);border-color:#e9bd5b88}
+.leader-line{padding:10px 13px;border-radius:14px;background:#ffffff0c;margin-bottom:15px;font-weight:700;overflow-wrap:anywhere}
+.bid-label{font-size:13px;color:#d0d6ef;font-weight:700;margin-bottom:8px}
+.pick{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:12px}
+.pick button{padding:8px 11px;border-radius:12px;border:2px solid transparent;background:#ffffff10;font-size:13px;font-weight:700;max-width:100%;overflow-wrap:anywhere}
+.pick button.active{border-color:#ffda70;background:#ffda7025}
+.bid-buttons{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:16px}
+.bid-buttons .btn{padding:12px 5px;flex-direction:column;gap:1px;font-size:17px}
+.bid-buttons small{font-size:11px;font-weight:600;opacity:.85}
+.quick{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:16px}
+.quick .btn{justify-content:space-between;padding:9px 11px;font-size:13px;text-align:left;min-width:0}
+.quick .name{white-space:normal;overflow-wrap:anywhere}
+.hammer{width:100%;padding:15px;font-size:18px}
+.countdown{display:flex;align-items:center;gap:12px;margin-top:12px;min-height:0}
+.countdown-img{width:86px;height:58px;object-fit:cover;border-radius:12px;border:1px solid #ffda70}
+.countdown strong{font-size:27px;color:#ffe17d;animation:pop .3s ease}
+.strike{animation:strike .45s ease}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:12px}
+.steps div{text-align:center;padding:7px 4px;border-radius:10px;background:#ffffff0b;color:#aeb6d6;font-size:13px;font-weight:800}
+.steps div.on{background:#f8ca55;color:#34200c;animation:pop .3s}
+.side-note{display:flex;align-items:center;gap:12px;margin-top:16px}
+.side-note img{width:64px;height:64px;border-radius:18px;object-fit:cover;border:2px solid #e8c477}
+.side-note p{margin:0;font-size:14px;color:#f1e9d8}
+.history{margin-top:18px}
+.history summary{cursor:pointer;font-weight:800;color:#ffe08a}
+.history ol{padding-left:22px;margin:10px 0 0;max-height:180px;overflow:auto;font-size:13px;color:#dce1f5}
+.question-layout{display:grid;grid-template-columns:1fr;gap:16px;max-width:1000px;margin:auto}
+.qhead{display:flex;justify-content:space-between;gap:15px;align-items:center;flex-wrap:wrap}
+.timer{font-size:23px;font-weight:900;background:#11183d;border:2px solid #6c77ad;border-radius:16px;padding:7px 14px;min-width:90px;text-align:center;font-variant-numeric:tabular-nums}
+.timer.low{border-color:#ff8b79;color:#ffb0a3}
+.question{font-size:27px;line-height:1.35;margin:20px 0;white-space:pre-wrap;overflow-wrap:anywhere}
+.question.code{font-size:23px}
+pre{font-family:Consolas,"Courier New",monospace;background:#0b102d;border:1px solid #ffffff20;padding:14px 16px;border-radius:14px;white-space:pre-wrap;overflow-wrap:anywhere;font-size:19px;line-height:1.45;margin:12px 0 0;color:#bff5e8}
+.answers{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.answer{display:flex;align-items:center;gap:12px;text-align:left;padding:15px;border-radius:17px;border:2px solid #ffffff20;background:linear-gradient(180deg,#34447e,#253163);box-shadow:0 4px 0 #101638;font-size:17px;font-weight:700;min-height:70px;overflow-wrap:anywhere}
+.answer:hover:not(:disabled){border-color:#ffe08a;transform:translateY(-2px)}
+.letter{flex:none;width:34px;height:34px;border-radius:11px;display:grid;place-items:center;background:#ffffff18;font-weight:900}
+.answer.correct{background:linear-gradient(180deg,#258e70,#176b58);border-color:#8cf5c7;opacity:1}
+.answer.wrong{background:linear-gradient(180deg,#a33f50,#792e46);border-color:#ff9eaa;opacity:1}
+.answer.removed{visibility:hidden}
+.answer:disabled{filter:none;opacity:.8;cursor:default}
+.feedback{margin-top:18px;padding:17px;border-radius:18px;background:#ffffff0d;border:1px solid #ffffff20}
+.feedback.good{background:#124e48bb;border-color:#65dcb5}
+.feedback.bad{background:#642e43bb;border-color:#ff9b9b}
+.feedback h3{font-size:23px;margin-bottom:8px}
+.feedback p{margin-bottom:6px}
+.qfooter{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-top:18px}
+.result-art{width:100%;max-height:190px;object-fit:cover;border-radius:18px}
+.final{text-align:center}
+.final h1{font-size:clamp(34px,5vw,56px)}
+.podium{display:flex;align-items:flex-end;justify-content:center;gap:14px;margin:30px auto 25px;max-width:850px}
+.pod{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center}
+.pod .medal{font-size:43px;line-height:1.1}
+.pod .pname{font-weight:900;font-size:19px;margin:7px 0;overflow-wrap:anywhere;max-width:100%}
+.pod .pscore{margin-bottom:10px;color:#ffe08a;font-weight:800}
+.block{width:100%;border-radius:18px 18px 6px 6px;display:grid;place-items:center;font-size:48px;font-weight:900;color:#fff;box-shadow:inset 0 4px 0 #ffffff55,0 10px 20px #0004}
+.p1{order:2}.p2{order:1}.p3{order:3}
+.p1 .block{height:170px;background:linear-gradient(180deg,#ffda70,#d99520);color:#4b2b08}
+.p2 .block{height:125px;background:linear-gradient(180deg,#dce5f5,#899bbd);color:#25304e}
+.p3 .block{height:95px;background:linear-gradient(180deg,#e9ad83,#b66e48);color:#422414}
+.tablewrap{overflow-x:auto;text-align:left;border-radius:16px;border:1px solid #ffffff20;margin:18px 0}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{padding:12px;text-align:left;border-bottom:1px solid #ffffff15;vertical-align:top}
+th{background:#ffffff0d;color:#ffe08a}
+tr:last-child td{border-bottom:0}
+.center{justify-content:center}
+dialog{border:1px solid #e8c47788;background:#172052;color:#fff8e9;border-radius:25px;padding:22px;width:min(1000px,calc(100% - 24px));max-height:90vh;overflow:auto;box-shadow:0 25px 80px #000a}
+dialog::backdrop{background:#050817c9;backdrop-filter:blur(4px)}
+dialog h2{margin-bottom:15px}
+#confetti{position:fixed;inset:0;pointer-events:none;z-index:50;width:100%;height:100%}
+.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);z-index:60;background:#fff4d6;color:#28203e;padding:12px 18px;border-radius:14px;font-weight:800;box-shadow:0 8px 30px #0007;max-width:calc(100% - 30px);text-align:center}
+.loans{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.sold-banner{text-align:center;padding:12px;border-radius:18px;background:linear-gradient(90deg,#6c4b1d,#3b2d58);margin-bottom:14px;font-weight:800;color:#ffe49a}
+@keyframes float{0%,100%{transform:translateY(0) rotate(3deg)}50%{transform:translateY(-8px) rotate(1deg)}}
+@keyframes pop{0%{transform:scale(.8);opacity:.3}100%{transform:scale(1);opacity:1}}
+@keyframes strike{0%{transform:rotate(0)}30%{transform:rotate(-18deg) scale(1.08)}60%{transform:rotate(8deg)}100%{transform:rotate(0)}}
+@media(min-width:1100px) and (max-height:850px){
+ .hero{min-height:0;padding-bottom:12px}.hero-art{height:190px}.hero-art img{width:190px;height:190px;border-radius:30px}
+ h1{font-size:54px}.hero p{font-size:16px}.speech{left:0;bottom:0}
+ header{padding-top:10px;padding-bottom:4px}.eyebrow{margin-bottom:8px}
+}
+@media(max-width:900px){
+ .levels{grid-template-columns:repeat(2,1fr)}
+ .setup,.auction,.rules-layout{grid-template-columns:1fr}
+ .rules-side{position:static;display:flex;align-items:center;gap:15px;text-align:left}
+ .rules-side img{width:110px;height:110px;object-fit:cover;margin:0}
+ .teams{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .hero-art{height:210px}
+}
+@media(max-width:560px){
+ .wrap{padding:0 12px}
+ header{padding:10px 0}.brand{font-size:15px}.brand img{width:34px;height:34px;border-radius:10px}.brand small{font-size:9px}
+ .top{gap:6px}.actions{gap:6px}.header-actions .btn{padding:8px 10px;font-size:12px}
+ .hero{grid-template-columns:1fr;padding-top:8px;gap:12px}
+ h1{font-size:40px}.hero p{font-size:15px}
+ .hero-art{display:none}
+ .panel{padding:15px;border-radius:20px}
+ .levels{gap:10px}.level .lt{padding:9px 10px}.level b{font-size:18px}.level span{font-size:12px}
+ .team-inputs{grid-template-columns:1fr}
+ .rules-grid,.answers{grid-template-columns:1fr}
+ .rules-side img{width:76px;height:76px;border-radius:15px}
+ .startbar{flex-direction:column;align-items:stretch}.startbar .btn{width:100%}
+ .teams{grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}
+ .team{padding:6px;border-radius:11px;border-bottom-width:3px}
+ .team-name{gap:4px;font-size:11px}.team-name .avatar{display:none}
+ .stats{display:block;margin-top:3px}.balance{font-size:14px;display:block}.stats>span:last-child{font-size:11px}
+ .team-tag{font-size:10px;min-height:0;margin:0}
+ .scoreboard{padding:5px 0;margin-bottom:10px}
+ .lot h2{font-size:24px}.price strong{font-size:26px}
+ .question{font-size:21px;margin:15px 0}pre{font-size:15px}
+ .answer{font-size:15px;min-height:54px;padding:11px}
+ .hammer{font-size:15px;padding:13px 8px}
+ .podium{gap:7px;margin-top:20px}.pod .pname{font-size:14px}.pod .pscore{font-size:13px}.pod .medal{font-size:30px}
+ .p1 .block{height:125px}.p2 .block{height:95px}.p3 .block{height:75px}
+ .block{font-size:34px}
+ th,td{padding:9px 7px;font-size:12px}
+ dialog{padding:14px;border-radius:18px}
+ .big{font-size:17px;padding:14px}
+ .quick{grid-template-columns:1fr 1fr}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+.team-inputs{grid-template-columns:repeat(3,1fr)}
+.toast{bottom:16px;top:auto;width:max-content;max-width:calc(100% - 30px)}
+@media(max-width:1100px){.team-inputs{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.team-inputs{grid-template-columns:1fr}.sound-label{display:none}}
+
+@media(max-width:560px){
+ .bid-buttons .btn{font-size:14px;padding:10px 2px;white-space:nowrap}
+ .section-title>span{font-size:12px;text-align:right}
+ .section-title h2{font-size:20px}
+ .eyebrow{letter-spacing:.06em;font-size:11px}
+}
+.answer.removed{display:none}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<dialog id="modal" aria-label="Правила и управление игрой"></dialog>
+<canvas id="confetti" aria-hidden="true"></canvas>
+<div id="toast" class="toast" role="status" hidden></div>
+<script>
+const RAW = {"1-4": [["Умный компьютер", "Устройство компьютера", "Какое устройство показывает изображение на экране компьютера?", "Монитор", "Клавиатура", "Микрофон", "Мышь", "Монитор — устройство вывода: он показывает текст, рисунки и видео."], ["Волшебная мышь", "Мышь и клавиатура", "Какая клавиша вставляет пробел между словами?", "Длинная клавиша «Пробел»", "Esc", "Backspace", "Caps Lock", "Клавиша «Пробел» — самая длинная клавиша в нижнем ряду клавиатуры."], ["Порядок в папках", "Файлы и папки", "Как удобнее всего хранить вместе все рисунки одного проекта?", "Сохранить их в отдельную папку", "Удалить все рисунки", "Выключить монитор", "Переименовать мышь", "Папки помогают упорядочить файлы и быстро их находить."], ["Секретный пароль", "Безопасный интернет", "Какой пароль лучше защищает твой аккаунт?", "Длинный пароль из разных букв, цифр и знаков", "Твоё имя и дата рождения", "123456", "Одинаковый простой пароль для всех сайтов", "Надёжный пароль длинный, уникальный и не связан с известными о тебе данными. Его нельзя сообщать посторонним."], ["Путь робота", "Алгоритмы и исполнители", "Робот выполнил команды: «2 шага вперёд, 3 шага вперёд». Сколько шагов он сделал всего?", "5", "6", "3", "2", "Складываем шаги: 2 + 3 = 5. Алгоритм — это точная последовательность действий."], ["Текст и рисунок", "Текстовый и графический редакторы", "Какие две программы нужны, чтобы написать рассказ и нарисовать к нему иллюстрацию?", "Текстовый и графический редакторы", "Калькулятор и будильник", "Музыкальный проигрыватель и браузер", "Антивирус и архиватор", "В текстовом редакторе пишут и оформляют текст, а в графическом создают рисунки."], ["Поиск знаний", "Поиск информации", "Что лучше ввести в поисковую строку, чтобы узнать, где живут снежные барсы?", "Где живут снежные барсы", "аааааа", "Мой домашний адрес", "123456789", "Точный поисковый запрос по теме помогает быстрее найти нужную информацию."], ["Сцена презентации", "Презентации", "Из каких отдельных страниц состоит компьютерная презентация?", "Из слайдов", "Из клавиш", "Из паролей", "Из проводов", "Презентация состоит из слайдов. На слайдах размещают текст, изображения и другие объекты."], ["Код для кота", "Scratch", "Какой блок Scratch заставляет спрайт повторить команды 10 раз?", "Повторить 10 раз", "Сказать «Привет»", "Сменить фон", "Ждать 1 секунду", "Блок «Повторить 10 раз» — это цикл: команды внутри него выполняются десять раз."], ["Здоровье за ПК", "Правила за компьютером", "Как правильно сидеть за компьютером?", "Опираясь спиной на спинку стула и поставив ноги на пол", "Положив голову на клавиатуру", "Приблизив лицо вплотную к монитору", "Сидя на стуле с ногами и сутулясь", "Правильная осанка и регулярные перерывы помогают беречь спину и зрение."], ["Тайный код", "Кодирование", "Если А = 1, Б = 2, В = 3, то как записать код слова «БАВ»?", "2 1 3", "1 2 3", "2 3 1", "3 1 2", "Заменяем каждую букву её номером: Б → 2, А → 1, В → 3."], ["Глаза робота", "Робототехника", "Какая часть робота помогает ему обнаружить препятствие впереди?", "Датчик расстояния", "Батарейка", "Корпус", "Колесо", "Датчик расстояния измеряет расстояние до предметов, а программа помогает роботу решить, что делать дальше."]], "5-6": [["Мера информации", "Единицы информации", "Сколько бит содержится в 3 байтах?", "24", "8", "3", "В одном байте 8 бит. 3 × 8 = 24 бита. В школьном курсе 1 КБ обычно считают равным 1024 байтам.", "В одном байте 8 бит. 3 × 8 = 24 бита."], ["Двоичный сейф", "Двоичное кодирование", "Какому десятичному числу равно двоичное число 1010?", "10", "5", "8", "12", "1010₂ = 1 × 8 + 0 × 4 + 1 × 2 + 0 × 1 = 10."], ["Пиксельная картина", "Компьютерная графика", "Что обычно происходит с растровым изображением при сильном увеличении?", "Становятся заметны отдельные пиксели", "Оно превращается в векторное", "Оно всегда становится чётче", "Оно превращается в звук", "Растровое изображение состоит из пикселей, поэтому при увеличении видны отдельные квадратики."], ["Объёмный мир", "3D-моделирование", "Сколько измерений имеет трёхмерная модель?", "3", "1", "2", "4", "Трёхмерная модель описывается по трём осям: ширине, высоте и глубине."], ["Цикл алгоритма", "Алгоритмы", "Какой вид алгоритма используется, если одно и то же действие нужно повторить несколько раз?", "Циклический", "Только линейный", "Случайный", "Однократный", "Цикл позволяет многократно выполнять одну и ту же последовательность команд."], ["Первая программа", "Основы Python", "Что выведет программа?\na = 4\nb = 3\nprint(a + b * 2)", "10", "14", "11", "24", "Умножение выполняется раньше сложения: 4 + 3 × 2 = 10."], ["Голос программы", "Ввод данных в Python", "Какой тип данных возвращает функция input() в Python 3?", "Строку (str)", "Всегда целое число (int)", "Всегда дробное число (float)", "Список (list)", "input() всегда возвращает строку. Чтобы получить целое число, используют int(input())."], ["Развилка решений", "Ветвление в Python", "Что выведет программа?\nx = 7\nif x > 5:\n    print(\"Да\")\nelse:\n    print(\"Нет\")", "Да", "Нет", "Да и Нет", "Ничего", "Условие 7 > 5 истинно, поэтому выполняется ветка if и выводится «Да»."], ["Связанный класс", "Компьютерные сети", "Как называется сеть, объединяющая компьютеры в одном кабинете или здании?", "Локальная сеть (LAN)", "Глобальная сеть (WAN)", "Операционная система", "База данных", "Локальная сеть соединяет устройства на небольшой территории, например в классе или школе."], ["Щит от вирусов", "Кибербезопасность", "Зачем нужна двухфакторная аутентификация?", "Чтобы добавить к паролю ещё один способ подтверждения входа", "Чтобы ускорить загрузку файлов", "Чтобы отключить все пароли", "Чтобы увеличить память компьютера", "Второй фактор, например код из приложения, защищает аккаунт, даже если злоумышленник узнал пароль."], ["Таблица рекордов", "Табличные данные", "В таблице записаны баллы: 4, 6, 8 и 10. Чему равно среднее арифметическое?", "7", "28", "8", "6", "Среднее арифметическое: (4 + 6 + 8 + 10) / 4 = 28 / 4 = 7."], ["Удобное рабочее место", "Эргономика", "Что лучше всего сделать, если глаза устали от долгой работы за экраном?", "Сделать перерыв и посмотреть вдаль", "Увеличить яркость до максимума", "Придвинуться ближе к экрану", "Продолжить работу без перерыва", "Перерывы и взгляд на удалённые предметы помогают снизить напряжение глаз."]], "7-9": [["Шестнадцатеричный ключ", "Системы счисления", "Чему равно шестнадцатеричное число 2F в десятичной системе?", "47", "35", "31", "32", "2 × 16 + 15 = 32 + 15 = 47, потому что F в шестнадцатеричной системе равно 15."], ["Восьмеричная загадка", "Системы счисления", "Как записать десятичное число 19 в восьмеричной системе?", "23", "21", "31", "13", "19 = 2 × 8 + 3, поэтому 19₁₀ = 23₈."], ["Логический замок", "Логические операции", "Сколько строк в таблице истинности для двух логических переменных A и B?", "4", "2", "3", "8", "Каждая из двух переменных принимает 2 значения, поэтому всего 2 × 2 = 4 набора значений."], ["Список Python", "Списки Python", "Что выведет программа?\na = [3, 6, 9, 12]\nprint(a[1] + a[-1])", "18", "15", "21", "12", "Индексация начинается с нуля: a[1] = 6, а a[-1] — последний элемент, 12. Сумма равна 18."], ["Машина циклов", "Циклы Python", "Что выведет программа?\ns = 0\nfor i in range(1, 5):\n    s += i\nprint(s)", "10", "15", "4", "5", "range(1, 5) даёт числа 1, 2, 3, 4. Их сумма равна 10."], ["Фабрика функций", "Функции Python", "Что выведет программа?\ndef f(x):\n    return x * x - 1\nprint(f(3))", "8", "9", "5", "6", "Функция возвращает 3 × 3 − 1 = 8."], ["Закреплённая ячейка", "Электронные таблицы", "Формулу =$A$1+B1 скопировали из C1 в C2. Как будет выглядеть формула в C2?", "=$A$1+B2", "=$A$2+B2", "=$A$1+B1", "=$B$1+C2", "Знаки $ закрепляют абсолютную ссылку $A$1. Относительная ссылка B1 при копировании на строку ниже становится B2."], ["Умный подсчёт", "Электронные таблицы", "В ячейках A1:A5 записаны числа 2, 5, 3, 8, 5. Что покажет формула =СЧЁТЕСЛИ(A1:A5;\">3\")?", "3", "2", "18", "5", "Больше 3 три значения: 5, 8 и 5. СЧЁТЕСЛИ считает ячейки по условию, СУММ складывает числа, а ЕСЛИ выбирает результат в зависимости от условия."], ["Запрос к базе", "Базы данных и SQL", "Какой SQL-запрос выберет имена учеников 8 класса из таблицы Students?", "SELECT name FROM Students WHERE grade = 8;", "DELETE FROM Students WHERE grade = 8;", "SELECT grade FROM Students;", "UPDATE Students SET grade = 8;", "SELECT указывает нужные столбцы, FROM — таблицу, а WHERE отбирает строки по условию."], ["Архитектура фон Неймана", "Архитектура компьютера", "Какой принцип характерен для архитектуры фон Неймана?", "Команды и данные хранятся в одной памяти", "Команды никогда не хранятся в памяти", "Компьютер работает без процессора", "Каждая команда всегда выполняется вручную человеком", "В архитектуре фон Неймана программа и данные хранятся в общей памяти, а процессор последовательно выполняет команды."], ["Адрес в интернете", "Компьютерные сети", "Какую задачу выполняет DNS?", "Сопоставляет доменным именам IP-адреса", "Удаляет вирусы с компьютера", "Создаёт электронные таблицы", "DNS находит IP-адрес сервера по доменному имени. Браузер обращается к серверу по HTTP, а HTTPS дополнительно шифрует передаваемые данные.", "DNS позволяет находить IP-адрес сервера по удобному для человека доменному имени."], ["Ловушка фишера", "Информационная безопасность", "Пришло письмо «от банка» с требованием срочно ввести пароль по ссылке. Как поступить безопаснее?", "Не переходить по ссылке и проверить информацию через официальное приложение банка", "Сразу ввести пароль", "Переслать письмо друзьям и попросить их проверить", "Ответить на письмо и указать пароль", "Срочность и запрос пароля — типичные признаки фишинга. Проверять сообщение нужно через официальный канал."]], "10-11": [["Законы де Моргана", "Булева алгебра", "Какое выражение равносильно НЕ (A И B)?", "(НЕ A) ИЛИ (НЕ B)", "(НЕ A) И (НЕ B)", "A ИЛИ B", "(НЕ A) И B", "По закону де Моргана отрицание конъюнкции равно дизъюнкции отрицаний."], ["Скорость поиска", "Алгоритмическая сложность", "Какова временная сложность бинарного поиска в отсортированном массиве из n элементов?", "O(log n)", "O(n)", "O(n²)", "O(n log n)", "На каждом шаге бинарный поиск уменьшает область поиска вдвое."], ["Турнир сортировок", "Сортировки", "Какая сортировка гарантирует время O(n log n) даже в худшем случае?", "Сортировка слиянием", "Пузырьковая сортировка", "Сортировка вставками", "Быстрая сортировка", "Сортировка слиянием всегда делит массив и линейно объединяет части, поэтому её сложность O(n log n) и в худшем случае."], ["Зеркало рекурсии", "Рекурсия в Python", "Что выведет программа?\ndef f(n):\n    if n <= 1:\n        return 1\n    return n * f(n - 1)\nprint(f(4))", "24", "10", "16", "4", "f(4) = 4 × 3 × 2 × 1 = 24. Базовый случай останавливает рекурсию."], ["Наследство классов", "ООП в Python", "Что выведет программа?\nclass A:\n    def sound(self):\n        return \"A\"\nclass B(A):\n    def sound(self):\n        return super().sound() + \"B\"\nprint(B().sound())", "AB", "BA", "B", "Ошибка", "Класс B наследует A. super().sound() вызывает метод родительского класса, поэтому получается «AB»."], ["Соединение таблиц", "Реляционные базы данных", "Что возвращает INNER JOIN двух таблиц?", "Только пары строк, для которых выполняется условие соединения", "Все строки левой таблицы, даже без совпадений", "Все строки обеих таблиц без исключений", "Только строки, которые нужно удалить", "INNER JOIN объединяет строки двух таблиц только при выполнении условия соединения."], ["Облачный стартап", "Облачные технологии и стартапы", "Почему молодой стартап часто арендует облачные серверы вместо покупки собственных?", "Можно быстро начать работу и менять объём ресурсов по мере роста", "Облако всегда бесплатно", "Облачные серверы не требуют интернета", "Облако полностью исключает любые риски потери данных", "Облачные сервисы снижают начальные затраты и позволяют масштабировать ресурсы. При этом безопасность и резервные копии остаются важными."], ["Живая веб-страница", "Веб-технологии", "Какая технология в браузере обычно используется для изменения содержимого страницы после нажатия кнопки?", "JavaScript", "Только HTML", "SQL", "DNS", "JavaScript позволяет обрабатывать события и изменять DOM. HTML задаёт структуру, а CSS — внешний вид."], ["Учимся на примерах", "Машинное обучение", "К какому виду машинного обучения относится обучение на данных с заранее известными правильными ответами?", "Обучение с учителем", "Обучение без учителя", "Сжатие данных", "Шифрование", "При обучении с учителем модель учится на размеченных примерах: входных данных и соответствующих правильных ответах."], ["Ответственный ИИ", "Этика ИИ", "Чат-бот уверенно привёл факт для школьного доклада. Что следует сделать?", "Проверить факт по надёжным источникам", "Сразу опубликовать без проверки", "Считать любой ответ ИИ истинным", "Генеративный ИИ может выдавать правдоподобные, но ошибочные сведения. Чёткий промт улучшает ответ, но важные факты всё равно нужно проверять по надёжным источникам.", "Генеративный ИИ может выдавать правдоподобные, но ошибочные сведения. Важные факты нужно проверять."], ["Цифровая подпись", "Криптография и ЭЦП", "Что позволяет проверить электронная цифровая подпись документа?", "Авторство подписи и целостность документа", "Скорость интернет-соединения", "Размер свободной памяти", "Количество просмотров документа", "Проверка ЭЦП с помощью открытого ключа подтверждает, кто подписал документ и что документ не изменялся после подписания."], ["Цепочка блоков", "Блокчейн и Big Data", "Что обычно связывает блок блокчейна с предыдущим блоком?", "Хеш предыдущего блока", "Пароль пользователя браузера", "Название файла презентации", "IP-адрес монитора", "Каждый блок содержит хеш предыдущего, поэтому изменение старого блока нарушает целостность последующей цепочки."]]};
+
+const LEVELS = {
+ '1-4': {name:'1–4 классы', subject:'Цифровая грамотность', time:45},
+ '5-6': {name:'5–6 классы', subject:'Информатика', time:40},
+ '7-9': {name:'7–9 классы', subject:'Информатика', time:40},
+ '10-11': {name:'10–11 классы', subject:'Информатика и ИИ', time:45}
+};
+const TYPES = {
+ normal:{name:'Обычный лот',icon:'🎟️'},
+ blitz:{name:'Блиц-лот',icon:'⚡'},
+ blackbox:{name:'Кот в мешке',icon:'🎁'},
+ super:{name:'Суперлот',icon:'⭐'}
+};
+const PLAN = [
+ ['normal',100,'Лёгкий'],['normal',100,'Лёгкий'],['blitz',100,'Средний'],
+ ['blackbox',100,'Средний'],['normal',150,'Средний'],['super',200,'Сложный'],
+ ['normal',100,'Лёгкий'],['blitz',100,'Средний'],['normal',150,'Средний'],
+ ['blackbox',100,'Сложный'],['normal',100,'Средний'],['super',200,'Сложный']
+];
+const LOTS = {};
+for (const [level, rows] of Object.entries(RAW)) {
+ LOTS[level] = rows.map((r,i)=>{
+   const [type,start,difficulty]=PLAN[i];
+   const shift=(i+1)%4;
+   const options=[r[3],r[4],r[5],r[6]];
+   const answers=options.map((_,j)=>options[(j-shift+4)%4]);
+   return {id:level+'-'+(i+1),title:r[0],category:r[1],type,start,difficulty,
+     question:r[2],answers,correct:shift,explanation:r[7]};
+ });
+}
+const COLORS=['#e36d70','#318fc4','#8b68d8','#299f83','#d58b32','#c45eaa'];
+const AVATARS=['🦊','🐼','🦁','🐸','🐯','🐙'];
+const DEFAULT_NAMES=['Команда «Феникс»','Команда «Атом»','Команда «Комета»','Команда «Барыс»','Команда «Ракета»','Команда «Орбита»'];
+let settings={level:'1-4',mode:'teams',count:3,names:[...DEFAULT_NAMES],soloName:'Весь класс',capital:1000,countLots:12,time:'auto',hints:true};
+let G=null, screen='home', selected=0, audio=null, soundOn=true;
+let lastTick=performance.now(), toastTimer=null, confettiFrame=null;
+const app=document.getElementById('app');
+const dialog=document.getElementById('modal');
+
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function fmt(n){return Number(n).toLocaleString('ru-RU');}
+function shuffle(a){a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+function lot(){return G.lots[G.index];}
+function reward(l){
+ if(l.type==='blackbox') return l.start*2*2;
+ if(l.type==='super') return l.start*3;
+ if(l.type==='blitz') return l.start*2+50;
+ return l.start*2;
+}
+function duration(l){
+ const base=G.settings.time==='auto'?LEVELS[G.settings.level].time:Number(G.settings.time);
+ return l.type==='blitz'?Math.ceil(base/2):base;
+}
+function toast(msg){
+ const t=document.getElementById('toast');t.textContent=msg;t.hidden=false;
+ clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.hidden=true,2800);
+}
+function tone(freq,dur=.12,type='sine',vol=.08,delay=0,end=null){
+ if(!soundOn)return;
+ try{
+  audio=audio||new (window.AudioContext||window.webkitAudioContext)();
+  if(audio.state==='suspended')audio.resume();
+  const t=audio.currentTime+delay,o=audio.createOscillator(),g=audio.createGain();
+  o.type=type;o.frequency.setValueAtTime(freq,t);
+  if(end)o.frequency.exponentialRampToValueAtTime(end,t+dur);
+  g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(vol,t+.008);
+  g.gain.exponentialRampToValueAtTime(.0001,t+dur);
+  o.connect(g);g.connect(audio.destination);o.start(t);o.stop(t+dur+.03);
+ }catch(e){}
+}
+function sound(kind){
+ if(kind==='bid'){tone(660,.1,'sine',.07);tone(990,.16,'sine',.06,.07);}
+ if(kind==='wood'){
+   tone(190,.16,'triangle',.28,0,65);tone(740,.055,'square',.035,0,240);
+   if(soundOn&&audio){
+    try{
+     const len=Math.floor(audio.sampleRate*.09),buf=audio.createBuffer(1,len,audio.sampleRate),d=buf.getChannelData(0);
+     for(let i=0;i<len;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/len,3);
+     const s=audio.createBufferSource(),f=audio.createBiquadFilter(),g=audio.createGain();
+     s.buffer=buf;f.type='bandpass';f.frequency.value=1100;g.gain.value=.35;
+     s.connect(f);f.connect(g);g.connect(audio.destination);s.start();
+    }catch(e){}
+   }
+ }
+ if(kind==='win')[523,659,784,1047].forEach((f,i)=>tone(f,.28,'triangle',.08,i*.1));
+ if(kind==='bad'){tone(260,.2,'sawtooth',.035,0,180);tone(180,.3,'triangle',.06,.15,110);}
+ if(kind==='final')[523,659,784,1047,784,1047,1319].forEach((f,i)=>tone(f,.4,'triangle',.07,i*.13));
+}
+function save(){
+ try{if(G)localStorage.setItem('skai-auction-3d',JSON.stringify(G));}catch(e){}
+}
+function load(){
+ try{const s=localStorage.getItem('skai-auction-3d');return s?JSON.parse(s):null;}catch(e){return null;}
+}
+let saved=load();
+
+function header(){
+ return '<header class="wrap top"><div class="brand"><img src="favicon.png" alt=""><div>SkAi<span style="color:#ffd45e"> АУКЦИОН</span><small>ТОРГИ ЗНАНИЙ</small></div></div><div class="actions header-actions">'+
+ '<button class="btn small" data-action="rules">📖 Правила</button>'+
+ '<button class="btn small" data-action="sound" aria-label="Переключить звук">'+(soundOn?'🔊':'🔇')+'<span class="sound-label"> '+(soundOn?'Звук вкл.':'Звук выкл.')+'</span></button>'+
+ '</div></header>';
+}
+function footer(){return '<footer>SkAi · Сагидуллина Надежда Юрьевна</footer>';}
+
+function render(scroll=false){
+ const y=window.scrollY;
+ let html=header();
+ if(screen==='home')html+=home();
+ else if(screen==='rules')html+=preRules();
+ else html+=game();
+ app.innerHTML=html+footer();
+ if(scroll)window.scrollTo({top:0,behavior:'instant'});
+ else window.scrollTo({top:y,behavior:'instant'});
+ save();
+}
+function home(){
+ let h='<main class="wrap"><section class="hero"><div><div class="eyebrow">✨ Интерактивная игра для всего класса</div><h1>Аукцион по информатике<span class="gradient">Выигрывайте знаниями!</span></h1><p>Делайте ставки, отвечайте на вопросы и собирайте цифровые сокровища. Какой лот станет вашим?</p></div><div class="hero-art"><img src="media/auctioneer.webp" alt="Профессор Сова — ведущий аукциона"><div class="speech">Добро пожаловать на торги! 🔨</div></div></section>';
+ h+='<section><div class="section-title"><h2>1. Выберите свой класс</h2><span class="muted">48 лотов · 4 уровня</span></div><div class="levels">';
+ for(const [k,v] of Object.entries(LEVELS)){
+  h+='<button class="level '+(settings.level===k?'active':'')+'" data-action="level" data-level="'+k+'" aria-pressed="'+(settings.level===k)+'"><img src="media/lot-'+k+'.webp" alt=""><div class="lt"><b>'+v.name+'</b><span>'+v.subject+'</span></div></button>';
+ }
+ h+='</div></section><section class="setup"><div class="panel"><h2>2. Кто участвует?</h2><div class="segmented">'+
+ '<button class="btn small '+(settings.mode==='teams'?'active':'')+'" data-action="mode" data-mode="teams">👥 Команды</button>'+
+ '<button class="btn small '+(settings.mode==='solo'?'active':'')+'" data-action="mode" data-mode="solo">🙋 1 игрок / класс</button></div>';
+ if(settings.mode==='teams'){
+  h+='<div class="segmented" aria-label="Количество команд">';
+  for(let n=2;n<=6;n++)h+='<button class="btn small '+(settings.count===n?'active':'')+'" data-action="count" data-count="'+n+'" aria-label="'+n+' команд">'+n+'</button>';
+  h+='<span class="muted" style="align-self:center;font-size:13px">команд</span></div><div class="team-inputs">';
+  for(let i=0;i<settings.count;i++)h+='<label class="team-input"><span class="avatar" style="--c:'+COLORS[i]+'">'+AVATARS[i]+'</span><input data-name="'+i+'" maxlength="28" value="'+esc(settings.names[i])+'" aria-label="Название команды '+(i+1)+'"></label>';
+  h+='</div>';
+ }else{
+  h+='<label class="field">Имя игрока или название класса<input data-solo maxlength="28" value="'+esc(settings.soloName)+'"></label><p class="muted" style="font-size:14px;margin:0">Играйте самостоятельно или всем классом. Вы сами выбираете, сколько Байткоинов поставить на каждый лот.</p>';
+ }
+ h+='</div><div class="panel"><h2>3. Настройте торги</h2><div class="options">'+
+ '<label class="field">Стартовый капитал, 🪙<input id="capital" type="number" min="300" max="100000" step="50" value="'+esc(settings.capital)+'"></label>'+
+ '<label class="field">Количество лотов<select id="countLots"><option value="12" '+(settings.countLots===12?'selected':'')+'>12 — все лоты</option><option value="6" '+(settings.countLots===6?'selected':'')+'>6 — короткая игра</option></select></label>'+
+ '<label class="field">Время на вопрос<select id="time">'+
+ [['auto','По уровню'],['30','30 секунд'],['45','45 секунд'],['60','60 секунд'],['90','90 секунд'],['0','Без таймера']].map(([v,t])=>'<option value="'+v+'" '+(settings.time===v?'selected':'')+'>'+t+'</option>').join('')+
+ '</select></label><div style="align-self:center"><label class="check"><input id="hints" type="checkbox" '+(settings.hints?'checked':'')+'> Подсказка 50/50</label><span class="muted" style="font-size:12px">Один раз за игру для каждой команды</span></div></div></div></section>';
+ h+='<div class="startbar"><p class="muted" style="margin:0">Перед началом все участники знакомятся с правилами аукциона.</p><div class="actions">';
+ if(saved&&saved.phase!=='final')h+='<button class="btn" data-action="resume">Продолжить сохранённую игру</button>';
+ h+='<button class="btn gold big" data-action="prepare">Далее — правила аукциона →</button></div></div><p id="setupError" class="error" role="alert"></p></main>';
+ return h;
+}
+function rulesContent(){
+ return '<div class="rules-grid">'+
+ '<div class="rule"><h3><span class="rule-num">1</span>Открытие лота</h3><p>Ведущий показывает лот, его категорию, тип и стартовую цену. <b>Вопрос скрыт до окончания торгов.</b> Обсуждайте решение командой и делайте ставки по очереди, передавая слово друг другу.</p></div>'+
+ '<div class="rule"><h3><span class="rule-num">2</span>Повышайте ставки</h3><p>Это английский аукцион: цена только растёт. Первая быстрая ставка равна стартовой цене, каждая следующая быстрая ставка выше текущей на 50. Можно повысить цену на 50, 100 или 200. Если ставок ещё нет, эти кнопки добавляют шаг к стартовой цене. «Ва-банк» — поставить весь свой баланс.</p><p style="margin-top:6px">Нельзя ставить больше, чем есть на балансе. Лидер не перебивает собственную ставку (кроме режима одного игрока). Сделанную ставку отменить нельзя.</p></div>'+
+ '<div class="rule"><h3><span class="rule-num">3</span>Раз! Два! Три! Продано!</h3><p>Ведущий запускает отсчёт молотка. <b>Новая ставка сбрасывает отсчёт</b>, и торги продолжаются. После третьего удара ставка победителя списывается и удерживается до ответа. Если ставок нет, ведущий может снять лот с торгов.</p></div>'+
+ '<div class="rule"><h3><span class="rule-num">4</span>Защитите свой лот</h3><p>Победитель торгов отвечает на вопрос: 4 варианта, один правильный. Время ограничено настройками игры. Подсказка <b>50/50</b> убирает два неверных ответа и доступна каждой команде один раз за игру, если ведущий её включил.</p></div>'+
+ '<div class="rule span"><h3><span class="rule-num">5</span>Награды и потери</h3><p><b>Верный ответ:</b> ставка полностью возвращается, команда получает +1 лот 🏆 и награду. <b>Неверный ответ или конец времени:</b> ставка уходит в банк аукциона.</p><ul>'+
+ '<li>🎟️ <b>Обычный лот:</b> награда = стартовая цена × 2. Например, при стартовой цене 100 награда — 200 🪙.</li>'+
+ '<li>⚡ <b>Блиц-лот:</b> вдвое меньше времени на ответ; награда = стартовая цена × 2 + 50 🪙.</li>'+
+ '<li>🎁 <b>Кот в мешке:</b> тема, название и сложность скрыты до конца торгов. Награда вдвое больше обычной: стартовая цена × 2 × 2.</li>'+
+ '<li>⭐ <b>Суперлот:</b> стартовая цена выше; награда = стартовая цена × 3.</li></ul><p style="margin-top:6px">Награда не зависит от размера ставки: чем выше ставка, тем больше риск при ошибке.</p></div>'+
+ '<div class="rule"><h3><span class="rule-num">6</span>Перехват</h3><p>После ошибки ведущий может закрыть лот или передать тот же вопрос другой команде. Каждая команда отвечает на один лот только один раз. <b>Перехват бесплатный:</b> за верный ответ — лот и половина его награды, за ошибку — без потери монет. Правильный ответ откроется после закрытия лота.</p></div>'+
+ '<div class="rule"><h3><span class="rule-num">7</span>Учебный кредит</h3><p>Если во время торгов баланс команды меньше стартовой цены текущего лота, команда может <b>один раз за игру</b> получить <b>+300 🪙</b>. Кредит беспроцентный, возвращать его не нужно.</p></div>'+
+ '<div class="rule span"><h3><span class="rule-num">8</span>Кто победит?</h3><p>Побеждает команда с наибольшим балансом Байткоинов. При равном балансе выше та команда, у которой больше выигранных лотов. При полном равенстве команды делят место. В режиме <b>1 игрок / класс</b> участник сам назначает и повышает свою ставку, выбирая допустимый риск. Открытые правила ставят таймер и отсчёт молотка на паузу.</p></div>'+
+ '</div>';
+}
+function preRules(){
+ return '<main class="wrap"><div class="game-meta"><button class="btn small" data-action="back">← Изменить настройки</button><span class="badge">'+LEVELS[settings.level].name+' · '+LEVELS[settings.level].subject+'</span></div><div class="rules-layout"><aside class="panel rules-side"><img src="media/auctioneer.webp" alt="Ведущий аукциона"><div><h2>Знакомьтесь с правилами</h2><p class="muted" style="margin:0">Профессор Сова проведёт честные торги. Правила можно открыть в любой момент игры.</p></div></aside><section class="panel"><div class="eyebrow">Перед началом торгов</div><h2 style="font-size:32px">Правила аукциона</h2>'+rulesContent()+'<div class="rules-bottom"><label class="check"><input type="checkbox" id="agree"> Мы прочитали правила и готовы играть</label><button class="btn gold big" id="startGame" data-action="start" disabled>Ознакомлены — начать торги!</button></div></section></div></main>';
+}
+function scoreboard(){
+ return '<div class="scoreboard"><div class="wrap"><div class="teams" style="--n:'+G.teams.length+'">'+G.teams.map((t,i)=>{
+ const active=G.phase==='bidding'?G.leader===i:(['question','intercept'].includes(G.phase)&&G.buyer===i);
+ return '<div class="team '+(active?'leader':'')+'" style="--c:'+COLORS[i]+'"><div class="team-name"><span class="avatar">'+AVATARS[i]+'</span><span class="name" title="'+esc(t.name)+'">'+esc(t.name)+'</span></div><div class="stats"><span class="balance">'+fmt(t.balance)+' 🪙</span><span>🏆 '+t.won.length+'</span></div><div class="team-tag">'+(active?(G.phase==='bidding'?'👑 Лидер торгов':'🎯 Защищает лот'):'')+'</div></div>';
+ }).join('')+'</div></div></div>';
+}
+function game(){
+ let h=scoreboard()+'<main class="wrap">';
+ if(G.phase==='final')return h+finalView()+'</main>';
+ const l=lot();
+ h+='<div class="game-meta"><span class="badge">'+LEVELS[G.settings.level].name+'</span><span>Лот '+(G.index+1)+' из '+G.lots.length+'</span><div class="progress"><i style="width:'+(G.index/G.lots.length*100)+'%"></i></div><span>🏦 Банк: <b>'+fmt(G.bank)+' 🪙</b></span><button class="btn small" data-action="end">Завершить игру</button></div>';
+ if(G.phase==='bidding')h+=bidding(l);
+ else h+=questionView(l);
+ return h+'</main>';
+}
+function validBid(i,value){
+ const t=G.teams[i];if(!t)return false;
+ if(G.leader===i&&G.settings.mode!=='solo')return false;
+ return Number.isInteger(value)&&value>=lot().start&&value<=t.balance&&(G.leader===-1||value>G.bid);
+}
+function quickValue(){return G.leader===-1?lot().start:G.bid+50;}
+function loanAvailable(i){
+ const t=G.teams[i];return G.phase==='bidding'&&!t.loan&&t.balance<lot().start;
+}
+function bidding(l){
+ const hidden=l.type==='blackbox';
+ const img=hidden?'black-box':'lot-'+G.settings.level;
+ let h='<div class="auction"><section class="panel lot"><div class="lot-image"><img src="media/'+img+'.webp" alt="'+(hidden?'Таинственный чёрный ящик':'Иллюстрация лота')+'"><span class="lot-number">ЛОТ № '+(G.index+1)+'</span></div><div class="badges"><span class="badge type-'+l.type+'">'+TYPES[l.type].icon+' '+TYPES[l.type].name+'</span><span class="badge">'+(hidden?'❓ Тема скрыта':esc(l.category))+'</span><span class="badge">'+(hidden?'Сложность скрыта':l.difficulty)+'</span></div><h2>'+(hidden?'Чёрный ящик: сюрприз!':esc(l.title))+'</h2><p class="muted" style="margin:0">'+(hidden?'Никто не знает, какая тема скрывается внутри. Зато награда — двойная!':'Выиграйте торги и правильно ответьте на вопрос, чтобы забрать этот лот.')+'</p><div class="hidden-q">🔒 Вопрос откроется после завершения торгов.</div><div class="side-note"><img src="media/auctioneer.webp" alt=""><p><b>Профессор Сова:</b> '+(G.leader===-1?'«Торги открыты! Кто предложит первую ставку?»':G.countdown?'«Есть желающие повысить ставку? Новая ставка остановит отсчёт!»':'«Отличная ставка! Кто больше?»')+'</p></div></section>';
+ h+='<section class="panel"><div class="pricebox"><div class="price"><span>Стартовая цена</span><strong>'+fmt(l.start)+' 🪙</strong></div><div class="price current"><span>Текущая ставка</span><strong id="currentBid">'+(G.leader===-1?'—':fmt(G.bid))+' 🪙</strong></div></div><div class="leader-line">'+(G.leader===-1?'Пока никто не сделал ставку':'👑 Лидирует: '+esc(G.teams[G.leader].name))+'<div class="muted" style="font-size:13px;font-weight:400;margin-top:3px">Награда за верный ответ: +'+fmt(reward(l))+' 🪙 и возврат ставки</div></div>';
+ h+='<div class="bid-label">Выберите участника и размер повышения</div><div class="pick">'+G.teams.map((t,i)=>'<button data-action="select" data-team="'+i+'" class="'+(selected===i?'active':'')+'" aria-pressed="'+(selected===i)+'">'+AVATARS[i]+' '+esc(t.name)+'</button>').join('')+'</div><div class="bid-buttons">';
+ for(const inc of [50,100,200]){
+  const value=(G.leader===-1?l.start:G.bid)+inc;
+  h+='<button class="btn" data-action="bid" data-team="'+selected+'" data-value="'+value+'" '+(validBid(selected,value)?'':'disabled')+'>+'+inc+'<small>'+fmt(value)+' 🪙</small></button>';
+ }
+ const all=G.teams[selected].balance;
+ h+='<button class="btn purple" data-action="bid" data-team="'+selected+'" data-value="'+all+'" '+(validBid(selected,all)?'':'disabled')+'>Ва-банк<small>'+fmt(all)+' 🪙</small></button></div>';
+ h+='<div class="bid-label">Быстрая ставка — '+fmt(quickValue())+' 🪙</div><div class="quick">'+G.teams.map((t,i)=>'<button class="btn" data-action="bid" data-team="'+i+'" data-value="'+quickValue()+'" '+(validBid(i,quickValue())?'':'disabled')+'><span class="name">'+AVATARS[i]+' '+esc(t.name)+'</span><b>'+fmt(quickValue())+'</b></button>').join('')+'</div>';
+ const loans=G.teams.map((t,i)=>loanAvailable(i)?'<button class="btn teal small" data-action="loan" data-team="'+i+'">🏦 '+esc(t.name)+': кредит +300 🪙</button>':'').join('');
+ if(loans)h+='<div class="loans" style="margin:0 0 15px">'+loans+'</div>';
+ h+='<button class="btn gold hammer" data-action="hammer" '+(G.leader===-1||G.countdown?'disabled':'')+'>🔨 Раз! — Два! — Три! Продано!</button>';
+ h+='<div class="steps">'+['Раз!','Два!','Три! ПРОДАНО!'].map((s,i)=>'<div class="'+(G.countdown&&G.countdown.step>i?'on':'')+'">'+s+'</div>').join('')+'</div>';
+ if(G.countdown)h+='<div class="countdown" role="status"><img class="countdown-img strike" src="media/gavel-hero.webp" alt="Удар молотка"><strong>'+['Раз!','Два!','Три! ПРОДАНО!'][G.countdown.step-1]+'</strong></div>';
+ if(G.leader===-1)h+='<div style="margin-top:13px;text-align:center"><button class="btn small" data-action="skip">Снять лот без ставок</button></div>';
+ h+='<details class="history"><summary>История ставок ('+G.history.length+')</summary><ol>'+G.history.slice().reverse().map(x=>'<li>'+esc(G.teams[x.team].name)+' — '+fmt(x.value)+' 🪙</li>').join('')+'</ol></details></section></div>';
+ return h;
+}
+function questionHTML(q){
+ const parts=q.split('\n');
+ if(parts.length===1)return '<div class="question">'+esc(q)+'</div>';
+ return '<div class="question">'+esc(parts[0])+'<pre><code>'+esc(parts.slice(1).join('\n'))+'</code></pre></div>';
+}
+function questionView(l){
+ const t=G.teams[G.buyer];
+ let h='<section class="panel question-layout">';
+ if(G.phase==='result'&&G.buyer===-1){
+  h+='<h2>Лот снят с торгов</h2><p>Ставок не было. Никто не потерял Байткоины.</p>'+explanation(l)+nextButton()+'</section>';
+  return h;
+ }
+ h+='<div class="qhead"><div class="badges" style="margin:0"><span class="badge type-'+l.type+'">'+TYPES[l.type].icon+' '+TYPES[l.type].name+'</span><span class="badge">'+esc(l.category)+'</span><span class="badge">'+l.difficulty+'</span></div>';
+ if(G.phase==='question')h+='<div class="timer '+(G.remaining!==null&&G.remaining<=10?'low':'')+'" id="timer">'+(G.remaining===null?'∞':'⏱ '+Math.ceil(G.remaining))+'</div>';
+ h+='</div><h2 style="margin:16px 0 12px;font-size:28px">'+esc(l.title)+'</h2>';
+ if(G.phase==='question'){
+  h+='<div class="sold-banner">'+(G.intercept?'🔄 Перехват':'🔨 Три! ПРОДАНО!')+' · '+esc(t.name)+' · '+(G.intercept?'бесплатная попытка':'ставка '+fmt(G.bid)+' 🪙')+'</div>';
+ }else{
+  h+='<div class="sold-banner">'+esc(t.name)+' · '+(G.intercept?'перехват':'ставка '+fmt(G.bid)+' 🪙')+'</div>';
+ }
+ h+=questionHTML(l.question)+'<div class="answers">';
+ l.answers.forEach((a,i)=>{
+  let cls='';
+  if(G.phase==='result'&&i===l.correct)cls=' correct';
+  else if(G.phase!=='question'&&i===G.chosen)cls=' wrong';
+  if(G.removed.includes(i))cls+=' removed';
+  h+='<button class="answer'+cls+'" data-action="answer" data-answer="'+i+'" '+(G.phase!=='question'||G.removed.includes(i)?'disabled':'')+'><span class="letter">'+'АБВГ'[i]+'</span><span>'+esc(a)+'</span></button>';
+ });
+ h+='</div>';
+ if(G.phase==='question'){
+  h+='<div class="qfooter"><span class="muted">Возможная награда: +'+fmt(G.intercept?reward(l)/2:reward(l))+' 🪙</span><div class="actions">';
+  if(G.settings.hints)h+='<button class="btn teal small" data-action="hint" '+(t.hint||G.removed.length?'disabled':'')+'>💡 50/50 '+(t.hint?'— использована':'(1 раз)')+'</button>';
+  if(G.remaining!==null)h+='<button class="btn small" data-action="pause">'+(G.paused?'▶ Продолжить':'⏸ Пауза')+'</button>';
+  h+='</div></div>';
+  if(G.paused)h+='<p class="muted" style="margin:12px 0 0">Таймер на паузе. Ведущий может продолжить игру.</p>';
+ }
+ if(G.phase==='intercept'){
+  h+='<div class="feedback bad"><h3>'+(G.timedOut?'Время вышло!':'Неверный ответ')+'</h3><p>'+esc(G.message)+'</p><p>Ведущий может передать этот же вопрос другой команде или закрыть лот.</p></div><div class="qfooter"><div class="actions">';
+  G.teams.forEach((team,i)=>{if(!G.attempted.includes(i))h+='<button class="btn teal small" data-action="intercept" data-team="'+i+'">🔄 Передать ход: '+esc(team.name)+'</button>';});
+  h+='</div><button class="btn gold" data-action="closeLot">Закрыть лот и показать ответ</button></div>';
+ }
+ if(G.phase==='result'){
+  h+='<div class="feedback '+(G.success?'good':'bad')+'"><h3>'+(G.success?'🎉 Верно! Лот ваш!':'Лот закрыт')+'</h3><p>'+esc(G.message)+'</p></div>'+explanation(l)+nextButton();
+ }
+ return h+'</section>';
+}
+function explanation(l){
+ return '<div class="feedback"><h3 style="font-size:18px">Разбираем вместе</h3><p><b>Правильный ответ:</b> '+esc(l.answers[l.correct])+'</p><p>'+esc(l.explanation)+'</p></div>';
+}
+function nextButton(){
+ return '<div class="qfooter"><span></span><button class="btn gold big" data-action="next">'+(G.index+1<G.lots.length?'Следующий лот →':'Подвести итоги 🏆')+'</button></div>';
+}
+function ranking(){
+ const sorted=G.teams.map((t,i)=>({...t,i})).sort((a,b)=>b.balance-a.balance||b.won.length-a.won.length||a.i-b.i);
+ sorted.forEach((t,k)=>{
+  if(k>0&&t.balance===sorted[k-1].balance&&t.won.length===sorted[k-1].won.length)t.rank=sorted[k-1].rank;
+  else t.rank=k+1;
+ });
+ return sorted;
+}
+function finalView(){
+ const r=ranking();
+ let h='<section class="panel final"><div class="eyebrow">✨ Торги завершены</div><h1>Поздравляем <span class="gradient">победителей!</span></h1><p class="muted">'+LEVELS[G.settings.level].name+' · Сыграно лотов: '+G.results.length+' · В банке аукциона: '+fmt(G.bank)+' 🪙</p><div class="podium">';
+ r.slice(0,3).forEach((t,k)=>{
+  h+='<div class="pod p'+(k+1)+'"><div class="medal">'+(['🥇','🥈','🥉'][Math.min(t.rank-1,2)])+'</div><div class="pname">'+esc(t.name)+'</div><div class="pscore">'+fmt(t.balance)+' 🪙</div><div class="block">'+t.rank+'</div></div>';
+ });
+ h+='</div><div class="tablewrap"><table><thead><tr><th>Место</th><th>Участник</th><th>Баланс</th><th>Выигранные лоты</th></tr></thead><tbody>';
+ r.forEach(t=>{h+='<tr><td>'+t.rank+'</td><td><b>'+esc(t.name)+'</b></td><td style="white-space:nowrap">'+fmt(t.balance)+' 🪙</td><td>'+t.won.length+(t.won.length?' — '+t.won.map(esc).join(', '):'')+'</td></tr>';});
+ h+='</tbody></table></div><details class="history" style="text-align:left;margin-bottom:24px"><summary>Итоги по всем лотам</summary><ol>'+G.results.map(x=>'<li>'+esc(x.title)+' — '+(x.winner===null?'никто не выиграл':esc(G.teams[x.winner].name))+'</li>').join('')+'</ol></details><button class="btn gold big" data-action="home">Новый раунд / Другой класс</button></section>';
+ return h;
+}
+function collectSettings(){
+ const c=document.getElementById('capital');
+ if(c)settings.capital=c.value===''?'':Number(c.value);
+}
+function prepare(){
+ collectSettings();
+ const err=document.getElementById('setupError');
+ if(!Number.isInteger(settings.capital)||settings.capital<300||settings.capital>100000){
+  err.textContent='Укажите целый стартовый капитал от 300 до 100 000 Байткоинов.';return;
+ }
+ screen='rules';render(true);
+}
+function start(){
+ const agree=document.getElementById('agree');
+ if(screen!=='rules'||!agree||!agree.checked)return;
+ const s=structuredClone(settings);
+ let pool=shuffle(LOTS[s.level]);
+ if(s.countLots===6){
+   const normals=pool.filter(l=>l.type==='normal').slice(0,3);
+   pool=[...normals,...['blitz','blackbox','super'].map(type=>pool.find(l=>l.type===type))];
+   pool=shuffle(pool);
+ }
+ const first=pool.findIndex(l=>l.type==='normal'&&l.start===100);
+ if(first>0)[pool[0],pool[first]]=[pool[first],pool[0]];
+ // Keep the final lot special when possible.
+ const lastSuper=pool.findIndex((l,i)=>i>0&&l.type==='super');
+ if(lastSuper>0)[pool[pool.length-1],pool[lastSuper]]=[pool[lastSuper],pool[pool.length-1]];
+ const count=s.mode==='solo'?1:s.count;
+ G={settings:s,teams:Array.from({length:count},(_,i)=>({name:s.mode==='solo'?(s.soloName.trim()||'Весь класс'):(s.names[i].trim()||'Команда '+(i+1)),balance:s.capital,won:[],loan:false,hint:false})),
+ lots:pool,index:0,bank:0,results:[],phase:'bidding'};
+ saved=null;initLot();screen='game';render(true);
+}
+function initLot(){
+ Object.assign(G,{phase:'bidding',bid:0,leader:-1,history:[],countdown:null,buyer:-1,intercept:false,attempted:[],removed:[],chosen:null,remaining:null,paused:false,message:'',success:false,timedOut:false});
+ selected=G.index%G.teams.length;
+}
+function placeBid(i,value){
+ if(G.phase!=='bidding'||!validBid(i,value))return;
+ const reset=!!G.countdown;
+ G.countdown=null;G.bid=value;G.leader=i;G.history.push({team:i,value});
+ sound('bid');
+ if(G.teams.length>1){
+   for(let k=1;k<=G.teams.length;k++){const n=(i+k)%G.teams.length;if(validBid(n,G.bid+50)){selected=n;break;}}
+ }
+ render();
+ if(reset)toast('Новая ставка! Отсчёт молотка сброшен.');
+}
+function openQuestion(i,intercept=false){
+ G.phase='question';G.buyer=i;G.intercept=intercept;G.attempted.push(i);
+ G.remaining=G.settings.time==='0'?null:duration(lot());
+ G.paused=false;G.chosen=null;G.timedOut=false;
+ // Keep eliminated 50/50 options? Reset for a new intercepting team so the hint remains meaningful.
+ G.removed=[];
+ lastTick=performance.now();
+}
+function sell(){
+ G.countdown=null;
+ const t=G.teams[G.leader];
+ t.balance-=G.bid;
+ openQuestion(G.leader,false);
+ render(true);
+}
+function closeLot(winner=null){
+ G.phase='result';
+ G.results.push({title:lot().title,winner});
+}
+function answer(choice,timeout=false){
+ if(G.phase!=='question')return;
+ const l=lot(),i=G.buyer,t=G.teams[i];
+ if(!timeout&&(choice<0||choice>3||G.removed.includes(choice)))return;
+ G.chosen=timeout?null:choice;G.timedOut=timeout;
+ if(!timeout&&choice===l.correct){
+   const prize=G.intercept?reward(l)/2:reward(l);
+   t.balance+=(G.intercept?0:G.bid)+prize;
+   t.won.push(l.title);G.success=true;
+   G.message=t.name+' получает +1 лот и награду +'+fmt(prize)+' 🪙'+(G.intercept?'.':'. Ставка '+fmt(G.bid)+' 🪙 возвращена.');
+   closeLot(i);sound('win');
+ }else{
+   G.success=false;
+   if(G.intercept)G.message=t.name+' не получает лот. Перехват бесплатный — Байткоины сохранены.';
+   else{G.bank+=G.bid;G.message=t.name+' теряет '+fmt(G.bid)+' 🪙. Ставка переходит в банк аукциона.';}
+   sound('bad');
+   if(G.attempted.length<G.teams.length)G.phase='intercept';
+   else closeLot(null);
+ }
+ render();
+}
+function finish(){
+ if(G.phase==='question'&&!G.intercept){
+   // Ending during a question refunds the unresolved stake.
+   G.teams[G.buyer].balance+=G.bid;
+ }
+ G.countdown=null;G.phase='final';G.paused=false;
+ render(true);sound('final');confetti();
+}
+function next(){
+ if(G.phase!=='result')return;
+ if(G.index+1>=G.lots.length){finish();return;}
+ G.index++;initLot();render(true);
+}
+function showRules(){
+ if(dialog.open)return;
+ dialog.innerHTML='<div class="section-title"><h2>Правила аукциона</h2><button class="btn small" data-action="closeModal" aria-label="Закрыть правила">✕</button></div>'+rulesContent()+'<div class="rules-bottom"><span class="muted">'+(screen==='game'?'Игра приостановлена, пока открыты правила.':'')+'</span><button class="btn gold" data-action="closeModal">Вернуться к игре</button></div>';
+ dialog.showModal();
+}
+function closeModal(){if(dialog.open)dialog.close();lastTick=performance.now();}
+dialog.addEventListener('close',()=>{lastTick=performance.now();});
+
+document.addEventListener('input',e=>{
+ const el=e.target;
+ if(el.matches('[data-name]'))settings.names[Number(el.dataset.name)]=el.value;
+ if(el.matches('[data-solo]'))settings.soloName=el.value;
+ if(el.id==='capital')settings.capital=el.value===''?'':Number(el.value);
+ if(el.id==='agree')document.getElementById('startGame').disabled=!el.checked;
+});
+document.addEventListener('change',e=>{
+ const el=e.target;
+ if(el.id==='countLots')settings.countLots=Number(el.value);
+ if(el.id==='time')settings.time=el.value;
+ if(el.id==='hints')settings.hints=el.checked;
+});
+document.addEventListener('click',e=>{
+ const b=e.target.closest('[data-action]');if(!b||b.disabled)return;
+ const a=b.dataset.action,i=Number(b.dataset.team);
+ if(a==='sound'){soundOn=!soundOn;render();return;}
+ if(a==='rules'){showRules();return;}
+ if(a==='closeModal'){closeModal();return;}
+ if(a==='level'){settings.level=b.dataset.level;render();return;}
+ if(a==='mode'){settings.mode=b.dataset.mode;render();return;}
+ if(a==='count'){settings.count=Number(b.dataset.count);render();return;}
+ if(a==='prepare'){prepare();return;}
+ if(a==='back'){screen='home';render(true);return;}
+ if(a==='start'){start();return;}
+ if(a==='resume'){
+   if(saved){G=saved;saved=null;G.countdown=null;screen='game';selected=0;lastTick=performance.now();render(true);}return;
+ }
+ if(a==='home'){
+   stopConfetti();G=null;saved=null;try{localStorage.removeItem('skai-auction-3d');}catch(e){}
+   screen='home';render(true);return;
+ }
+ if(!G||screen!=='game')return;
+ if(a==='select'&&G.phase==='bidding'){selected=i;render();return;}
+ if(a==='bid'){placeBid(i,Number(b.dataset.value));return;}
+ if(a==='loan'&&loanAvailable(i)){G.teams[i].loan=true;G.teams[i].balance+=300;sound('bid');render();toast(G.teams[i].name+' получает учебный кредит +300 🪙');return;}
+ if(a==='hammer'&&G.phase==='bidding'&&G.leader!==-1&&!G.countdown){
+   G.countdown={step:1,elapsed:0};lastTick=performance.now();sound('wood');render();return;
+ }
+ if(a==='skip'&&G.phase==='bidding'&&G.leader===-1){closeLot(null);render();return;}
+ if(a==='answer'){if(!G.paused)answer(Number(b.dataset.answer));else toast('Сначала снимите игру с паузы.');return;}
+ if(a==='hint'&&G.phase==='question'&&G.settings.hints&&!G.paused){
+   const t=G.teams[G.buyer];if(t.hint)return;
+   t.hint=true;G.removed=shuffle([0,1,2,3].filter(n=>n!==lot().correct)).slice(0,2);render();return;
+ }
+ if(a==='pause'&&G.phase==='question'){G.paused=!G.paused;lastTick=performance.now();render();return;}
+ if(a==='intercept'&&G.phase==='intercept'&&!G.attempted.includes(i)){openQuestion(i,true);render(true);return;}
+ if(a==='closeLot'&&G.phase==='intercept'){closeLot(null);render();return;}
+ if(a==='next'){next();return;}
+ if(a==='end'){
+   dialog.innerHTML='<h2>Завершить игру и подвести итоги?</h2><p>Незавершённый лот не будет засчитан. Если ставка за него уже списана, она вернётся команде.</p><div class="actions"><button class="btn" data-action="closeModal">Продолжить игру</button><button class="btn gold" data-action="confirmEnd">Завершить и наградить</button></div>';
+   dialog.showModal();return;
+ }
+ if(a==='confirmEnd'){closeModal();finish();return;}
+});
+setInterval(()=>{
+ const now=performance.now(),dt=Math.max(0,now-lastTick);lastTick=now;
+ if(!G||screen!=='game'||dialog.open)return;
+ if(G.phase==='bidding'&&G.countdown){
+   G.countdown.elapsed+=dt;
+   if(G.countdown.elapsed>=1200){
+     G.countdown.elapsed=0;G.countdown.step++;
+     sound('wood');
+     if(G.countdown.step>=3){
+       // Show the third strike before revealing the question.
+       G.countdown.step=3;
+       render();
+     }else render();
+   }
+   if(G.countdown&&G.countdown.step===3&&G.countdown.elapsed>=650)sell();
+ }else if(G.phase==='question'&&G.remaining!==null&&!G.paused){
+   G.remaining=Math.max(0,G.remaining-dt/1000);
+   const el=document.getElementById('timer');
+   if(el){el.textContent='⏱ '+Math.ceil(G.remaining);el.classList.toggle('low',G.remaining<=10);}
+   if(G.remaining<=0)answer(null,true);
+ }
+},100);
+
+function stopConfetti(){
+ if(confettiFrame)cancelAnimationFrame(confettiFrame);
+ confettiFrame=null;
+ const c=document.getElementById('confetti');c.getContext('2d').clearRect(0,0,c.width,c.height);
+}
+function confetti(){
+ stopConfetti();
+ if(window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+ const c=document.getElementById('confetti'),ctx=c.getContext('2d');
+ c.width=innerWidth;c.height=innerHeight;
+ const colors=['#ffd45e','#ff7d88','#65e6d2','#a78afa','#ffffff','#62b6ff'];
+ const ps=Array.from({length:150},()=>({x:Math.random()*c.width,y:-Math.random()*c.height*.7,vx:(Math.random()-.5)*3,vy:2+Math.random()*4,w:5+Math.random()*7,h:7+Math.random()*8,r:Math.random()*6,c:colors[Math.floor(Math.random()*colors.length)]}));
+ const begin=performance.now();
+ function frame(now){
+  ctx.clearRect(0,0,c.width,c.height);
+  for(const p of ps){p.x+=p.vx;p.y+=p.vy;p.r+=.06;ctx.save();ctx.translate(p.x,p.y);ctx.rotate(p.r);ctx.fillStyle=p.c;ctx.fillRect(-p.w/2,-p.h/2,p.w,p.h);ctx.restore();}
+  if(now-begin<5500)confettiFrame=requestAnimationFrame(frame);else stopConfetti();
+ }
+ confettiFrame=requestAnimationFrame(frame);
+}
+render(true);
+
+</script>
+</body>
+</html>
