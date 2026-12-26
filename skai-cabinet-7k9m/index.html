@@ -209,11 +209,13 @@ var IGNORE_REPOS = ['igry', GH_USER + '.github.io'];
 var CATS = [
   {id: 'all', name: 'Все'},
   {id: 'info', name: 'Информатика'},
+  {id: 'emc', name: 'Неделя ЕМЦ'},
+  {id: 'skills', name: 'Скиллы'},
+  {id: 'admin', name: 'Администрация, собрания и другое'},
   {id: 'kaz', name: 'Казахский язык'},
-  {id: 'cult', name: 'Культура РК'},
-  {id: 'admin', name: 'Администрация / Курсы'},
-  {id: 'other', name: 'Другое'}
+  {id: 'cult', name: 'Культура РК'}
 ];
+var CAT_ALIAS = {other: 'admin'};
 var CAT_NAME = {};
 CATS.forEach(function (c) { CAT_NAME[c.id] = c.name; });
 
@@ -231,17 +233,23 @@ var G = {
 function ig(slug) { return IGRY + slug + '/'; }
 
 var KNOWN = [
-  {id: 'igry/debaty-3d-arena', url: ig('debaty-3d-arena'), title: '3D-Арена школьных дебатов', desc: 'Интерактивные школьные дебаты в стиле 3D-мультфильма: 8 актуальных тем для Казахстана, собственная тема, команды ЗА и ПРОТИВ, таймер, перекрёстные вопросы и судейство.', cat: 'other', lvl: '5–11 классы · Дебаты', icon: '🎙️', g: 'night', cover: '../covers/debaty-3d-arena.webp', isNew: true},
+  {id: 'ext/skai-race', url: 'https://skai-race.apps.grok.bot/', title: 'SkAi: 3D Гонка — Информатика и ИИ (2–11 классы)', desc: 'Онлайн-приложение 3D-гонки по информатике, цифровой грамотности и ИИ: живой заезд класса (учитель открывает комнату на доске, ученики входят по QR-коду или ссылке и отвечают с телефона) и открытый аркадный заезд с общим рейтингом. RU / KZ, звук, кабинет учителя.', cat: 'info', lvl: '2–11 классы', icon: '🏎️', g: 'night', cover: '../covers/skai-race.webp', isNew: true},
+  {id: 'ext/skai-emc-race', url: 'https://skai-emc-race.apps.grok.bot/', title: 'SkAi: 3D Гонка — Неделя ЕМЦ (2–11 классы)', desc: 'Онлайн-гонка знаний для Недели ЕМЦ: живой заезд класса по QR-коду, открытая аркада с общим рейтингом и кабинет учителя, где можно собрать свой заезд.', cat: 'emc', lvl: '2–11 классы', icon: '🏁', g: 'fire', cover: '../covers/skai-emc-race.webp', isNew: true},
+  {id: 'igry/skill-master-igr-skai', url: ig('skill-master-igr-skai'), title: 'Мастер-скилл SkAi: Игры 2-в-1', desc: 'Коммерческий комплект SkAi: мастер-скилл для создания интерактивных веб-игр и печатных настольных игр (комплект 2-в-1) в ChatGPT, Claude, Gemini, Grok или DeepSeek, памятка учителю (PDF) и ZIP-архив.', cat: 'skills', lvl: 'Для педагогов', icon: '🎲', g: 'night', cover: '../covers/skill-master-igr-skai.webp', isNew: true},
+  {id: 'igry/skill-konstruktor-kvestov-skai', url: ig('skill-konstruktor-kvestov-skai'), title: 'Мастер-скилл SkAi: Конструктор квестов', desc: 'Коммерческий комплект SkAi: мастер-скилл для создания интерактивных веб-квестов (Escape Room, детектив, хоррор, учебные и патриотические квесты) с уликами, замками и звуком, памятка учителю (PDF) и ZIP-архив.', cat: 'skills', lvl: 'Для педагогов', icon: '🗝️', g: 'teal', cover: '../covers/skill-konstruktor-kvestov-skai.webp', isNew: true},
+  {id: 'igry/skill-postroy-gorod-skai', url: ig('skill-postroy-gorod-skai'), title: 'Мастер-скилл SkAi: Построй свой город', desc: 'Коммерческий комплект SkAi: мастер-скилл для создания командной 3D-игры-градостроителя «Построй свой город» и печатного комплекта 2-в-1, памятка учителю (PDF) и ZIP-архив.', cat: 'skills', lvl: 'Для педагогов', icon: '🏙️', g: 'sky', cover: '../covers/skill-postroy-gorod-skai.webp', isNew: true},
+  {id: 'igry/skill-igra-gonka-skai', url: ig('skill-igra-gonka-skai'), title: 'Мастер-скилл SkAi: Учебная 3D игра-гонка', desc: 'Коммерческий комплект SkAi: мастер-скилл для создания учебной 3D игры-гонки для любого урока (аркадный заезд и командная гонка на 2–4 команды), памятка учителю (PDF), демо-игра и ZIP-архив.', cat: 'skills', lvl: 'Для педагогов', icon: '🏆', g: 'gold', cover: '../covers/skill-igra-gonka-skai.webp', isNew: true},
+  {id: 'igry/debaty-3d-arena', url: ig('debaty-3d-arena'), title: '3D-Арена школьных дебатов', desc: 'Интерактивные школьные дебаты в стиле 3D-мультфильма: 8 актуальных тем для Казахстана, собственная тема, команды ЗА и ПРОТИВ, таймер, перекрёстные вопросы и судейство.', cat: 'admin', lvl: '5–11 классы · Дебаты', icon: '🎙️', g: 'night', cover: '../covers/debaty-3d-arena.webp', isNew: true},
   {id: 'igry/aukcion-informatika-3d', url: ig('aukcion-informatika-3d'), title: '3D-Аукцион по информатике', desc: 'Интерактивный аукцион в стиле 3D-мультфильма: 48 лотов по цифровой грамотности, информатике и ИИ, торги команд, кот в мешке и награждение победителей.', cat: 'info', lvl: '1–11 классы', icon: '🔨', g: 'night', cover: '../covers/aukcion-informatika-3d.webp', isNew: true},
-  {id: 'igry/stancii-prazdnika', url: ig('stancii-prazdnika'), title: 'Станции праздника — комплект для школьного праздника (9 станций)', desc: 'Комплект для школьного праздника: маршрутные листы команд и карточки заданий для 9 станций («Адал азамат», «Менің Қазақстаным», «Digital Qazaqstan», «Таза Қазақстан», «Зерделі ұлт», «Халықтық құрылыс», «Қарлы мерген», «Би алаңы», «Аквагрим алаңы») в PDF и DOCX, таблички станций и карточки кураторов, до 5 баллов за станцию. Станция № 3 проводится с игрой «Digital Qazaqstan» на интерактивной доске.', cat: 'other', lvl: 'Школьный праздник', icon: '🎄', g: 'night', cover: '../covers/stancii-prazdnika.webp', isNew: true},
+  {id: 'igry/stancii-prazdnika', url: ig('stancii-prazdnika'), title: 'Станции праздника — комплект для школьного праздника (9 станций)', desc: 'Комплект для школьного праздника: маршрутные листы команд и карточки заданий для 9 станций («Адал азамат», «Менің Қазақстаным», «Digital Qazaqstan», «Таза Қазақстан», «Зерделі ұлт», «Халықтық құрылыс», «Қарлы мерген», «Би алаңы», «Аквагрим алаңы») в PDF и DOCX, таблички станций и карточки кураторов, до 5 баллов за станцию. Станция № 3 проводится с игрой «Digital Qazaqstan» на интерактивной доске.', cat: 'admin', lvl: 'Школьный праздник', icon: '🎄', g: 'night', cover: '../covers/stancii-prazdnika.webp', isNew: true},
   {id: 'igry/simulyator-soberi-kompyuter', url: ig('simulyator-soberi-kompyuter'), title: 'HTML-симулятор «Собери компьютер»', desc: 'Интерактивный симулятор сборки системного блока для 7–9 классов: 7 этапов (материнская плата, процессор с кулером, ОЗУ, SSD, блок питания, видеокарта, кабели). Перетаскивание или работа в два касания для доски, объяснение ошибок и журнал действий, запуск компьютера с экраном POST, разбор, баллы и грамота. Режимы «Учебный / На доске» и «Контроль / На телефоне», кабинет учителя.', cat: 'info', lvl: '7–9 классы', icon: '🖥️', g: 'sap', cover: '../covers/simulyator-soberi-kompyuter.webp', isNew: true},
   {id: 'igry/obyasnyayu-u-doski-pk', url: ig('obyasnyayu-u-doski-pk'), title: 'Объясняю у доски: Устройство компьютера (5–6 класс)', desc: 'Пилотный урок серии «Объясняю у доски» по информатике и ИИ, 5–6 класс, программа РК: 3D-учитель объясняет тему у доски за 7 шагов, живая схема «ввод → обработка → память → вывод» с устройствами ввода, вывода и памятью, 5 проверочных вопросов с разбором и грамота.', cat: 'info', lvl: '5–6 классы', icon: '👩‍🏫', g: 'teal', cover: '../covers/obyasnyayu-u-doski-pk.webp', isNew: true},
-  {id: 'igry/ekspress-nauk-emc', url: ig('ekspress-nauk-emc'), title: 'Экспресс наук ЕМЦ (3D)', desc: 'Аркадный квиз-раннер «Экспресс наук ЕМЦ» для Недели естественно-математического цикла, 5–11 классы: маршрут из станций подряд, вопросы по предметам ЕМЦ, бонусы, рекорды, интерфейс на русском и казахском языках.', cat: 'other', lvl: '5–11 классы', icon: '🚂', g: 'gold', cover: '../covers/ekspress-nauk-emc.webp', isNew: true},
+  {id: 'igry/ekspress-nauk-emc', url: ig('ekspress-nauk-emc'), title: 'Экспресс наук ЕМЦ (3D)', desc: 'Аркадный квиз-раннер «Экспресс наук ЕМЦ» для Недели естественно-математического цикла, 5–11 классы: маршрут из станций подряд, вопросы по предметам ЕМЦ, бонусы, рекорды, интерфейс на русском и казахском языках.', cat: 'emc', lvl: '5–11 классы', icon: '🚂', g: 'gold', cover: '../covers/ekspress-nauk-emc.webp', isNew: true},
   {id: 'igry/generator-promptov-skai', url: ig('generator-promptov-skai'), title: 'Генератор промптов SkAi для педагогов', desc: 'Мультиформатный генератор промптов для педагогов: учитель заполняет форму и в 1 клик получает готовый подробный промпт для нейросети. 5 форматов — HTML-квест, командный квиз для интерактивной доски, тренажёр/тест (ЕНТ, МОДО, СОР, СОЧ), игра-виммельбух и печатная настольная игра PDF. Учёт программы РК, русский, казахский или двуязычный язык, выбор опций и стиля, быстрые примеры, кнопки «Скопировать» и «Скачать .txt». Работает офлайн.', cat: 'admin', lvl: 'Для педагогов', icon: '✨', g: 'gold', cover: '../covers/generator-promptov-skai.webp', isNew: true},
   {id: 'igry/nastolnaya-igra-informatika-ii', url: ig('nastolnaya-igra-informatika-ii'), title: 'Код будущего: Информатика и ИИ — печатная настольная игра', desc: 'Печатная настольная игра-ходилка (print-and-play) для 5–8 классов, PDF на 9 страниц А4: обложка с правилами, игровое поле А3 из двух листов (38 клеток, телепорты и спецклетки), 36 карточек по темам «Алгоритмы и Код», «Искусственный интеллект» и «Кибербезопасность», вырезные фишки, кубик и жетоны, лист ответов для учителя. 2–6 игроков, 25–35 минут.', cat: 'info', lvl: '5–8 классы', icon: '🎲', g: 'sap', cover: '../covers/nastolnaya-igra-informatika-ii.webp', isNew: true},
   {id: 'igry/professii-cifrovoy-epohi', url: ig('professii-cifrovoy-epohi'), title: 'Профессии цифровой эпохи — 3D-игра-одевалка + PDF для печати', desc: '3D-игра-одевалка в стиле Pixar: перетаскивайте костюмы и инструменты на куклу, изучайте 6 профессий цифровой эпохи (инженер ИИ, робототехник, кибербезопасность, 3D-дизайнер и разработчик игр, оператор дронов, цифровой врач) и проходите миссию «Подбери образ под задачу» с колесом бонусов и грамотой. Режимы «На доске» и «На телефоне», версия для печати — бумажная кукла и сменные костюмы.', cat: 'info', lvl: '3–7 классы', icon: '👗', g: 'teal', cover: '../covers/professii-cifrovoy-epohi.webp', isNew: true},
-  {id: 'igry/missiya-kanikuly-runner', url: ig('missiya-kanikuly-runner'), title: 'Миссия «Каникулы» — платформер для родительского собрания', desc: 'Платформер по мотивам родительского собрания «Миссия: Каникулы»: 4 раунда по 10 вопросов — «Стена, пропасть или мост», 4 зимние ловушки, радар настроения, апгрейд фраз и семейный договор. После верного ответа — короткий вывод для родителей.', cat: 'other', lvl: 'Родительское собрание', icon: '🍄', g: 'fire', cover: '../covers/missiya-kanikuly-runner.webp', isNew: true},
-  {id: 'igry/refleksiya-kanikuly-runner', url: ig('refleksiya-kanikuly-runner'), title: 'Рефлексия «Каникулы» — платформер «Сегодня вечером я…»', desc: 'Тёплая рефлексия в формате платформера для финала родительского собрания: 2 раунда по 10 вопросов. Любой честный ответ засчитывается и приносит «Тепло» с добрым комментарием, в финале — пожелание всем семьям.', cat: 'other', lvl: 'Родительское собрание', icon: '🎄', g: 'green', cover: '../covers/refleksiya-kanikuly-runner.webp', isNew: true},
+  {id: 'igry/missiya-kanikuly-runner', url: ig('missiya-kanikuly-runner'), title: 'Миссия «Каникулы» — платформер для родительского собрания', desc: 'Платформер по мотивам родительского собрания «Миссия: Каникулы»: 4 раунда по 10 вопросов — «Стена, пропасть или мост», 4 зимние ловушки, радар настроения, апгрейд фраз и семейный договор. После верного ответа — короткий вывод для родителей.', cat: 'admin', lvl: 'Родительское собрание', icon: '🍄', g: 'fire', cover: '../covers/missiya-kanikuly-runner.webp', isNew: true},
+  {id: 'igry/refleksiya-kanikuly-runner', url: ig('refleksiya-kanikuly-runner'), title: 'Рефлексия «Каникулы» — платформер «Сегодня вечером я…»', desc: 'Тёплая рефлексия в формате платформера для финала родительского собрания: 2 раунда по 10 вопросов. Любой честный ответ засчитывается и приносит «Тепло» с добрым комментарием, в финале — пожелание всем семьям.', cat: 'admin', lvl: 'Родительское собрание', icon: '🎄', g: 'green', cover: '../covers/refleksiya-kanikuly-runner.webp', isNew: true},
   {id: 'igry/time-runner-cg-1-4', url: ig('time-runner-cg-1-4'), title: 'Цифровой бегун — Цифровая грамотность (1–4 классы)', desc: 'Платформер «Бегун времени»: бегите, собирайте энергию и отвечайте на вопросы по цифровой грамотности, отдельный раунд для каждого класса с 1 по 4.', cat: 'info', lvl: '1–4 классы', icon: '💻', g: 'sky', cover: '../covers/time-runner-cg-1-4.webp', isNew: true},
   {id: 'igry/time-runner-info-5-11', url: ig('time-runner-info-5-11'), title: 'Кибербегун — Информатика (5–11 классы)', desc: 'Платформер «Бегун времени» с вопросами по информатике: раунды для 5–6, 7–8, 9 и 10–11 классов, сбор энергии и финиш.', cat: 'info', lvl: '5–11 классы', icon: '⚡', g: 'night', cover: '../covers/time-runner-info-5-11.webp', isNew: true},
   {id: 'igry/time-runner-cyber', url: ig('time-runner-cyber'), title: 'Киберщит — Кибербезопасность и личная безопасность', desc: 'Платформер «Бегун времени» с вопросами по кибербезопасности и личной безопасности: раунды для 1–4, 5–8 и 9–11 классов.', cat: 'info', lvl: '1–11 классы', icon: '🛡️', g: 'teal', cover: '../covers/time-runner-cyber.webp', isNew: true},
@@ -271,23 +279,23 @@ var KNOWN = [
   {id: 'repo/kurs-tipo', url: BASE + 'kurs-tipo/', title: 'Курс директоров организаций ТиПО', desc: 'Интерактивные материалы курса подготовки директоров организаций технического и профессионального образования на 17 дней.', cat: 'admin', lvl: 'Курс руководителей', icon: '🎓', g: 'night', cover: '../covers/kurs-tipo.webp' },
   {id: 'repo/kursy-panel', url: BASE + 'kursy-panel/panel-w5xpv91m7o/', title: 'Личная панель курсов', desc: 'Закрытая панель быстрого доступа ко всем курсам для руководителей организаций образования.', cat: 'admin', lvl: 'Личная панель', icon: '🗂️', g: 'teal', cover: '../covers/kursy-panel.webp' },
   {id: 'repo/edu-lead', url: BASE + 'edu-lead/', title: 'EDU LEAD: образовательное лидерство', desc: 'Интерактивный проект по образовательному лидерству для руководителей и педагогов.', cat: 'admin', lvl: 'Лидерство', icon: '🧭', g: 'gold', cover: '../covers/edu-lead.webp' },
-  {id: 'repo/refleksiya-kanikuly', url: BASE + 'refleksiya-kanikuly/', title: 'Уютная новогодняя комната · Рефлексия', desc: '3D-гостиная в казахском стиле для финала собрания: родители по QR-коду вешают на ёлку пожелания и фото.', cat: 'other', lvl: 'Родительское собрание', icon: '🎄', g: 'green', cover: '../covers/refleksiya-kanikuly.webp'},
-  {id: 'repo/missiya-kanikuly', url: BASE + 'missiya-kanikuly/', title: 'Миссия «Каникулы»: 8-битный Новый год', desc: 'Игровое родительское собрание в стиле 8-битного Марио: 2 команды, 7 уровней, кейсы и таймер.', cat: 'other', lvl: 'Родительское собрание', icon: '🍄', g: 'fire', cover: '../covers/missiya-kanikuly.webp'},
-  {id: 'igry/zimniy-kvest-2026', url: ig('zimniy-kvest-2026'), title: 'Тайна Новогоднего Экспресса', desc: 'Новогодний квест на 7 станций: ребусы, задачки, загадки с Аяз атой, шифр, салют и именной диплом.', cat: 'other', lvl: '1-6 классы', icon: '🚂', g: 'sky', cover: '../covers/zimniy-kvest-2026.webp'},
-  {id: 'igry/zvezdy-chestnosti', url: ig('zvezdy-chestnosti'), title: 'Звёзды честности', desc: 'Антикоррупционный квест о честности для 5-9 классов: 5 станций Зверграда, соло и две команды. Обновлено: звуки и кнопка «Звук вкл/выкл».', cat: 'other', lvl: '5-9 классы', icon: '⭐', g: 'night', cover: '../covers/zvezdy-chestnosti.webp'},
-  {id: 'ext/emc-quest', url: 'https://emc-quest.apps.grok.bot/', title: 'Квест-бродилка недели ЕМЦ', desc: 'Квест по 7 предметам недели ЕМЦ с двумя мирами: «Сказка Великой Степи» и «Академия ЕМЦ: Ранг S».', cat: 'other', lvl: '1-11 классы', icon: '🗺️', g: 'gold', cover: '../covers/emc-quest.webp', external: true},
-  {id: 'igry/emc-mahjong', url: ig('emc-mahjong'), title: 'ЕМЦ Маджонг: Баттл двух команд', desc: 'Викторина по 6 предметам ЕМЦ с двумя темами оформления, режимы баттла и соло. Обновлено: звуки и кнопка «Звук вкл/выкл».', cat: 'other', lvl: '5-11 классы', icon: '🧩', g: 'berry', cover: '../covers/emc-mahjong.webp'},
-  {id: 'igry/demo/emc-galaktika', url: ig('demo/emc-galaktika'), title: 'Демо: Галактика ЕМЦ', desc: 'Демонстрационный интерактивный экран недели ЕМЦ в стиле галактики.', cat: 'other', lvl: 'Демо', icon: '🌌', g: 'night', cover: '../covers/emc-galaktika.webp' },
-  {id: 'igry/demo/emc-dnk', url: ig('demo/emc-dnk'), title: 'Демо: Спираль ДНК ЕМЦ', desc: 'Демонстрационный интерактивный экран недели ЕМЦ со спиралью ДНК.', cat: 'other', lvl: 'Демо', icon: '🧬', g: 'teal', cover: '../covers/emc-dnk.webp' },
-  {id: 'igry/demo/emc-set', url: ig('demo/emc-set'), title: 'Демо: Сеть знаний ЕМЦ', desc: 'Демонстрационный интерактивный экран недели ЕМЦ в формате сети знаний.', cat: 'other', lvl: 'Демо', icon: '🕸️', g: 'sap', cover: '../covers/emc-set.webp' },
-  {id: 'repo/el-knigi', url: BASE + 'el-knigi/', title: 'Электронные книги к урокам', desc: 'Библиотека электронных книг и интерактивных страниц к урокам.', cat: 'other', lvl: 'Библиотека', icon: '📖', g: 'green', cover: '../covers/el-knigi.webp' },
+  {id: 'repo/refleksiya-kanikuly', url: BASE + 'refleksiya-kanikuly/', title: 'Уютная новогодняя комната · Рефлексия', desc: '3D-гостиная в казахском стиле для финала собрания: родители по QR-коду вешают на ёлку пожелания и фото.', cat: 'admin', lvl: 'Родительское собрание', icon: '🎄', g: 'green', cover: '../covers/refleksiya-kanikuly.webp'},
+  {id: 'repo/missiya-kanikuly', url: BASE + 'missiya-kanikuly/', title: 'Миссия «Каникулы»: 8-битный Новый год', desc: 'Игровое родительское собрание в стиле 8-битного Марио: 2 команды, 7 уровней, кейсы и таймер.', cat: 'admin', lvl: 'Родительское собрание', icon: '🍄', g: 'fire', cover: '../covers/missiya-kanikuly.webp'},
+  {id: 'igry/zimniy-kvest-2026', url: ig('zimniy-kvest-2026'), title: 'Тайна Новогоднего Экспресса', desc: 'Новогодний квест на 7 станций: ребусы, задачки, загадки с Аяз атой, шифр, салют и именной диплом.', cat: 'admin', lvl: '1-6 классы', icon: '🚂', g: 'sky', cover: '../covers/zimniy-kvest-2026.webp'},
+  {id: 'igry/zvezdy-chestnosti', url: ig('zvezdy-chestnosti'), title: 'Звёзды честности', desc: 'Антикоррупционный квест о честности для 5-9 классов: 5 станций Зверграда, соло и две команды. Обновлено: звуки и кнопка «Звук вкл/выкл».', cat: 'admin', lvl: '5-9 классы', icon: '⭐', g: 'night', cover: '../covers/zvezdy-chestnosti.webp'},
+  {id: 'ext/emc-quest', url: 'https://emc-quest.apps.grok.bot/', title: 'Квест-бродилка недели ЕМЦ', desc: 'Квест по 7 предметам недели ЕМЦ с двумя мирами: «Сказка Великой Степи» и «Академия ЕМЦ: Ранг S».', cat: 'emc', lvl: '1-11 классы', icon: '🗺️', g: 'gold', cover: '../covers/emc-quest.webp', external: true},
+  {id: 'igry/emc-mahjong', url: ig('emc-mahjong'), title: 'ЕМЦ Маджонг: Баттл двух команд', desc: 'Викторина по 6 предметам ЕМЦ с двумя темами оформления, режимы баттла и соло. Обновлено: звуки и кнопка «Звук вкл/выкл».', cat: 'emc', lvl: '5-11 классы', icon: '🧩', g: 'berry', cover: '../covers/emc-mahjong.webp'},
+  {id: 'igry/demo/emc-galaktika', url: ig('demo/emc-galaktika'), title: 'Демо: Галактика ЕМЦ', desc: 'Демонстрационный интерактивный экран недели ЕМЦ в стиле галактики.', cat: 'emc', lvl: 'Демо', icon: '🌌', g: 'night', cover: '../covers/emc-galaktika.webp' },
+  {id: 'igry/demo/emc-dnk', url: ig('demo/emc-dnk'), title: 'Демо: Спираль ДНК ЕМЦ', desc: 'Демонстрационный интерактивный экран недели ЕМЦ со спиралью ДНК.', cat: 'emc', lvl: 'Демо', icon: '🧬', g: 'teal', cover: '../covers/emc-dnk.webp' },
+  {id: 'igry/demo/emc-set', url: ig('demo/emc-set'), title: 'Демо: Сеть знаний ЕМЦ', desc: 'Демонстрационный интерактивный экран недели ЕМЦ в формате сети знаний.', cat: 'emc', lvl: 'Демо', icon: '🕸️', g: 'sap', cover: '../covers/emc-set.webp' },
+  {id: 'repo/el-knigi', url: BASE + 'el-knigi/', title: 'Электронные книги к урокам', desc: 'Библиотека электронных книг и интерактивных страниц к урокам.', cat: 'admin', lvl: 'Библиотека', icon: '📖', g: 'green', cover: '../covers/el-knigi.webp' },
   {id: 'igry/zimniy-ekspress-ayaz-ata', url: ig('zimniy-ekspress-ayaz-ata'), title: 'Зимний экспресс Аяз Ата', desc: 'Зимний квест-путешествие на поезде по 8 станциям Казахстана: цифровая грамотность, информатика и ИИ, новогодние задания. РУС | ҚАЗ.', cat: 'info', lvl: '1-11 классы', icon: '🚂', g: 'night', isNew: true, cover: '../covers/zimniy-ekspress-ayaz-ata.webp'},
   {id: 'igry/ayaz-ata-bayterek-1-4', url: ig('ayaz-ata-bayterek-1-4'), title: 'Аяз Ата и 8 огней Байтерека', desc: 'Зимний квест для 1–4 классов: помоги Аяз Ата зажечь 8 золотых огней по дороге к Байтереку. Цифровая грамотность и ИИ. РУС | ҚАЗ.', cat: 'info', lvl: '1–4 классы', icon: '🗼', g: 'sky', isNew: true, cover: '../covers/ayaz-ata-bayterek-1-4.webp'},
   {id: 'igry/aldar-kose-5-6', url: ig('aldar-kose-5-6'), title: 'Алдар Көсе и 8 ледяных замков', desc: 'Квест с Алдаром Косе по 8 ледяным замкам: информатика и ИИ, новогодние загадки. Для 5–6 классов. РУС | ҚАЗ.', cat: 'info', lvl: '5–6 классы', icon: '🏰', g: 'teal', isNew: true, cover: '../covers/aldar-kose-5-6.webp'},
   {id: 'igry/tayna-mushel-7-9', url: ig('tayna-mushel-7-9'), title: 'Тайна Восточного календаря (Мүшел)', desc: 'Квест по легенде о восточном календаре и 12-летнем цикле мүшел: информатика и ИИ, 8 станций. Для 7–9 классов. РУС | ҚАЗ.', cat: 'cult', lvl: '7–9 классы', icon: '🐉', g: 'gold', isNew: true, cover: '../covers/tayna-mushel-7-9.webp'},
-  {id: 'igry/lestnica-v-kanone', url: ig('lestnica-v-kanone'), title: 'Лестница в каньоне — рефлексия', desc: 'Интерактивная рефлексия к уроку «Скульпторы планеты»: ступени самооценки, рюкзак вопросов Аксакала и итоги класса.', cat: 'other', lvl: 'Рефлексия к уроку', icon: '🧗', g: 'fire', isNew: true, cover: '../covers/lestnica-v-kanone.webp'},
-  {id: 'igry/bitva-znatokov-russkiy-5', url: ig('bitva-znatokov-russkiy-5'), title: 'Битва знатоков русского языка', desc: 'Рыцарский турнир двух команд батыров по русскому языку: орфография, правила и задания для 5 класса.', cat: 'other', lvl: '5 класс', icon: '⚔️', g: 'berry', isNew: true, cover: '../covers/bitva-znatokov-russkiy-5.webp'},
-  {id: 'igry/gonka-russkiy-5-6', url: ig('gonka-russkiy-5-6'), title: 'Гонка — русский язык', desc: 'Гонка двух игроков на скорость и грамотность: два игрока отвечают одновременно, темы по орфографии 5–6 классов.', cat: 'other', lvl: '5–6 классы', icon: '🏁', g: 'green', isNew: true, cover: '../covers/gonka-russkiy-5-6.webp'},
+  {id: 'igry/lestnica-v-kanone', url: ig('lestnica-v-kanone'), title: 'Лестница в каньоне — рефлексия', desc: 'Интерактивная рефлексия к уроку «Скульпторы планеты»: ступени самооценки, рюкзак вопросов Аксакала и итоги класса.', cat: 'admin', lvl: 'Рефлексия к уроку', icon: '🧗', g: 'fire', isNew: true, cover: '../covers/lestnica-v-kanone.webp'},
+  {id: 'igry/bitva-znatokov-russkiy-5', url: ig('bitva-znatokov-russkiy-5'), title: 'Битва знатоков русского языка', desc: 'Рыцарский турнир двух команд батыров по русскому языку: орфография, правила и задания для 5 класса.', cat: 'admin', lvl: '5 класс', icon: '⚔️', g: 'berry', isNew: true, cover: '../covers/bitva-znatokov-russkiy-5.webp'},
+  {id: 'igry/gonka-russkiy-5-6', url: ig('gonka-russkiy-5-6'), title: 'Гонка — русский язык', desc: 'Гонка двух игроков на скорость и грамотность: два игрока отвечают одновременно, темы по орфографии 5–6 классов.', cat: 'admin', lvl: '5–6 классы', icon: '🏁', g: 'green', isNew: true, cover: '../covers/gonka-russkiy-5-6.webp'},
   {id: 'igry/hoc-space-crew-skai', url: ig('hoc-space-crew-skai'), title: 'КосмоКод: Экипаж станции (Час кода)', desc: 'Игра «Час кода» по информатике и программированию от SKAi.', cat: 'info', lvl: '1-11 классы', icon: '🚀', g: 'night', isNew: true, cover: '../covers/hoc-space-crew-skai.webp'},
   {id: 'igry/hoc-magic-academy-skai', url: ig('hoc-magic-academy-skai'), title: 'Академия Заклинаний Кода (Час кода)', desc: 'Игра «Час кода» по информатике и программированию от SKAi.', cat: 'info', lvl: '1-11 классы', icon: '🧙', g: 'night', isNew: true, cover: '../covers/hoc-magic-academy-skai.webp'},
   {id: 'igry/hoc-brawl-arena-skai', url: ig('hoc-brawl-arena-skai'), title: 'Код-Арена: Битва героев (Час кода)', desc: 'Игра «Час кода» по информатике и программированию от SKAi.', cat: 'info', lvl: '1-11 классы', icon: '🥊', g: 'night', isNew: true, cover: '../covers/hoc-brawl-arena-skai.webp'},
@@ -302,7 +310,21 @@ var KNOWN = [
 var KNOWN_BY_ID = {};
 KNOWN.forEach(function (k, i) { k.order = i; KNOWN_BY_ID[k.id] = k; });
 
-var state = { items: [], hidden: loadHidden(), q: '', cat: 'all', confirmId: null };
+function catFromUrl() {
+  try {
+    var c = new URLSearchParams(window.location.search).get('cat');
+    if (c && CAT_ALIAS[c]) c = CAT_ALIAS[c];
+    return c && CAT_NAME[c] ? c : 'all';
+  } catch (e) { return 'all'; }
+}
+function writeCatToUrl() {
+  try {
+    var u = new URL(window.location.href);
+    if (state.cat === 'all') u.searchParams.delete('cat'); else u.searchParams.set('cat', state.cat);
+    window.history.replaceState(null, '', u.pathname + u.search + u.hash);
+  } catch (e) {}
+}
+var state = { items: [], hidden: loadHidden(), q: '', cat: catFromUrl(), confirmId: null };
 
 function loadHidden() {
   try {
@@ -336,11 +358,13 @@ function guessCat(slug) {
   if (/qazaq|culture|shanyraq|salt|dastur/.test(s)) return 'cult';
   if (/kazakh|kaz-tili|qazaq-tili|tili/.test(s)) return 'kaz';
   if (/kurs|admin|panel|lead|ozp|attest|bezopasn|school|audit/.test(s)) return 'admin';
+  if (/emc/.test(s)) return 'emc';
+  if (/skill/.test(s)) return 'skills';
   if (/info|it-|it_|informat|kod|code|robot|python|cg/.test(s)) return 'info';
-  return 'other';
+  return 'admin';
 }
 var AUTO_G = ['sap', 'teal', 'gold', 'night', 'berry', 'green', 'sky', 'fire'];
-var AUTO_ICON = {info: '💻', kaz: '🔤', cult: '🏕️', admin: '📋', other: '🎮'};
+var AUTO_ICON = {info: '💻', kaz: '🔤', cult: '🏕️', admin: '📋', other: '🎮', emc: '🔬', skills: '🧠'};
 function autoItem(id, url, slug, source, extra) {
   var cat = guessCat(slug);
   var h = 0;
@@ -408,6 +432,7 @@ function buildItems(igryDirs, demoDirs, repos) {
       add(autoItem('repo/' + r.name, BASE + r.name + '/', r.name, 'repo', d));
     });
   }
+  items.forEach(function (it) { if (CAT_ALIAS[it.cat]) it.cat = CAT_ALIAS[it.cat]; if (!CAT_NAME[it.cat]) it.cat = 'admin'; });
   items.sort(function (a, b) { return a.order - b.order; });
   return items;
 }
@@ -554,8 +579,10 @@ chips.addEventListener('click', function (e) {
   var b = e.target.closest('.chip');
   if (!b) return;
   state.cat = b.getAttribute('data-cat');
+  writeCatToUrl();
   render();
 });
+window.addEventListener('popstate', function () { state.cat = catFromUrl(); render(); });
 document.getElementById('search').addEventListener('input', function (e) {
   state.q = e.target.value.trim().toLowerCase();
   render();
