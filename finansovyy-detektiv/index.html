@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Найди подвох: Финансовый детектив — игра и печатные карточки · SkAi</title>
+<meta name="description" content="Комплект SkAi «Найди подвох: Финансовый детектив» для 5–9 классов: интерактивная HTML-игра и печатные карточки А4 о карманном бюджете, рассрочке и скрытых доплатах в договорах и чеках. Суммы в тенге и рублях. Автор и разработчик: SkAi Сагидуллина Надежда Юрьевна.">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#0D3B66">
+<style>
+:root{--sap:#0D3B66;--sap2:#061d36;--teal:#0E8A8A;--teal2:#17b3a3;--gold:#D4A017;--gold2:#f3c64d;--ink:#12304f}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{font-family:"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;color:#fff;min-height:100vh;position:relative;
+ background:#071f3b url("../covers/finansovyy-detektiv.webp") center top/cover no-repeat fixed}
+body::before{content:"";position:fixed;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(6,24,46,.55) 0%,rgba(7,31,59,.82) 45%,rgba(5,20,40,.94) 100%)}
+.orn{height:26px;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='80' height='26' viewBox='0 0 80 26'><path d='M40 3c-6 0-9 5-6 9 2 3 6 3 6-1 0-2-2-3-3-2M40 3c6 0 9 5 6 9-2 3-6 3-6-1 0-2 2-3 3-2' fill='none' stroke='%23f3c64d' stroke-width='1.6'/><path d='M0 13h22M58 13h22M26 13l4-5 4 5-4 5zM46 13l4-5 4 5-4 5z' fill='none' stroke='%23D4A017' stroke-width='1.4'/><circle cx='40' cy='22' r='1.6' fill='%23f3c64d'/></svg>");background-repeat:repeat-x;background-position:center;opacity:.9}
+.wrap{max-width:1140px;margin:0 auto;padding:18px 16px 30px}
+.glass{background:linear-gradient(160deg,rgba(255,255,255,.16),rgba(255,255,255,.06));border:1px solid rgba(255,255,255,.24);border-radius:26px;backdrop-filter:blur(16px) saturate(1.3);-webkit-backdrop-filter:blur(16px) saturate(1.3);box-shadow:0 22px 60px rgba(0,0,0,.38),inset 0 1px 0 rgba(255,255,255,.28)}
+.brand{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+.logo{background:linear-gradient(135deg,var(--gold2),var(--gold));color:var(--sap2);font-weight:800;padding:6px 16px;border-radius:999px;letter-spacing:.5px;box-shadow:0 4px 14px rgba(0,0,0,.3)}
+.pill{border:1px solid rgba(243,198,77,.6);color:#ffe9a8;padding:6px 14px;border-radius:999px;font-size:14px;background:rgba(6,29,54,.45);backdrop-filter:blur(8px)}
+.hero{display:grid;grid-template-columns:1.05fr .95fr;gap:26px;align-items:center;padding:28px}
+h1{margin:0 0 6px;font-size:clamp(32px,5.2vw,56px);line-height:1.05;background:linear-gradient(180deg,#fff3b0,#f3c64d 55%,#d99a10);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 2px 0 rgba(0,0,0,.3))}
+.sub{font-size:clamp(18px,2.5vw,26px);font-weight:700;margin:0 0 14px}
+.lead{font-size:17px;line-height:1.5;color:#eaf3fc;margin:0 0 16px}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px}
+.tag{padding:6px 13px;border-radius:999px;font-weight:700;font-size:14px;color:var(--sap2)}
+.t1{background:#ffd45c}.t2{background:#8ff0d8}.t3{background:#ffb3d1}.t4{background:#bcd8ff}
+.btns{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;font-weight:800;font-size:17px;padding:14px 22px;border-radius:16px;text-decoration:none;transition:transform .15s,box-shadow .15s;min-height:52px}
+.btn:hover,.btn:focus-visible{transform:translateY(-2px) scale(1.02)}
+.btn svg{width:24px;height:24px;flex:none}
+.play{background:linear-gradient(135deg,#2fe0c8,#0E8A8A);color:#fff;box-shadow:0 12px 28px rgba(14,138,138,.5),inset 0 -3px 0 rgba(0,0,0,.18);font-size:clamp(18px,2.3vw,22px)}
+.gold{background:linear-gradient(135deg,#f7cf55,#d99a10);color:#1b2a3d;box-shadow:0 10px 26px rgba(212,160,23,.45),inset 0 -3px 0 rgba(0,0,0,.15)}
+.heroimg{display:block;width:100%;border-radius:20px;border:3px solid var(--gold2);box-shadow:0 16px 40px rgba(0,0,0,.45);cursor:zoom-in}
+section.block{margin-top:26px;padding:24px}
+h2{margin:0 0 16px;font-size:clamp(22px,3vw,30px);color:#ffe9a8;display:flex;align-items:center;gap:10px}
+h2::before{content:"";width:10px;height:28px;border-radius:4px;background:linear-gradient(var(--teal2),var(--gold))}
+.files{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.file{display:flex;flex-direction:column;gap:10px;background:rgba(255,255,255,.93);color:var(--ink);border-radius:20px;padding:18px;border-top:6px solid var(--teal);box-shadow:0 10px 26px rgba(0,0,0,.22)}
+.file:nth-child(2n){border-top-color:var(--gold)}
+.file h3{margin:0;font-size:20px;color:var(--sap)}
+.file p{margin:0;font-size:15.5px;line-height:1.45}
+.file .prev{display:block;width:100%;max-width:260px;margin:4px auto;border-radius:10px;border:1px solid #d6e2ee;cursor:zoom-in;box-shadow:0 6px 16px rgba(0,0,0,.15)}
+.row{display:flex;flex-wrap:wrap;gap:10px;margin-top:auto}
+.sm{font-size:16px;padding:12px 18px;min-height:48px;flex:1 1 150px}
+.docx{background:linear-gradient(135deg,#3b82d6,#1d4f91);color:#fff;box-shadow:0 8px 20px rgba(29,79,145,.4),inset 0 -3px 0 rgba(0,0,0,.15)}
+.stations{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:0;padding:0;list-style:none;counter-reset:s}
+.stations li{position:relative;background:rgba(255,255,255,.93);color:var(--ink);border-radius:18px;padding:16px 16px 16px 64px;min-height:96px;box-shadow:0 8px 20px rgba(0,0,0,.2)}
+.stations li::before{counter-increment:s;content:counter(s);position:absolute;left:14px;top:16px;width:38px;height:38px;border-radius:12px;background:linear-gradient(135deg,var(--teal2),var(--sap));color:#fff;font-weight:800;font-size:19px;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 10px rgba(0,0,0,.25)}
+.stations li:nth-child(3n+2)::before{background:linear-gradient(135deg,var(--gold2),#c98a0c);color:#1b2a3d}
+.stations b{display:block;font-size:17px;color:var(--sap)}
+.stations i{display:block;font-style:normal;font-weight:700;color:#0b6e6e;margin-bottom:4px}
+.stations span{font-size:14.5px;line-height:1.4}
+.stations li.game{outline:3px solid var(--gold2)}
+.steps{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:0;padding:0;list-style:none;counter-reset:s}
+.steps li{counter-increment:s;background:rgba(255,255,255,.93);color:var(--ink);border-radius:14px;padding:14px 14px 14px 56px;position:relative;line-height:1.45;font-size:15.5px}
+.steps li::before{content:counter(s);position:absolute;left:14px;top:12px;width:30px;height:30px;border-radius:50%;background:linear-gradient(135deg,var(--teal2),var(--teal));color:#fff;font-weight:800;display:flex;align-items:center;justify-content:center}
+.note{margin:14px 0 0;font-size:14.5px;color:#d6e8f8}
+footer{margin-top:28px;text-align:center;color:#ffe9a8;font-weight:600;font-size:15px;padding:10px;line-height:1.6}
+footer a{color:#fff3b0}
+dialog{border:none;padding:0;background:transparent;max-width:96vw;max-height:96vh}
+dialog::backdrop{background:rgba(4,16,30,.86)}
+dialog img{display:block;max-width:96vw;max-height:88vh;border-radius:12px;background:#fff}
+dialog .x{position:fixed;top:12px;right:14px;width:46px;height:46px;border-radius:50%;border:none;background:var(--gold2);color:var(--sap2);font-size:26px;font-weight:800;cursor:pointer}
+@media (max-width:900px){.hero{grid-template-columns:1fr;padding:20px}.stations{grid-template-columns:1fr 1fr}}
+@media (max-width:620px){.files,.steps,.stations{grid-template-columns:1fr}.wrap{padding:12px 10px 24px}.btn{width:100%}.row .btn{width:auto}}
+@media print{body{background:#fff;color:#000}.btn{display:none}}
+.heroimg{object-fit:cover;aspect-ratio:16/9}
+.herofig{position:relative}
+.herofig .badge{position:absolute;right:-14px;bottom:-22px;width:118px;filter:drop-shadow(0 10px 18px rgba(0,0,0,.5))}
+.cases{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:0;padding:0;list-style:none}
+.cases li{background:rgba(255,255,255,.93);color:var(--ink);border-radius:18px;padding:16px;box-shadow:0 8px 20px rgba(0,0,0,.2);border-top:6px solid var(--teal)}
+.cases li:nth-child(2){border-top-color:var(--gold)}
+.cases li:nth-child(3){border-top-color:#7c5cff}
+.cases b{display:block;font-size:18px;color:var(--sap);margin-bottom:6px}
+.cases span{font-size:15px;line-height:1.45}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.hero{padding-bottom:34px}
+@media (max-width:900px){.cases{grid-template-columns:1fr}.two{grid-template-columns:1fr}.herofig .badge{width:90px;right:0}}
+</style>
+</head>
+<body>
+<div class="orn" aria-hidden="true"></div>
+<div class="wrap">
+  <div class="brand"><span class="logo">SkAi</span><span class="pill">Финансовая грамотность · 5–9 классы · игра + PDF для печати</span></div>
+
+  <header class="hero glass">
+    <div>
+      <h1>Найди подвох:<br>Финансовый детектив</h1>
+      <p class="sub">Интерактивная игра и печатные карточки</p>
+      <p class="lead">Урок-расследование о деньгах: ученики планируют карманный бюджет, выбирают между «накопить» и «взять в рассрочку», находят скрытые доплаты в договорах и чеках и считают переплату в тенге и рублях.</p>
+      <div class="tags"><span class="tag t1">8 дел</span><span class="tag t2">₸ тенге / ₽ рубли</span><span class="tag t3">6 страниц А4</span><span class="tag t4">На доске и на телефоне</span></div>
+      <div class="btns">
+        <a class="btn play" href="igra.html">▶ Играть: Финансовый детектив</a>
+        <a class="btn gold" href="Kartochki_Finansovyy_detektiv_SkAi.pdf" download>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="M7 10l5 5 5-5"/><path d="M4 20h16"/></svg>
+          Скачать карточки (PDF)</a>
+      </div>
+    </div>
+    <div class="herofig">
+      <img class="heroimg" src="../covers/finansovyy-detektiv.webp" alt="Найди подвох: Финансовый детектив — детектив с лупой на фоне ночной Астаны" data-full="../covers/finansovyy-detektiv.webp">
+      <img class="badge" src="img/badge_winner.webp" alt="">
+    </div>
+  </header>
+
+  <section class="block glass">
+    <h2>Материалы комплекта</h2>
+    <div class="files">
+      <div class="file">
+        <h3>🕵️ Интерактивная игра «Финансовый детектив»</h3>
+        <p>8 дел в трёх механиках: карманный бюджет, «накопить или взять в рассрочку» с наглядной диаграммой переплаты и поиск скрытых доплат прямо в договоре и чеке, плюс бонусное «Колесо детектива». Переключатель валюты ₸ / ₽, режимы «На доске» (1 или 2 команды) и «Каждый на своём телефоне», звук, панель учителя и грамота. Работает без интернета, если сохранить файл.</p>
+        <div class="row">
+          <a class="btn play sm" href="igra.html">▶ Открыть игру</a>
+          <a class="btn docx sm" href="igra.html" download="Finansovyy_detektiv_SkAi.html">⬇ Скачать игру (HTML)</a>
+        </div>
+      </div>
+      <div class="file">
+        <h3>🖨️ Печатные карточки (PDF, 6 страниц А4)</h3>
+        <p>Стр. 1 — обложка и методичка для учителя. Стр. 2–3 — 8 карточек «Найди подвох в договоре и чеке». Стр. 4 — 4 карточки «Накопить или рассрочка?». Стр. 5 — 4 карточки «Карманный бюджет» и бланк расчёта. Стр. 6 — лист ответов для учителя.</p>
+        <img class="prev" src="img/preview-oblozhka.webp" alt="Обложка и методичка печатных карточек" data-full="img/preview-oblozhka.webp" loading="lazy">
+        <div class="row">
+          <a class="btn gold sm" href="Kartochki_Finansovyy_detektiv_SkAi.pdf" download>⬇ Скачать PDF</a>
+          <a class="btn docx sm" href="Kartochki_Finansovyy_detektiv_SkAi.pdf" target="_blank" rel="noopener">👁 Открыть PDF</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block glass">
+    <h2>Три вида расследований</h2>
+    <ul class="cases">
+      <li><b>💰 Карманный бюджет</b><span>Распределить карманные деньги на нужное и желаемое без дефицита и отложить часть на цель.</span></li>
+      <li><b>⚖️ Накопить или рассрочка?</b><span>Заполнить таблицу переплаты и выбрать выгодную стратегию: копить или платить частями.</span></li>
+      <li><b>🔍 Подвохи в договорах и чеках</b><span>Обвести 3 скрытые доплаты (страховка, автопродление, комиссии) и сложить «спасённые деньги».</span></li>
+    </ul>
+  </section>
+
+  <section class="block glass">
+    <h2>Страницы для печати</h2>
+    <div class="two">
+      <div class="file">
+        <h3>Дела «Найди подвох в договоре и чеке»</h3>
+        <img class="prev" style="max-width:340px" src="img/preview-dogovor.webp" alt="Карточки дел: найди подвох в договоре и чеке" data-full="img/preview-dogovor.webp" loading="lazy">
+      </div>
+      <div class="file">
+        <h3>«Карманный бюджет» и бланк расчёта</h3>
+        <img class="prev" style="max-width:340px" src="img/preview-byudzhet.webp" alt="Карточки «Карманный бюджет» и бланк расчёта" data-full="img/preview-byudzhet.webp" loading="lazy">
+      </div>
+    </div>
+  </section>
+
+  <section class="block glass">
+    <h2>Как провести</h2>
+    <ol class="steps">
+      <li>Распечатайте страницы 2–5 в формате А4 и разрежьте карточки по пунктирной линии. Страницу 6 с ответами оставьте у себя.</li>
+      <li>Разделите класс на команды по 3–4 ученика и раздайте карточки, бланк расчёта и цветные маркеры.</li>
+      <li>Формат «3 станции» (около 20 минут): станция 1 — подвохи в договоре и чеке, станция 2 — переплата по рассрочке, станция 3 — карманный бюджет.</li>
+      <li>На всех карточках указаны суммы в тенге и рублях, пересчитывать ничего не нужно.</li>
+      <li>За каждый найденный подвох — +50 баллов, за точный расчёт переплаты — +100 баллов. Затем закрепите тему в игре на доске или на телефонах.</li>
+    </ol>
+    <p class="note">PDF открывается в браузере или сохраняется для печати на обычном принтере А4.</p>
+  </section>
+
+  <footer>
+    <div class="orn" aria-hidden="true" style="margin-bottom:12px"></div>
+    Автор и разработчик: SkAi Сагидуллина Надежда Юрьевна · <a href="https://www.instagram.com/skaibynadezhda" target="_blank" rel="noopener">@skaibynadezhda</a><br>
+    Авторы және әзірлеушісі: Сагидуллина Надежда Юрьевна SkAi
+  </footer>
+</div>
+<dialog id="lb" aria-label="Увеличенное превью">
+  <button class="x" type="button" aria-label="Закрыть">×</button>
+  <img id="lbimg" src="img/preview-oblozhka.webp" alt="">
+</dialog>
+<script>
+(function(){
+  var lb=document.getElementById('lb'), img=document.getElementById('lbimg');
+  function open(src,alt){img.src=src;img.alt=alt||'';if(typeof lb.showModal==='function'){lb.showModal();}else{window.open(src,'_blank');}}
+  document.querySelectorAll('[data-full]').forEach(function(el){
+    el.addEventListener('click',function(){var i=el.tagName==='IMG'?el:el.querySelector('img');open(el.getAttribute('data-full'),i?i.getAttribute('alt'):'');});
+  });
+  lb.querySelector('.x').addEventListener('click',function(){lb.close();});
+  lb.addEventListener('click',function(e){if(e.target===lb||e.target===img)lb.close();});
+})();
+</script>
+</body>
+</html>
