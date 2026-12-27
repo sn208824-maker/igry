@@ -1,0 +1,864 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Радар SkAi — боли педагогов и готовые решения</title>
+<meta name="description" content="Интерактивный радар SkAi: 24 боли педагогов, завучей и родителей и готовые решения — интерактивные игры, мастер-скиллы, печатные игры, планеры и комплекты.">
+<meta name="theme-color" content="#050816">
+<meta property="og:title" content="Радар SkAi — боли педагогов и готовые решения">
+<meta property="og:description" content="24 боли педагогов и готовые решения SkAi: игры для доски, 3D-гонки, мастер-скиллы, настольные игры и материалы для администрации.">
+<meta property="og:type" content="website">
+<link rel="icon" href="../favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#050816; --bg2:#0a1030; --panel:rgba(14,20,48,.72); --line:rgba(140,170,255,.16);
+  --text:#eef2ff; --muted:#a3adcf; --accent:#5ef2d6; --accent2:#7c8cff;
+  --wa:#25d366;
+  --c-lesson:#ffb547; --c-skill:#b388ff; --c-subject:#3fd8ff; --c-print:#ff7a8a; --c-admin:#6ea8ff; --c-income:#5ef2a0;
+  --r:22px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0; color:var(--text); font-family:Manrope,Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  background:
+    radial-gradient(1200px 700px at 80% -10%, rgba(124,140,255,.20), transparent 60%),
+    radial-gradient(900px 600px at -10% 30%, rgba(94,242,214,.10), transparent 60%),
+    radial-gradient(800px 600px at 50% 110%, rgba(179,136,255,.12), transparent 60%),
+    var(--bg);
+  line-height:1.55; -webkit-font-smoothing:antialiased; overflow-x:hidden;
+}
+body::before{
+  content:""; position:fixed; inset:0; pointer-events:none; z-index:0; opacity:.35;
+  background-image:radial-gradient(rgba(255,255,255,.55) 1px, transparent 1.2px);
+  background-size:46px 46px; mask-image:radial-gradient(ellipse at center, #000 30%, transparent 80%);
+}
+a{color:inherit}
+button{font:inherit; color:inherit}
+.wrap{width:min(1180px, calc(100% - 32px)); margin:0 auto; position:relative; z-index:1}
+h1,h2,h3,.num{font-family:"Space Grotesk",Manrope,sans-serif; letter-spacing:-.01em}
+
+/* header */
+.top{display:flex; align-items:center; justify-content:space-between; gap:12px; padding:18px 0 6px}
+.brand{display:flex; align-items:center; gap:10px; text-decoration:none; font-weight:800}
+.logo{width:38px; height:38px; border-radius:12px; display:grid; place-items:center; font-family:"Space Grotesk"; font-weight:700;
+  background:linear-gradient(135deg,#5ef2d6,#7c8cff 60%,#b388ff); color:#06101f; box-shadow:0 0 24px rgba(94,242,214,.35)}
+.brand small{display:block; font-weight:500; color:var(--muted); font-size:12px; letter-spacing:.02em}
+.top-links{display:flex; gap:8px}
+.btn{display:inline-flex; align-items:center; justify-content:center; gap:8px; border-radius:999px; padding:12px 18px; text-decoration:none;
+  font-weight:700; border:1px solid transparent; cursor:pointer; transition:transform .18s ease, box-shadow .18s ease, background .18s ease; white-space:nowrap}
+.btn:hover{transform:translateY(-1px)}
+.btn:focus-visible, .chip:focus-visible, .dot:focus-visible, .card:focus-visible{outline:2px solid var(--accent); outline-offset:3px}
+.btn-wa{background:linear-gradient(135deg,#2ee06f,#16b956); color:#04140a; box-shadow:0 10px 30px rgba(37,211,102,.28)}
+.btn-ig{background:linear-gradient(135deg,#f58529,#dd2a7b 50%,#8134af); color:#fff; box-shadow:0 10px 30px rgba(221,42,123,.25)}
+.btn-ghost{border-color:var(--line); background:rgba(255,255,255,.04)}
+.btn-accent{background:linear-gradient(135deg,#5ef2d6,#7c8cff); color:#06101f; box-shadow:0 10px 30px rgba(94,242,214,.22)}
+.btn-sm{padding:9px 14px; font-size:14px}
+
+/* hero */
+.hero{display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.08fr); gap:28px; align-items:center; padding:26px 0 10px}
+.eyebrow{display:inline-flex; align-items:center; gap:8px; padding:6px 12px; border-radius:999px; border:1px solid rgba(94,242,214,.35);
+  background:rgba(94,242,214,.08); color:#b9fff0; font-size:13px; font-weight:700; letter-spacing:.04em; text-transform:uppercase}
+.eyebrow i{width:8px; height:8px; border-radius:50%; background:var(--accent); box-shadow:0 0 12px var(--accent); animation:blink 1.6s infinite}
+@keyframes blink{50%{opacity:.35}}
+h1{font-size:clamp(32px,4.6vw,58px); line-height:1.04; margin:16px 0 14px; font-weight:700}
+h1 span{background:linear-gradient(90deg,#5ef2d6,#9fb0ff 55%,#d3b8ff); -webkit-background-clip:text; background-clip:text; color:transparent}
+.lead{color:#c5cdea; font-size:clamp(16px,1.5vw,19px); max-width:560px; margin:0 0 18px}
+.hero-cta{display:flex; flex-wrap:wrap; gap:10px; margin-bottom:18px}
+.stats{display:flex; flex-wrap:wrap; gap:10px}
+.stat{padding:10px 14px; border-radius:16px; background:var(--panel); border:1px solid var(--line); min-width:120px}
+.stat b{display:block; font-family:"Space Grotesk"; font-size:22px}
+.stat span{color:var(--muted); font-size:13px}
+.hint{margin-top:14px; color:var(--muted); font-size:14px}
+.hint b{color:#dfe6ff}
+
+/* radar */
+.radar-box{position:relative}
+.radar-head{display:flex; justify-content:space-between; align-items:center; gap:10px; margin-bottom:8px; flex-wrap:wrap}
+.counter{display:inline-flex; align-items:center; gap:8px; font-weight:700; font-size:14px; padding:7px 12px; border-radius:999px;
+  background:rgba(94,242,214,.08); border:1px solid rgba(94,242,214,.3); color:#cffff4}
+.counter b{font-family:"Space Grotesk"; font-size:16px}
+.live{display:inline-flex; align-items:center; gap:7px; color:var(--muted); font-size:13px; font-weight:600}
+.live i{width:8px; height:8px; border-radius:50%; background:#ff5d6c; box-shadow:0 0 10px #ff5d6c; animation:blink 1.2s infinite}
+.radar{position:relative; width:100%; aspect-ratio:1/1; max-width:620px; margin:0 auto}
+.radar canvas{position:absolute; inset:0; width:100%; height:100%}
+.dot{position:absolute; width:44px; height:44px; margin:-22px 0 0 -22px; border:0; background:transparent; padding:0; cursor:pointer;
+  display:grid; place-items:center; border-radius:50%; transition:opacity .3s ease, transform .2s ease; z-index:2}
+.dot .core{width:14px; height:14px; border-radius:50%; background:var(--c); box-shadow:0 0 10px var(--c), 0 0 22px var(--c); position:relative; transition:transform .2s}
+.dot .core::after{content:""; position:absolute; inset:-7px; border-radius:50%; border:1.5px solid var(--c); opacity:.7; animation:pulse 2.6s ease-out infinite; animation-delay:var(--d,0s)}
+.dot .n{position:absolute; top:1px; right:1px; font-size:10px; font-weight:800; color:#fff; background:rgba(5,8,22,.75); border-radius:6px; padding:0 4px; line-height:15px; opacity:.85}
+@keyframes pulse{0%{transform:scale(.6); opacity:.9} 100%{transform:scale(2.1); opacity:0}}
+.dot:hover .core, .dot.aim .core{transform:scale(1.45)}
+.dot.aim::before{content:""; position:absolute; inset:2px; border-radius:50%; border:2px dashed #fff; opacity:.9; animation:spin 6s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.dot.dim{opacity:.16; pointer-events:none}
+.sector-label{position:absolute; transform:translate(-50%,-50%); max-width:30%; overflow:visible; font-size:11px; font-weight:700; letter-spacing:.03em; color:var(--c);
+  text-shadow:0 0 12px var(--c); white-space:nowrap; pointer-events:none; opacity:.9; z-index:1}
+.ticker{margin:10px auto 0; max-width:620px; display:flex; align-items:center; gap:10px; padding:10px 14px; border-radius:14px;
+  background:rgba(8,12,32,.8); border:1px solid var(--line); overflow:hidden}
+.ticker .tag{flex:none; font-size:12px; font-weight:800; letter-spacing:.06em; text-transform:uppercase; color:var(--accent)}
+.ticker .txt{white-space:nowrap; overflow:hidden; text-overflow:ellipsis; font-weight:600; transition:opacity .25s}
+.aim-panel{margin:10px auto 0; max-width:620px; padding:14px 16px; border-radius:18px; background:linear-gradient(135deg,rgba(20,28,64,.9),rgba(10,14,36,.9));
+  border:1px solid rgba(140,170,255,.25); display:grid; grid-template-columns:1fr auto; gap:12px; align-items:center; min-height:84px}
+.aim-panel .k{font-size:12px; font-weight:800; letter-spacing:.06em; text-transform:uppercase; color:var(--c, var(--accent))}
+.aim-panel .p{font-weight:700; font-size:16px; margin-top:2px}
+.aim-panel .s{color:var(--muted); font-size:13px; margin-top:2px}
+
+/* filters & catalog */
+section{position:relative; z-index:1}
+.sec-head{margin:54px 0 18px; display:flex; justify-content:space-between; align-items:end; gap:16px; flex-wrap:wrap}
+.sec-head h2{font-size:clamp(26px,3.2vw,38px); margin:0 0 6px}
+.sec-head p{margin:0; color:var(--muted); max-width:640px}
+.filters{display:flex; gap:8px; overflow-x:auto; padding:6px 2px 12px; scrollbar-width:none; -webkit-overflow-scrolling:touch}
+.filters::-webkit-scrollbar{display:none}
+.chip{flex:none; display:inline-flex; align-items:center; gap:8px; padding:10px 14px; border-radius:999px; border:1px solid var(--line);
+  background:rgba(255,255,255,.035); cursor:pointer; font-weight:700; font-size:14px; transition:background .2s, border-color .2s}
+.chip i{width:10px; height:10px; border-radius:50%; background:var(--c, #fff); box-shadow:0 0 10px var(--c, #fff)}
+.chip .cnt{color:var(--muted); font-weight:600; font-size:12px}
+.chip[aria-pressed="true"]{background:rgba(255,255,255,.12); border-color:var(--c, var(--accent)); box-shadow:0 0 0 1px var(--c, var(--accent)) inset}
+.grid{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:14px}
+.card{position:relative; text-align:left; border-radius:var(--r); padding:18px 18px 16px; background:var(--panel); border:1px solid var(--line);
+  cursor:pointer; display:flex; flex-direction:column; gap:10px; transition:transform .2s, border-color .2s, box-shadow .2s; overflow:hidden}
+.card::before{content:""; position:absolute; left:0; top:0; bottom:0; width:4px; background:var(--c); box-shadow:0 0 18px var(--c)}
+.card:hover{transform:translateY(-3px); border-color:color-mix(in srgb, var(--c) 60%, transparent); box-shadow:0 18px 40px rgba(0,0,0,.35)}
+.card .meta{display:flex; justify-content:space-between; gap:8px; align-items:center; font-size:12px; font-weight:700}
+.card .sph{color:var(--c); display:inline-flex; align-items:center; gap:6px}
+.card .sph::before{content:""; width:8px; height:8px; border-radius:50%; background:var(--c); box-shadow:0 0 8px var(--c)}
+.card .idx{color:var(--muted); font-family:"Space Grotesk"}
+.card h3{margin:0; font-size:18px; line-height:1.3}
+.card .sol{margin:0; color:#c3cbe8; font-size:14px}
+.card .foot{margin-top:auto; display:flex; justify-content:space-between; align-items:center; gap:8px; padding-top:6px}
+.pill{font-size:12px; font-weight:700; padding:4px 10px; border-radius:999px; background:rgba(255,255,255,.06); border:1px solid var(--line); color:#d7def7}
+.more{font-size:13px; font-weight:800; color:var(--accent)}
+
+/* spheres overview */
+.spheres{display:grid; grid-template-columns:repeat(6,minmax(0,1fr)); gap:10px; margin-top:8px}
+.sph-card{border-radius:18px; padding:14px; background:var(--panel); border:1px solid var(--line); cursor:pointer; text-align:left}
+.sph-card b{display:block; font-size:14px; line-height:1.3; margin:8px 0 2px}
+.sph-card span{color:var(--muted); font-size:12px}
+.sph-card .ic{width:34px; height:34px; border-radius:11px; display:grid; place-items:center; font-size:18px; background:color-mix(in srgb, var(--c) 18%, transparent); box-shadow:0 0 18px color-mix(in srgb, var(--c) 25%, transparent)}
+
+/* steps */
+.steps{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:14px}
+.step{border-radius:var(--r); padding:20px; background:var(--panel); border:1px solid var(--line)}
+.step .num{font-size:30px; font-weight:700; background:linear-gradient(90deg,#5ef2d6,#9fb0ff); -webkit-background-clip:text; background-clip:text; color:transparent}
+.step h3{margin:6px 0 6px; font-size:18px}
+.step p{margin:0; color:var(--muted); font-size:15px}
+
+/* calculator */
+.calc{display:grid; grid-template-columns:1.1fr .9fr; gap:18px; border-radius:28px; padding:24px; background:linear-gradient(135deg,rgba(16,24,58,.9),rgba(8,12,32,.9)); border:1px solid rgba(140,170,255,.22)}
+.field{margin-bottom:18px}
+.field label{display:flex; justify-content:space-between; gap:10px; font-weight:700; margin-bottom:8px}
+.field output{font-family:"Space Grotesk"; color:var(--accent); font-size:18px}
+input[type=range]{width:100%; accent-color:#5ef2d6; height:28px}
+.result{border-radius:22px; padding:22px; background:radial-gradient(400px 200px at 80% 0%, rgba(94,242,214,.18), transparent 70%), rgba(5,8,22,.6); border:1px solid rgba(94,242,214,.25); display:flex; flex-direction:column; justify-content:center}
+.result .big{font-family:"Space Grotesk"; font-size:clamp(44px,6vw,68px); font-weight:700; line-height:1; color:#dffff8; text-shadow:0 0 30px rgba(94,242,214,.45)}
+.result .sub{color:#c5cdea; margin-top:8px}
+.result .rows{display:grid; grid-template-columns:1fr 1fr; gap:10px; margin:16px 0}
+.result .rows div{padding:10px 12px; border-radius:14px; background:rgba(255,255,255,.05); border:1px solid var(--line)}
+.result .rows b{display:block; font-family:"Space Grotesk"; font-size:20px}
+.result .rows span{font-size:12px; color:var(--muted)}
+.note{font-size:12px; color:var(--muted); margin:8px 0 0}
+
+/* final cta */
+.cta{margin:56px 0 30px; border-radius:30px; padding:clamp(24px,4vw,48px); text-align:center; position:relative; overflow:hidden;
+  background:radial-gradient(600px 300px at 50% 0%, rgba(124,140,255,.35), transparent 70%), linear-gradient(135deg,#0d1440,#0a1030 60%,#120c33);
+  border:1px solid rgba(140,170,255,.28)}
+.cta h2{font-size:clamp(26px,3.6vw,42px); margin:0 0 10px}
+.cta p{color:#c5cdea; max-width:640px; margin:0 auto 20px}
+.cta .btns{display:flex; justify-content:center; flex-wrap:wrap; gap:12px}
+.cta .phone{margin-top:16px; color:var(--muted); font-weight:600}
+footer{position:relative; z-index:1; text-align:center; color:var(--muted); font-size:13px; padding:10px 0 28px}
+
+/* modal */
+.modal{position:fixed; inset:0; z-index:50; display:none; align-items:center; justify-content:center; padding:16px}
+.modal.open{display:flex}
+.backdrop{position:absolute; inset:0; background:rgba(2,4,14,.72); backdrop-filter:blur(8px)}
+.sheet{position:relative; width:min(680px,100%); max-height:calc(100dvh - 32px); overflow:auto; border-radius:26px; padding:26px;
+  background:linear-gradient(160deg,#10183c,#080c22); border:1px solid color-mix(in srgb, var(--c) 45%, transparent);
+  box-shadow:0 30px 80px rgba(0,0,0,.6), 0 0 60px color-mix(in srgb, var(--c) 18%, transparent); animation:pop .25s ease}
+@keyframes pop{from{transform:translateY(14px) scale(.98); opacity:0}}
+.sheet .close{position:absolute; top:14px; right:14px; width:40px; height:40px; border-radius:50%; border:1px solid var(--line); background:rgba(255,255,255,.06); cursor:pointer; font-size:20px}
+.sheet .meta{display:flex; gap:8px; flex-wrap:wrap; align-items:center; padding-right:44px}
+.sheet .sph{color:var(--c); font-weight:800; font-size:13px}
+.sheet h3{font-size:clamp(22px,3vw,30px); line-height:1.2; margin:12px 0 14px}
+.block{border-radius:18px; padding:14px 16px; margin-bottom:10px; background:rgba(255,255,255,.04); border:1px solid var(--line)}
+.block .k{font-size:12px; font-weight:800; letter-spacing:.06em; text-transform:uppercase; color:var(--muted); margin-bottom:4px}
+.block.pain{border-left:4px solid #ff7a8a}
+.block.pain p{font-style:italic; font-size:17px}
+.block.sol{border-left:4px solid var(--c)}
+.block p{margin:0}
+.facts{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:10px; margin-bottom:16px}
+.fact{border-radius:16px; padding:12px; background:rgba(255,255,255,.04); border:1px solid var(--line)}
+.fact .k{font-size:11px; font-weight:800; letter-spacing:.06em; text-transform:uppercase; color:var(--muted)}
+.fact b{display:block; margin-top:3px; font-size:14px; line-height:1.35}
+.sheet .btns{display:flex; flex-wrap:wrap; gap:10px}
+.nav{display:flex; justify-content:space-between; margin-top:16px; gap:10px}
+.nav button{background:none; border:0; color:var(--muted); cursor:pointer; font-weight:700}
+.nav button:hover{color:#fff}
+
+@media (max-width:960px){
+  .hero{grid-template-columns:minmax(0,1fr); gap:18px; padding-top:14px}
+  .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .spheres{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .calc{grid-template-columns:1fr}
+}
+@media (max-width:600px){
+  .wrap{width:calc(100% - 24px)}
+  .top-links .btn span.t{display:none}
+  .top-links .btn{padding:9px 12px}
+  .grid{grid-template-columns:1fr}
+  .spheres{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .steps{grid-template-columns:1fr}
+  .aim-panel{grid-template-columns:1fr}
+  .aim-panel .btn{width:100%}
+  .facts{grid-template-columns:1fr}
+  .dot{width:40px; height:40px; margin:-20px 0 0 -20px}
+  .dot .core{width:12px; height:12px}
+  .sector-label{display:none}
+  .modal{padding:0; align-items:flex-end}
+  .sheet{width:100%; max-height:92dvh; border-radius:24px 24px 0 0; padding:22px 18px calc(22px + env(safe-area-inset-bottom))}
+  .sheet .btns .btn{width:100%}
+  .hero-cta .btn{flex:1 1 auto}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.001s !important; animation-iteration-count:1 !important; transition-duration:.001s !important}
+  html{scroll-behavior:auto}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <a class="brand" href="#top" aria-label="SkAi — на главную">
+      <span class="logo">S</span>
+      <span>SkAi<small>интерактивные игры и решения для педагогов</small></span>
+    </a>
+    <nav class="top-links" aria-label="Контакты">
+      <a class="btn btn-ghost btn-sm" href="https://instagram.com/skaibynadezhda" target="_blank" rel="noopener">📸 <span class="t">@skaibynadezhda</span></a>
+      <a class="btn btn-wa btn-sm" href="https://wa.me/77760221292" target="_blank" rel="noopener">💬 <span class="t">WhatsApp</span></a>
+    </nav>
+  </header>
+
+  <main id="top">
+    <section class="hero" aria-labelledby="h1">
+      <div class="hero-copy">
+        <span class="eyebrow"><i></i>Радар SkAi · сканирование включено</span>
+        <h1 id="h1">Боли педагогов — <span>и готовые решения SkAi</span></h1>
+        <p class="lead">Нажмите на точку на радаре, которая похожа на вашу ситуацию: открытый урок, Неделя ЕМЦ, подготовка к ЕНТ, отчёты завуча или идея для допдохода. Радар покажет боль в прицеле, а второй клик откроет готовое решение.</p>
+        <div class="hero-cta">
+          <a class="btn btn-accent" href="#catalog">Смотреть все 24 решения</a>
+          <a class="btn btn-wa" href="https://wa.me/77760221292?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5!%20%D0%AF%20%D1%81%20%C2%AB%D0%A0%D0%B0%D0%B4%D0%B0%D1%80%D0%B0%20SkAi%C2%BB.%20%D0%9F%D0%BE%D0%B4%D0%B1%D0%B5%D1%80%D0%B8%D1%82%D0%B5%2C%20%D0%BF%D0%BE%D0%B6%D0%B0%D0%BB%D1%83%D0%B9%D1%81%D1%82%D0%B0%2C%20%D1%80%D0%B5%D1%88%D0%B5%D0%BD%D0%B8%D0%B5%20%D0%BF%D0%BE%D0%B4%20%D0%BC%D0%BE%D0%B9%20%D0%BF%D1%80%D0%B5%D0%B4%D0%BC%D0%B5%D1%82%20%D0%B8%20%D0%BA%D0%BB%D0%B0%D1%81%D1%81." target="_blank" rel="noopener">Подобрать в WhatsApp</a>
+        </div>
+        <div class="stats">
+          <div class="stat"><b>24</b><span>боли на радаре</span></div>
+          <div class="stat"><b>6</b><span>сфер</span></div>
+          <div class="stat"><b>2–11</b><span>классы</span></div>
+        </div>
+        <p class="hint"><b>1-й клик</b> по точке — боль в прицеле. <b>2-й клик</b> или кнопка «Открыть решение» — карточка с решением и заказом.</p>
+      </div>
+
+      <div class="radar-box">
+        <div class="radar-head">
+          <span class="counter">Засечено болей: <b id="counter">24/24</b></span>
+          <span class="live"><i></i>LIVE · сканер SkAi</span>
+        </div>
+        <div class="radar" id="radar" role="group" aria-label="Интерактивный радар болей педагогов">
+          <canvas id="scope" aria-hidden="true"></canvas>
+        </div>
+        <div class="ticker" aria-live="off"><span class="tag">В прицеле:</span><span class="txt" id="ticker">…</span></div>
+        <div class="aim-panel" id="aimPanel">
+          <div>
+            <div class="k" id="aimSphere">Наведите или нажмите на точку</div>
+            <div class="p" id="aimPain">Каждая точка — реальная боль педагога, завуча или родителя</div>
+            <div class="s" id="aimSol">Выберите сферу в фильтре ниже, чтобы оставить на радаре только нужные точки</div>
+          </div>
+          <button class="btn btn-accent" id="openAim" type="button" disabled>Открыть решение</button>
+        </div>
+      </div>
+    </section>
+
+    <div class="spheres" id="spheres" aria-label="Сферы радара"></div>
+
+    <section id="catalog" aria-labelledby="hCat">
+      <div class="sec-head">
+        <div>
+          <h2 id="hCat">Каталог болей и решений</h2>
+          <p>Выберите сферу — на радаре и в каталоге останутся только её точки. С телефона удобно просто листать карточки.</p>
+        </div>
+      </div>
+      <div class="filters" id="filters" role="group" aria-label="Фильтр по сферам"></div>
+      <div class="grid" id="grid"></div>
+    </section>
+
+    <section aria-labelledby="hHow">
+      <div class="sec-head"><div><h2 id="hHow">Как это работает</h2></div></div>
+      <div class="steps">
+        <div class="step"><div class="num">01</div><h3>Найдите свою боль</h3><p>Кликните по точке на радаре или выберите карточку в каталоге.</p></div>
+        <div class="step"><div class="num">02</div><h3>Посмотрите решение и демо</h3><p>В карточке — что вы получите, формат и, где есть, публичное демо.</p></div>
+        <div class="step"><div class="num">03</div><h3>Напишите в WhatsApp</h3><p>Кнопка уже содержит сообщение по выбранной боли — останется только отправить.</p></div>
+      </div>
+    </section>
+
+    <section aria-labelledby="hCalc">
+      <div class="sec-head"><div><h2 id="hCalc">Калькулятор экономии времени педагога</h2><p>Прикиньте, сколько вечеров освобождают готовые игры и скиллы SkAi.</p></div></div>
+      <div class="calc">
+        <div>
+          <div class="field">
+            <label for="events">Открытых уроков и мероприятий в месяц <output id="eventsOut" for="events">4</output></label>
+            <input type="range" id="events" min="1" max="12" step="1" value="4">
+          </div>
+          <div class="field">
+            <label for="manual">Часов на подготовку одного мероприятия вручную <output id="manualOut" for="manual">5 ч</output></label>
+            <input type="range" id="manual" min="1" max="12" step="0.5" value="5">
+          </div>
+          <div class="field">
+            <label for="ready">Часов с готовым решением SkAi <output id="readyOut" for="ready">0,5 ч</output></label>
+            <input type="range" id="ready" min="0" max="4" step="0.5" value="0.5">
+          </div>
+          <p class="note">Расчёт примерный: подставьте свои цифры. Готовая игра открывается в браузере, а мастер-скилл помогает собрать свою игру под тему урока.</p>
+        </div>
+        <div class="result" aria-live="polite">
+          <div class="big" id="savedMonth">18 ч</div>
+          <div class="sub">свободного времени в месяц</div>
+          <div class="rows">
+            <div><b id="savedYear">162 ч</b><span>за учебный год (9 месяцев)</span></div>
+            <div><b id="savedEvenings">9</b><span>вечеров по 2 часа в месяц</span></div>
+          </div>
+          <a class="btn btn-wa" id="calcWa" href="https://wa.me/77760221292" target="_blank" rel="noopener">Спросить про готовые решения</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="cta" aria-labelledby="hCta">
+      <h2 id="hCta">Не нашли свою боль на радаре?</h2>
+      <p>Напишите, какой у вас предмет, класс и мероприятие — SkAi подберёт готовое решение или предложит сделать игру под вашу тему.</p>
+      <div class="btns">
+        <a class="btn btn-wa" href="https://wa.me/77760221292?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5!%20%D0%AF%20%D1%81%20%C2%AB%D0%A0%D0%B0%D0%B4%D0%B0%D1%80%D0%B0%20SkAi%C2%BB.%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%BF%D0%BE%D0%B4%D0%BE%D0%B1%D1%80%D0%B0%D1%82%D1%8C%20%D1%80%D0%B5%D1%88%D0%B5%D0%BD%D0%B8%D0%B5%20%D0%BF%D0%BE%D0%B4%20%D0%BC%D0%BE%D0%B9%20%D0%B7%D0%B0%D0%BF%D1%80%D0%BE%D1%81." target="_blank" rel="noopener">Написать в WhatsApp (+7 776 022 12 92)</a>
+        <a class="btn btn-ig" href="https://instagram.com/skaibynadezhda" target="_blank" rel="noopener">Instagram @skaibynadezhda</a>
+      </div>
+      <div class="phone">WhatsApp: +7 776 022 12 92 · Instagram: @skaibynadezhda</div>
+    </section>
+  </main>
+  <footer>© SkAi · Интерактивные обучающие игры, мастер-скиллы и материалы для педагогов</footer>
+</div>
+
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="mTitle" aria-hidden="true">
+  <div class="backdrop" data-close></div>
+  <div class="sheet" id="sheet">
+    <button class="close" type="button" data-close aria-label="Закрыть">×</button>
+    <div class="meta"><span class="sph" id="mSphere"></span><span class="pill" id="mFormat"></span><span class="idx pill" id="mIdx"></span></div>
+    <h3 id="mTitle"></h3>
+    <div class="block pain"><div class="k">Боль</div><p id="mPain"></p></div>
+    <div class="block sol"><div class="k">Решение SkAi</div><p id="mSol"></p></div>
+    <div class="facts">
+      <div class="fact"><div class="k">Формат</div><b id="mFmt"></b></div>
+      <div class="fact"><div class="k">Сколько времени</div><b id="mTime"></b></div>
+      <div class="fact"><div class="k">Что нужно</div><b id="mNeed"></b></div>
+    </div>
+    <div class="btns">
+      <a class="btn btn-wa" id="mWa" href="#" target="_blank" rel="noopener">Заказать / узнать цену в WhatsApp</a>
+      <a class="btn btn-ghost" id="mDemo" href="#" target="_blank" rel="noopener">Посмотреть демо / подробнее</a>
+    </div>
+    <div class="nav"><button type="button" id="mPrev">← Предыдущая</button><button type="button" id="mNext">Следующая →</button></div>
+  </div>
+</div>
+
+<script>
+(function () {
+  'use strict';
+  var WA = 'https://wa.me/77760221292';
+
+  var SPHERES = [
+    {id:'lesson', name:'Открытые уроки и Неделя ЕМЦ', short:'Открытые уроки и ЕМЦ', icon:'🎤', color:'#ffb547'},
+    {id:'skill', name:'Мастер-скиллы SkAi (делай сам с ИИ)', short:'Мастер-скиллы', icon:'✨', color:'#b388ff'},
+    {id:'subject', name:'Информатика, география и ЕНТ', short:'Информатика и ЕНТ', icon:'🧭', color:'#3fd8ff'},
+    {id:'print', name:'Игры без интернета (печатные и настольные)', short:'Настольные игры', icon:'🎲', color:'#ff7a8a'},
+    {id:'admin', name:'Завучам и администрации школ', short:'Завучам', icon:'📋', color:'#6ea8ff'},
+    {id:'income', name:'Допдоход педагога и уникальные подарки', short:'Допдоход и подарки', icon:'🎁', color:'#5ef2a0'}
+  ];
+
+  var P = [
+    // 1. Открытые уроки и Неделя ЕМЦ
+    {s:'lesson', pain:'Завтра открытый урок / комиссия, а нужна вау-активность',
+      voice:'«Завтра открытый урок, придёт комиссия, а у меня опять презентация со слайдами…»',
+      sol:'Командные HTML-игры для интерактивной доски: две или несколько команд соревнуются, отвечают на вопросы по вашей теме и видят счёт на большом экране. Ничего не нужно устанавливать — игра открывается в браузере.',
+      product:'Командные HTML-игры для интерактивной доски', format:'HTML-игра', time:'Готовая игра — открыть и играть за пару минут', need:'Ноутбук и интерактивная доска или проектор',
+      demo:'https://sn208824-maker.github.io/igry/it-hub-skai/'},
+    {s:'lesson', pain:'Дети отвлекаются в телефоны и не включаются в тему',
+      voice:'«Половина класса в телефонах, тема проходит мимо них…»',
+      sol:'Онлайн 3D-гонки с живым рейтингом класса: учитель открывает заезд на доске, ученики входят по QR-коду или ссылке и отвечают со своих телефонов. Можно выбрать локацию и транспорт, задания рассчитаны на 2–11 классы.',
+      product:'Онлайн 3D-гонки с живым рейтингом класса', format:'HTML-игра (онлайн)', time:'Класс подключается по QR-коду за минуту', need:'Интернет, экран учителя и телефоны учеников'},
+    {s:'lesson', pain:'Нужна игра на Неделю ЕМЦ сразу на разные классы',
+      voice:'«Неделя ЕМЦ на носу, а мероприятия нужны сразу для разных классов и предметов…»',
+      sol:'Готовые игры и викторины по математике, информатике, физике, географии, биологии и химии — под разные классы и форматы предметной недели.',
+      product:'Игры и викторины для Недели ЕМЦ', format:'HTML-игра / Комплект', time:'Готовые игры — запуск за пару минут', need:'Компьютер и экран; для части игр интернет',
+      demo:'https://emc-quest.apps.grok.bot/'},
+    {s:'lesson', pain:'Устал(а) от скучных тестов в презентациях',
+      voice:'«Опять тест в презентации? Дети уже зевают на третьем слайде…»',
+      sol:'Интерактивная игра-виммельбух, где вся тема спрятана на одной большой картинке, и 3D-градостроитель, где класс строит город, отвечая на вопросы, — всё прямо в браузере.',
+      product:'Игра-виммельбух и 3D-градостроитель', format:'HTML-игра', time:'Запуск в браузере за пару минут', need:'Компьютер и экран или проектор'},
+    {s:'lesson', pain:'Нужен игровой квест на классный час или предметную неделю',
+      voice:'«Хочу квест на классный час, но придумывать сюжет и задания некогда…»',
+      sol:'Интерактивные веб-квесты и Escape Room на любой предмет: сюжет, станции, загадки и замки, которые открываются за правильные ответы.',
+      product:'Интерактивные веб-квесты и Escape Room', format:'HTML-игра', time:'Готовый квест — запуск за пару минут', need:'Компьютер и экран',
+      demo:'https://sn208824-maker.github.io/igry/qazaq-culture-quest-skai/'},
+
+    // 2. Мастер-скиллы
+    {s:'skill', pain:'Хочу делать крутые 3D-игры и квесты сам(а), но ИИ выдаёт кривой код',
+      voice:'«Прошу нейросеть сделать игру, а она выдаёт кривой код, который не запускается…»',
+      sol:'Мастер-скилл «Мастер создания интерактивных и настольных игр»: готовая инструкция для нейросети, по которой она собирает интерактивные веб-игры и печатные настольные игры под вашу тему. В комплекте памятка учителю.',
+      product:'Мастер-скилл «Мастер создания интерактивных и настольных игр»', format:'Мастер-скилл', time:'Своя игра — за один вечер', need:'Любая нейросеть: ChatGPT, Claude, Gemini, Grok или DeepSeek',
+      demo:'https://sn208824-maker.github.io/igry/skill-master-igr-skai/'},
+    {s:'skill', pain:'Мечтаю собирать детективные и учебные квесты за 10 минут',
+      voice:'«Хочу делать квесты сама, быстро, а не сидеть над ними выходные…»',
+      sol:'Мастер-скилл «Конструктор интерактивных квестов»: нейросеть собирает детективные, учебные квесты и Escape Room с уликами, замками и звуком по вашему запросу.',
+      product:'Мастер-скилл «Конструктор интерактивных квестов»', format:'Мастер-скилл', time:'Квест — примерно за 10–20 минут', need:'Любая нейросеть и тема вашего урока',
+      demo:'https://sn208824-maker.github.io/igry/skill-konstruktor-kvestov-skai/'},
+    {s:'skill', pain:'Хочу командную 3D-игру «Построй свой город» под свой предмет',
+      voice:'«Видела командную 3D-игру “Построй свой город” — хочу такую же под свой предмет…»',
+      sol:'Мастер-скилл «Построй свой город»: создаёт командную 3D-игру-градостроитель с вопросами по вашему предмету, а также печатный комплект.',
+      product:'Мастер-скилл «Построй свой город»', format:'Мастер-скилл', time:'Своя версия игры — за один вечер', need:'Любая нейросеть и список вопросов по теме',
+      demo:'https://sn208824-maker.github.io/igry/skill-postroy-gorod-skai/'},
+    {s:'skill', pain:'Нужна учебная 3D-гонка под любые свои вопросы',
+      voice:'«Хочу 3D-гонку, где машины едут вперёд за правильные ответы на мои вопросы…»',
+      sol:'Мастер-скилл «Учебная 3D игра-гонка SkAi»: собирает учебную 3D-гонку под ваши вопросы — аркадный заезд и командную гонку. После ответа гонка продолжается сама, без лишних кнопок.',
+      product:'Мастер-скилл «Учебная 3D игра-гонка SkAi»', format:'Мастер-скилл', time:'Своя гонка — за один вечер', need:'Любая нейросеть и ваши вопросы',
+      demo:'https://sn208824-maker.github.io/igry/skill-igra-gonka-skai/'},
+
+    // 3. Информатика, география и ЕНТ
+    {s:'subject', pain:'Подготовка к ЕНТ по географии превратилась в зубрёжку',
+      voice:'«Готовимся к ЕНТ по географии, а дети просто зубрят и быстро всё забывают…»',
+      sol:'Тренажёр ЕНТ по географии: 34 варианта в формате теста, ученик сразу видит результат и может пройти вариант ещё раз.',
+      product:'Тренажёр ЕНТ по географии (34 варианта)', format:'HTML-тренажёр', time:'Вариант — за одно занятие или дома', need:'Компьютер, планшет или телефон'},
+    {s:'subject', pain:'Шестиклассники путаются в промышленной карте Казахстана',
+      voice:'«Шестиклассники никак не запоминают, где какая промышленность на карте Казахстана…»',
+      sol:'3D-игра «Построй промышленную карту Казахстана» для 6 класса: ученики размещают объекты промышленности на карте и запоминают их через действие.',
+      product:'3D-игра «Построй промышленную карту Казахстана» (6 класс)', format:'HTML-игра (3D)', time:'Игра на уроке — 10–20 минут', need:'Компьютер и экран',
+      demo:'https://prom-karta-kazakhstana-6.deed.page/'},
+    {s:'subject', pain:'Нужна командная игра по экологии для 10 класса',
+      voice:'«По экологии Казахстана в 10 классе нужна командная игра, а не доклад…»',
+      sol:'Командная игра «Экологические проблемы Казахстана» для 10 класса: команды соревнуются и разбирают экологические проблемы через игровые задания.',
+      product:'Командная игра «Экологические проблемы Казахстана» (10 класс)', format:'HTML-игра', time:'Игра на весь урок или его часть', need:'Компьютер и экран или проектор',
+      demo:'https://ekologiya-kazakhstana-10.deed.page/'},
+    {s:'subject', pain:'Скучная теория по информатике и ИИ в 1–11 классах',
+      voice:'«Теория по информатике и ИИ скучная, дети слушают, но не запоминают…»',
+      sol:'Интерактивные тренажёры и игры по информатике, цифровой грамотности и ИИ для 1–11 классов: аркады, атласы, парные карточки и командные игры.',
+      product:'Тренажёры и игры по информатике и цифровой грамотности', format:'HTML-игра / Комплект', time:'Игра на уроке — 5–15 минут', need:'Компьютер, планшет или интерактивная доска',
+      demo:'https://sn208824-maker.github.io/igry/info-cg-pack-rk/'},
+
+    // 4. Печатные и настольные
+    {s:'print', pain:'В кабинете нет интернета или интерактивной доски',
+      voice:'«В кабинете нет интернета, доска обычная — а хочется игру…»',
+      sol:'Печатная настольная игра «Код будущего: Информатика и ИИ»: распечатал, раздал командам — и играй. Интернет и техника не нужны.',
+      product:'Печатная настольная игра «Код будущего: Информатика и ИИ»', format:'Печатная игра', time:'Распечатать и подготовить за 10–15 минут', need:'Принтер, бумага и фишки'},
+    {s:'print', pain:'Нужна профориентационная игра, чтобы дети реально запомнили профессии',
+      voice:'«Профориентация проходит формально — дети слушают и забывают…»',
+      sol:'Настольная и интерактивная игра «Профессии цифровой эпохи»: дети знакомятся с профессиями будущего через игру, примерку образов и задания.',
+      product:'Игра «Профессии цифровой эпохи» (настольная и интерактивная)', format:'Печатная игра / HTML-игра', time:'Игра на классный час', need:'Принтер для настольной версии или компьютер для интерактивной'},
+    {s:'print', pain:'Хочу настольную игру-стратегию для группы продлёнки или кружка',
+      voice:'«На продлёнке и в кружке нужна настольная игра-стратегия, чтобы занять детей с пользой…»',
+      sol:'Настольные версии игр «Построй свой город» и предметных квестов: стратегия с карточками, заданиями и развитием своего города без экрана.',
+      product:'Настольные версии «Построй свой город» и предметных квестов', format:'Печатная игра', time:'Подготовка — распечатать за 10–15 минут', need:'Принтер, бумага и фишки'},
+
+    // 5. Завучам и администрации
+    {s:'admin', pain:'Тону в ВШК, отчётах и планировании на весь учебный год',
+      voice:'«ВШК, отчёты, планы на год — всё в разных файлах, ничего не успеваю…»',
+      sol:'Трекер-планер завуча и педагога 2027: отдельные удобные таблицы для педагога и для завуча — планы, контроль и отчёты в одном месте.',
+      product:'Трекер-планер завуча и педагога 2027', format:'Таблица-планер', time:'Заполнить план — за один вечер', need:'Excel или Google Таблицы'},
+    {s:'admin', pain:'Нужен полный порядок в документах по кибербезопасности и персональным данным',
+      voice:'«Проверка спросит документы по кибербезопасности и персональным данным, а у нас всё разрозненно…»',
+      sol:'Готовый школьный пакет документов и памяток по кибербезопасности и персональным данным для школ Казахстана, включая форму согласия родителей.',
+      product:'Школьный пакет по кибербезопасности и персональным данным (РК)', format:'Комплект', time:'Адаптировать под школу — за пару часов', need:'Word и данные вашей школы',
+},
+    {s:'admin', pain:'Скоро ОЗП / аттестация, непонятно как системно готовиться',
+      voice:'«Скоро ОЗП и аттестация, а как готовиться системно — непонятно…»',
+      sol:'Структурированные материалы и тренажёры для подготовки к ОЗП: темы по порядку, задания для самопроверки и понятный план подготовки.',
+      product:'Материалы и тренажёры для подготовки к ОЗП', format:'Комплект / HTML-тренажёр', time:'Заниматься по плану небольшими блоками', need:'Компьютер или телефон'},
+    {s:'admin', pain:'Трачу вечера на шаблонные приказы и кадровые проверки',
+      voice:'«Вечера уходят на однотипные приказы и подготовку к кадровым проверкам…»',
+      sol:'Удобные школьные конструкторы и чек-листы для администрации: шаблоны приказов и проверка кадровых документов по шагам.',
+      product:'Школьные конструкторы и чек-листы для администрации', format:'Комплект', time:'Приказ или проверка — за минуты вместо вечера', need:'Компьютер и браузер'},
+
+    // 6. Допдоход и подарки
+    {s:'income', pain:'Хочу продавать свои методические игры и материалы, но не знаю с чего начать',
+      voice:'«Делаю хорошие материалы, хочу их продавать, но не знаю, с чего начать…»',
+      sol:'Универсальные мастер-скиллы SkAi и генератор промптов под 5 форматов игр: делаете свои игры под разные предметы и классы и собираете из них продукты для коллег.',
+      product:'Мастер-скиллы SkAi + генератор промптов для 5 форматов игр', format:'Мастер-скилл', time:'Первая своя игра — за один вечер', need:'Любая нейросеть и идеи ваших уроков',
+      demo:'https://sn208824-maker.github.io/igry/skill-master-igr-skai/'},
+    {s:'income', pain:'Хочу вести экспертный блог педагога без страха камеры и долгого монтажа',
+      voice:'«Хочу вести блог, но боюсь камеры и не умею долго монтировать…»',
+      sol:'Готовые идеи контента и демонстрации интерактивных игр с экрана: показываете игру, её механику и результат урока — снимать можно без лица.',
+      product:'Идеи контента и демонстрации игр SkAi для блога', format:'Комплект', time:'Ролик с экрана — за 15–30 минут', need:'Телефон или запись экрана'},
+    {s:'income', pain:'Нужен необычный подарок выпускникам, коллеге или семье',
+      voice:'«Хочу подарить выпускникам или коллеге что-то необычное и личное…»',
+      sol:'Персональные фотокниги и Travel Book: фотографии собираются в тематический макет, а «оживающие» фото открываются по QR-коду на странице.',
+      product:'Персональные фотокниги и Travel Book с QR-кодом', format:'Комплект (печатный макет)', time:'Макет — от одного вечера, печать по срокам типографии', need:'Ваши фотографии'},
+    {s:'income', pain:'Нет времени собирать материалы по крупицам из десятка сайтов',
+      voice:'«Нет времени искать материалы по десятку сайтов — подскажите, что взять…»',
+      sol:'Подбор готового комплекта SkAi под ваш предмет, класс и бюджет: напишите в WhatsApp, и за 5 минут получите варианты под вашу задачу.',
+      product:'Подбор комплекта SkAi под предмет, класс и бюджет', format:'Комплект', time:'Подбор — около 5 минут в WhatsApp', need:'Предмет, класс и задача'}
+  ];
+
+  var sphereById = {};
+  SPHERES.forEach(function (s) { sphereById[s.id] = s; });
+  P.forEach(function (p, i) { p.i = i; p.n = i + 1; });
+
+  var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var radar = document.getElementById('radar');
+  var canvas = document.getElementById('scope');
+  var ctx = canvas.getContext('2d');
+  var filter = 'all';
+  var aimed = null;      // index currently shown in the aim panel
+  var locked = null;     // index selected by click
+  var detected = [];
+  var dots = [];
+
+  // ---- positions: each sphere occupies a 60° sector ----
+  (function place() {
+    var groups = {};
+    P.forEach(function (p) { (groups[p.s] = groups[p.s] || []).push(p); });
+    SPHERES.forEach(function (s, si) {
+      var list = groups[s.id];
+      var start = -90 + si * 60;
+      list.forEach(function (p, k) {
+        var n = list.length;
+        var frac = n === 1 ? 0.5 : (k + 0.5) / n;
+        var ang = start + 9 + frac * 42 + (k % 2 ? 2 : -2);
+        var rad = [0.40, 0.66, 0.50, 0.80, 0.60][k % 5];
+        if (n === 3) rad = [0.46, 0.74, 0.56][k];
+        if (n === 4) rad = [0.42, 0.72, 0.52, 0.82][k];
+        var a = ang * Math.PI / 180;
+        p.x = 50 + Math.cos(a) * rad * 44;
+        p.y = 50 + Math.sin(a) * rad * 44;
+        p.ang = (ang + 360) % 360;
+      });
+      s.labelAng = (start + 30) * Math.PI / 180;
+    });
+  })();
+
+  // ---- dots ----
+  P.forEach(function (p) {
+    var b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'dot';
+    b.style.left = p.x + '%';
+    b.style.top = p.y + '%';
+    b.style.setProperty('--c', sphereById[p.s].color);
+    b.style.setProperty('--d', (p.i * 0.23).toFixed(2) + 's');
+    b.setAttribute('aria-label', 'Точка ' + p.n + ': ' + p.pain);
+    b.innerHTML = '<span class="core"></span><span class="n">' + p.n + '</span>';
+    b.addEventListener('mouseenter', function () { if (locked === null) showAim(p.i, false); });
+    b.addEventListener('focus', function () { if (locked === null) showAim(p.i, false); });
+    b.addEventListener('click', function () {
+      if (locked === p.i) { openModal(p.i); }
+      else { locked = p.i; showAim(p.i, true); }
+    });
+    radar.appendChild(b);
+    dots.push(b);
+  });
+  SPHERES.forEach(function (s) {
+    var l = document.createElement('span');
+    l.className = 'sector-label';
+    l.style.setProperty('--c', s.color);
+    var lx = 50 + Math.cos(s.labelAng) * 47, ly = 50 + Math.sin(s.labelAng) * 47;
+    l.style.left = Math.max(12, Math.min(88, lx)) + '%';
+    l.style.top = Math.max(3, Math.min(97, ly)) + '%';
+    l.textContent = s.short;
+    radar.appendChild(l);
+  });
+
+  function visible(p) { return filter === 'all' || p.s === filter; }
+
+  function showAim(i, isLock) {
+    var p = P[i];
+    var s = sphereById[p.s];
+    aimed = i;
+    var panel = document.getElementById('aimPanel');
+    panel.style.setProperty('--c', s.color);
+    document.getElementById('aimSphere').textContent = (isLock ? 'В прицеле · точка ' + p.n + ' · ' : 'Точка ' + p.n + ' · ') + s.name;
+    document.getElementById('aimPain').textContent = p.pain;
+    document.getElementById('aimSol').textContent = isLock ? 'Нажмите точку ещё раз или кнопку «Открыть решение»' : 'Решение: ' + p.product;
+    var btn = document.getElementById('openAim');
+    btn.disabled = false;
+    dots.forEach(function (d, k) { d.classList.toggle('aim', k === i); });
+    setTicker(p);
+  }
+
+  document.getElementById('openAim').addEventListener('click', function () {
+    if (aimed !== null) openModal(aimed);
+  });
+
+  // ---- ticker ----
+  var tickerEl = document.getElementById('ticker');
+  var tickIdx = 0;
+  function setTicker(p) {
+    tickerEl.style.opacity = 0;
+    setTimeout(function () { tickerEl.textContent = p.pain + ' → ' + p.product; tickerEl.style.opacity = 1; }, 180);
+  }
+  function tick() {
+    if (locked !== null) return;
+    var list = P.filter(visible);
+    if (!list.length) return;
+    tickIdx = (tickIdx + 1) % list.length;
+    setTicker(list[tickIdx]);
+  }
+  setTicker(P[0]);
+  if (!reduceMotion) setInterval(tick, 3200);
+
+  // ---- canvas radar ----
+  var size = 0, dpr = 1;
+  function resize() {
+    dpr = Math.min(window.devicePixelRatio || 1, 2);
+    size = radar.clientWidth;
+    canvas.width = Math.round(size * dpr);
+    canvas.height = Math.round(size * dpr);
+  }
+  window.addEventListener('resize', resize);
+  resize();
+
+  var sweep = -Math.PI / 2;
+  var last = performance.now();
+  function draw(now) {
+    var dt = Math.min(0.05, (now - last) / 1000); last = now;
+    if (!reduceMotion) sweep += dt * 0.9;
+    var w = canvas.width, c = w / 2, R = w * 0.46;
+    ctx.setTransform(1, 0, 0, 1, 0, 0);
+    ctx.clearRect(0, 0, w, w);
+
+    // disc
+    var g = ctx.createRadialGradient(c, c, 0, c, c, R);
+    g.addColorStop(0, 'rgba(30,48,110,.55)');
+    g.addColorStop(0.7, 'rgba(12,20,52,.55)');
+    g.addColorStop(1, 'rgba(6,10,30,.2)');
+    ctx.beginPath(); ctx.arc(c, c, R, 0, Math.PI * 2); ctx.fillStyle = g; ctx.fill();
+
+    // sector wedges
+    SPHERES.forEach(function (s, si) {
+      var a0 = (-90 + si * 60) * Math.PI / 180, a1 = a0 + Math.PI / 3;
+      var active = filter === 'all' || filter === s.id;
+      ctx.beginPath(); ctx.moveTo(c, c); ctx.arc(c, c, R, a0, a1); ctx.closePath();
+      ctx.fillStyle = hexA(s.color, active ? 0.07 : 0.015); ctx.fill();
+      ctx.beginPath(); ctx.moveTo(c, c); ctx.lineTo(c + Math.cos(a0) * R, c + Math.sin(a0) * R);
+      ctx.strokeStyle = 'rgba(150,180,255,.16)'; ctx.lineWidth = 1 * dpr; ctx.stroke();
+    });
+
+    // rings
+    for (var k = 1; k <= 4; k++) {
+      ctx.beginPath(); ctx.arc(c, c, R * k / 4, 0, Math.PI * 2);
+      ctx.strokeStyle = k === 4 ? 'rgba(94,242,214,.55)' : 'rgba(140,170,255,.22)';
+      ctx.lineWidth = (k === 4 ? 2 : 1) * dpr; ctx.stroke();
+    }
+    // ticks
+    for (var t = 0; t < 72; t++) {
+      var a = t * Math.PI / 36, len = (t % 6 === 0 ? 10 : 5) * dpr;
+      ctx.beginPath(); ctx.moveTo(c + Math.cos(a) * R, c + Math.sin(a) * R);
+      ctx.lineTo(c + Math.cos(a) * (R - len), c + Math.sin(a) * (R - len));
+      ctx.strokeStyle = 'rgba(160,200,255,.35)'; ctx.lineWidth = 1 * dpr; ctx.stroke();
+    }
+    // cross
+    ctx.strokeStyle = 'rgba(140,170,255,.14)'; ctx.lineWidth = 1 * dpr;
+    ctx.beginPath(); ctx.moveTo(c - R, c); ctx.lineTo(c + R, c); ctx.moveTo(c, c - R); ctx.lineTo(c, c + R); ctx.stroke();
+
+    // sweep trail
+    ctx.save();
+    ctx.beginPath(); ctx.arc(c, c, R, 0, Math.PI * 2); ctx.clip();
+    var trail = Math.PI / 3.2;
+    var steps = 40;
+    for (var j = 0; j < steps; j++) {
+      var f = j / steps;
+      var a1 = sweep - trail * f, a2 = sweep - trail * (f + 1 / steps) - 0.01;
+      ctx.beginPath(); ctx.moveTo(c, c); ctx.arc(c, c, R, a2, a1); ctx.closePath();
+      ctx.fillStyle = 'rgba(94,242,214,' + (0.26 * (1 - f)).toFixed(3) + ')'; ctx.fill();
+    }
+    ctx.beginPath(); ctx.moveTo(c, c); ctx.lineTo(c + Math.cos(sweep) * R, c + Math.sin(sweep) * R);
+    ctx.strokeStyle = 'rgba(190,255,240,.95)'; ctx.lineWidth = 2 * dpr;
+    ctx.shadowColor = 'rgba(94,242,214,.9)'; ctx.shadowBlur = 14 * dpr; ctx.stroke();
+    ctx.restore();
+
+    // detection: beam passes a dot
+    var sd = ((sweep * 180 / Math.PI) % 360 + 360) % 360;
+    P.forEach(function (p) {
+      var diff = (sd - p.ang + 360) % 360;
+      if (diff < 4 && visible(p)) detected[p.i] = now;
+    });
+    P.forEach(function (p) {
+      if (!detected[p.i] || !visible(p)) return;
+      var age = (now - detected[p.i]) / 1400;
+      if (age > 1) return;
+      var x = p.x / 100 * w, y = p.y / 100 * w;
+      ctx.beginPath(); ctx.arc(x, y, (10 + age * 26) * dpr, 0, Math.PI * 2);
+      ctx.strokeStyle = hexA(sphereById[p.s].color, 0.8 * (1 - age)); ctx.lineWidth = 2 * dpr; ctx.stroke();
+    });
+
+    // center
+    ctx.beginPath(); ctx.arc(c, c, 5 * dpr, 0, Math.PI * 2); ctx.fillStyle = '#dffff8'; ctx.fill();
+
+    requestAnimationFrame(draw);
+  }
+  function hexA(hex, a) {
+    var n = parseInt(hex.slice(1), 16);
+    return 'rgba(' + (n >> 16) + ',' + ((n >> 8) & 255) + ',' + (n & 255) + ',' + a + ')';
+  }
+  requestAnimationFrame(draw);
+
+  // counter animation
+  (function countUp() {
+    var el = document.getElementById('counter');
+    if (reduceMotion) { el.textContent = '24/24'; return; }
+    var v = 0; el.textContent = '0/24';
+    var t = setInterval(function () { v++; el.textContent = v + '/24'; if (v >= 24) clearInterval(t); }, 70);
+  })();
+
+  // ---- filters, spheres, catalog ----
+  var filtersEl = document.getElementById('filters');
+  var spheresEl = document.getElementById('spheres');
+  var grid = document.getElementById('grid');
+
+  function chip(id, name, color, count) {
+    var b = document.createElement('button');
+    b.type = 'button'; b.className = 'chip'; b.dataset.f = id;
+    if (color) b.style.setProperty('--c', color);
+    b.setAttribute('aria-pressed', String(filter === id));
+    b.innerHTML = '<i></i>' + esc(name) + ' <span class="cnt">' + count + '</span>';
+    b.addEventListener('click', function () { setFilter(id); });
+    return b;
+  }
+  function buildFilters() {
+    filtersEl.innerHTML = '';
+    filtersEl.appendChild(chip('all', 'Все сферы', '#ffffff', P.length));
+    SPHERES.forEach(function (s) {
+      filtersEl.appendChild(chip(s.id, s.name, s.color, P.filter(function (p) { return p.s === s.id; }).length));
+    });
+  }
+  SPHERES.forEach(function (s) {
+    var b = document.createElement('button');
+    b.type = 'button'; b.className = 'sph-card'; b.style.setProperty('--c', s.color);
+    var cnt = P.filter(function (p) { return p.s === s.id; }).length;
+    b.innerHTML = '<span class="ic">' + s.icon + '</span><b>' + esc(s.name) + '</b><span>' + cnt + ' ' + plural(cnt, 'боль', 'боли', 'болей') + ' · показать</span>';
+    b.addEventListener('click', function () { setFilter(s.id); document.getElementById('catalog').scrollIntoView({behavior: reduceMotion ? 'auto' : 'smooth'}); });
+    spheresEl.appendChild(b);
+  });
+
+  function setFilter(id) {
+    filter = id;
+    locked = null;
+    buildFilters();
+    dots.forEach(function (d, k) { d.classList.toggle('dim', !visible(P[k])); d.classList.remove('aim'); });
+    var list = P.filter(visible);
+    document.getElementById('counter').textContent = list.length + '/24';
+    if (list.length) setTicker(list[0]);
+    aimed = null;
+    document.getElementById('aimSphere').textContent = id === 'all' ? 'Наведите или нажмите на точку' : sphereById[id].name;
+    document.getElementById('aimPain').textContent = id === 'all' ? 'Каждая точка — реальная боль педагога, завуча или родителя' : 'На радаре ' + list.length + ' ' + plural(list.length, 'точка', 'точки', 'точек') + ' этой сферы';
+    document.getElementById('aimSol').textContent = 'Выберите точку, чтобы увидеть решение';
+    document.getElementById('openAim').disabled = true;
+    renderGrid();
+  }
+
+  function renderGrid() {
+    grid.innerHTML = '';
+    P.filter(visible).forEach(function (p) {
+      var s = sphereById[p.s];
+      var c = document.createElement('button');
+      c.type = 'button'; c.className = 'card'; c.style.setProperty('--c', s.color);
+      c.innerHTML = '<div class="meta"><span class="sph">' + esc(s.name) + '</span><span class="idx">#' + String(p.n).padStart(2, '0') + '</span></div>' +
+        '<h3>' + esc(p.pain) + '</h3>' +
+        '<p class="sol">' + esc(p.product) + '</p>' +
+        '<div class="foot"><span class="pill">' + esc(p.format) + '</span><span class="more">Открыть решение →</span></div>';
+      c.addEventListener('click', function () { openModal(p.i); });
+      grid.appendChild(c);
+    });
+  }
+
+  // ---- modal ----
+  var modal = document.getElementById('modal');
+  var current = 0, lastFocus = null;
+  function waLink(p) {
+    var text = 'Здравствуйте! Я с «Радара SkAi». Интересует решение: ' + p.product + '. Моя ситуация: «' + p.pain + '». Подскажите, пожалуйста, цену и условия.';
+    return WA + '?text=' + encodeURIComponent(text);
+  }
+  function openModal(i) {
+    current = i;
+    var p = P[i], s = sphereById[p.s];
+    document.getElementById('sheet').style.setProperty('--c', s.color);
+    document.getElementById('mSphere').textContent = s.icon + ' ' + s.name;
+    document.getElementById('mFormat').textContent = p.format;
+    document.getElementById('mIdx').textContent = '#' + String(p.n).padStart(2, '0') + ' / 24';
+    document.getElementById('mTitle').textContent = p.product;
+    document.getElementById('mPain').textContent = p.voice;
+    document.getElementById('mSol').textContent = p.sol;
+    document.getElementById('mFmt').textContent = p.format;
+    document.getElementById('mTime').textContent = p.time;
+    document.getElementById('mNeed').textContent = p.need;
+    document.getElementById('mWa').href = waLink(p);
+    var demo = document.getElementById('mDemo');
+    if (p.demo) { demo.href = p.demo; demo.style.display = ''; }
+    else { demo.removeAttribute('href'); demo.style.display = 'none'; }
+    if (!modal.classList.contains('open')) {
+      lastFocus = document.activeElement;
+      modal.classList.add('open');
+      modal.setAttribute('aria-hidden', 'false');
+      document.body.style.overflow = 'hidden';
+    }
+    modal.querySelector('.close').focus();
+  }
+  function closeModal() {
+    modal.classList.remove('open');
+    modal.setAttribute('aria-hidden', 'true');
+    document.body.style.overflow = '';
+    if (lastFocus && lastFocus.focus) lastFocus.focus();
+  }
+  function step(dir) {
+    var list = P.filter(visible);
+    var pos = list.indexOf(P[current]);
+    pos = (pos + dir + list.length) % list.length;
+    openModal(list[pos].i);
+  }
+  modal.addEventListener('click', function (e) { if (e.target.hasAttribute('data-close')) closeModal(); });
+  document.getElementById('mPrev').addEventListener('click', function () { step(-1); });
+  document.getElementById('mNext').addEventListener('click', function () { step(1); });
+  document.addEventListener('keydown', function (e) {
+    if (!modal.classList.contains('open')) return;
+    if (e.key === 'Escape') closeModal();
+    if (e.key === 'ArrowRight') step(1);
+    if (e.key === 'ArrowLeft') step(-1);
+    if (e.key === 'Tab') {
+      var f = Array.prototype.filter.call(modal.querySelectorAll('button, a[href]'), function (el) { return el.offsetParent !== null; });
+      if (!f.length) return;
+      var first = f[0], lastEl = f[f.length - 1];
+      if (e.shiftKey && document.activeElement === first) { e.preventDefault(); lastEl.focus(); }
+      else if (!e.shiftKey && document.activeElement === lastEl) { e.preventDefault(); first.focus(); }
+    }
+  });
+
+  // ---- calculator ----
+  var ev = document.getElementById('events'), man = document.getElementById('manual'), rea = document.getElementById('ready');
+  function fmt(n) { return (Math.round(n * 10) / 10).toString().replace('.', ','); }
+  function calc() {
+    var e = +ev.value, m = +man.value, r = Math.min(+rea.value, m);
+    document.getElementById('eventsOut').textContent = e;
+    document.getElementById('manualOut').textContent = fmt(m) + ' ч';
+    document.getElementById('readyOut').textContent = fmt(r) + ' ч';
+    var month = Math.max(0, e * (m - r));
+    document.getElementById('savedMonth').textContent = fmt(month) + ' ч';
+    document.getElementById('savedYear').textContent = fmt(month * 9) + ' ч';
+    document.getElementById('savedEvenings').textContent = fmt(month / 2);
+    document.getElementById('calcWa').href = WA + '?text=' + encodeURIComponent('Здравствуйте! Я с «Радара SkAi». У меня около ' + e + ' открытых уроков и мероприятий в месяц, хочу узнать про готовые игры и скиллы SkAi и цены.');
+  }
+  [ev, man, rea].forEach(function (el) { el.addEventListener('input', calc); });
+  calc();
+
+  function esc(s) { return String(s).replace(/[&<>"']/g, function (ch) { return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]; }); }
+  function plural(n, a, b, c) { var n10 = n % 10, n100 = n % 100; if (n10 === 1 && n100 !== 11) return a; if (n10 >= 2 && n10 <= 4 && (n100 < 10 || n100 >= 20)) return b; return c; }
+
+  buildFilters();
+  renderGrid();
+})();
+</script>
+</body>
+</html>
