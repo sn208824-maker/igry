@@ -1,0 +1,1197 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SkAi — Курс «Claude для директоров и заместителей школы»</title>
+<meta name="description" content="Практический курс SkAi по работе с Claude для директоров и заместителей общеобразовательных школ Республики Казахстан (2027).">
+<style>
+  :root {
+    --navy-950: #060e1f;
+    --navy-900: #0b162c;
+    --navy-800: #122342;
+    --navy-700: #1c3259;
+    --navy-600: #274472;
+    --gold-500: #d4af37;
+    --gold-400: #e8c75a;
+    --gold-300: #f6e08c;
+    --cyan-500: #06b6d4;
+    --cyan-400: #22d3ee;
+    --cyan-300: #67e8f9;
+    --bg-main: #071124;
+    --card-bg: rgba(15, 29, 58, 0.86);
+    --card-border: rgba(212, 175, 55, 0.22);
+    --card-border-cyan: rgba(34, 211, 238, 0.28);
+    --text-main: #f1f5f9;
+    --text-muted: #9fb0cc;
+    --success: #22c55e;
+    --danger: #f43f5e;
+    --radius: 16px;
+    --shadow: 0 18px 45px rgba(2, 6, 23, 0.45);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: 'Inter', 'Segoe UI', system-ui, -apple-system, Roboto, sans-serif;
+    background:
+      radial-gradient(1200px 600px at 15% -10%, rgba(34, 211, 238, 0.13), transparent 60%),
+      radial-gradient(900px 500px at 90% 5%, rgba(212, 175, 55, 0.12), transparent 55%),
+      linear-gradient(180deg, var(--navy-950) 0%, var(--navy-900) 100%);
+    color: var(--text-main);
+    line-height: 1.65;
+    min-height: 100vh;
+  }
+
+  /* Layout */
+  .app-shell {
+    display: grid;
+    grid-template-columns: 300px 1fr;
+    min-height: 100vh;
+  }
+
+  /* Sidebar */
+  .sidebar {
+    background: rgba(6, 14, 31, 0.94);
+    border-right: 1px solid var(--card-border);
+    padding: 20px 16px 28px;
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    z-index: 40;
+  }
+  .sidebar::-webkit-scrollbar { width: 6px; }
+  .sidebar::-webkit-scrollbar-thumb { background: rgba(212,175,55,0.28); border-radius: 6px; }
+
+  .brand-box {
+    padding: 14px 14px 16px;
+    border-radius: 14px;
+    background: linear-gradient(135deg, rgba(18,35,66,0.95), rgba(11,22,44,0.95));
+    border: 1px solid rgba(212, 175, 55, 0.35);
+    position: relative;
+    overflow: hidden;
+  }
+  .brand-box::after {
+    content: "";
+    position: absolute;
+    left: 0; right: 0; bottom: 0; height: 3px;
+    background: linear-gradient(90deg, var(--gold-500), var(--cyan-400), var(--gold-500));
+  }
+  .brand-logo {
+    display: flex; align-items: center; gap: 10px;
+  }
+  .brand-mark {
+    width: 40px; height: 40px; border-radius: 12px;
+    background: linear-gradient(135deg, var(--gold-500), #9e7b18);
+    color: var(--navy-950);
+    font-weight: 900; font-size: 16px; letter-spacing: 0.5px;
+    display: flex; align-items: center; justify-content: center;
+    box-shadow: 0 4px 16px rgba(212,175,55,0.35);
+    flex-shrink: 0;
+  }
+  .brand-title { font-weight: 800; font-size: 15px; color: #fff; line-height: 1.25; }
+  .brand-sub { font-size: 11.5px; color: var(--cyan-300); margin-top: 2px; }
+
+  /* Progress widget */
+  .progress-card {
+    background: rgba(18, 35, 66, 0.65);
+    border: 1px solid rgba(34, 211, 238, 0.22);
+    border-radius: 12px;
+    padding: 12px 14px;
+  }
+  .progress-top {
+    display: flex; justify-content: space-between; align-items: center;
+    font-size: 12.5px; margin-bottom: 8px; color: var(--text-muted);
+  }
+  .progress-pct { color: var(--gold-400); font-weight: 800; font-size: 14px; }
+  .progress-bar-bg {
+    height: 8px; background: rgba(255,255,255,0.08); border-radius: 99px; overflow: hidden;
+  }
+  .progress-bar-fill {
+    height: 100%; width: 0%;
+    background: linear-gradient(90deg, var(--cyan-400), var(--gold-400));
+    border-radius: 99px;
+    transition: width 0.35s ease;
+  }
+
+  .nav-group-label {
+    font-size: 11px; text-transform: uppercase; letter-spacing: 1.1px;
+    color: var(--gold-400); font-weight: 700; padding: 4px 8px 2px;
+  }
+  .nav-list { display: flex; flex-direction: column; gap: 4px; }
+  .nav-btn {
+    width: 100%; text-align: left; border: 1px solid transparent;
+    background: transparent; color: var(--text-muted);
+    padding: 9px 11px; border-radius: 10px; cursor: pointer;
+    font-size: 13px; display: flex; align-items: flex-start; gap: 9px;
+    transition: all 0.18s ease; line-height: 1.35;
+  }
+  .nav-btn:hover {
+    background: rgba(34, 211, 238, 0.08);
+    color: #fff;
+  }
+  .nav-btn.active {
+    background: linear-gradient(135deg, rgba(212, 175, 55, 0.16), rgba(34, 211, 238, 0.12));
+    border-color: rgba(212, 175, 55, 0.45);
+    color: #fff;
+    font-weight: 600;
+  }
+  .nav-dot {
+    width: 20px; height: 20px; border-radius: 6px;
+    background: rgba(255,255,255,0.07);
+    color: var(--text-muted);
+    font-size: 11px; font-weight: 700;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0; margin-top: 1px;
+  }
+  .nav-btn.done .nav-dot {
+    background: rgba(34, 197, 94, 0.22);
+    color: #4ade80;
+    border: 1px solid rgba(34, 197, 94, 0.45);
+  }
+  .nav-btn.active .nav-dot {
+    background: var(--gold-500);
+    color: var(--navy-950);
+  }
+
+  .sidebar-footer {
+    margin-top: auto;
+    padding-top: 12px;
+    border-top: 1px solid rgba(255,255,255,0.08);
+    font-size: 12px;
+    color: var(--text-muted);
+    line-height: 1.5;
+  }
+  .sidebar-footer a { color: var(--cyan-300); text-decoration: none; }
+  .sidebar-footer a:hover { text-decoration: underline; }
+
+  /* Mobile header */
+  .mobile-topbar {
+    display: none;
+    position: sticky; top: 0; z-index: 35;
+    background: rgba(6, 14, 31, 0.96);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--card-border);
+    padding: 12px 16px;
+    align-items: center; justify-content: space-between;
+  }
+  .menu-toggle {
+    background: rgba(212,175,55,0.16);
+    border: 1px solid rgba(212,175,55,0.45);
+    color: var(--gold-300);
+    padding: 8px 12px; border-radius: 10px; font-weight: 700; cursor: pointer;
+  }
+  .overlay {
+    display: none; position: fixed; inset: 0;
+    background: rgba(2,6,23,0.7); z-index: 38;
+  }
+  .overlay.show { display: block; }
+
+  /* Main content */
+  .main-content {
+    padding: 32px 40px 64px;
+    max-width: 1060px;
+    width: 100%;
+    margin: 0 auto;
+  }
+
+  /* Hero */
+  .hero {
+    background: linear-gradient(135deg, rgba(18,35,66,0.95) 0%, rgba(11,22,44,0.95) 60%, rgba(14,47,68,0.9) 100%);
+    border: 1px solid rgba(212,175,55,0.38);
+    border-radius: 22px;
+    padding: 36px 36px 32px;
+    box-shadow: var(--shadow);
+    position: relative;
+    overflow: hidden;
+    margin-bottom: 28px;
+  }
+  .hero::before {
+    content: "";
+    position: absolute; top: 0; left: 0; right: 0; height: 4px;
+    background: linear-gradient(90deg, var(--gold-500), var(--cyan-400), var(--gold-500));
+  }
+  .hero-eyebrow {
+    display: inline-flex; align-items: center; gap: 8px;
+    font-size: 12px; font-weight: 700; letter-spacing: 0.9px; text-transform: uppercase;
+    color: var(--gold-300);
+    background: rgba(212,175,55,0.14);
+    border: 1px solid rgba(212,175,55,0.32);
+    padding: 5px 12px; border-radius: 99px;
+    margin-bottom: 14px;
+  }
+  .hero h1 {
+    font-size: clamp(26px, 3.2vw, 38px);
+    line-height: 1.2;
+    font-weight: 800;
+    color: #fff;
+    margin-bottom: 14px;
+  }
+  .hero h1 span {
+    background: linear-gradient(90deg, var(--gold-300), var(--cyan-300));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+  .hero p {
+    color: #cbd5e1;
+    font-size: 15.5px;
+    max-width: 780px;
+    margin-bottom: 22px;
+  }
+  .hero-stats {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(120px, 1fr));
+    gap: 12px;
+    margin-bottom: 24px;
+  }
+  .stat-pill {
+    background: rgba(6, 14, 31, 0.58);
+    border: 1px solid rgba(255,255,255,0.09);
+    border-radius: 14px;
+    padding: 13px 14px;
+  }
+  .stat-num { font-size: 22px; font-weight: 800; color: var(--cyan-300); line-height: 1.15; }
+  .stat-lbl { font-size: 12px; color: var(--text-muted); margin-top: 3px; }
+
+  .btn-row { display: flex; flex-wrap: wrap; gap: 10px; }
+  .btn {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 11px 18px; border-radius: 12px; font-weight: 700; font-size: 14px;
+    cursor: pointer; border: none; transition: all 0.2s ease; text-decoration: none;
+  }
+  .btn-gold {
+    background: linear-gradient(135deg, var(--gold-400), var(--gold-500));
+    color: var(--navy-950);
+    box-shadow: 0 6px 20px rgba(212, 175, 55, 0.3);
+  }
+  .btn-gold:hover { transform: translateY(-1px); filter: brightness(1.06); }
+  .btn-outline {
+    background: rgba(34, 211, 238, 0.1);
+    color: var(--cyan-300);
+    border: 1px solid rgba(34, 211, 238, 0.38);
+  }
+  .btn-outline:hover { background: rgba(34, 211, 238, 0.18); }
+  .btn-ghost {
+    background: rgba(255,255,255,0.06);
+    color: #e2e8f0;
+    border: 1px solid rgba(255,255,255,0.12);
+  }
+  .btn-ghost:hover { background: rgba(255,255,255,0.12); }
+
+  /* Cards & Sections */
+  .card {
+    background: var(--card-bg);
+    border: 1px solid var(--card-border);
+    border-radius: var(--radius);
+    padding: 24px 26px;
+    margin-bottom: 20px;
+    box-shadow: 0 10px 30px rgba(2, 6, 23, 0.28);
+  }
+  .card-cyan { border-color: var(--card-border-cyan); }
+  .card h2 {
+    font-size: 20px; color: #fff; margin-bottom: 14px;
+    display: flex; align-items: center; gap: 10px;
+  }
+  .card h3 { font-size: 16.5px; color: var(--gold-300); margin: 16px 0 8px; }
+  .card p { color: #dbe5f4; margin-bottom: 10px; font-size: 15px; }
+
+  /* Mascot Guide Callout */
+  .guide-box {
+    background: linear-gradient(135deg, rgba(34, 211, 238, 0.1), rgba(212, 175, 55, 0.09));
+    border: 1px solid rgba(34, 211, 238, 0.32);
+    border-left: 4px solid var(--gold-400);
+    border-radius: 14px;
+    padding: 16px 18px;
+    margin-bottom: 20px;
+  }
+  .guide-tag {
+    font-size: 12px; font-weight: 800; color: var(--gold-300);
+    letter-spacing: 0.4px; margin-bottom: 5px;
+  }
+  .guide-box p { margin: 0; font-size: 14.5px; color: #e2e8f0; }
+
+  /* Module Grid on Home */
+  .module-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+    gap: 16px;
+  }
+  .mod-tile {
+    background: rgba(15, 29, 58, 0.85);
+    border: 1px solid rgba(212,175,55,0.2);
+    border-radius: 16px;
+    padding: 20px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    display: flex; flex-direction: column; gap: 10px;
+  }
+  .mod-tile:hover {
+    transform: translateY(-3px);
+    border-color: var(--cyan-400);
+    box-shadow: 0 12px 28px rgba(6, 182, 212, 0.16);
+  }
+  .mod-tile-top { display: flex; justify-content: space-between; align-items: center; }
+  .badge {
+    font-size: 11px; font-weight: 700; padding: 3px 9px; border-radius: 99px;
+    background: rgba(212,175,55,0.16); color: var(--gold-300);
+    border: 1px solid rgba(212,175,55,0.32);
+  }
+  .badge-cyan {
+    background: rgba(34,211,238,0.14); color: var(--cyan-300);
+    border-color: rgba(34,211,238,0.32);
+  }
+  .badge-done {
+    background: rgba(34,197,94,0.16); color: #86efac;
+    border-color: rgba(34,197,94,0.4);
+  }
+  .mod-tile h3 { font-size: 16px; color: #fff; line-height: 1.35; margin: 0; }
+  .mod-tile p { font-size: 13.5px; color: var(--text-muted); margin: 0; line-height: 1.45; }
+
+  /* Tables */
+  .table-wrap { overflow-x: auto; margin: 14px 0; border-radius: 12px; border: 1px solid rgba(255,255,255,0.1); }
+  table { width: 100%; border-collapse: collapse; font-size: 14px; }
+  th {
+    background: rgba(212,175,55,0.14);
+    color: var(--gold-300);
+    text-align: left; padding: 11px 14px; font-weight: 700;
+    border-bottom: 1px solid rgba(212,175,55,0.28);
+  }
+  td {
+    padding: 11px 14px; color: #dbe5f4;
+    border-bottom: 1px solid rgba(255,255,255,0.06);
+    vertical-align: top;
+  }
+  tr:last-child td { border-bottom: none; }
+
+  /* Media Placeholder Box */
+  .media-placeholder {
+    background: linear-gradient(135deg, rgba(11, 22, 44, 0.92), rgba(16, 36, 66, 0.85));
+    border: 2px dashed rgba(212, 175, 55, 0.55);
+    border-radius: 16px;
+    padding: 18px 20px;
+    margin: 16px 0;
+  }
+  .mp-head {
+    display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px;
+    margin-bottom: 8px;
+  }
+  .mp-badge {
+    font-size: 12px; font-weight: 800; color: var(--gold-300);
+    background: rgba(212,175,55,0.18);
+    padding: 4px 10px; border-radius: 8px;
+  }
+  .mp-id {
+    font-family: 'Cascadia Code', monospace;
+    font-size: 12px; font-weight: 700; color: var(--cyan-300);
+    background: rgba(34,211,238,0.12); padding: 3px 9px; border-radius: 6px;
+  }
+  .mp-title { font-size: 15px; font-weight: 700; color: #fff; margin-bottom: 6px; }
+  .mp-note { font-size: 13.5px; color: var(--text-muted); margin-bottom: 10px; }
+  .mp-prompt {
+    background: rgba(4, 10, 22, 0.78);
+    border: 1px solid rgba(34,211,238,0.22);
+    border-radius: 10px;
+    padding: 11px 13px;
+    font-family: 'Cascadia Code', Consolas, monospace;
+    font-size: 12.5px; color: #cbd5e1;
+    white-space: pre-wrap; word-break: break-word;
+    margin-bottom: 10px;
+  }
+
+  /* Prompt Box */
+  .prompt-box {
+    background: rgba(6, 14, 31, 0.85);
+    border: 1px solid rgba(34, 211, 238, 0.3);
+    border-radius: 14px;
+    padding: 16px 18px;
+    margin: 12px 0;
+  }
+  .prompt-head {
+    display: flex; justify-content: space-between; align-items: center; gap: 10px;
+    margin-bottom: 10px; flex-wrap: wrap;
+  }
+  .prompt-title { font-weight: 700; color: var(--cyan-300); font-size: 14.5px; }
+  .prompt-text {
+    font-family: 'Inter', system-ui, sans-serif;
+    font-size: 13.8px; color: #e2e8f0;
+    white-space: pre-wrap;
+    background: rgba(255,255,255,0.03);
+    padding: 12px 14px; border-radius: 10px;
+    border: 1px solid rgba(255,255,255,0.06);
+  }
+  .copy-btn {
+    background: rgba(212,175,55,0.18);
+    color: var(--gold-300);
+    border: 1px solid rgba(212,175,55,0.4);
+    padding: 6px 12px; border-radius: 8px; font-size: 12.5px; font-weight: 700;
+    cursor: pointer; transition: all 0.15s;
+  }
+  .copy-btn:hover { background: var(--gold-500); color: var(--navy-950); }
+
+  /* Steps list */
+  .step-list { list-style: none; display: flex; flex-direction: column; gap: 10px; counter-reset: st; }
+  .step-list li {
+    counter-increment: st;
+    display: flex; gap: 12px; align-items: flex-start;
+    background: rgba(255,255,255,0.03);
+    padding: 12px 14px; border-radius: 12px;
+    border: 1px solid rgba(255,255,255,0.06);
+    font-size: 14.5px;
+  }
+  .step-list li::before {
+    content: counter(st);
+    width: 26px; height: 26px; border-radius: 8px;
+    background: linear-gradient(135deg, var(--cyan-400), var(--cyan-500));
+    color: var(--navy-950); font-weight: 800; font-size: 13px;
+    display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+  }
+
+  /* Quiz */
+  .quiz-item {
+    background: rgba(6, 14, 31, 0.7);
+    border: 1px solid rgba(255,255,255,0.09);
+    border-radius: 14px;
+    padding: 16px 18px;
+    margin-bottom: 14px;
+  }
+  .quiz-q { font-weight: 700; color: #fff; margin-bottom: 11px; font-size: 14.8px; }
+  .quiz-opts { display: flex; flex-direction: column; gap: 8px; }
+  .quiz-opt {
+    text-align: left;
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.12);
+    color: #dbe5f4;
+    padding: 10px 13px; border-radius: 10px;
+    cursor: pointer; font-size: 14px; transition: all 0.15s;
+  }
+  .quiz-opt:hover { border-color: var(--cyan-400); background: rgba(34,211,238,0.09); }
+  .quiz-opt.correct {
+    background: rgba(34,197,94,0.18); border-color: #4ade80; color: #dcfce7; font-weight: 600;
+  }
+  .quiz-opt.wrong {
+    background: rgba(244,63,94,0.18); border-color: #fb7185; color: #ffe4e6;
+  }
+  .quiz-explain {
+    margin-top: 10px; font-size: 13.5px; padding: 10px 12px; border-radius: 10px;
+    background: rgba(34,211,238,0.08); border-left: 3px solid var(--cyan-400);
+    color: #cbd5e1;
+  }
+
+  /* Checklist */
+  .checklist { display: flex; flex-direction: column; gap: 9px; }
+  .chk-row {
+    display: flex; align-items: flex-start; gap: 11px;
+    padding: 10px 13px; border-radius: 10px;
+    background: rgba(255,255,255,0.03);
+    border: 1px solid rgba(255,255,255,0.07);
+    cursor: pointer; font-size: 14.5px;
+  }
+  .chk-row input {
+    width: 18px; height: 18px; accent-color: var(--gold-500);
+    margin-top: 3px; cursor: pointer; flex-shrink: 0;
+  }
+  .chk-row.checked span { text-decoration: line-through; color: var(--text-muted); }
+
+  /* Filter & Search */
+  .filter-bar {
+    display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 18px; align-items: center;
+  }
+  .search-input {
+    flex: 1; min-width: 220px;
+    background: rgba(6, 14, 31, 0.85);
+    border: 1px solid rgba(34,211,238,0.32);
+    color: #fff; padding: 10px 14px; border-radius: 12px; font-size: 14px;
+  }
+  .cat-chips { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 18px; }
+  .chip {
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.12);
+    color: var(--text-muted);
+    padding: 6px 12px; border-radius: 99px; font-size: 12.5px; cursor: pointer;
+  }
+  .chip.active {
+    background: var(--gold-500); color: var(--navy-950); font-weight: 700; border-color: var(--gold-400);
+  }
+
+  /* FAQ accordion */
+  .faq-item {
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 12px; margin-bottom: 10px; overflow: hidden;
+    background: rgba(6, 14, 31, 0.55);
+  }
+  .faq-q {
+    width: 100%; text-align: left; background: transparent; border: none;
+    color: #fff; font-weight: 700; font-size: 15px; padding: 15px 18px;
+    cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: 10px;
+  }
+  .faq-a {
+    padding: 0 18px 16px; color: #cbd5e1; font-size: 14.5px; display: none;
+    border-top: 1px solid rgba(255,255,255,0.06); padding-top: 12px;
+  }
+  .faq-item.open .faq-a { display: block; }
+
+  /* Certificate */
+  .cert-form {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 12px; margin-bottom: 22px;
+  }
+  .cert-field label {
+    display: block; font-size: 12.5px; color: var(--gold-300); margin-bottom: 5px; font-weight: 600;
+  }
+  .cert-field input {
+    width: 100%; background: rgba(6,14,31,0.85);
+    border: 1px solid rgba(212,175,55,0.35);
+    color: #fff; padding: 10px 12px; border-radius: 10px; font-size: 14px;
+  }
+  .cert-preview {
+    background: linear-gradient(135deg, #0a162d 0%, #102447 50%, #09172f 100%);
+    border: 4px double var(--gold-500);
+    border-radius: 18px;
+    padding: 40px 36px;
+    text-align: center;
+    position: relative;
+    box-shadow: 0 20px 50px rgba(0,0,0,0.45);
+  }
+  .cert-brand {
+    font-size: 14px; font-weight: 800; letter-spacing: 3px; text-transform: uppercase;
+    color: var(--gold-400); margin-bottom: 8px;
+  }
+  .cert-heading {
+    font-size: 34px; font-weight: 900; letter-spacing: 3px; color: #fff;
+    margin-bottom: 8px;
+  }
+  .cert-sub { color: var(--cyan-300); font-size: 14px; margin-bottom: 22px; }
+  .cert-name {
+    font-size: 28px; font-weight: 800; color: var(--gold-300);
+    border-bottom: 2px solid rgba(212,175,55,0.45);
+    display: inline-block; padding: 4px 24px 8px; margin-bottom: 14px;
+  }
+  .cert-role { font-size: 15px; color: #e2e8f0; margin-bottom: 18px; }
+  .cert-body { max-width: 640px; margin: 0 auto 26px; font-size: 14.5px; color: #cbd5e1; }
+  .cert-foot {
+    display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px;
+    border-top: 1px solid rgba(212,175,55,0.28); padding-top: 16px;
+    font-size: 13px; color: var(--text-muted);
+  }
+
+  /* Module Footer Nav */
+  .mod-footer-nav {
+    display: flex; justify-content: space-between; align-items: center;
+    flex-wrap: wrap; gap: 12px; margin-top: 26px;
+  }
+
+  /* Toast */
+  .toast {
+    position: fixed; bottom: 22px; right: 22px; z-index: 90;
+    background: linear-gradient(135deg, var(--gold-400), var(--gold-500));
+    color: var(--navy-950); font-weight: 800; font-size: 13.5px;
+    padding: 11px 18px; border-radius: 12px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.4);
+    opacity: 0; transform: translateY(14px); pointer-events: none;
+    transition: all 0.25s ease;
+  }
+  .toast.show { opacity: 1; transform: translateY(0); }
+
+  /* Responsive */
+  @media (max-width: 960px) {
+    .app-shell { grid-template-columns: 1fr; }
+    .mobile-topbar { display: flex; }
+    .sidebar {
+      position: fixed; left: -320px; top: 0; bottom: 0; width: 295px;
+      transition: left 0.25s ease;
+    }
+    .sidebar.open { left: 0; }
+    .main-content { padding: 20px 16px 48px; }
+    .hero { padding: 24px 20px; }
+    .hero-stats { grid-template-columns: repeat(2, 1fr); }
+  }
+
+  /* Print styles for Checklists & Certificate */
+  @media print {
+    body { background: #fff !important; color: #0f172a !important; }
+    .sidebar, .mobile-topbar, .btn-row, .mod-footer-nav, .copy-btn, .toast, .cert-form { display: none !important; }
+    .app-shell { display: block; }
+    .main-content { max-width: 100%; padding: 0; }
+    .card, .cert-preview {
+      background: #fff !important; color: #0f172a !important;
+      border: 2px solid #0b162c !important; box-shadow: none !important;
+    }
+    .cert-heading, .cert-name, .cert-role, .cert-body, .card h2, .card h3, .card p {
+      color: #0b162c !important;
+    }
+  }
+</style>
+</head>
+<body>
+
+<div class="mobile-topbar">
+  <div style="display:flex;align-items:center;gap:10px;">
+    <div class="brand-mark" style="width:32px;height:32px;font-size:13px;">SkAi</div>
+    <div style="font-weight:800;font-size:14px;">Claude для руководителей</div>
+  </div>
+  <button class="menu-toggle" onclick="toggleSidebar()">☰ Меню</button>
+</div>
+<div class="overlay" id="overlay" onclick="toggleSidebar()"></div>
+
+<div class="app-shell">
+  <aside class="sidebar" id="sidebar">
+    <div class="brand-box">
+      <div class="brand-logo">
+        <div class="brand-mark">SkAi</div>
+        <div>
+          <div class="brand-title">Claude для руководителей</div>
+          <div class="brand-sub">Директора и завучи ОСО РК · 2027</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="progress-card">
+      <div class="progress-top">
+        <span>Прогресс курса</span>
+        <span class="progress-pct" id="progressPct">0%</span>
+      </div>
+      <div class="progress-bar-bg">
+        <div class="progress-bar-fill" id="progressFill"></div>
+      </div>
+      <div style="font-size:11.5px;color:var(--text-muted);margin-top:6px;" id="progressMeta">Пройдено модулей: 0 из 10</div>
+    </div>
+
+    <div>
+      <div class="nav-group-label">Навигация</div>
+      <div class="nav-list">
+        <button class="nav-btn" data-view="home" onclick="openView('home')">
+          <span class="nav-dot">★</span><span>Главная и карта курса</span>
+        </button>
+      </div>
+    </div>
+
+    <div>
+      <div class="nav-group-label">10 модулей курса</div>
+      <div class="nav-list" id="moduleNavList"></div>
+    </div>
+
+    <div>
+      <div class="nav-group-label">Инструменты и база</div>
+      <div class="nav-list">
+        <button class="nav-btn" data-view="prompts" onclick="openView('prompts')">
+          <span class="nav-dot">⚡</span><span>Библиотека промптов (48)</span>
+        </button>
+        <button class="nav-btn" data-view="glossary" onclick="openView('glossary')">
+          <span class="nav-dot">А</span><span>Глоссарий терминов (20)</span>
+        </button>
+        <button class="nav-btn" data-view="faq" onclick="openView('faq')">
+          <span class="nav-dot">?</span><span>Частые вопросы — FAQ (12)</span>
+        </button>
+        <button class="nav-btn" data-view="media" onclick="openView('media')">
+          <span class="nav-dot">🎬</span><span>Карта медиа-плейсхолдеров (24)</span>
+        </button>
+        <button class="nav-btn" data-view="certificate" onclick="openView('certificate')">
+          <span class="nav-dot">🏆</span><span>Сертификат SkAi</span>
+        </button>
+      </div>
+    </div>
+
+    <div class="sidebar-footer">
+      <strong>SkAi</strong> — цифровая академия ИИ<br>
+      Instagram: <a href="https://instagram.com/skaibynadezhda" target="_blank" rel="noopener">@skaibynadezhda</a><br>
+      WhatsApp: <a href="https://wa.me/77760221292" target="_blank" rel="noopener">+7 776 022 12 92</a>
+    </div>
+  </aside>
+
+  <main class="main-content" id="mainContent"></main>
+</div>
+
+<div class="toast" id="toast">Скопировано в буфер обмена!</div>
+
+<script>
+const COURSE = {"modules": [{"id": 1, "code": "Модуль 1", "title": "Знакомство с Claude и быстрый старт в Казахстане", "duration": "35 минут", "badge": "Старт", "goal": "Зарегистрироваться в Claude, разобраться в актуальных моделях и тарифах на 2027 год, настроить рабочий профиль и выполнить первую управленческую задачу за 5 минут.", "guide_note": "Привет! Я Скай, ваш проводник по курсу SkAi, а рядом мой помощник — робот ИИ. В первом модуле мы без лишней теории запустим Claude в Казахстане и убедимся, что это удобный инструмент для директора и завуча, а не сложная программа для программистов.", "theory": [{"heading": "Почему именно Claude для руководителя школы?", "body": "Claude (разработчик — компания Anthropic) выделяется среди нейросетей умением работать с длинными, структурированными документами: приказами, положениями, годовыми планами, аналитическими справками и таблицами. Он держит деловой стиль, меньше «льёт воды» и бережно следует сложным инструкциям. Благодаря большому контекстному окну (до 1 млн токенов в зависимости от модели) в него можно загружать объёмные локальные акты и отчёты (обязательно обезличенные!)."}, {"heading": "Доступность в Казахстане и регистрация", "body": "По актуальной политике поддерживаемых регионов Anthropic (редакция от ноября 2026 г.), Казахстан официально входит в список 185 поддерживаемых стран. Это значит, что сайт claude.ai, мобильные приложения (iOS и Android) и приложение для компьютера (Windows/macOS) работают в РК напрямую, без VPN. Важный нюанс: при подтверждении номера телефона выбирайте именно код Казахстана (+7 7XX), не путая с РФ, которая в список поддерживаемых стран не входит."}, {"heading": "Линейка моделей и тарифы (актуально на январь 2027)", "body": "В линейке Claude представлены модели под разные задачи: Claude Sonnet 5.6 (основная универсальная модель — лучший баланс скорости и качества для ежедневной работы, доступна и на бесплатном тарифе), Claude Opus 5.6 (флагманская модель для глубокой аналитики, сложных положений и больших отчётов — на платных тарифах), Claude Haiku 5.5 (сверхбыстрая модель для коротких писем и черновиков) и Fable 5.2 (для сложных задач на старших тарифах). Тарифы: Free ($0 — лимиты обновляются каждые 5 часов и раз в неделю, до 5 Проектов, Артефакты, веб-поиск и базовые коннекторы); Pro (~$20/мес или ~$17/мес при оплате за год — в 5+ раз больше запросов, Opus 5.6, безлимитные Проекты, режим Research, запланированные задачи); Max (~$100/мес) и Ultra (~$200/мес) — для очень высоких нагрузок; Team (~$25–$125/мес за участника, от 2 человек) — удобно для администрации школы, данные команды по умолчанию не используются для обучения моделей. Внимание: условия и цены могут меняться — всегда проверяйте актуальные тарифы на claude.ai/pricing."}, {"heading": "Интерфейс и базовая настройка профиля", "body": "После входа на claude.ai откройте Настройки (Settings → Profile) и заполните поле личных предпочтений (Personal preferences): укажите, что вы руководитель/заместитель руководителя общеобразовательной школы в Республике Казахстан, работаете на русском языке, предпочитаете официально-деловой стиль и структурированные таблицы. Это сразу повысит качество всех ответов."}], "table": {"caption": "Ориентир по выбору модели Claude для школьных задач", "headers": ["Модель", "Доступность", "Для каких задач директора/завуча подходит"], "rows": [["Claude Sonnet 5.6", "Free и все платные", "Ежедневная работа: приказы, справки ВШК, письма, протоколы, анализ таблиц"], ["Claude Opus 5.6", "Pro, Max, Ultra, Team", "Сложный аудит годового плана, глубокий анализ МОДО/ЕНТ/PISA, разбор НПА"], ["Claude Haiku 5.5", "Free и все платные", "Быстрые объявления, короткие ответы родителям, редактура абзаца"]]}, "media_ids": ["M01", "M02", "M03"], "practice": {"title": "Практикум: первый управленческий диалог — циклограмма недели завуча", "steps": ["Перейдите на claude.ai и войдите через Google-аккаунт или электронную почту (для безопасности лучше использовать рабочий аккаунт, защищённый двухфакторной аутентификацией).", "Откройте Settings → Profile → What personal preferences should Claude consider? Вставьте краткое описание вашей роли (должность, тип школы — ОСО РК, язык — русский, стиль — официально-деловой).", "Начните новый чат, убедитесь, что выбрана модель Claude Sonnet 5.6.", "Скопируйте промпт «Циклограмма недели заместителя директора» ниже, подставьте свои реальные приоритеты (без ФИО и ИИН!) и отправьте запрос.", "Попросите Claude уточнить результат: «Добавь столбец “Ожидаемый документ/результат” и выдели 3 главные точки контроля»."]}, "prompts": [{"title": "Личные настройки профиля (Personal Preferences)", "text": "Я работаю руководителем (заместителем руководителя) общеобразовательной школы (ОСО) в Республике Казахстан. Отвечай на русском языке, в чётком официально-деловом и практичном стиле без лишних вступлений. Используй терминологию системы образования РК (ВШК, СОР, СОЧ, МОДО, ЕНТ, педсовет, методическое объединение). Всегда структурируй ответы списками или таблицами. Если ссылаешься на нормативные правовые акты РК, обязательно напоминай проверить актуальную редакцию на adilet.zan.kz."}, {"title": "Циклограмма рабочей недели заместителя директора", "text": "Выступи в роли опытного заместителя директора по УВР общеобразовательной школы в РК. Составь компактную циклограмму моей рабочей недели (понедельник–пятница) в виде таблицы.\nКонтекст: сейчас [укажите период, например: 3-я неделя III четверти], главные приоритеты — [укажите 3–4 задачи, например: контроль заполнения электронных журналов, подготовка к педсовету, посещение 4 уроков в 9-х классах, сбор анализа СОР].\nФормат таблицы: День недели | Утренний блок | Дневной блок | Документ/итог | Точка контроля.\nОграничения: не включай выдуманные фамилии, заложи 20% резервного времени на оперативные поручения."}], "quiz": [{"q": "Нужен ли VPN для официальной работы с Claude в Республике Казахстан в 2027 году?", "options": ["Да, Казахстан заблокирован вместе с соседними странами", "Нет, Казахстан входит в официальный список поддерживаемых стран Anthropic", "VPN нужен только для мобильного приложения", "Claude работает в РК только через корпоративный API"], "correct": 1, "explain": "Казахстан официально включён в Supported Regions Policy компании Anthropic, поэтому claude.ai и приложения работают в РК напрямую."}, {"q": "Какая модель Claude оптимальна для ежедневных задач завуча и доступна даже на бесплатном тарифе Free?", "options": ["Claude Sonnet 5.6", "Только Claude Opus 5.6", "Только платная корпоративная модель", "Модели на Free недоступны для русского языка"], "correct": 0, "explain": "Claude Sonnet 5.6 — основная универсальная модель по умолчанию, доступная на Free и всех платных тарифах."}, {"q": "Как обновляются лимиты на тарифах Free и Pro в Claude?", "options": ["Раз в год 1 января", "Каждые 5 часов и по недельному лимиту", "Только после покупки новых кредитов", "Лимитов нет даже на Free"], "correct": 1, "explain": "В Claude действуют сессионные (каждые 5 часов) и недельные лимиты использования; на платных тарифах они существенно выше."}, {"q": "Зачем заполнять поле Personal Preferences в настройках профиля Claude?", "options": ["Чтобы Claude автоматически публиковал приказы в интернете", "Чтобы не повторять в каждом чате свою должность, страну (РК), язык и деловой стиль", "Это обязательное требование для входа в аккаунт", "Чтобы обойти ограничения тарифа Free"], "correct": 1, "explain": "Личные предпочтения задают постоянный контекст для всех новых чатов, экономя время руководителя."}], "homework": "Зарегистрируйте аккаунт на claude.ai (и при желании установите мобильное приложение), заполните Personal Preferences под свою должность (директор / зам по УВР / зам по ВР / зам по информатизации) и сгенерируйте план своей следующей рабочей недели. Оцените, сколько минут вы сэкономили по сравнению с ручным планированием.", "checklist": ["Аккаунт на claude.ai создан и защищён надёжным паролем / 2FA", "Заполнены личные настройки профиля (Personal Preferences) под задачи ОСО РК", "Проверено различие моделей Sonnet 5.6, Opus 5.6 и Haiku 5.5", "Выполнен первый практический запрос и получен структурированный план недели"]}, {"id": 2, "code": "Модуль 2", "title": "Цифровая безопасность, этика и защита персональных данных в школе", "duration": "40 минут", "badge": "Обязательно", "goal": "Освоить строгие правила работы с персональными данными в соответствии с законодательством РК, научиться обезличивать школьные таблицы за 3 минуты и распознавать галлюцинации ИИ.", "guide_note": "Это самый важный модуль курса! ИИ — блестящий помощник, но ответственность за сохранность персональных данных детей и педагогов всегда несёт администрация школы. Запомним железное правило SkAi: в облачный ИИ — только обезличенные данные.", "theory": [{"heading": "Закон РК «О персональных данных и их защите»: «красный список»", "body": "В соответствии с Законом РК «О персональных данных и их защите» школа выступает оператором персональных данных несовершеннолетних, их родителей и сотрудников. КАТЕГОРИЧЕСКИ ЗАПРЕЩЕНО загружать в Claude (текстом, скриншотом, PDF или Excel): ФИО учеников, родителей и педагогов; ИИН; даты рождения; домашние адреса и телефоны; индивидуальные оценки с привязкой к фамилии; сведения о состоянии здоровья, диагнозах, ООП, социальном статусе семьи; сканы паспортов, личных дел и подписанных кадровых приказов."}, {"heading": "Протокол обезличивания (анонимизации) за 3 минуты", "body": "Перед загрузкой любой ведомости или списка в Claude сделайте копию файла и примените замену: столбец «ФИО ученика» замените на коды (Ученик_01, Ученик_02 или просто удалите столбец ФИО, оставив только баллы и класс); «ФИО педагога» — на Педагог_А, Педагог_Б; название школы и города — на «ОСО № N». После того как Claude подготовит аналитику или проект текста, вы сами подставите реальные фамилии локально на своём компьютере в Word/Excel."}, {"heading": "Настройки конфиденциальности в Claude", "body": "Проверьте раздел Settings → Privacy в своём аккаунте Claude. Убедитесь, что вы понимаете политику хранения чатов и отключайте использование ваших диалогов для улучшения моделей, если настройка доступна на вашем тарифе. Для школ, которые подключают всю администрацию, наиболее защищённым вариантом является корпоративный тариф Team/Enterprise (данные по умолчанию не используются для обучения моделей). При работе с коннекторами (Google Drive и др.) всегда оставляйте режим ручного подтверждения (Manual)."}, {"heading": "Галлюцинации ИИ и «Правило трёх проверок»", "body": "Даже самая умная модель может уверенно ошибиться — это называется галлюцинацией. Чаще всего ИИ ошибается в точных номерах пунктов приказов МП РК, датах последних поправок и арифметике в больших таблицах. Поэтому любой документ из Claude проходит 3 проверки: (1) Нормативка — сверяйте номера и редакции приказов на официальном портале adilet.zan.kz; (2) Цифры — перепроверяйте итоговые суммы и проценты в Excel; (3) Логика и этика — убедитесь, что формулировки соответствуют Уставу школы и педагогической этике."}], "table": {"caption": "Памятка по обезличиванию школьных данных перед загрузкой в Claude", "headers": ["Исходные данные (НЕЛЬЗЯ)", "Обезличенный вид (МОЖНО)", "Зачем это нужно"], "rows": [["Иванов Арман, ИИН 120514501234, 8 «А», СОЧ — 14/20", "Ученик_01, 8 «А», СОЧ — 14/20 (70%)", "Исключает идентификацию ребёнка"], ["Учитель Серикова А.К., стаж 12 лет, выговор", "Педагог_1 (физика, стаж >10 лет), дисциплинарная ситуация", "Защищает ПДн и репутацию сотрудника"], ["Скан приказа № 45-лс с подписями и ИИН", "Текстовый шаблон приказа без ФИО и реквизитов", "Не раскрывает кадровые и личные данные"], ["Жалоба родителя Ахметовой Г. с номером +7 701...", "Краткий обезличенный пересказ сути обращения", "Сохраняет тайну переписки и ПДн"]]}, "media_ids": ["M04", "M05"], "practice": {"title": "Практикум: аудит безопасности и обезличивание школьного документа", "steps": ["Возьмите любую учебную ведомость (или создайте тестовую таблицу в Excel с 10 вымышленными фамилиями, ИИН и оценками за СОР/СОЧ).", "Создайте копию файла с пометкой `_ANON.xlsx`. Удалите столбцы с ИИН, датой рождения и контактами; замените ФИО на коды `Уч_01` ... `Уч_10`.", "Загрузите обезличенный файл в Claude и попросите его проверить, не осталось ли в таблице скрытых персональных данных (например, в названии листа или комментариях).", "Проверьте раздел Settings → Privacy в своём аккаунте Claude."]}, "prompts": [{"title": "Аудит текста на наличие персональных данных (перед публикацией/обработкой)", "text": "Выступи в роли специалиста по информационной безопасности школы в РК. Проверь приведённый ниже обезличенный черновик документа и укажи, не остались ли в нём косвенные признаки, позволяющие идентифицировать конкретного ребёнка, родителя или педагога (инициалы, редкие комбинации дат, названия улиц, номера телефонов, ИИН). Дай список замечаний и предложи безопасную редакцию.\n\nТекст для проверки:\n[вставьте предварительно очищенный текст]"}, {"title": "Проверка черновика на риски галлюцинаций и неподтверждённых норм", "text": "Проведи критический аудит следующего проекта школьного документа. Выдели в отдельной таблице:\n1) Все упоминания законов, приказов МОН/МП РК, дат и нормативов, которые мне нужно вручную сверить на adilet.zan.kz;\n2) Все числовые показатели и проценты, которые требуют проверки по исходной таблице;\n3) Формулировки, которые звучат слишком расплывчато или юридически уязвимо.\n\nЧерновик:\n[вставьте текст]"}], "quiz": [{"q": "Можно ли загрузить в Claude Excel-ведомость с ФИО учеников и их оценками за четверть, если «никто кроме меня этот чат не увидит»?", "options": ["Да, если не загружать ИИН", "Нет, ФИО учеников с оценками относятся к персональным данным — таблицу нужно предварительно обезличить", "Да, если включить тёмную тему в браузере", "Можно только на бесплатном тарифе"], "correct": 1, "explain": "ФИО ребёнка в связке с классом и успеваемостью — персональные данные. Перед загрузкой в облачный ИИ столбец ФИО удаляется или заменяется на коды."}, {"q": "Claude привёл точную цитату из пункта 18 Приказа МП РК с датой поправки. Как должен поступить руководитель?", "options": ["Сразу вставить в официальный приказ без проверки", "Проверить актуальный текст и номер пункта на официальном портале adilet.zan.kz", "Попросить Claude поклясться, что цитата точная", "Удалить ссылку на любой закон"], "correct": 1, "explain": "ИИ может ошибаться в номерах пунктов и свежих поправках (галлюцинации). Единственный достоверный источник НПА в РК — ИПС «Әділет» (adilet.zan.kz)."}, {"q": "Как безопасно подготовить ответ на эмоциональную жалобу родителя с помощью Claude?", "options": ["Загрузить скриншот переписки из WhatsApp с номером телефона и ФИО", "Пересказать суть ситуации своими словами без фамилий, классов-идентификаторов и контактов", "Переслать письмо родителя вместе с личным делом ученика", "ИИ вообще нельзя использовать для подготовки ответов"], "correct": 1, "explain": "Обезличенный пересказ сути проблемы позволяет получить тактичный, юридически корректный проект ответа без утечки персональных данных."}, {"q": "Что такое «Правило трёх проверок» при работе руководителя с Claude?", "options": ["Трижды перезагрузить страницу перед печатью", "Проверка нормативки на adilet.zan.kz, сверка цифр с исходником и проверка логики/этики", "Отправка документа трём разным нейросетям", "Сохранение файла в трёх форматах"], "correct": 1, "explain": "Нормативка, цифры и управленческая логика — три обязательные точки контроля человека перед подписанием любого документа."}], "homework": "Создайте для своей администрации короткую памятку на 1 страницу «5 правил безопасной работы с ИИ в нашей школе» (используя Claude для редактуры структуры) и проверьте настройки Privacy в своём аккаунте.", "checklist": ["Усвоен «красный список» данных, запрещённых к загрузке в ИИ", "Отработан алгоритм обезличивания Excel-таблицы (копия + замена ФИО на коды)", "Проверены настройки конфиденциальности (Settings → Privacy) в Claude", "Принято «Правило трёх проверок» для всех документов из ИИ"]}, {"id": 3, "code": "Модуль 3", "title": "Промпт-инжиниринг для руководителя: формула идеального запроса", "duration": "45 минут", "badge": "База", "goal": "Научиться писать точные управленческие промпты по 5-компонентной формуле SkAi, настроить собственные стили ответа (Styles) и освоить итеративную доработку текста.", "guide_note": "Секрет сильного результата в Claude — не «волшебные слова», а управленческая ясность. Если вы ставите задачу Claude так же чётко, как ставите поручение опытному методисту, результат с первого раза попадает в цель на 85–90%.", "theory": [{"heading": "5-компонентная формула промпта SkAi (Р-К-З-Ф-О)", "body": "Любой сильный управленческий запрос состоит из пяти блоков: (1) РОЛЬ — кем выступает Claude (например, «опытный заместитель директора по УВР ОСО РК»); (2) КОНТЕКСТ — тип школы, четверть, аудитория, исходные факты без ПДн; (3) ЗАДАЧА — конкретный глагол действия (составь, проанализируй, сократи, предложи 3 варианта); (4) ФОРМАТ — таблица, проект приказа, тезисы на 1 страницу, чек-лист; (5) ОГРАНИЧЕНИЯ — объём, тон, запрет на выдуманные цифры и законы, требование оставить поля [___] для ручного заполнения."}, {"heading": "Стили ответа (Styles) в Claude", "body": "В Claude есть встроенная функция Styles (иконка стиля в поле ввода чата). Помимо стандартных стилей (Formal, Concise), вы можете создать собственный стиль, загрузив 1–2 образца ваших лучших обезличенных справок или писем. Например, стиль «Справка ВШК» будет всегда выдавать строгий документ с блоками «Цель контроля → Выявленные факты → Выводы → Рекомендации и сроки», а стиль «Сообщение родителям» — доброжелательный и ясный текст без канцеляризмов."}, {"heading": "Метод итераций: «Черновик → Критика → Финал»", "body": "Не ждите идеала от одного сообщения. Работайте в 3 шага: на шаге 1 получите структуру (план документа) и утвердите её; на шаге 2 попросите развернуть разделы; на шаге 3 включите режим критика: «Посмотри на этот текст глазами проверяющего из отдела образования — какие слабые места ты видишь? Исправь их»."}, {"heading": "Типичные ошибки новичков", "body": "Четыре ошибки, которые портят результат: (1) Слишком общий запрос («напиши приказ по школе»); (2) Отсутствие странового контекста (тогда ИИ смешивает термины РФ и РК, например пишет «ОГЭ/ЕГЭ» вместо «итоговая аттестация/ЕНТ/МОДО»); (3) Отсутствие ограничений по объёму; (4) Попытка втиснуть 5 разных документов в один запрос без структуры."}], "table": {"caption": "Сравнение слабого и сильного промпта по формуле Р-К-З-Ф-О", "headers": ["Слабый запрос", "Сильный запрос (формула SkAi)", "Почему работает лучше"], "rows": [["Напиши справку о проверке тетрадей", "Роль: зам по УВР ОСО РК. Контекст: проверено 60 тетрадей по математике в 5–7 классах (обезличенные факты прилагаются). Задача: составь аналитическую справку ВШК. Формат: шапка, 4 раздела (цель, итоги в таблице, типичные недочёты, рекомендации со сроками). Ограничения: до 1,5 страниц, без выдуманных фамилий, места для дат оставь как [___].", "Исключает «воду», сразу даёт готовую структуру под стандарты РК"]]}, "media_ids": ["M06", "M07"], "practice": {"title": "Практикум: переписываем слабый запрос и создаём свой стиль в Claude", "steps": ["Откройте новый чат в Claude и введите слабый запрос: «Напиши справку по проверке электронных журналов». Посмотрите на результат и отметьте, чего в нём не хватает.", "В следующем сообщении примените формулу Р-К-З-Ф-О (используйте шаблон промпта ниже), указав конкретные обезличенные факты вашей школы.", "Сравните два результата: структуру, конкретику, соответствие терминам РК.", "Создайте в Claude собственный стиль (Styles → Create & Edit Styles) под названием «Деловой стиль ОСО РК» на основе короткого описания тона и структуры."]}, "prompts": [{"title": "Универсальный конструктор промпта (Р-К-З-Ф-О)", "text": "РОЛЬ: Выступи в роли [директора / заместителя директора по УВР / ВР] общеобразовательной школы Республики Казахстан.\nКОНТЕКСТ: [опишите ситуацию, класс/параллель, четверть, исходные обезличенные факты].\nЗАДАЧА: [чётко укажите действие: составь проект / проанализируй / подготовь план / отредактируй].\nФОРМАТ: [структура документа, таблица с колонками..., объём в страницах/абзацах].\nОГРАНИЧЕНИЯ: Не выдумывай цифры, фамилии и номера приказов; все недостающие реквизиты обозначь как [ЗАПОЛНИТЬ]; используй терминологию образования РК."}, {"title": "Режим «Глазами проверяющего» (самокритика черновика)", "text": "Выступи в роли независимого методиста-эксперта отдела образования РК. Внимательно прочитай подготовленный выше документ и найди 5 возможных замечаний: где не хватает конкретных сроков, измеримых показателей, ответственных должностей (без ФИО) или логической связки между выводами и рекомендациями. Затем сразу предложи улучшенную редакцию."}], "quiz": [{"q": "Какие пять компонентов входят в формулу промпта SkAi (Р-К-З-Ф-О)?", "options": ["Размер, Картинка, Звук, Фон, Оценка", "Роль, Контекст, Задача, Формат, Ограничения", "Регистрация, Код, Запрос, Файл, Отчёт", "Руководитель, Кабинет, Завуч, Форма, Отдел"], "correct": 1, "explain": "Формула Р-К-З-Ф-О (Роль, Контекст, Задача, Формат, Ограничения) даёт модели всю необходимую рамку для точного управленческого ответа."}, {"q": "Зачем в блоке «Ограничения» писать «недостающие данные обозначь как [ЗАПОЛНИТЬ]»?", "options": ["Чтобы текст стал длиннее", "Чтобы Claude не выдумывал фиктивные даты, номера приказов и цифры", "Чтобы отключить веб-поиск", "Это требование формата Word"], "correct": 1, "explain": "Явный запрет на додумывание и маркер [ЗАПОЛНИТЬ] резко снижают риск галлюцинаций и ускоряют финальную вычитку."}, {"q": "Для чего нужна функция Styles в интерфейсе Claude?", "options": ["Для смены обоев рабочего стола", "Для переключения между заранее настроенными манерами и структурами текста (деловой, краткий, для родителей)", "Для создания видеороликов", "Только для программистов"], "correct": 1, "explain": "Styles позволяют одним кликом задавать нужный тон и формат документа без переписывания инструкций."}, {"q": "Какой приём лучше всего повышает качество сложного документа после первого черновика?", "options": ["Закрыть чат и начать заново с тем же коротким запросом", "Использовать итеративную доработку: попросить Claude найти слабые места «глазами эксперта» и исправить их", "Перевести текст на английский и обратно", "Увеличить размер шрифта"], "correct": 1, "explain": "Итеративная самокритика («черновик → критика → финал») — один из самых эффективных приёмов работы с Claude."}], "homework": "Возьмите 2 рутинные задачи вашей недели (например, справку и объявление для коллег), напишите к ним промпты по формуле Р-К-З-Ф-О, прогоните через шаг «Глазами проверяющего» и сохраните лучшие формулировки в свою личную копилку.", "checklist": ["Освоена 5-компонентная формула Р-К-З-Ф-О", "Настроен минимум один собственный стиль (Style) в Claude", "Отработан 3-шаговый метод «Черновик → Критика → Финал»", "Добавлено правило явных заглушек [ЗАПОЛНИТЬ] вместо выдуманных фактов"]}, {"id": 4, "code": "Модуль 4", "title": "Школьная документация: приказы, положения, протоколы и официальные письма", "duration": "50 минут", "badge": "Документы", "goal": "Научиться готовить проекты приказов, положений, протоколов педсоветов, писем в отдел/управление образования и памятки по госуслугам с помощью Claude Artifacts.", "guide_note": "Бумажная и цифровая рутина съедает до половины рабочего времени руководителя. В этом модуле мы подключим главную «суперсилу» интерфейса Claude — Артефакты (Artifacts), чтобы собирать аккуратные проекты документов за минуты.", "theory": [{"heading": "Artifacts (Артефакты) — отдельное окно для вашего документа", "body": "Когда вы просите Claude создать структурированный документ, таблицу или шаблон, он может открыть его справа в отдельной панели — Артефакте. В отличие от обычного сообщения в чате, Артефакт удобно читать, вносить точечные правки («измени пункт 3.2», «сократи преамбулу»), сравнивать версии и копировать/скачивать одним кликом. Артефакты доступны на всех тарифах, включая Free."}, {"heading": "Приказы и локальные положения без нарушения норм РК", "body": "Claude отлично справляется с типовой структурой приказа по основной деятельности (констатирующая часть + распорядительная часть «ПРИКАЗЫВАЮ:» с пунктами, сроками и контролем исполнения) и локальных положений (Общие положения, Цели и задачи, Порядок работы, Права и ответственность, Заключительные положения). Помните о Приказе МОН РК от 06.04.2020 № 130 (в ред. 2026 г.) — не плодите лишние документы для учителей сверх обязательного перечня; всегда проверяйте действующую редакцию НПА на adilet.zan.kz."}, {"heading": "Протоколы педсоветов и совещаний при директоре", "body": "После совещания достаточно загрузить ваши обезличенные черновые заметки (тезисы выступлений: «Докладчик_1: …», «Вопрос 2: …», принятые решения и сроки), и Claude за 30 секунд соберёт грамотный проект протокола по форме «СЛУШАЛИ → ВЫСТУПИЛИ → ПОСТАНОВИЛИ (с конкретными сроками и ответственными должностями)»."}, {"heading": "Официальные письма и документы по государственным услугам", "body": "Письма в отдел/управление образования, ходатайства, ответы на обращения граждан и информационные памятки для родителей по государственным услугам (приём в 1 класс, перевод, выдача дубликатов документов об образовании и др.) требуют безупречного тона и чёткой структуры. Claude помогает снять эмоциональность, выстроить аргументацию и подготовить текст сразу на русском языке с удобной структурой для последующего перевода на казахский язык (обязательно проверяйте перевод с носителем/специалистом!)."}], "table": {"caption": "Какие школьные документы ускоряет Claude (с сохранением контроля руководителя)", "headers": ["Тип документа", "Что подаём на вход (без ПДн)", "Что получаем в Артефакте"], "rows": [["Приказ по основной деятельности", "Повод, даты, перечень поручений по должностям", "Проект приказа с преамбулой, пунктами и полем для реквизитов"], ["Локальное положение", "Объект регулирования, особенности школы", "Структурированный документ по разделам 1–5"], ["Протокол педсовета", "Повестка + тезисы выступлений (Докладчик_1/2/3)", "Готовый проект протокола «Слушали / Выступили / Постановили»"], ["Письмо в отдел образования", "Суть запроса/отчёта, обезличенные цифры", "Официальное письмо в корректном деловом стиле"]]}, "media_ids": ["M08", "M09", "M10"], "practice": {"title": "Практикум: сборка проекта приказа и протокола педсовета в Артефакте", "steps": ["Откройте новый чат и скопируйте промпт «Проект приказа по основной деятельности» ниже.", "Укажите реальную управленческую тему (например, «О проведении декады предметного МО» или «Об организации подготовки к МОДО в 4 и 9 классах»), оставив все ФИО как [ФИО ответственного].", "Попросите Claude открыть результат в отдельном Артефакте: «Оформи документ как отдельный Артефакт, готовый к копированию в Word».", "Сделайте точечную правку: «Добавь пункт о сроке предоставления аналитической справки и усиль формулировку контроля исполнения».", "Скопируйте итоговый текст из Артефакта и проверьте реквизиты и ссылки на НПА."]}, "prompts": [{"title": "Проект приказа по основной деятельности (в Артефакте)", "text": "Выступи в роли заместителя директора ОСО РК. Подготовь в отдельном Артефакте проект приказа по основной деятельности на тему: «[введите тему, например: Об организации и проведении мониторинга качества знаний по итогам II четверти]».\nВходные данные: сроки проведения — [даты], ответственные должности — [например: зам по УВР, руководители МО], ожидаемый итог — [аналитическая справка к дате].\nСтруктура: шапка с заглушками [НАИМЕНОВАНИЕ ОСО], [ДАТА], [НОМЕР], преамбула (если нужна ссылка на НПА — поставь пометку [СВЕРИТЬ НА ADILET.ZAN.KZ]), блок «ПРИКАЗЫВАЮ:» с нумерованными пунктами, сроками и пунктом о контроле исполнения. Не выдумывай ФИО."}, {"title": "Протокол педсовета из черновых заметок", "text": "Преврати мои черновые обезличенные заметки с педсовета в структурированный проект протокола (оформи в Артефакте).\nПовестка дня: [1. ..., 2. ...].\nЧерновые тезисы:\n[вставьте короткие заметки: Докладчик_1 — ..., Выступил_2 — ..., Решили — ...].\nФормат: официальная шапка протокола с полями [ЗАПОЛНИТЬ], по каждому вопросу блоки «СЛУШАЛИ:», «ВЫСТУПИЛИ:», «ПОСТАНОВИЛИ:» (конкретные формулировки решений в повелительной форме с указанием ответственной должности и срока исполнения)."}, {"title": "Официальное письмо в отдел/управление образования", "text": "Подготовь проект официального письма от имени директора общеобразовательной школы РК в отдел образования.\nЦель письма: [например: информирование о результатах / ходатайство о выделении оборудования / ответ на запрос № ___].\nКлючевые факты (обезличенные): [перечислите 3–5 фактов].\nТон: сдержанный, аргументированный, официально-деловой. Объём: не более 1 страницы А4. Предусмотри блок «Приложения:» и подпись с заглушками [ЗАПОЛНИТЬ]."}], "quiz": [{"q": "В чём главное удобство Claude Artifacts при подготовке приказов и положений?", "options": ["Артефакт автоматически ставит электронную подпись ЭЦП", "Документ открывается в отдельной панели справа, его удобно точечно править, версионировать и копировать", "Артефакты работают только без интернета", "В Артефактах нет ограничений по персональным данным"], "correct": 1, "explain": "Панель Artifacts отделяет готовый документ от диалога, упрощая редактуру конкретных пунктов и экспорт текста."}, {"q": "Как правильно готовить протокол педсовета с помощью Claude?", "options": ["Загрузить аудиозапись с реальными ФИО всех педагогов и личными конфликтами", "Передать обезличенную повестку и краткие тезисы (Докладчик_1, Решили...), а реальные ФИО вставить локально в Word", "Попросить Claude придумать, о чём могли говорить учителя", "Не проверять раздел «ПОСТАНОВИЛИ»"], "correct": 1, "explain": "Обезличенные тезисы сохраняют конфиденциальность и дают точный протокол без выдуманных фактов."}, {"q": "Что важно помнить руководителю о Приказе МОН РК № 130 при создании школьных документов?", "options": ["Он обязывает учителей вести 25 дополнительных журналов", "Он утверждает закрытый перечень обязательных документов педагогов — нельзя нагружать учителей лишней отчётностью сверх него", "Он касается только детских садов", "Он отменён в 2020 году"], "correct": 1, "explain": "Приказ № 130 (в ред. 2026 г.) защищает педагогов от избыточной бумажной нагрузки; всегда проверяйте актуальную редакцию на adilet.zan.kz."}, {"q": "Как поступить, если официальное письмо нужно подготовить на русском и казахском языках?", "options": ["Отправить машинный перевод без проверки", "Сделать выверенный текст на русском, получить черновой перевод на казахский и обязательно отдать на вычитку специалисту/носителю", "Написать письмо на английском", "Claude не поддерживает казахский язык"], "correct": 1, "explain": "Claude хорошо справляется с черновым переводом, но официальные документы на государственном языке обязательно вычитывает специалист."}], "homework": "Подготовьте с помощью Claude Artifacts два реальных (обезличенных) проекта документа для своей школы: (1) проект приказа по основной деятельности на ближайший месяц; (2) памятку для родителей по одной государственной услуге школы (например, порядок приёма документов). Вычитайте оба документа по «Правилу трёх проверок».", "checklist": ["Освоена работа с панелью Claude Artifacts (создание, точечная правка, копирование)", "Собран проект приказа по основной деятельности с заглушками [ЗАПОЛНИТЬ]", "Сформирован проект протокола педсовета из черновых тезисов", "Отработан шаблон официального письма в отдел образования"]}, {"id": 5, "code": "Модуль 5", "title": "Планирование и ВШК: годовой план, план ВШК, справки и логика расписания", "duration": "50 минут", "badge": "Управление", "goal": "Научиться быстро проектировать разделы годового плана и плана ВШК, составлять аналитические справки по итогам контроля и использовать Claude для проверки логики расписания.", "guide_note": "Внутришкольный контроль (ВШК) — это «пульс» школы. Когда планирование и справки занимают не 3 вечера, а 30 минут, у директора и завуча остаётся время на живую работу с учителями и уроками.", "theory": [{"heading": "Годовой план работы школы и план ВШК без шаблонных отписок", "body": "Главная проблема годовых планов — копирование прошлогоднего документа без привязки к реальным дефицитам школы. Claude помогает провести логическую связку: вы даёте ему 5–7 ключевых проблем прошлого учебного года (обезличенно: снижение качества по математике в 7–8 классах, адаптация 5-х классов, слабая работа с одарёнными), а он выстраивает годовые цели, задачи, мероприятия ВШК по месяцам, формы контроля (тематический, фронтальный, классно-обобщающий, персональный) и измеримые индикаторы."}, {"heading": "Аналитические справки ВШК за 15 минут", "body": "Завуч посещает уроки, проверяет журналы и КСП, делает короткие рабочие пометки. Claude превращает разрозненные заметки в убедительную аналитическую справку: с таблицей показателей, выделением сильных практик, классификацией типичных недочётов и адресными рекомендациями (что сделать, кто отвечает по должности, к какой дате и как будет проверено повторно)."}, {"heading": "Помощь с логикой расписания уроков", "body": "Claude не заменяет специализированные программы автоматической генерации расписания, но он великолепен как аналитический аудитор! Вы можете загрузить обезличенный проект расписания (Класс / День / Урок / Предмет / Кабинет / Учитель_1) и попросить проверить: нет ли накладок по кабинетам или учителям, соблюдена ли динамика умственной работоспособности школьников (шкала трудности предметов в течение дня и недели, отсутствие сдвоенных тяжёлых предметов подряд без необходимости, равномерность нагрузки)."}, {"heading": "Цикл управленческого контроля (План → Контроль → Справка → Коррекция)", "body": "Сильная практика для руководителей РК и подготовки к аттестации — показывать не просто факт проверки, а управленческий цикл: что проверили → что выявили → какое решение приняли → какой результат получили при повторном контроле. Claude умеет автоматически формировать «дорожную карту устранения замечаний» сразу из вашей справки ВШК."}], "table": {"caption": "Матрица применения Claude в системе ВШК", "headers": ["Этап ВШК", "Задача руководителя", "Чем помогает Claude"], "rows": [["1. Планирование", "Собрать план ВШК на четверть/год", "Строит таблицу по направлениям, видам контроля, срокам и формам отчёта"], ["2. Подготовка", "Составить лист наблюдения урока / чек-лист проверки", "Генерирует критериальную карту посещения урока под конкретную цель"], ["3. Анализ", "Написать справку по итогам проверки", "Структурирует факты, выявляет закономерности, формулирует выводы"], ["4. Коррекция", "Контроль устранения замечаний", "Превращает выводы справки в план повторного контроля с индикаторами"]]}, "media_ids": ["M11", "M12"], "practice": {"title": "Практикум: квартальный план ВШК + карта наблюдения урока + справка", "steps": ["Сформулируйте 3 реальных приоритета ВШК на ближайшую четверть (например: качество преподавания в выпускных 9/11 классах, адаптация 5-х классов, соблюдение критериального оценивания).", "Запустите промпт «План ВШК на четверть» и получите готовую таблицу в Артефакте.", "Попросите Claude в том же чате: «К пункту 2 этого плана составь компактный лист наблюдения урока на 1 страницу с 8 критериями и шкалой оценки 0–2 балла».", "Проверьте логику сроков и убедитесь, что формы отчётности не создают лишней бумажной нагрузки для учителей."]}, "prompts": [{"title": "План ВШК на учебную четверть (в Артефакте)", "text": "Выступи в роли заместителя директора по УВР общеобразовательной школы РК. Составь в Артефакте план внутришкольного контроля (ВШК) на [укажите четверть] в виде таблицы.\nПриоритетные направления на четверть: [1. ..., 2. ..., 3. ...].\nКолонки таблицы: № | Направление и объект контроля | Цель контроля | Вид и форма контроля | Сроки | Ответственная должность | Итоговый документ и место рассмотрения (педсовет / совещание при директоре / заседание МО).\nОграничения: 8–10 реалистичных мероприятий без перегрузки учителей, без выдуманных ФИО."}, {"title": "Аналитическая справка по итогам посещения уроков", "text": "На основе моих обезличенных заметок по итогам посещения [количество] уроков по предмету [предмет] в [параллель] классах составь аналитическую справку ВШК.\nИсходные факты:\n- Сильные стороны: [вставьте тезисы]\n- Выявленные дефициты: [вставьте тезисы]\n- Охват: [сколько уроков, Педагог_1 / Педагог_2].\nСтруктура справки: 1) Цель и сроки контроля; 2) Общая характеристика (таблица); 3) Положительные практики; 4) Типичные затруднения и их причины; 5) Адресные рекомендации (с указанием должности, срока и формы повторного контроля). Объём: до 2 страниц."}, {"title": "Аудит логики школьного расписания", "text": "Выступи в роли методиста по организации учебного процесса. Проанализируй приведённый ниже обезличенный фрагмент расписания для [укажите классы, например: 7 «А» и 7 «Б»].\nПроверь: 1) нет ли накладок по кабинетам или кодам учителей (Учитель_1, Учитель_2...); 2) равномерно ли распределены предметы повышенной сложности (математика, физика, химия, языки) по дням недели и по номеру урока (пик работоспособности — 2–4 уроки); 3) нет ли необоснованных «окон».\nВыдай результат в виде короткого списка найденных рисков и конкретных предложений по перестановке.\n\nРасписание:\n[вставьте таблицу]"}], "quiz": [{"q": "Что нужно передать Claude, чтобы план ВШК не получился формальной отпиской?", "options": ["Только название месяца", "3–5 реальных обезличенных дефицитов и приоритетов школы по итогам прошлого периода", "Список всех учеников школы с ИИН", "Ничего, пусть придумает сам"], "correct": 1, "explain": "Привязка к реальным дефицитам школы делает план ВШК адресным, управляемым и доказательным при проверках и аттестации."}, {"q": "Как лучше всего использовать Claude при работе со школьным расписанием?", "options": ["Полностью заменить им специализированные программы расписания для 1000 учеников без проверки", "Использовать как аналитического аудитора: проверять обезличенный фрагмент на накладки, «окна» и шкалу трудности предметов", "Просить распределить реальных учителей по их домашним адресам", "Claude не умеет читать таблицы расписаний"], "correct": 1, "explain": "Для крупных школ расписание собирают в профильных программах, а Claude отлично ищет методические и гигиенические перекосы в готовом проекте."}, {"q": "Какой элемент делает аналитическую справку ВШК действительно управленческой?", "options": ["Большой объём — не менее 15 страниц", "Связка «выявленный факт → причина → конкретная рекомендация со сроком и повторным контролем»", "Отсутствие любых критических замечаний", "Сложные академические термины без таблиц"], "correct": 1, "explain": "Управленческая ценность справки — в конкретных, проверяемых шагах по улучшению качества обучения."}, {"q": "Можно ли сразу на основе справки ВШК попросить Claude составить план повторного контроля?", "options": ["Нет, для этого нужен платный API", "Да, в том же чате Claude превратит блок рекомендаций в таблицу повторного контроля с индикаторами", "Только если заново перепечатать всю справку", "Повторный контроль не относится к ВШК"], "correct": 1, "explain": "Работа в одном контексте позволяет мгновенно замкнуть цикл ВШК: от справки к дорожной карте устранения замечаний."}], "homework": "Подготовьте с помощью Claude план ВШК на следующий месяц (или четверть) и один лист наблюдения урока под самую актуальную проблему вашей школы. Сохраните оба документа из Артефактов в рабочую папку.", "checklist": ["Собран квартальный план ВШК, привязанный к реальным дефицитам школы", "Создана критериальная карта наблюдения урока", "Отработана генерация аналитической справки ВШК из кратких заметок", "Проверена работа промпта аудита логики расписания"]}, {"id": 6, "code": "Модуль 6", "title": "Аналитика результатов обучения: СОР/СОЧ, МОДО, ЕНТ и PISA", "duration": "55 минут", "badge": "Аналитика", "goal": "Научиться анализировать обезличенные таблицы успеваемости (СОР/СОЧ, МОДО, пробные ЕНТ, функциональная грамотность PISA) в Claude, находить западающие темы и строить планы восполнения пробелов.", "guide_note": "Больше не нужно вручную считать проценты по 25 классам до полуночи! Загрузите в Claude обезличенный Excel/CSV — и он найдёт динамику, группы риска и поможет подготовить чёткую аналитику для педсовета и отдела образования.", "theory": [{"heading": "Загрузка и разбор таблиц Excel / CSV / PDF в Claude", "body": "Claude напрямую читает файлы Excel (.xlsx), CSV, PDF и текстовые выгрузки. Главное правило из Модуля 2 — файл должен быть полностью обезличен (без ФИО и ИИН: только класс, предмет, баллы/проценты, темы). После загрузки файла попросите Claude не просто «пересказать цифры», а решить управленческую задачу: сравнить I и II четверть, выделить классы с падением качества знаний более чем на 5%, выявить 3 самые западающие цели обучения."}, {"heading": "Актуальный контекст оценивания в РК (Приказ № 125 в ред. 2026 г.)", "body": "При составлении аналитики обязательно указывайте Claude актуальную рамку оценивания в РК (Приказ МОН РК от 18.03.2008 № 125 с поправками сентября 2026 года, вкл. приказ № 257-НҚ): в 5–11 (12) классах четвертная оценка складывается из ФО (25%), СОР (25%) и СОЧ (50%), а в 1–4 классах с 1 сентября 2026 года вместо СОР и СОЧ применяется промежуточное и итоговое оценивание. Всегда сверяйте действующую редакцию Приказа № 125 на adilet.zan.kz перед сдачей официальных отчётов."}, {"heading": "Аналитика МОДО, ЕНТ и функциональной грамотности (PISA)", "body": "Для 4 и 9 классов (МОДО — мониторинг образовательных достижений обучающихся), 11 классов (пробные ЕНТ) и подготовки по направлениям PISA (читательская, математическая, естественнонаучная грамотность) Claude помогает перевести сухие проценты в конкретный план коррекции: разделить проблемные задания по типам ошибок (незнание формулы, невнимательное чтение условия, неумение работать с графиками/таблицами) и предложить форматы тренировочных микро-заданий для учителей."}, {"heading": "Проверка расчётов и интерактивные дашборды в Artifacts", "body": "Важное правило: всегда сверяйте ключевые итоговые проценты в Excel (Claude умеет выполнять вычисления через встроенный анализ кода, но финальную ответственность за цифры несёт завуч). Для выступления на педсовете можно попросить Claude сделать в Артефакте наглядную интерактивную HTML-таблицу или график динамики по обезличенным данным — его легко показать на проекторе."}], "table": {"caption": "Типовые аналитические задачи завуча в Claude", "headers": ["Направление", "Что загружаем (обезличенно)", "Управленческий результат"], "rows": [["СОР / СОЧ (5–11 кл.)", "Сводная таблица: класс, предмет, % выполнения, западающие цели", "Анализ динамики, классы риска, план восполнения пробелов"], ["МОДО (4, 9 кл.)", "Процент выполнения по блокам грамотности (чтение, матем., естеств.)", "Карта дефицитов и график адресных консультаций"], ["Пробные ЕНТ (11 кл.)", "Средний балл по предметам, доли пороговых/высоких баллов (коды учеников)", "Стратегия работы с группой «порог» и группой «высокий балл»"], ["PISA / функц. грамотность", "Итоги диагностического среза по компетенциям", "Рекомендации для МО по включению контекстных задач в уроки"]]}, "media_ids": ["M13", "M14", "M15"], "practice": {"title": "Практикум: анализ обезличенной ведомости СОР/СОЧ и план коррекции", "steps": ["Подготовьте небольшую обезличенную таблицу (в Excel или прямо текстом) по 3–4 классам: предмет, качество знаний в I четверти (%), качество во II четверти (%), 2–3 западающие темы.", "Загрузите таблицу в Claude и примените промпт «Глубокий анализ СОР/СОЧ и план восполнения пробелов» ниже.", "Проверьте точность всех расчётов (разница в %, среднее значение) на калькуляторе или в Excel.", "Попросите Claude во втором сообщении: «На основе этого анализа сделай в Артефакте краткую сводку на 1 слайд для педсовета (5 главных цифр + 3 управленческих решения)»."]}, "prompts": [{"title": "Глубокий анализ обезличенной таблицы СОР/СОЧ и план коррекции", "text": "Выступи в роли заместителя директора по УВР и аналитика качества образования в ОСО РК. Проанализируй приложенную обезличенную таблицу результатов (СОР/СОЧ за [четверть]).\nЗадачи:\n1) Посчитай динамику качества знаний и успеваемости между периодами (в процентных пунктах) и выдели классы/предметы с наибольшим ростом и снижением;\n2) Сгруппируй западающие темы по типам учебных затруднений;\n3) Составь конкретный План восполнения пробелов на 4 недели (таблица: Класс/предмет | Дефицит | Формат коррекции | Ответственная должность | Форма и дата повторного среза).\nОграничения: опирайся только на цифры из таблицы, не выдумывай отсутствующие данные, перепроверь расчёты."}, {"title": "Аналитика пробного ЕНТ по группам готовности", "text": "Проанализируй обезличенные результаты пробного ЕНТ 11-х классов (ученики закодированы как Уч_01...Уч_N, указаны баллы по обязательным и профильным предметам).\nРаздели контингент на 4 управленческие группы: (1) Ниже порогового балла; (2) Пограничная зона (+1…+15 баллов к порогу); (3) Средний стабильный уровень; (4) Претенденты на высокий балл/грант.\nДля каждой группы предложи конкретную стратегию методического сопровождения на ближайшие 6 недель и перечень тем, дающих максимальный прирост баллов."}, {"title": "Разбор результатов МОДО и рекомендации для МО", "text": "Ниже приведены обезличенные результаты диагностического среза в формате МОДО (4 и 9 классы) по читательской, математической и естественнонаучной грамотности:\n[вставьте цифры по блокам].\nСоставь краткую аналитическую записку для совещания руководителей МО: укажи 3 главные причины снижения баллов в заданиях прикладного характера и предложи по 2 практических приёма для учителей каждого направления, которые можно встроить в обычные уроки без дополнительной перегрузки."}], "quiz": [{"q": "Какие форматы таблиц и выгрузок можно напрямую загружать в Claude для анализа (после обезличивания)?", "options": ["Только бумажные фотографии", "Excel (.xlsx), CSV, PDF и структурированный текст", "Только файлы формата .exe", "Claude не принимает файлы"], "correct": 1, "explain": "Claude поддерживает загрузку Excel, CSV, PDF и текстовых таблиц, анализируя их структуру и показатели."}, {"q": "Как распределяется вес ФО, СОР и СОЧ в 5–11 (12) классах по Приказу МОН РК № 125 (в ред. 2026 г.)?", "options": ["ФО 50% + СОР 25% + СОЧ 25%", "ФО 25% + СОР 25% + СОЧ 50%", "Только СОЧ 100%", "ФО 10% + СОР 40% + СОЧ 50%"], "correct": 1, "explain": "В 5–11 (12) классах действует формула ФО 25% + СОР 25% + СОЧ 50% (в 1–4 классах с сентября 2026 г. введено промежуточное и итоговое оценивание; всегда сверяйте актуальную редакцию на adilet.zan.kz)."}, {"q": "Нужно ли перепроверять итоговые проценты и суммы, которые посчитал Claude?", "options": ["Нет, нейросети никогда не ошибаются в арифметике", "Да, ключевые цифры и итоги всегда сверяются с исходной таблицей Excel", "Только если в таблице больше 1000 строк", "Проверять нужно только орфографию"], "correct": 1, "explain": "Правило трёх проверок обязательно: финальную ответственность за точность цифр в школьной отчётности несёт руководитель."}, {"q": "Какой запрос даст руководителю максимальную пользу от анализа МОДО/PISA?", "options": ["«Перепиши эту таблицу словами»", "«Выдели типы ошибок и предложи план коррекционной работы для МО по срокам и форматам без перегрузки»", "«Угадай, кто из учителей плохо работает»", "«Сделай отчёт на 30 страниц об истории PISA»"], "correct": 1, "explain": "Практическая ценность аналитики — в классификации дефицитов и конкретных методических шагах для их устранения."}], "homework": "Возьмите реальную обезличенную сводку по итогам последней четверти (или пробного ЕНТ/МОДО), проанализируйте её в Claude, сверьте расчёты в Excel и оформите в Артефакте 1-страничный План восполнения пробелов.", "checklist": ["Подготовлена и проверена полностью обезличенная таблица результатов", "Выполнен анализ динамики СОР/СОЧ (или МОДО/ЕНТ) в Claude", "Ключевые расчёты и проценты перепроверены вручную в Excel", "Сформирован адресный план восполнения пробелов в Артефакте"]}, {"id": 7, "code": "Модуль 7", "title": "Подготовка к ОЗП и аттестации руководителей и заместителей (2027)", "duration": "55 минут", "badge": "ОЗП 2027", "goal": "Превратить Claude в персонального репетитора и тренажёра по нормативным правовым актам РК для уверенной сдачи ОЗП (порог 70%) и подготовки к аттестации руководителя/заместителя.", "guide_note": "С 2026–2027 учебного года ОЗП для руководителей и заместителей остаётся обязательным этапом аттестации. В этом модуле мы настроим для вас безошибочный тренажёр: учим нормы строго по официальным текстам с adilet.zan.kz, без единой галлюцинации!", "theory": [{"heading": "Что важно знать о формате ОЗП руководителей в 2026–2027 гг.", "body": "Согласно Приказу МОН РК от 27.01.2016 № 83 «Об утверждении Правил и условий проведения аттестации педагогов» (с изменениями 2026 г., вкл. приказ № 190-НҚ от 03.07.2026) и ст. 44 Закона РК «Об образовании» (аттестация первых руководителей 1 раз в 3 года), руководители и заместители организаций образования сдают ОЗП в формате тестирования по законодательству: 60 заданий за 90 минут, пороговый уровень — 70% (42 правильных ответа из 60). Задания охватывают ключевые нормативные правовые акты РК в сфере образования, труда, противодействия коррупции и прав ребёнка. Всегда проверяйте актуальный перечень НПА и спецификацию теста на официальном сайте НЦТ (testcenter.kz) и в ИПС «Әділет» (adilet.zan.kz)."}, {"heading": "Главное правило подготовки к ОЗП с Claude: метод «Загрузи источник»", "body": "НИКОГДА не просите Claude: «Проведи мне тест по Закону об образовании РК из своей памяти» — модель может опираться на старую редакцию или перепутать сроки/цифры! Правильный метод SkAi: (1) Скачайте свежую официальную редакцию нужного закона/приказа с adilet.zan.kz (в формате PDF/DOCX/TXT); (2) Загрузите файл в чат или в отдельный Проект «Подготовка к ОЗП»; (3) Дайте строгую команду: «Составляй вопросы и проверяй мои ответы ИСКЛЮЧИТЕЛЬНО по загруженному тексту, с указанием точной статьи и пункта»."}, {"heading": "5 режимов тренажёра ОЗП в Claude", "body": "Из одного загруженного НПА Claude может провести для вас 5 видов тренировок: (1) Классический тест с 4 вариантами ответа и разбором ошибок; (2) «Ловушки формулировок» (отличия слов «вправе / обязан», «не реже / не более», сроки в рабочих и календарных днях); (3) Сравнительная таблица сроков, полномочий и комиссий; (4) Управленческие кейсы («Педагог подал заявление на... — какое решение законно по статье X?»); (5) Блиц-повторение за 10 минут до сна (карточки «вопрос → краткий ответ со ссылкой на пункт»)."}, {"heading": "Подготовка к комплексному аналитическому обобщению результатов", "body": "Помимо теста ОЗП, аттестация включает комплексное аналитическое обобщение результатов деятельности руководителя/заместителя. Claude помогает структурировать ваше профессиональное портфолио и самоанализ (по обезличенным показателям динамики школы за 3 года), проверить полноту доказательной базы и отредактировать аналитический отчёт в убедительном управленческом стиле."}], "table": {"caption": "Алгоритм безопасной подготовки к ОЗП с Claude", "headers": ["Шаг", "Действие руководителя", "Зачем это важно"], "rows": [["1. Источник", "Скачать действующую редакцию НПА с adilet.zan.kz", "Гарантия актуальности всех поправок 2026–2027 гг."], ["2. Загрузка", "Прикрепить файл к чату или в Проект «Мой ОЗП 2027»", "Исключает фантазии и устаревшие нормы"], ["3. Тренировка", "Проходить тесты по 10–15 вопросов с разбором ошибок", "Формирует навык чтения юридических формулировок"], ["4. Конспект", "Собрать таблицу всех цифр, сроков и комиссий", "Удобно повторять перед экзаменом"]]}, "media_ids": ["M16", "M17"], "practice": {"title": "Практикум: создаём персональный тренажёр ОЗП по загруженному НПА", "steps": ["Откройте портал adilet.zan.kz, найдите актуальную редакцию Приказа МОН РК № 83 (или нужную главу Закона РК «Об образовании») и сохраните текст/PDF на компьютер.", "Загрузите этот файл в новый чат Claude.", "Запустите промпт «Интерактивный тренажёр ОЗП строго по загруженному НПА» ниже.", "Пройдите 5 вопросов в режиме диалога: отвечайте цифрой/буквой и изучите подробный разбор Claude со ссылкой на конкретный пункт загруженного документа.", "В конце попросите: «Собери таблицу из всех сроков и числовых порогов, которые встретились в этом документе»."]}, "prompts": [{"title": "Интерактивный тренажёр ОЗП (строго по загруженному файлу с adilet.zan.kz)", "text": "Выступи в роли строгого экзаменатора по подготовке руководителей школ РК к ОЗП.\nЯ прикрепил(а) актуальный текст нормативного правового акта с adilet.zan.kz.\nПравила работы:\n1) Задавай мне вопросы по ОДНОМУ, строго по загруженному тексту (не используй внешние знания и ничего не додумывай).\n2) Формат каждого вопроса: формулировка в стиле ОЗП + 4 варианта ответа (A, B, C, D), включая правдоподобные дистракторы.\n3) После моего ответа сразу пиши: «Верно» или «Ошибка», приводи точную цитату и номер статьи/пункта из загруженного файла и краткое объяснение.\n4) После 10 вопросов выведи мой результат в % (порог 70%) и список слабых тем для повторения. Начинай с вопроса № 1!"}, {"title": "Шпаргалка по цифрам, срокам и «ловушкам» загруженного НПА", "text": "На основе ТОЛЬКО прикреплённого файла НПА составь для меня компактный конспект для подготовки к ОЗП:\n1) Таблица «Сроки, периодичность и пороги» (Показатель | Значение | Статья/пункт);\n2) Список из 10 самых коварных формулировок («вправе / обязан», исключения, особые условия), на которых чаще всего ошибаются на тестировании;\n3) 5 коротких практических кейсов с эталонным решением со ссылкой на пункт. Ничего не добавляй вне текста файла."}, {"title": "Структурирование самоанализа руководителя к аттестации", "text": "Помоги структурировать аналитический отчёт о результатах управленческой деятельности [директора / заместителя директора по УВР/ВР] за 3 года для прохождения аттестации (обезличенные показатели прилагаются).\nИсходные данные: [укажите динамику качества знаний, олимпиад, МОДО/ЕНТ, охват курсами педагогов, проекты школы — без ФИО].\nЗадача: выстрой текст по логике «Исходная проблема → Принятые управленческие меры → Подтверждённый результат в цифрах → Перспективы развития». Тон — доказательный, лаконичный, без самовосхваления."}], "quiz": [{"q": "Каков формат и пороговый балл ОЗП для руководителей и заместителей школ РК по Приказу № 83 (в ред. 2026–2027)?", "options": ["20 вопросов, порог 50%", "60 заданий по законодательству за 90 минут, порог 70% (42 из 60)", "Только устное собеседование без теста", "100 вопросов, порог 95%"], "correct": 1, "explain": "Для первых руководителей и заместителей тест ОЗП включает 60 заданий на 90 минут с порогом 70% (42 верных ответа). Всегда проверяйте актуальную спецификацию на testcenter.kz."}, {"q": "Почему при подготовке к ОЗП нельзя просто спросить Claude «протестируй меня по Приказу № 83» без загрузки файла?", "options": ["Claude не понимает русский язык", "Модель может опираться на устаревшую редакцию или допустить неточность в номерах пунктов и сроках", "За это блокируют аккаунт", "На Free нельзя задавать вопросы про законы"], "correct": 1, "explain": "Законодательство РК регулярно обновляется (поправки 2025–2026 гг.). Загрузка свежего файла с adilet.zan.kz гарантирует тренировку строго по действующей редакции."}, {"q": "Как часто проходят аттестацию первые руководители организаций образования по ст. 44 Закона РК «Об образовании»?", "options": ["Один раз в 10 лет", "Один раз в 3 года", "Каждый месяц", "Аттестация первых руководителей отменена"], "correct": 1, "explain": "Согласно п. 5 ст. 44 Закона РК «Об образовании», первые руководители проходят аттестацию один раз в три года."}, {"q": "Какую команду нужно обязательно добавить в промпт тренажёра ОЗП?", "options": ["«Придумывай законы сам, если не помнишь»", "«Отвечай строго по загруженному файлу и указывай точную статью и пункт»", "«Не показывай правильные ответы»", "«Пиши вопросы на латыни»"], "correct": 1, "explain": "Ограничение «строго по загруженному файлу + ссылка на статью/пункт» превращает Claude в точный и проверяемый тренажёр."}], "homework": "Скачайте с adilet.zan.kz два актуальных НПА из перечня ОЗП руководителей, загрузите их в Claude, пройдите тренировочный тест из 15 вопросов и сохраните себе таблицу «Сроки, пороги и ловушки формулировок».", "checklist": ["Скачана свежая редакция НПА с официального портала adilet.zan.kz", "Отработан интерактивный режим тренажёра ОЗП строго по файлу", "Собрана шпаргалка по цифрам, срокам и ловушкам формулировок", "Проверена структура аналитического самоанализа к аттестации"]}, {"id": 8, "code": "Модуль 8", "title": "Методическая работа, воспитание, родители и выступления", "duration": "45 минут", "badge": "Коммуникации", "goal": "Автоматизировать подготовку методических мероприятий, сценариев родительских собраний, тактичных ответов на сложные обращения и текстов/структур выступлений директора и завуча.", "guide_note": "Управление школой — это на 70% работа с людьми: педагогами, родителями, учениками и коллегами на совещаниях. Claude помогает находить сильные, уважительные и убедительные формулировки даже в самых напряжённых ситуациях.", "theory": [{"heading": "Методическая работа и наставничество молодых педагогов", "body": "Claude экономит часы при подготовке заседаний методических объединений (МО), школьных коучингов, программ наставничества молодых специалистов (план работы наставника с молодым педагогом на год по Приказу № 130) и методических рекомендаций по итогам открытых уроков. Вместо скучных лекций можно попросить Claude разработать практический 45-минутный воркшоп для учителей с кейсами и рефлексией."}, {"heading": "Воспитательная работа и профилактика", "body": "Заместителю директора по ВР Claude помогает разрабатывать сценарии общешкольных мероприятий, классных часов по ценностям воспитания, памятки по цифровой гигиене, профилактике буллинга и безопасности на каникулах — адаптированные отдельно под возраст 1–4, 5–8 и 9–11 классов."}, {"heading": "Коммуникация с родителями и работа со сложными обращениями", "body": "Когда поступает эмоциональное или конфликтное обращение родителя, очень важно ответить спокойно, конструктивно и юридически корректно. Обезличенно опишите Claude суть ситуации и попросите подготовить 2 варианта ответа: (1) для официального письменного ответа и (2) тезисы для личной беседы с родителем (метод «признание эмоций → факты → совместное решение в интересах ребёнка»)."}, {"heading": "Выступления, доклады и текстовые структуры презентаций", "body": "Для педсовета, августовской конференции или родительского собрания Claude подготовит не только речь спикера с чётким таймингом (например, ровно на 7 минут), но и готовую текстовую структуру презентации (outline по каждому слайду: заголовок, 3 тезиса, идея визуала и заметки спикера). Эту структуру вы затем легко перенесёте в Gamma, Canva или PowerPoint."}], "table": {"caption": "Инструменты коммуникации руководителя с помощью Claude", "headers": ["Аудитория", "Задача", "Тон и формат в промпте"], "rows": [["Педагоги / МО", "Коучинг, план наставничества, разбор уроков", "Партнёрский, практичный, с кейсами и чек-листами"], ["Родители (общее)", "Собрания, памятки, сообщения в чаты", "Ясный, доброжелательный, без канцеляризмов, до 15 строк"], ["Сложное обращение", "Ответ на жалобу / конфликт", "Спокойный, уважительный, фокус на фактах и интересах ученика"], ["Педсовет / конференция", "Доклад + структура презентации (outline)", "Убедительный, с цифрами, таймингом и чёткими слайдами"]]}, "media_ids": ["M18", "M19"], "practice": {"title": "Практикум: доклад на педсовет + структура презентации + памятка родителям", "steps": ["Выберите актуальную тему ближайшего педсовета (например, «Повышение функциональной грамотности и профилактика учебной неуспешности»).", "Запустите промпт «Доклад директора/завуча + структура презентации из 10 слайдов» ниже.", "В том же чате попросите: «На основе главных выводов этого доклада напиши короткое, тёплое и понятное сообщение для родительских чатов (до 120 слов)».", "Оцените разницу в тоне: как один и тот же смысл по-разному звучит для педагогов и для родителей."]}, "prompts": [{"title": "Доклад на педсовет + текстовая структура презентации (10 слайдов)", "text": "Выступи в роли опытного руководителя ОСО РК и спичрайтера. Подготовь комплект материалов для выступления на педсовете на тему: «[тема выступления]» (тайминг речи — 7 минут).\nОбезличенные тезисы и цифры для опоры: [перечислите 3–5 фактов].\nВыдай результат в Артефакте из двух частей:\nЧасть 1. Текст выступления (живой, уверенный, без канцелярских штампов, с разметкой времени и логическими паузами).\nЧасть 2. Текстовая структура презентации на 10 слайдов (для каждого слайда: Номер | Заголовок | 3–4 кратких тезиса на слайд | Что показать в схеме/таблице | Слова спикера)."}, {"title": "Деэскалация: тактичный ответ на сложное обращение родителя", "text": "Выступи в роли медиатора и заместителя директора школы РК. Помоги подготовить корректный, спокойный ответ на сложное обращение родителя (ситуация описана обезличенно).\nСуть ситуации: [кратко опишите конфликт/вопрос без ФИО и контактов].\nЧто школа уже сделала / готова предложить: [факты].\nПодготовь:\n1) Проект официального письменного ответа (вежливо, по существу, без обвинений и оправданий, с опорой на интересы ребёнка и регламент школы);\n2) 5 фраз-опор для личной встречи, которые снижают напряжение и переводят диалог в конструктивное русло."}, {"title": "Сценарий практического коучинга для педагогов (45 минут)", "text": "Разработай сценарий 45-минутного практического коучинга для школьного методического объединения на тему: «[например: Эффективная обратная связь при формативном оценивании]».\nВключи: разминку (5 мин), разбор 2 реальных школьных кейсов в мини-группах (20 мин), выработку единого чек-листа (15 мин), быструю рефлексию (5 мин). Без сухой теории — максимум практики, которую учителя смогут применить уже завтра на уроке."}], "quiz": [{"q": "Как лучше всего готовить презентацию к педсовету с помощью Claude?", "options": ["Просить вставить по 200 слов мелким шрифтом на каждый слайд", "Сгенерировать текстовую структуру (заголовок, 3–4 тезиса, идея визуала, слова спикера) и перенести её в PowerPoint/Canva/Gamma", "Вообще не использовать структуру и читать с листа", "Указывать на слайдах личные данные учеников с низкими оценками"], "correct": 1, "explain": "Чёткий текстовый план (outline) экономит 80% времени на сборку презентации и гарантирует, что слайды не будут перегружены текстом."}, {"q": "Какая формула помогает снизить конфликтность в ответе на эмоциональную жалобу родителя?", "options": ["Ответные обвинения и длинные цитаты из устава", "Признание важности вопроса → спокойные факты → конкретное совместное решение в интересах ребёнка", "Игнорирование обращения", "Короткий ответ «сами виноваты»"], "correct": 1, "explain": "Конструктивная медиативная формула снимает напряжение и демонстрирует профессионализм администрации школы."}, {"q": "Что нужно обязательно указать Claude при разработке памятки по безопасности для школьников?", "options": ["Только номер школы", "Целевую возрастную группу (1–4, 5–8 или 9–11 классы) и понятный формат", "Личные номера телефонов детей", "Список всех штрафов РК"], "correct": 1, "explain": "Язык и подача для первоклассников и старшеклассников принципиально различаются — возрастная адаптация критична."}, {"q": "Какую роль Claude играет в планировании методической работы школы?", "options": ["Заменяет живого руководителя МО", "Помогает проектировать практические коучинги, планы наставничества и разборы кейсов за минуты", "Проверяет тетради учеников вместо учителей", "Выставляет оценки в электронный журнал"], "correct": 1, "explain": "Claude ускоряет методическое проектирование, оставляя живое общение и педагогическое лидерство за человеком."}], "homework": "Подготовьте с помощью Claude (1) текстовую структуру презентации на 8–10 слайдов к ближайшему педсовету или родительскому собранию и (2) короткую памятку для родительского чата на актуальную тему вашей школы.", "checklist": ["Сформирован текст доклада с таймингом и структура презентации по слайдам", "Отработан шаблон конструктивного ответа на сложное обращение родителя", "Создан сценарий практического коучинга или плана наставничества", "Проверена адаптация тона под разные аудитории (педагоги vs родители)"]}, {"id": 9, "code": "Модуль 9", "title": "Экосистема Claude: Projects, Web Search, Google Drive, Scheduled Tasks и продвинутые инструменты", "duration": "50 минут", "badge": "Экосистема", "goal": "Освоить профессиональные функции Claude 2027 года: Проекты с базой знаний, веб-поиск и Research, безопасное подключение Google Drive, запланированные задачи и обзор продвинутых инструментов.", "guide_note": "До этого мы работали в отдельных чатах. Теперь переходим на уровень системного руководителя: создадим постоянные рабочие пространства (Projects), подключим поиск и облачные файлы, чтобы Claude знал контекст вашей школы с полуслова!", "theory": [{"heading": "Projects (Проекты) — ваш постоянный цифровой кабинет", "body": "Проект (Project) в Claude — это отдельное рабочее пространство с собственной базой знаний (загруженные файлы: ваши обезличенные шаблоны приказов, структура годового плана, памятки, свежие НПА с adilet.zan.kz) и собственными постоянными инструкциями (Project Instructions). Все чаты внутри одного Проекта автоматически «помнят» загруженные файлы и правила. Отличная новость 2027 года: Projects доступны даже на тарифе Free (до 5 проектов), а на Pro и выше — без ограничений."}, {"heading": "Web Search и режим Research", "body": "Встроенный веб-поиск (Web Search) позволяет Claude искать актуальную информацию в интернете и приводить кликабельные ссылки на источники (например, проверить новости Министерства просвещения РК, даты конкурсов или свежие методические рекомендации). На платных тарифах (Pro и выше) также доступен режим Research — глубокое многошаговое исследование темы с итоговым аналитическим отчётом и списком источников."}, {"heading": "Коннекторы (Connectors): Google Drive, Gmail, Calendar", "body": "Через меню Plugins / Connectors (claude.ai/customize/connectors или меню «+» в окне чата) можно подключить Google Drive, Gmail и Google Calendar (доступно на всех тарифах Claude, а Microsoft 365 — на платных). Вы сможете выбирать документы прямо с Диска в чат или в приватный Проект без ручной пересылки файлов. КРИТИЧЕСКОЕ ПРАВИЛО БЕЗОПАСНОСТИ: (1) подключайте только рабочий/методический Google Drive без папок с персональными данными детей; (2) в настройках разрешений (Permission mode) обязательно выбирайте ручное подтверждение Manual, чтобы Claude никогда не создавал и не менял файлы без вашего явного одобрения."}, {"heading": "Scheduled Tasks (Запланированные задачи) и мобильное приложение", "body": "На платных тарифах (Pro, Max, Ultra, Team) доступна функция Scheduled Tasks (claude.ai/scheduled-task или раздел Explore → Scheduled): можно настроить регулярные задачи по расписанию — например, каждый понедельник в 08:00 готовить краткий дайджест управленческих фокусов недели или напоминание о контрольных точках ВШК. Мобильное приложение Claude (iOS/Android) поддерживает голосовой ввод — удобно надиктовывать черновые заметки сразу после посещения урока (обезличенно!)."}, {"heading": "Краткая справка для продвинутых: Desktop app, Cowork и Claude Code", "body": "Для заместителей директора по информатизации и технически продвинутых руководителей в экосистеме Anthropic есть настольное приложение Claude Desktop (Windows/macOS), режим Cowork (работа с файлами на компьютере с подтверждением действий) и инструмент Claude Code (на платных тарифах) — ИИ-ассистент для разработчиков, который позволяет создавать собственные мини-веб-приложения, калькуляторы нагрузки, интерактивные тренажёры и скрипты обработки таблиц. Для обычной управленческой работы Claude Code не обязателен, но полезно знать о такой возможности развития."}], "table": {"caption": "Карта экосистемы Claude для администрации школы (январь 2027)", "headers": ["Инструмент", "Тариф", "Практическая польза для школы"], "rows": [["Projects (Проекты)", "Free (до 5) / Pro+ (безлимит)", "Отдельные кабинеты: «ВШК», «Приказы», «ОЗП 2027», «Педсоветы»"], ["Web Search / Research", "Web Search — все / Research — Pro+", "Поиск актуальных новостей МП РК, методик и ссылок"], ["Google Drive Connector", "Все тарифы (с режимом Manual!)", "Быстрая работа с методическими шаблонами прямо с Диска"], ["Scheduled Tasks", "Pro, Max, Ultra, Team", "Регулярные еженедельные дайджесты и напоминания по графику"], ["Claude Code / Cowork", "Продвинутый уровень (Pro+)", "Создание школьных калькуляторов, сайтов, скриптов (для зама по ИКТ)"]]}, "media_ids": ["M20", "M21", "M22"], "practice": {"title": "Практикум: создаём первый Проект «Методический кабинет» и тестируем Web Search", "steps": ["В левом меню claude.ai перейдите в раздел Projects и нажмите «+ New Project».", "Назовите проект, например: «Кабинет завуча: ВШК и документы».", "В блок Project Instructions вставьте системную инструкцию (используйте шаблон ниже), а в раздел Project Knowledge загрузите 2–3 обезличенных образца ваших школьных шаблонов (например, шаблон приказа и форму справки ВШК).", "Создайте чат внутри этого Проекта и проверьте, как Claude автоматически подхватил ваш фирменный формат.", "В отдельном чате включите Web Search и попросите найти официальный портал ИПС «Әділет» и последние разъяснения по актуальной для вас школьной теме, проверив открывшиеся ссылки."]}, "prompts": [{"title": "Системная инструкция для Проекта (Project Instructions) «Кабинет руководителя»", "text": "Ты — персональный управленческий ассистент [директора / заместителя директора по УВР] общеобразовательной школы Республики Казахстан.\nПравила этого Проекта:\n1. Всегда опирайся на шаблоны и образцы, загруженные в базу знаний этого Проекта.\n2. Рабочий язык — русский, стиль — чёткий официально-деловой, терминология системы образования РК.\n3. Все документы (приказы, справки, протоколы, планы) оформляй в Артефактах с заглушками [ЗАПОЛНИТЬ] для ФИО, дат и реквизитов.\n4. Никогда не выдумывай номера приказов МП РК и статистику; для всех НПА добавляй пометку [проверить на adilet.zan.kz].\n5. В конце каждого документа давай короткий чек-лист из 3 пунктов: что руководителю нужно проверить перед подписанием."}, {"title": "Запрос с Web Search: мониторинг изменений в образовании РК", "text": "Используй веб-поиск и найди актуальные официальные публикации (на сайтах gov.kz, adilet.zan.kz, testcenter.kz) по теме: «[укажите тему, например: график и правила проведения ОЗП руководителей в 2027 году]».\nСобери краткую сводку на 10 строк с прямыми ссылками на источники и датами публикаций. Отдельно отметь, какие детали требуют ручной проверки в первоисточнике."}, {"title": "Идея для Scheduled Task (на платных тарифах): еженедельный фокус понедельника", "text": "Каждый понедельник в 08:00 формируй для меня краткий управленческий чек-лист на неделю для заместителя директора по УВР ОСО РК: 3 приоритетных вопроса ВШК для текущего месяца учебного года, 1 напоминание по цифровой безопасности и 1 идею короткого 10-минутного методического акцента для планёрки с учителями."}], "quiz": [{"q": "В чём главное отличие Claude Project от обычного чата?", "options": ["В Проекте можно хранить постоянную базу файлов и общие инструкции, которые автоматически работают во всех чатах внутри Проекта", "Проекты работают только на английском языке", "В Проекте нельзя использовать Артефакты", "Проекты удаляются через 24 часа"], "correct": 0, "explain": "Projects — это постоянные рабочие кабинеты с файлами знаний и системными инструкциями, которые не нужно загружать заново каждый раз."}, {"q": "Какой режим подтверждения нужно обязательно выбирать при подключении Google Drive к Claude?", "options": ["Пропустить все проверки (Skip all approvals)", "Ручное подтверждение (Manual), чтобы одобрять каждое действие с файлами", "Режим публичного доступа для всего интернета", "Подключать личный диск с ИИН учеников"], "correct": 1, "explain": "Режим Manual защищает ваши облачные файлы от случайного создания, перемещения или изменения без вашего контроля."}, {"q": "Сколько Проектов (Projects) можно создать на бесплатном тарифе Free (на январь 2027)?", "options": ["Ни одного", "До 5 проектов (на Pro и выше — без ограничений)", "Ровно 1 проект на 1 день", "Проекты существуют только в мобильной версии"], "correct": 1, "explain": "На тарифе Free доступно до 5 Проектов — этого уже достаточно, чтобы собрать базовые кабинеты («Приказы», «ВШК», «ОЗП», «Педсоветы»)."}, {"q": "Кому в школе в первую очередь может быть интересен инструмент Claude Code?", "options": ["Для составления обычного письма родителям — без него нельзя обойтись", "Заместителю директора по информатизации или продвинутому руководителю для создания мини-приложений, калькуляторов и скриптов", "Только бухгалтеру для печати ведомостей", "Это просто второе название мобильного приложения"], "correct": 1, "explain": "Claude Code — инструмент для создания кода и веб-утилит; для ежедневных текстов и таблиц достаточно обычного интерфейса claude.ai."}], "homework": "Создайте 2 отдельных Проекта в своём аккаунте Claude (например: «ВШК и документы» и «Подготовка к ОЗП 2027»), пропишите для каждого свои Project Instructions и загрузите по 2 обезличенных файла.", "checklist": ["Создан рабочий Проект в Claude с системными инструкциями и файлами знаний", "Протестирован Web Search с проверкой ссылок на официальные источники РК", "Изучены правила безопасного подключения Google Drive (режим Manual, без ПДн)", "Понятно назначение Scheduled Tasks, Desktop app и Claude Code"]}, {"id": 10, "code": "Модуль 10", "title": "Итоговый проект: «Личный кабинет руководителя в Claude Projects» + Сертификат", "duration": "60 минут", "badge": "Финал", "goal": "Собрать и протестировать собственный готовый рабочий Проект в Claude под вашу должность, пройти итоговую самооценку, составить план внедрения ИИ на 30 дней и оформить именной сертификат SkAi.", "guide_note": "Поздравляю — вы на финишной прямой! В этом модуле мы объединим все 9 предыдущих шагов в один рабочий инструмент, который будет экономить вам 5–8 часов каждую неделю. После проверки итогового проекта откроется ваш шаблон сертификата SkAi!", "theory": [{"heading": "Архитектура итогового проекта «Личный кабинет руководителя в Claude»", "body": "Ваш итоговый результат курса — не абстрактная теория, а готовый к ежедневной работе Проект в Claude, настроенный под вашу конкретную должность (Директор / Зам по УВР / Зам по ВР / Зам по информатизации). Он включает 4 элемента: (1) Чёткое название и системную инструкцию (Project Instructions) с правилами безопасности и деловым стилем РК; (2) Базу знаний из 3–5 обезличенных шаблонов вашей школы (шаблон приказа, форма справки ВШК, структура протокола, фрагмент плана работы, свежий НПА с adilet.zan.kz); (3) Библиотеку из 5 ваших самых частых промптов; (4) Три успешно выполненные боевые задачи внутри Проекта."}, {"heading": "Рубрика самооценки итогового проекта (максимум 20 баллов)", "body": "Оцените свой собранный Проект по 5 критериям (от 0 до 4 баллов за каждый): (1) Безопасность — 0% персональных данных в базе знаний и чатах; (2) Качество Project Instructions — заданы роль, контекст ОСО РК, формат Артефактов, заглушки [ЗАПОЛНИТЬ] и проверка НПА; (3) Полнота базы знаний — загружено не менее 3 актуальных обезличенных шаблонов; (4) Практическая проверка — выполнены 3 реальные задачи (документ, аналитика, коммуникация/ОЗП); (5) Верификация — применён метод трёх проверок ко всем результатам. 16–20 баллов — отличный уровень, кабинет готов к работе!"}, {"heading": "План внедрения ИИ в работу администрации школы на 30 дней", "body": "Не пытайтесь внедрить всё за один день. Неделя 1: личная практика директора/завуча (справки, письма, протоколы — экономия 2–3 часов). Неделя 2: единая памятка по цифровой безопасности и обезличиванию данных для администрации. Неделя 3: создание 3 общих обезличенных шаблонов Проектов (ВШК, аналитика, коммуникации) и 30-минутный мини-практикум для коллег. Неделя 4: замер сэкономленного времени и корректировка библиотеки промптов под специфику школы."}, {"heading": "Оформление сертификата курса SkAi", "body": "После завершения всех модулей и итогового проекта заполните интерактивную форму сертификата ниже (ФИО слушателя, должность, организация/город, дата выдачи) и нажмите «Печать / Сохранить PDF». Этот сертификат подтверждает прохождение практического курса SkAi «Claude для директоров и заместителей школы»."}], "table": {"caption": "Чек-карта готовности итогового проекта (20 баллов)", "headers": ["Критерий", "Что проверяем", "Макс. балл"], "rows": [["1. Безопасность данных", "Ни одного ФИО, ИИН, телефона или скана с ПДн в файлах Проекта", "4 балла"], ["2. Системная инструкция", "Роль, контекст РК, стиль, Артефакты, запрет выдумывать НПА", "4 балла"], ["3. База знаний", "Загружены 3–5 рабочих обезличенных шаблонов/НПА", "4 балла"], ["4. Три боевые задачи", "Выполнены: (а) документ, (б) анализ таблицы, (в) тренажёр ОЗП или доклад", "4 балла"], ["5. Контроль качества", "Проведена сверка норм на adilet.zan.kz и цифр в Excel", "4 балла"]]}, "media_ids": ["M23", "M24"], "practice": {"title": "Итоговый практикум: сборка и «боевое крещение» вашего Проекта Claude", "steps": ["Создайте финальный Проект под названием «SkAi — Личный кабинет [Ваша должность]».", "Загрузите в Project Knowledge 3–5 полностью обезличенных шаблонов вашей школы (и при желании 1 актуальный НПА с adilet.zan.kz).", "Вставьте адаптированную системную инструкцию (шаблон ниже).", "Проведите «боевое крещение» в 3 отдельных чатах внутри Проекта: (1) проект приказа или справки ВШК; (2) разбор обезличенной таблицы успеваемости; (3) мини-тест ОЗП или подготовка выступления на педсовет.", "Выставьте себе баллы по рубрике (0–20) и перейдите в раздел «Сертификат» на сайте, чтобы сгенерировать и распечатать свой именной сертификат SkAi."]}, "prompts": [{"title": "Мастер-инструкция для итогового Проекта руководителя школы РК", "text": "РОЛЬ: Ты — профессиональный цифровой помощник [укажите: директора / замдиректора по УВР / ВР / информатизации] общеобразовательной школы Республики Казахстан.\nБАЗА ЗНАНИЙ: Всегда используй структуру, формулировки и реквизиты из обезличенных шаблонов, загруженных в этот Проект.\nСТАНДАРТЫ РАБОТЫ:\n1) Язык — русский, официально-деловой и практичный стиль (для сообщений родителям — тёплый и ясный без канцеляризмов).\n2) Все итоговые документы, таблицы и планы оформляй в отдельных Артефактах.\n3) Никогда не запрашивай и не генерируй реальные персональные данные; используй заглушки [ФИО], [ДАТА], [НОМЕР], [ЗАПОЛНИТЬ].\n4) Любую ссылку на Закон РК «Об образовании» или приказы МОН/МП РК сопровождай пометкой [Сверить редакцию на adilet.zan.kz].\n5) После выполнения задачи предлагай 2 конкретных следующих шага, как усилить управленческий результат."}, {"title": "План внедрения ИИ в работу администрации школы на 30 дней", "text": "Составь реалистичный план внедрения безопасного использования Claude в работу управленческой команды моей школы (директор + [количество] заместителей) на 30 дней.\nРазбей план на 4 недели: цели недели, 2–3 конкретных шага, ответственная должность, критерий успеха. Обязательно включи на 1-й неделе единый инструктаж по защите персональных данных и обезличиванию таблиц."}], "quiz": [{"q": "Что обязательно должно войти в итоговый Проект «Личный кабинет руководителя в Claude»?", "options": ["Личные дела всех учеников школы", "Системная инструкция (Project Instructions) + 3–5 обезличенных шаблонов/НПА + проверка на реальных задачах", "Только один пустой чат без инструкций", "Пароли от школьных систем"], "correct": 1, "explain": "Связка инструкций, обезличенной базы знаний и проверенных сценариев превращает Проект в надёжный рабочий инструмент."}, {"q": "Какой первый шаг рекомендуется сделать при внедрении ИИ в работу администрации школы?", "options": ["Обязать всех учителей сдать 10 новых отчётов завтра", "Начать с личной практики руководителя и принять единые правила защиты персональных данных", "Передать ИИ право подписывать приказы без чтения", "Удалить все локальные шаблоны школы"], "correct": 1, "explain": "Личный пример руководителя и чёткий регламент безопасности данных — основа спокойного и успешного внедрения."}, {"q": "Сколько баллов по рубрике самооценки означает, что ваш итоговый Проект полностью готов к ежедневной работе?", "options": ["Достаточно 2 баллов из 20", "16–20 баллов из 20 (при обязательных 4/4 по критерию безопасности данных!)", "Ровно 0 баллов", "Рубрика не используется"], "correct": 1, "explain": "16–20 баллов подтверждают системность кабинета, при этом безопасность персональных данных должна соблюдаться на 100%."}, {"q": "Кто несёт итоговую ответственность за содержание приказа, справки или аналитического отчёта, подготовленного с помощью Claude?", "options": ["Компания Anthropic", "Руководитель / должностное лицо, которое проверило и подписало документ", "Никто, если документ создан нейросетью", "Разработчик браузера"], "correct": 1, "explain": "ИИ — это усилитель и черновик; профессиональная и юридическая ответственность всегда остаётся за человеком-руководителем."}], "homework": "Завершите сборку своего итогового Проекта в Claude, проведите 3 «боевые» задачи на этой неделе, оцените себя по рубрике (0–20 баллов) и сохраните/распечатайте свой сертификат SkAi.", "checklist": ["Собран личный рабочий Проект в Claude под вашу должность", "База знаний проверена на 100% отсутствие персональных данных", "Выполнены 3 боевые задачи внутри Проекта с проверкой по «Правилу 3 проверок»", "Составлен план внедрения на 30 дней и оформлен сертификат SkAi"]}], "media": {"M01": {"id": "M01", "module": "Модуль 1", "type": "video", "badge": "🎬 Видео — вставить сюда", "title": "Приветствие гида Скай и обзор курса «Claude для руководителей школ РК» (60–90 сек)", "ru_note": "Короткое динамичное видео-приветствие в фирменном стиле SkAi: ведущая Скай в тёмно-синем пиджаке с золотым казахским орнаментом и маленький белый робот ИИ приветствуют директоров и завучей, показывают 3 главные выгоды курса (экономия времени на документах, аналитика без рутины, подготовка к ОЗП 2027).", "en_prompt": "Vertical or 16:9 studio presenter video of SkAi mascot: a confident friendly woman with dark curly hair wearing a tailored navy blue blazer with subtle gold Kazakh traditional ornament embroidery on the lapel, accompanied by a cute small glossy white floating robot labeled 'ИИ' with cyan glowing eyes. Modern bright Kazakh school director's digital office background, soft cinematic navy-gold-cyan lighting, warm welcoming expression, speaking to camera, 4K realistic editorial style, no text overlays."}, "M02": {"id": "M02", "module": "Модуль 1", "type": "screenshot", "badge": "📸 Скриншот интерфейса — вставить сюда", "title": "Экран регистрации claude.ai и окно настроек Personal Preferences", "ru_note": "Сделайте 2 чистых скриншота из вашего рабочего аккаунта claude.ai (обязательно скройте личную почту/телефон!): (1) главное окно чата с выделенным выбором модели Claude Sonnet 5.6; (2) раздел Settings → Profile → Personal Preferences с заполненным примером роли руководителя ОСО РК.", "en_prompt": "Capture instructions (no AI generation needed): Take two clean 16:9 screenshots of claude.ai in browser (blur personal email/avatar): 1) Main chat screen highlighting the model selector (Claude Sonnet 5.6 / Opus 5.6 / Haiku 5.5); 2) Settings -> Profile -> Personal Preferences box filled with the Kazakhstan school leader role template."}, "M03": {"id": "M03", "module": "Модуль 1", "type": "slides", "badge": "📊 Презентация — вставить сюда", "title": "Вводная презентация «Claude в работе директора и завуча: старт 2027» (8 слайдов)", "ru_note": "Промпт для Gamma / Canva / NotebookLM (скопируйте целиком и выберите тёмно-синюю с золотом тему SkAi):", "en_prompt": "Создай деловую презентацию из 8 слайдов на русском языке в современном стиле (тёмно-синий, золотой, бирюзовый акценты, бренд SkAi) для директоров и завучей школ Казахстана.\nСлайд 1: Титульный — «Claude для директоров и заместителей школы» (курс SkAi, 2027).\nСлайд 2: Почему руководителю школы нужен ИИ уже сегодня (3 боли: документы, аналитика, ОЗП).\nСлайд 3: Почему именно Claude (длинные документы, деловой стиль, таблицы, точность).\nСлайд 4: Доступность в Казахстане (официально, без VPN, сайт + iOS/Android + Desktop).\nСлайд 5: Линейка моделей 2027 (Sonnet 5.6, Opus 5.6, Haiku 5.5 — какую выбрать).\nСлайд 6: Тарифы Free vs Pro vs Team (ориентиры + напоминание сверять на claude.ai/pricing).\nСлайд 7: Настройка профиля за 2 минуты (Personal Preferences).\nСлайд 8: Первый результат сегодня — циклограмма недели за 5 минут."}, "M04": {"id": "M04", "module": "Модуль 2", "type": "image", "badge": "🖼 Картинка — вставить сюда", "title": "Инфографика-метафора «Щит персональных данных школы»", "ru_note": "Стильная иллюстрация для блока цифровой безопасности: символический золотой и бирюзовый цифровой щит между школьными документами и облачным ИИ, наглядно разделяющий «Красный список (ФИО, ИИН)» и «Зелёный список (обезличенные коды)».", "en_prompt": "Clean premium editorial 3D illustration in navy blue, warm gold and cyan palette: a glowing translucent cyan-and-gold digital shield protecting school folders and documents on a sleek desk before data flows to a minimalist cloud icon. Subtle Kazakh geometric gold pattern accent on the border, crisp corporate tech aesthetic, no text, 16:9 widescreen, high detail."}, "M05": {"id": "M05", "module": "Модуль 2", "type": "screenshot", "badge": "📸 Скриншот интерфейса — вставить сюда", "title": "Раздел Settings → Privacy в Claude и пример обезличенной таблицы Excel", "ru_note": "Сделайте 2 скриншота: (1) экран Settings → Privacy в claude.ai с видимым переключателем использования данных; (2) фрагмент вымышленной таблицы Excel «ДО (красным зачёркнуты ФИО/ИИН) → ПОСЛЕ (коды Ученик_01, Ученик_02)».", "en_prompt": "Capture instructions: 1) Screenshot of claude.ai Settings -> Privacy page (hide personal email). 2) Side-by-side Excel mockup screenshot using strictly fictional names showing 'Before (crossed out PII)' vs 'After (Ученик_01, 8 А, 70%)'."}, "M06": {"id": "M06", "module": "Модуль 3", "type": "image", "badge": "🖼 Картинка — вставить сюда", "title": "Визуальная схема формулы промпта SkAi «Р-К-З-Ф-О»", "ru_note": "Иллюстрация с маскотом Скай и роботом ИИ у интерактивной доски с 5 светящимися золотыми/бирюзовыми блоками-кирпичиками, символизирующими 5 элементов идеального промпта.", "en_prompt": "Modern corporate 3D illustration: a friendly woman with dark curly hair in a navy blazer with subtle gold Kazakh ornament and a small white floating robot with cyan eyes standing beside a sleek futuristic glass board displaying five glowing interlocking geometric blocks (navy, gold, cyan). Bright modern executive office lighting, clean minimalist background, no readable text, 16:9."}, "M07": {"id": "M07", "module": "Модуль 3", "type": "screenshot", "badge": "📸 Скриншот интерфейса — вставить сюда", "title": "Меню выбора и создания собственного стиля (Styles) в поле ввода Claude", "ru_note": "Сделайте скриншот нижней панели ввода сообщения в claude.ai с открытым меню выбора стиля (Styles → Create & Edit Styles), показав созданный стиль «Деловой стиль ОСО РК».", "en_prompt": "Capture instructions: Screenshot of claude.ai message input bar with the Styles popover open showing 'Create & Edit Styles' and a custom style entry."}, "M08": {"id": "M08", "module": "Модуль 4", "type": "screenshot", "badge": "📸 Скриншот интерфейса — вставить сюда", "title": "Окно Claude с открытым Артефактом (Artifacts) справа — проект школьного приказа", "ru_note": "Сделайте широкоформатный скриншот чата в claude.ai: слева — запрос руководителя, справа — открытая панель Artifact с аккуратным проектом приказа (с заглушками [ЗАПОЛНИТЬ]) и видимыми кнопками Copy / Download.", "en_prompt": "Capture instructions: Full 16:9 screenshot of claude.ai showing a split view: left side prompt for a school order, right side Artifacts panel displaying the formatted order draft with [ЗАПОЛНИТЬ] placeholders and the Copy/Download toolbar."}, "M09": {"id": "M09", "module": "Модуль 4", "type": "video", "badge": "🎬 Видео-демонстрация — вставить сюда", "title": "Скринкаст: «Собираем приказ и протокол педсовета в Артефакте за 3 минуты»", "ru_note": "Запишите короткий скринкаст (2–3 минуты) экрана claude.ai с голосовым комментарием: (1) вставка промпта приказа; (2) открытие Артефакта справа; (3) точечная правка пункта 3; (4) копирование готового текста в Word.", "en_prompt": "Screen recording brief (2-3 min, 1080p, Russian voiceover): Demonstrate entering the school order prompt in claude.ai, opening the right-hand Artifacts panel, requesting a targeted edit to clause 3, and clicking Copy to paste into a blank Word document."}, "M10": {"id": "M10", "module": "Модуль 4", "type": "slides", "badge": "📊 Презентация — вставить сюда", "title": "Мини-презентация «Документооборот руководителя с Claude Artifacts» (6 слайдов)", "ru_note": "Промпт для Gamma / Canva / NotebookLM:", "en_prompt": "Создай презентацию из 6 слайдов на русском языке (бренд SkAi, тёмно-синий + золото + бирюза) по теме «Школьная документация с Claude Artifacts».\nСлайд 1: Титульный — Приказы, положения, протоколы и письма в 3 раза быстрее.\nСлайд 2: Что такое Artifacts и чем они удобнее обычного чата.\nСлайд 3: Чек-лист идеального проекта приказа (заглушки [ЗАПОЛНИТЬ] + проверка НПА).\nСлайд 4: От черновых заметок к протоколу педсовета за 60 секунд.\nСлайд 5: Деловые письма в отдел образования и памятки по госуслугам.\nСлайд 6: Приказ № 130 и правило «не плодить лишние бумаги»."}, "M11": {"id": "M11", "module": "Модуль 5", "type": "image", "badge": "🖼 Картинка — вставить сюда", "title": "Иллюстрация «Управленческий цикл ВШК из 4 этапов»", "ru_note": "Элегантная круговая визуальная метафора цикла ВШК: План → Наблюдение/Контроль → Аналитическая справка → Коррекция и рост качества. Без текста на самом изображении (подписи добавятся в вёрстке).", "en_prompt": "Sleek minimalist 3D circular workflow diagram illustration on deep navy background: four glowing gold and cyan connected nodes forming an upward-spiraling cycle with subtle school/analytics icons (calendar, magnifying glass, document chart, upward arrow), luxury corporate aesthetic, subtle Kazakh ornamental line accents, no text, 16:9."}, "M12": {"id": "M12", "module": "Модуль 5", "type": "screenshot", "badge": "📸 Скриншот интерфейса — вставить сюда", "title": "Пример таблицы плана ВШК и листа наблюдения урока в Claude Artifact", "ru_note": "Сделайте скриншот сгенерированной в Claude таблицы квартального плана ВШК (7 колонок) в панели Artifact, чтобы слушатели видели эталонный вид результата.", "en_prompt": "Capture instructions: Screenshot of a clean 7-column quarterly VShK plan table rendered inside Claude's Artifacts pane."}, "M13": {"id": "M13", "module": "Модуль 6", "type": "image", "badge": "🖼 Картинка — вставить сюда", "title": "Иллюстрация «Аналитика качества образования: от таблицы к решению»", "ru_note": "Современный образ кабинета завуча: на экране ноутбука/голографической панели чистые графики динамики качества знаний и тепловая карта предметов в палитре navy + gold + cyan.", "en_prompt": "Modern executive education analytics concept art: sleek laptop on a neat school deputy director's desk projecting clean glowing cyan and gold bar charts, trend lines and heatmap tiles in deep navy atmosphere, photorealistic editorial lighting, calm confident mood, no readable text or numbers, 16:9."}, "M14": {"id": "M14", "module": "Модуль 6", "type": "screenshot", "badge": "📸 Скриншот интерфейса — вставить сюда", "title": "Загрузка обезличенного Excel-файла СОР/СОЧ в Claude и итоговая таблица анализа", "ru_note": "Сделайте скриншот: прикреплённый файл `SOR_SOCH_8klass_ANON.xlsx` в сообщении пользователя + развёрнутый ответ Claude с динамикой в % и планом восполнения пробелов.", "en_prompt": "Capture instructions: Screenshot in claude.ai showing an uploaded anonymized Excel chip (e.g. SOR_SOCH_ANON.xlsx) and Claude's structured breakdown with dynamic comparison table."}, "M15": {"id": "M15", "module": "Модуль 6", "type": "video", "badge": "🎬 Видео-демонстрация — вставить сюда", "title": "Скринкаст: «Разбираем обезличенную таблицу СОР/СОЧ и МОДО за 4 минуты»", "ru_note": "Запишите скринкаст (3–4 мин): показ обезличивания тестового Excel-файла → загрузка в Claude → получение анализа динамики и интерактивного дашборда в Artifact → сверка итогового % в Excel.", "en_prompt": "Screen recording brief (3-4 min, 1080p, Russian voiceover): Show anonymizing a sample Excel sheet, uploading it to claude.ai, generating a gap-closure plan + summary Artifact, and double-checking key percentages in Excel."}, "M16": {"id": "M16", "module": "Модуль 7", "type": "slides", "badge": "📊 Презентация — вставить сюда", "title": "Презентация «Подготовка к ОЗП руководителей 2027 с помощью Claude» (7 слайдов)", "ru_note": "Промпт для Gamma / Canva / NotebookLM:", "en_prompt": "Создай презентацию из 7 слайдов на русском языке (стиль SkAi: тёмно-синий, золотой, бирюзовый) на тему «Подготовка руководителей и замов школ РК к ОЗП 2027 с Claude».\nСлайд 1: Титульный — ОЗП 2027: уверенная подготовка без зубрёжки.\nСлайд 2: Формат теста руководителей по Приказу № 83 (60 заданий, 90 мин, порог 70% = 42 балла).\nСлайд 3: Главная ошибка — спрашивать законы «из памяти ИИ».\nСлайд 4: Метод SkAi «Загрузи источник»: скачиваем свежий НПА с adilet.zan.kz.\nСлайд 5: 5 режимов тренажёра в Claude (тест, ловушки формулировок, таблица сроков, кейсы, блиц).\nСлайд 6: Как подготовить самоанализ к комплексному аналитическому обобщению.\nСлайд 7: План подготовки на 14 дней по 20 минут в день."}, "M17": {"id": "M17", "module": "Модуль 7", "type": "screenshot", "badge": "📸 Скриншот интерфейса — вставить сюда", "title": "Диалог тренажёра ОЗП в Claude с прикреплённым PDF из adilet.zan.kz", "ru_note": "Сделайте скриншот чата в claude.ai: прикреплённый файл официального текста Приказа № 83, вопрос тренажёра с 4 вариантами (A/B/C/D) и разбор ответа со ссылкой на конкретный пункт.", "en_prompt": "Capture instructions: Screenshot of claude.ai chat with an attached adilet.zan.kz PDF file, showing Question 1 (A-D options) and Claude's feedback citing the exact paragraph number."}, "M18": {"id": "M18", "module": "Модуль 8", "type": "image", "badge": "🖼 Картинка — вставить сюда", "title": "Иллюстрация «Сильные коммуникации руководителя: педсовет и диалог с родителями»", "ru_note": "Тёплая, современная сцена: директор школы уверенно выступает на светлом современном педсовете перед вовлечёнными педагогами, на экране позади — аккуратная структурированная схема без перегруза текстом.", "en_prompt": "Warm photorealistic editorial illustration of a modern Kazakh school principal speaking confidently at a contemporary teachers' council meeting in a bright stylish conference room, engaged teachers taking notes, clean minimalist navy-and-gold slide graphic on the screen behind, natural daylight, inspiring leadership mood, no text, 16:9."}, "M19": {"id": "M19", "module": "Модуль 8", "type": "screenshot", "badge": "📸 Скриншот интерфейса — вставить сюда", "title": "Готовая текстовая структура презентации на 10 слайдов в Claude Artifact", "ru_note": "Сделайте скриншот Артефакта с таблицей структуры презентации (Номер слайда | Заголовок | Тезисы | Идея визуала | Слова спикера).", "en_prompt": "Capture instructions: Screenshot of Claude Artifact showing a structured 10-slide presentation outline table ready to copy into Gamma or Canva."}, "M20": {"id": "M20", "module": "Модуль 9", "type": "screenshot", "badge": "📸 Скриншот интерфейса — вставить сюда", "title": "Интерфейс Claude Projects: панель Project Instructions и Project Knowledge", "ru_note": "Сделайте скриншот созданного Проекта «Кабинет завуча: ВШК и документы» в claude.ai — справа должны быть видны блок Project Instructions и список загруженных обезличенных шаблонов.", "en_prompt": "Capture instructions: Screenshot of a Claude Project workspace showing the Project Instructions panel and 3 uploaded anonymized template files in Project Knowledge."}, "M21": {"id": "M21", "module": "Модуль 9", "type": "screenshot", "badge": "📸 Скриншот интерфейса — вставить сюда", "title": "Настройка коннектора Google Drive и переключение режима разрешений Manual", "ru_note": "Сделайте скриншот меню Connectors (Google Drive) и выделите красной рамкой выбор режима ручного подтверждения Manual (Manually approve).", "en_prompt": "Capture instructions: Screenshot of claude.ai Connectors settings showing Google Drive connected and highlighting the 'Manual' permission mode toggle."}, "M22": {"id": "M22", "module": "Модуль 9", "type": "video", "badge": "🎬 Видео-демонстрация — вставить сюда", "title": "Скринкаст: «Собираем Claude Project с базой шаблонов за 3 минуты»", "ru_note": "Короткий скринкаст (3 мин): создание Проекта → вставка системной инструкции → загрузка 3 обезличенных шаблонов → запуск чата внутри Проекта и демонстрация, как Claude сразу соблюдает формат школы.", "en_prompt": "Screen recording brief (3 min, 1080p, Russian voiceover): Walk through creating a new Claude Project, pasting Project Instructions, uploading 3 anonymized school templates, and running a test prompt inside the project."}, "M23": {"id": "M23", "module": "Модуль 10", "type": "slides", "badge": "📊 Презентация — вставить сюда", "title": "Итоговая презентация «План внедрения Claude в школе за 30 дней» (6 слайдов)", "ru_note": "Промпт для Gamma / Canva / NotebookLM:", "en_prompt": "Создай итоговую презентацию из 6 слайдов на русском языке (бренд SkAi, тёмно-синий + золото + бирюза) для руководителей школ РК.\nСлайд 1: Итоговый проект — Личный кабинет руководителя в Claude Projects.\nСлайд 2: 4 компонента идеального Проекта (инструкция, база знаний, 5 промптов, 3 проверки).\nСлайд 3: Неделя 1–2: личная эффективность + регламент безопасности данных.\nСлайд 4: Неделя 3–4: общие шаблоны администрации + замер экономии времени.\nСлайд 5: Рубрика самооценки (20 баллов) и критерии готовности.\nСлайд 6: Поздравление с завершением курса SkAi + контакты @skaibynadezhda."}, "M24": {"id": "M24", "module": "Модуль 10", "type": "image", "badge": "🖼 Картинка — вставить сюда", "title": "Финальная иллюстрация «Выпускник курса SkAi» (для блока поздравления и сертификата)", "ru_note": "Торжественная, элегантная иллюстрация в стиле SkAi: Скай и маленький белый робот ИИ поздравляют выпускника, мягкое золотое свечение и тонкий казахский орнамент на тёмно-синем фоне.", "en_prompt": "Celebratory premium editorial illustration in deep navy blue, warm gold and cyan: confident woman with dark curly hair in a navy blazer with subtle gold Kazakh ornament and a small glossy white floating robot holding a glowing golden digital badge, subtle festive gold light bokeh and minimalist Kazakh geometric border, elegant luxury education brand aesthetic, no text, 16:9."}}, "prompts": [{"id": "P01", "category": "Приказы и положения", "title": "Проект приказа по основной деятельности", "text": "Выступи в роли заместителя директора ОСО РК. Подготовь в Артефакте проект приказа по основной деятельности на тему: «[тема приказа]». Входные данные: сроки — [даты], ответственные должности — [должности без ФИО], ожидаемый итог — [документ/отчёт]. Оформи шапку с заглушками [НАИМЕНОВАНИЕ ОСО], [ДАТА], [НОМЕР], преамбулу с пометкой [Сверить НПА на adilet.zan.kz] и нумерованный блок «ПРИКАЗЫВАЮ:» с пунктом о контроле исполнения."}, {"id": "P02", "category": "Приказы и положения", "title": "Положение о методическом объединении (МО)", "text": "Разработай в Артефакте проект локального Положения о предметном методическом объединении (МО) общеобразовательной школы РК. Разделы: 1. Общие положения; 2. Цели и задачи; 3. Содержание и формы работы (без избыточной бумажной отчётности, с учётом Приказа № 130); 4. Права и обязанности руководителя МО; 5. Порядок планирования и подведения итогов. Все реквизиты утверждения обозначь как [ЗАПОЛНИТЬ]."}, {"id": "P03", "category": "Приказы и положения", "title": "Положение о внутришкольном контроле (ВШК)", "text": "Составь структурированный проект Положения о внутришкольном контроле (ВШК) для ОСО РК. Включи виды контроля (тематический, фронтальный, классно-обобщающий, персональный, предупредительный), принципы объективности и методической поддержки педагога, порядок оформления справок и повторного контроля. Не выдумывай номера приказов МП РК — отмечай места для ссылок как [СВЕРИТЬ НА ADILET.ZAN.KZ]."}, {"id": "P04", "category": "Приказы и положения", "title": "Приказ об организации подготовки к МОДО / ЕНТ", "text": "Подготовь в Артефакте проект приказа «Об организации системной подготовки обучающихся [4 и 9 / 11] классов к [МОДО / ЕНТ] в [учебном году]». Предусмотри утверждение графика консультаций, проведение диагностических срезов, анализ результатов без персональных данных в открытых сводках и контроль исполнения. Все ФИО замени на [ФИО, должность]."}, {"id": "P05", "category": "Приказы и положения", "title": "Приказ о создании комиссии / рабочей группы", "text": "Составь проект приказа о создании рабочей группы по [укажите задачу: например, разработке программы развития школы / подготовке к самооценке]. Включи цель создания, состав комиссии в виде таблицы с заглушками [Должность | Роль в комиссии | ФИО], срок подготовки итогового документа и порядок заседаний."}, {"id": "P06", "category": "Приказы и положения", "title": "Юридико-логическая вычитка готового локального акта", "text": "Проведи редакторский и логический аудит моего обезличенного проекта положения/приказа. Найди: 1) внутренние противоречия между пунктами; 2) размытые формулировки без сроков и ответственных должностей; 3) упоминания НПА, которые нужно проверить на adilet.zan.kz; 4) канцелярские повторы. Предложи таблицу «Было → Рекомендую исправить».\n\nТекст:\n[вставьте текст]"}, {"id": "P07", "category": "ВШК и планирование", "title": "План ВШК на учебную четверть", "text": "Выступи в роли замдиректора по УВР ОСО РК. Составь в Артефакте таблицу плана ВШК на [I/II/III/IV] четверть по 3 приоритетам: [1..., 2..., 3...]. Колонки: № | Объект и тема контроля | Цель | Вид/форма | Сроки | Ответственная должность | Итоговый документ и место заслушивания. 8–10 конкретных позиций без формализма."}, {"id": "P08", "category": "ВШК и планирование", "title": "Аналитическая справка по итогам посещения уроков", "text": "На основе моих обезличенных заметок по [N] урокам ([предмет], [параллель]) составь аналитическую справку ВШК. Факты: сильные стороны — [...]; дефициты — [...]. Структура: 1) Цель и охват; 2) Сводная таблица наблюдений; 3) Лучшие практики; 4) Причины затруднений; 5) Адресные рекомендации (должность, срок, повторный контроль). Объём до 2 страниц."}, {"id": "P09", "category": "ВШК и планирование", "title": "Карта (лист) наблюдения урока под конкретную цель ВШК", "text": "Разработай компактный лист наблюдения урока на 1 страницу А4 для цели ВШК: «[например: эффективность формативного оценивания и обратной связи на уроке]». Включи 8 наблюдаемых критериев, шкалу 0–2 балла (0 — не проявилось, 1 — частично, 2 — системно), блок для фактов урока и 2 строки для конструктивной рекомендации педагогу."}, {"id": "P10", "category": "ВШК и планирование", "title": "Справка по проверке электронных журналов и КСП", "text": "Составь проект справки ВШК по итогам проверки своевременности заполнения электронных журналов и соответствия КСП календарно-тематическому планированию (КТП) за [месяц/четверть]. Обезличенные данные: проверено [N] журналов, без замечаний — [N], типовые недочёты — [перечислите]. Оформи выводы и план устранения замечаний за 5 рабочих дней."}, {"id": "P11", "category": "ВШК и планирование", "title": "Годовые цели и задачи школы из анализа прошлого года", "text": "Помоги сформулировать 3 стратегические цели и 6 измеримых задач годового плана работы ОСО РК на новый учебный год. Обезличенные дефициты прошлого года: [перечислите 4–5 фактов]. Для каждой задачи укажи измеримый индикатор успеха к концу года и ключевое направление ВШК."}, {"id": "P12", "category": "ВШК и планирование", "title": "Аудит логики и гигиенической нагрузки расписания", "text": "Проанализируй приложенный обезличенный фрагмент расписания ([классы], учителя закодированы как Уч_1...Уч_N). Проверь: 1) накладки по учителям и кабинетам; 2) распределение трудных предметов по дням недели и пику работоспособности (2–4 уроки); 3) «окна» и сдвоенные уроки. Выдай список рисков и варианты перестановок.\n\nТаблица:\n[вставьте расписание]"}, {"id": "P13", "category": "Аналитика (СОР/СОЧ, МОДО, ЕНТ, PISA)", "title": "Сравнительный анализ качества знаний за две четверти", "text": "Проанализируй загруженную обезличенную таблицу успеваемости (I и II четверть, 5–11 классы). Выдели: 1) общую динамику по школе и ступеням; 2) топ-3 класса/предмета с наибольшим ростом и топ-3 со снижением; 3) гипотезы причин; 4) 5 конкретных управленческих решений для педсовета. Все расчёты выведи в таблице и пометь итоги для моей проверки в Excel."}, {"id": "P14", "category": "Аналитика (СОР/СОЧ, МОДО, ЕНТ, PISA)", "title": "План восполнения пробелов по итогам СОР/СОЧ", "text": "На основе обезличенного перечня западающих целей обучения по предмету [предмет] в [класс] классах: [вставьте список тем и % выполнения] составь 4-недельный План восполнения пробелов. Колонки таблицы: Западающая цель | Причина ошибки | Формат отработки на уроке (5–10 мин) | Форма домашней/индивидуальной поддержки | Дата и формат повторного мини-среза."}, {"id": "P15", "category": "Аналитика (СОР/СОЧ, МОДО, ЕНТ, PISA)", "title": "Сегментация 11-классников по итогам пробного ЕНТ", "text": "Разбери обезличенную таблицу пробного ЕНТ (Уч_01...Уч_N, баллы по предметам). Раздели выпускников на 4 группы: ниже порога, пограничная зона, стабильный средний, высокий балл/грант. Для каждой группы предложи план адресной работы на 6 недель, приоритетные разделы и частоту диагностических замеров."}, {"id": "P16", "category": "Аналитика (СОР/СОЧ, МОДО, ЕНТ, PISA)", "title": "Аналитическая записка по результатам МОДО (4 и 9 классы)", "text": "По приведённым обезличенным процентам выполнения МОДО (читательская, математическая, естественнонаучная грамотность): [вставьте данные] подготовь аналитическую записку на 1,5 страницы для совещания при директоре. Выдели ключевой дефицит по каждому направлению и предложи по 3 практических инструмента для учителей."}, {"id": "P17", "category": "Аналитика (СОР/СОЧ, МОДО, ЕНТ, PISA)", "title": "Аудит объективности оценивания (сравнение ФО, СОР и СОЧ)", "text": "Проверь обезличенную таблицу средних процентов ФО, СОР и СОЧ по предметам в [параллель] классах. Найди аномальные расхождения (например, ФО > 85%, а СОЧ < 55%), объясни возможные методические причины такого разрыва и предложи мягкий, поддерживающий формат методической беседы с педагогами (без обвинительного тона)."}, {"id": "P18", "category": "Аналитика (СОР/СОЧ, МОДО, ЕНТ, PISA)", "title": "Интерактивный HTML-дашборд итогов четверти в Артефакте", "text": "На основе моих обезличенных итоговых цифр по четверти: [вставьте таблицу классов и % качества] создай в Артефакте чистую одностраничную HTML-сводку (дашборд) для показа на проекторе во время педсовета: 4 карточки ключевых показателей, наглядная таблица с цветовой подсветкой динамики (рост/снижение) и блок из 3 главных фокусов на следующую четверть."}, {"id": "P19", "category": "ОЗП и нормативка РК", "title": "Интерактивный тренажёр ОЗП (по 1 вопросу из файла)", "text": "Выступи в роли строгого экзаменатора ОЗП для руководителей школ РК. Я загрузил(а) официальный текст НПА с adilet.zan.kz. Задавай мне вопросы по ОДНОМУ строго по этому файлу (формат A, B, C, D). После моего ответа пиши «Верно/Ошибка», точную цитату и номер статьи/пункта из файла. После 10 вопросов покажи мой процент (порог 70%) и список тем к повторению."}, {"id": "P20", "category": "ОЗП и нормативка РК", "title": "Таблица всех сроков, процентов и порогов из загруженного НПА", "text": "Изучи ТОЛЬКО прикреплённый файл НПА с adilet.zan.kz и выпиши в одну таблицу абсолютно все числовые значения, сроки (в днях/месяцах/годах), возрастные границы и процентные пороги. Колонки: Показатель / Норма | Точное значение | Статья и пункт. Ничего не добавляй из памяти."}, {"id": "P21", "category": "ОЗП и нормативка РК", "title": "Сборник «ловушек формулировок» для экзамена ОЗП", "text": "Найди в прикреплённом тексте НПА 12 самых коварных мест, где на тесте ОЗП легко ошибиться (исключения, слова «вправе/обязан», «не менее/не более», различие полномочий директора, педсовета и попечительского совета). Для каждой ловушки оформи: «Как формулируют в тесте» → «Правильная норма со ссылкой на пункт»."}, {"id": "P22", "category": "ОЗП и нормативка РК", "title": "Управленческие кейсы по загруженному закону/приказу", "text": "Составь 5 практических управленческих кейсов для директора/завуча школы РК строго на основе загруженного НПА. После каждого кейса дай 4 варианта управленческого решения и отдельно в конце — блок «Эталонные ответы с обоснованием по пунктам документа»."}, {"id": "P23", "category": "ОЗП и нормативка РК", "title": "Сравнение старой и новой редакции НПА (что изменилось)", "text": "Я прикрепил(а) два файла с adilet.zan.kz: предыдущую и действующую редакции одного документа. Сравни их и составь таблицу ключевых изменений для руководителя школы: Раздел/пункт | Как было | Как стало | Что нужно поменять в работе нашей школы."}, {"id": "P24", "category": "ОЗП и нормативка РК", "title": "Самоанализ руководителя для комплексного обобщения (аттестация)", "text": "Помоги структурировать аналитический отчёт о результатах деятельности [директора / замдиректора] за 3 года для аттестации по Приказу № 83. Обезличенные показатели: [вставьте цифры динамики]. Выстрой документ по схеме: Исходная точка → Управленческие решения → Измеримые результаты → Задачи на следующий 3-летний цикл."}, {"id": "P25", "category": "Педсоветы и протоколы", "title": "Сценарий тематического педсовета в активном формате", "text": "Разработай сценарий тематического педсовета на 75 минут на тему: «[тема педсовета]» без скучного зачитывания докладов. Включи: вводную аналитику (15 мин), работу в 4 предметных группах над реальными кейсами (25 мин), защиту решений (20 мин), принятие проекта постановления педсовета (15 мин)."}, {"id": "P26", "category": "Педсоветы и протоколы", "title": "Протокол педсовета из черновых заметок", "text": "Собери в Артефакте официальный проект протокола педсовета из моих обезличенных заметок. Повестка: [...]. Заметки: [Докладчик_1..., Выступил_2..., Решили...]. Используй структуру «СЛУШАЛИ / ВЫСТУПИЛИ / ПОСТАНОВИЛИ» с конкретными сроками и ответственными должностями, ФИО оставь как [ФИО]."}, {"id": "P27", "category": "Педсоветы и протоколы", "title": "Проект решения (постановления) педсовета", "text": "Сформулируй 6–8 сильных, проверяемых пунктов проекта решения педсовета по теме «[тема]». Избегай пустых глаголов вроде «усилить» и «улучшить» — замени их на конкретные действия, измеримый результат, ответственную должность и точную дату исполнения."}, {"id": "P28", "category": "Педсоветы и протоколы", "title": "Повестка и лист контроля совещания при директоре", "text": "Подготовь компактную повестку оперативного совещания при директоре (45 минут) по вопросам: [1..., 2..., 3...]. Добавь таблицу «Лист поручений» (Поручение | Ответственная должность | Срок | Статус контроля) для быстрого заполнения во время встречи."}, {"id": "P29", "category": "Педсоветы и протоколы", "title": "Протокол заседания методического совета / МО", "text": "Оформи в Артефакте проект протокола заседания методического совета школы на основе тезисов: [вставьте обезличенные заметки]. Выдели утверждённые методические рекомендации, график открытых уроков и сроки повторного рассмотрения."}, {"id": "P30", "category": "Педсоветы и протоколы", "title": "Выжимка итогов совещания для рабочего чата педагогов", "text": "Преврати этот длинный проект протокола совещания в короткое, вежливое и сверхпонятное резюме для рабочего чата педагогов (до 15 строк): 3 главных решения, ближайшие дедлайны и к кому обращаться по вопросам.\n\nПротокол:\n[вставьте обезличенный текст]"}, {"id": "P31", "category": "Письма и госуслуги", "title": "Официальный ответ в отдел/управление образования", "text": "Подготовь проект официального письма-ответа директора ОСО РК в отдел образования на запрос по теме: «[тема]». Обезличенные факты: [3–5 фактов]. Тон: деловой, точный, без лишних эмоций. Объём до 1 страницы А4, с заглушками [ИСХ. №], [ДАТА], [ФИО]."}, {"id": "P32", "category": "Письма и госуслуги", "title": "Ходатайство о материально-техническом оснащении / ремонте", "text": "Напиши аргументированное ходатайство от имени руководства школы в [управление образования / акимат] о выделении финансирования / оборудования для [кабинет информатики / STEM / ремонт]. Построй аргументацию через влияние на качество обучения, охват учащихся (обезличенно) и требования безопасности."}, {"id": "P33", "category": "Письма и госуслуги", "title": "Памятка для родителей по государственной услуге школы", "text": "Составь простую, наглядную памятку на 1 страницу для родителей по государственной услуге: «[например: приём документов в 1 класс / перевод обучающегося / выдача дубликата аттестата]». Структура: куда подать (egov.kz / школа), базовый перечень документов [Сверить с действующим стандартом на adilet.zan.kz], сроки, частые ошибки заявителей и контакты школы [ЗАПОЛНИТЬ]."}, {"id": "P34", "category": "Письма и госуслуги", "title": "Сопроводительное письмо к отчёту / пакету документов", "text": "Напиши лаконичное сопроводительное письмо к направляемому пакету документов по теме «[тема]» в [адресат]. Оформи чёткий нумерованный блок «Приложение:» с указанием количества листов и экземпляров (заглушки [___])."}, {"id": "P35", "category": "Письма и госуслуги", "title": "Письмо-приглашение социальным партнёрам / выпускникам / вузам", "text": "Подготовь уважительное деловое письмо-приглашение для [вуза / колледжа / IT-компании / спонсора] принять участие в школьном форуме / профориентационной встрече «[название]» [дата]. Объясни взаимную ценность сотрудничества и предложи 2 удобных формата участия."}, {"id": "P36", "category": "Письма и госуслуги", "title": "Перевод делового письма (русский → черновик на казахский)", "text": "Переведи приведённое ниже официальное письмо школы с русского языка на казахский в строгом официально-деловом стиле (іс жүргізу стилі РК). После перевода выдели 3–5 сложных терминов, которые нужно особенно внимательно проверить носителю языка / делопроизводителю перед подписанием.\n\nТекст:\n[вставьте обезличенное письмо]"}, {"id": "P37", "category": "Методическая работа и наставничество", "title": "План наставничества молодого педагога на учебный год", "text": "Составь практичный годовой план работы педагога-наставника с молодым специалистом (с учётом формы плана наставничества по Приказу № 130, без лишней бюрократии). Предмет: [предмет]. Разбей по четвертям: диагностика затруднений, взаимопосещение уроков, работа с КСП и критериальным оцениванием, рефлексия прогресса."}, {"id": "P38", "category": "Методическая работа и наставничество", "title": "Конструктивная обратная связь учителю после посещения урока", "text": "Помоги подготовить развивающую обратную связь для педагога после посещения урока по модели «Сэндвич / Сильные стороны → 2 точки роста → Конкретный приём». Обезличенные наблюдения: получилось хорошо — [...]; вызвало трудности — [...]. Тон: уважительный, поддерживающий, без менторства."}, {"id": "P39", "category": "Методическая работа и наставничество", "title": "План предметной декады в современном формате", "text": "Предложи современный, нешаблонный план предметной декады по [математике и информатике / языкам / естественным наукам] на 5 дней для 5–11 классов. Включи прикладные квесты, мини-проекты, открытые уроки и быстрый формат подведения итогов, не требующий от учителей ночной подготовки."}, {"id": "P40", "category": "Методическая работа и наставничество", "title": "Анкета методических потребностей педагогов (для Google Forms)", "text": "Составь короткую анонимную анкету из 10 вопросов для педагогов школы, чтобы выявить их реальные методические запросы на второе полугодие (оценивание, работа с ООП, цифровая грамотность, подготовка к ОЗП, профилактика выгорания). Комбинируй шкалы 1–5 и 2 открытых вопроса."}, {"id": "P41", "category": "Методическая работа и наставничество", "title": "Сценарий 45-минутного школьного коучинга", "text": "Разработай сценарий 45-минутного практического коучинга для педагогов на тему: «[тема, например: Приёмы развития читательской грамотности на любом предмете]». Включи тайминг по минутам, 2 практических кейса для мини-групп и готовый чек-лист «Бери и применяй завтра»."}, {"id": "P42", "category": "Методическая работа и наставничество", "title": "Методический дайджест для учителей на 1 страницу", "text": "Сделай компактный ежемесячный методический дайджест для коллектива (объём 1 страница А4): 1) Главный методический фокус месяца ([тема]); 2) 3 быстрых приёма для урока; 3) Напоминание о сроках и конкурсах [ЗАПОЛНИТЬ]; 4) Мотивирующая короткая заметка о профилактике выгорания."}, {"id": "P43", "category": "Родители, ВР и выступления", "title": "Тактичный ответ на сложное/конфликтное обращение родителя", "text": "Выступи в роли медиатора и руководителя школы РК. Подготовь спокойный, юридически корректный проект ответа на обращение родителя (ситуация обезличена: [кратко суть]). Дай: 1) письменный ответ по формуле «уважение → факты → совместные шаги в интересах ребёнка»; 2) 5 фраз для деэскалации на личной встрече."}, {"id": "P44", "category": "Родители, ВР и выступления", "title": "Сценарий общешкольного родительского собрания", "text": "Составь сценарий общешкольного родительского собрания на 60 минут на тему: «[например: Безопасность подростков в цифровой среде и партнёрство семьи и школы]». Без нотаций и чтения с листа: короткий старт, 3 практических блока с живыми примерами, ответы на частые вопросы и памятка домой."}, {"id": "P45", "category": "Родители, ВР и выступления", "title": "Короткое сообщение в родительские чаты (WhatsApp)", "text": "Напиши ясное, доброжелательное и структурированное объявление для родительских чатов на тему: «[например: график каникул и правила безопасности / старт подготовки к МОДО]». До 120 слов, с буллитами, без тяжёлых канцеляризмов и без запугивания."}, {"id": "P46", "category": "Родители, ВР и выступления", "title": "Речь директора / завуча на педсовет или конференцию", "text": "Напиши уверенный текст выступления руководителя ОСО РК на [педсовет / августовскую конференцию / линейку] на тему «[тема]», тайминг ровно [5/7/10] минут. Обезличенные факты: [перечислите]. Разметь текст по минутам, выдели ключевую мысль и сильный вдохновляющий финал."}, {"id": "P47", "category": "Родители, ВР и выступления", "title": "Текстовая структура презентации (outline на 10 слайдов)", "text": "Подготовь в Артефакте текстовую структуру презентации на 10 слайдов для выступления директора/завуча по теме «[тема]» (для последующей сборки в Canva / Gamma / PowerPoint). По каждому слайду: Заголовок | 3–4 тезиса (не более 25 слов на слайд) | Идея схемы/таблицы | Тезисы спикера."}, {"id": "P48", "category": "Родители, ВР и выступления", "title": "Памятка по воспитательной работе / безопасности по возрастам", "text": "Составь памятку по теме «[например: цифровая безопасность и защита от кибербуллинга / правила поведения на зимних каникулах]» сразу в трёх возрастных версиях: 1) для учеников 1–4 классов (просто и по-доброму); 2) для подростков 5–11 классов (уважительно, без нравоучений); 3) для родителей (5 конкретных действий дома)."}], "glossary": [{"term": "Claude (Клод)", "def": "Семейство больших языковых моделей и ИИ-платформа компании Anthropic (claude.ai), особенно сильная в работе с длинными документами, деловым стилем и анализом таблиц."}, {"term": "Промпт (Prompt)", "def": "Ваш текстовый запрос или инструкция для ИИ. Чем чётче промпт (Роль + Контекст + Задача + Формат + Ограничения), тем точнее результат."}, {"term": "Промпт-инжиниринг", "def": "Практический навык формулирования и итеративного уточнения запросов к ИИ для стабильного получения качественных управленческих документов."}, {"term": "Токен", "def": "Единица измерения объёма текста в нейросети (в русском языке 1 слово обычно занимает около 1,5–2,5 токена)."}, {"term": "Контекстное окно", "def": "Максимальный объём текста и файлов, который Claude способен «удерживать в памяти» в рамках одного диалога (до 1 млн токенов в зависимости от модели)."}, {"term": "Sonnet 5.6 / Opus 5.6 / Haiku 5.5", "def": "Актуальные на начало 2027 года модели Claude: Sonnet — универсальная основная, Opus — флагманская для глубокой аналитики, Haiku — сверхбыстрая для коротких задач."}, {"term": "Projects (Проекты)", "def": "Отдельные рабочие кабинеты внутри Claude со своей базой загруженных файлов (Project Knowledge) и постоянными правилами (Project Instructions)."}, {"term": "Artifacts (Артефакты)", "def": "Специальная панель справа от чата, где Claude открывает готовые документы, таблицы, схемы и HTML-дашборды для удобной правки и скачивания."}, {"term": "Styles (Стили ответа)", "def": "Настройка манеры и структуры ответов Claude (официально-деловой, лаконичный, дружелюбный или ваш собственный стиль по образцу)."}, {"term": "Personal Preferences", "def": "Постоянные личные настройки профиля (Settings → Profile), куда вы один раз записываете свою должность, страну (РК) и предпочтения по формату."}, {"term": "Web Search / Research", "def": "Встроенный поиск в интернете с указанием источников; режим Research (на платных тарифах) выполняет глубокое многошаговое исследование темы."}, {"term": "Connectors (Коннекторы)", "def": "Подключение внешних сервисов (Google Drive, Gmail, Google Calendar, Microsoft 365) к Claude для чтения и создания файлов прямо из диалога."}, {"term": "Режим Manual (ручное подтверждение)", "def": "Обязательная настройка безопасности коннекторов, при которой Claude спрашивает ваше явное согласие перед любым изменением файла или отправкой данных."}, {"term": "Scheduled Tasks", "def": "Запланированные задачи по расписанию (доступны на платных тарифах Pro и выше), позволяющие получать регулярные управленческие дайджесты."}, {"term": "Анонимизация (обезличивание)", "def": "Удаление или замена персональных данных (ФИО, ИИН, телефоны, адреса) на нейтральные коды (Ученик_01, Педагог_А) перед загрузкой в облачный ИИ."}, {"term": "Персональные данные (ПДн)", "def": "Любые сведения, прямо или косвенно относящиеся к конкретному физическому лицу, охраняемые Законом РК «О персональных данных и их защите»."}, {"term": "Галлюцинация ИИ", "def": "Ситуация, когда нейросеть уверенно генерирует неточный факт, устаревшую норму закона или выдуманный номер пункта приказа."}, {"term": "Правило трёх проверок", "def": "Стандарт SkAi: любой документ из ИИ проверяется по (1) НПА на adilet.zan.kz, (2) цифрам в исходном Excel, (3) управленческой логике и этике."}, {"term": "ОЗП", "def": "Оценка знаний педагогов — обязательный этап аттестации руководителей и заместителей организаций образования РК (Приказ МОН РК № 83)."}, {"term": "Claude Code / Cowork", "def": "Продвинутые инструменты экосистемы Anthropic (для замов по информатизации и разработчиков) — создание мини-приложений, скриптов и автоматизация локальных задач."}], "faq": [{"q": "Работает ли Claude официально в Казахстане без VPN?", "a": "Да! По актуальной Supported Regions Policy компании Anthropic (редакция ноября 2026 г.), Казахстан входит в список 185 официально поддерживаемых стран. Сайт claude.ai, мобильные и десктопные приложения открываются напрямую. При подтверждении телефона выбирайте код Казахстана (+7 7XX)."}, {"q": "Обязательно ли покупать платный тариф Pro, или хватит бесплатного Free?", "a": "Для старта, обучения по курсу и ежедневной работы с большинством документов достаточно бесплатного тарифа Free — на нём уже доступны Sonnet 5.6, Артефакты, веб-поиск, загрузка файлов и до 5 Проектов. Платный тариф Pro (~$20/мес, уточняйте на claude.ai/pricing) стоит подключать, если вы часто упираетесь в 5-часовые лимиты, работаете с очень большими таблицами или хотите использовать Opus 5.6, Research и Scheduled Tasks."}, {"q": "Можно ли оплатить подписку Claude Pro банковской картой Казахстана?", "a": "Да, международные карты Visa и Mastercard банков РК (Kaspi, Halyk, Freedom, Forte и др. с открытыми интернет-платежами) принимаются на claude.ai, а также через App Store / Google Play в мобильном приложении. Актуальные способы оплаты и тарифы всегда проверяйте на claude.ai/pricing."}, {"q": "Законно ли директору и завучу использовать ИИ для подготовки приказов и справок?", "a": "Да, использование ИИ как вспомогательного инструмента редактуры, планирования и анализа полностью законно при соблюдении двух условий: (1) вы НЕ загружаете персональные данные детей, родителей и педагогов (Закон РК «О персональных данных и их защите»); (2) вы лично проверяете и утверждаете итоговый документ — ответственность за подписанный документ всегда несёт руководитель."}, {"q": "Что делать, если в таблице успеваемости 500 строк с фамилиями учеников?", "a": "Сделайте копию файла Excel (`_ANON.xlsx`), выделите столбец с ФИО (и ИИН, если есть) и просто удалите его или замените на числовые коды `1, 2, 3...` за 10 секунд. Для анализа динамики классов, предметов и западающих тем фамилии нейросети не нужны!"}, {"q": "Почему нельзя учить законы к ОЗП, просто спрашивая Claude без загрузки файла?", "a": "Нормативная база РК регулярно обновляется (например, в 2026 году вносились поправки в Приказы № 83, № 125 и № 130). Без загруженного файла модель может ответить по старой редакции. Скачайте актуальный текст с adilet.zan.kz, прикрепите его к чату/Проекту и потребуйте отвечать строго по файлу."}, {"q": "Понимает ли Claude казахский язык и специфику школ РК?", "a": "Да, Claude хорошо понимает и русский, и казахский языки, а также терминологию образования РК (ВШК, СОР, СОЧ, МОДО, ЕНТ, ОЗП, педсовет). Однако любые официальные документы на казахском языке после чернового перевода ИИ обязательно должен вычитать специалист-носитель делового казахского языка."}, {"q": "Как не путать термины Казахстана и России в ответах Claude?", "a": "Один раз запишите в Personal Preferences (Модуль 1) и в Project Instructions (Модуль 9): «Я работаю в общеобразовательной школе Республики Казахстан (ОСО РК). Используй только терминологию РК (СОР/СОЧ, МОДО, ЕНТ, ВШК, НПА РК), не используй термины РФ (ЕГЭ, ОГЭ, ФГОС)»."}, {"q": "Что делать, если на бесплатном тарифе закончился лимит сообщений?", "a": "Лимиты обновляются автоматически каждые 5 часов (а также по недельному окну). Чтобы расходовать лимит экономно: (1) пишите чёткий промпт по формуле Р-К-З-Ф-О сразу, а не 10 коротких сообщений подряд; (2) начинайте новый чат для новой темы (длинный чат «съедает» больше контекста); (3) для простых задач переключайтесь на быструю модель Haiku 5.5."}, {"q": "Безопасно ли подключать Google Drive к Claude?", "a": "Безопасно только при двух правилах: (1) подключайте отдельный рабочий/методический Google Drive, где НЕТ персональных данных учеников и сотрудников; (2) обязательно оставьте режим подтверждения Manual (Manually approve), чтобы Claude не мог создавать или менять файлы без вашего клика."}, {"q": "Можно ли использовать Claude всей администрацией школы (директор + 4 завуча)?", "a": "Да! Каждый может начать с личного аккаунта и обмениваться обезличенными шаблонами промптов, либо школа может рассмотреть корпоративный тариф Claude Team (от 2 участников, централизованное управление и повышенная защита данных по умолчанию). Актуальные условия Team проверяйте на claude.ai/pricing."}, {"q": "Нужно ли руководителю школы изучать Claude Code?", "a": "Нет, для 99% управленческих задач директора и завуча по УВР/ВР достаточно обычного веб-интерфейса claude.ai (чаты, Артефакты, Проекты). Claude Code — это дополнительный инструмент для замов по информатизации или энтузиастов, которые хотят создавать собственные школьные веб-утилиты и калькуляторы."}]};
+const STORE_KEY = 'skai_claude_rukovoditel_v1';
+
+let state = loadState();
+
+function loadState() {
+  try {
+    const raw = localStorage.getItem(STORE_KEY);
+    if (raw) return JSON.parse(raw);
+  } catch (e) {}
+  return {
+    view: 'home',
+    completedModules: {},
+    checklists: {},
+    quizAnswers: {},
+    cert: { name: '', role: 'Заместитель директора по УВР', org: '', date: '01.01.2027', num: 'SKAI-CL-2027-001' }
+  };
+}
+
+function saveState() {
+  try { localStorage.setItem(STORE_KEY, JSON.stringify(state)); } catch (e) {}
+}
+
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg || 'Скопировано в буфер обмена!';
+  t.classList.add('show');
+  clearTimeout(window._toastTimer);
+  window._toastTimer = setTimeout(() => t.classList.remove('show'), 2200);
+}
+
+function copyText(text) {
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(text).then(() => showToast('Промпт скопирован!'));
+  } else {
+    const ta = document.createElement('textarea');
+    ta.value = text; document.body.appendChild(ta); ta.select();
+    document.execCommand('copy'); document.body.removeChild(ta);
+    showToast('Промпт скопирован!');
+  }
+}
+
+function escHtml(s) {
+  return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+}
+
+function toggleSidebar() {
+  document.getElementById('sidebar').classList.toggle('open');
+  document.getElementById('overlay').classList.toggle('show');
+}
+
+function closeSidebarMobile() {
+  document.getElementById('sidebar').classList.remove('open');
+  document.getElementById('overlay').classList.remove('show');
+}
+
+function updateProgressUI() {
+  const doneCount = Object.values(state.completedModules).filter(Boolean).length;
+  const pct = Math.round((doneCount / COURSE.modules.length) * 100);
+  document.getElementById('progressPct').textContent = pct + '%';
+  document.getElementById('progressFill').style.width = pct + '%';
+  document.getElementById('progressMeta').textContent = `Пройдено модулей: ${doneCount} из ${COURSE.modules.length}`;
+  renderSidebarNav();
+}
+
+function renderSidebarNav() {
+  const list = document.getElementById('moduleNavList');
+  list.innerHTML = COURSE.modules.map(m => {
+    const isDone = !!state.completedModules[m.id];
+    const isActive = state.view === 'module-' + m.id;
+    return `<button class="nav-btn ${isDone ? 'done' : ''} ${isActive ? 'active' : ''}" onclick="openView('module-${m.id}')">
+      <span class="nav-dot">${isDone ? '✓' : m.id}</span>
+      <span>${escHtml(m.title)}</span>
+    </button>`;
+  }).join('');
+
+  document.querySelectorAll('.sidebar .nav-btn[data-view]').forEach(btn => {
+    btn.classList.toggle('active', btn.dataset.view === state.view);
+  });
+}
+
+function openView(view) {
+  state.view = view;
+  saveState();
+  closeSidebarMobile();
+  renderSidebarNav();
+  const main = document.getElementById('mainContent');
+  if (view === 'home') main.innerHTML = renderHome();
+  else if (view.startsWith('module-')) main.innerHTML = renderModule(Number(view.replace('module-', '')));
+  else if (view === 'prompts') { main.innerHTML = renderPromptsView(); bindPromptFilters(); }
+  else if (view === 'glossary') main.innerHTML = renderGlossary();
+  else if (view === 'faq') main.innerHTML = renderFAQ();
+  else if (view === 'media') main.innerHTML = renderMediaMap();
+  else if (view === 'certificate') main.innerHTML = renderCertificate();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function renderHome() {
+  const doneCount = Object.values(state.completedModules).filter(Boolean).length;
+  const nextMod = COURSE.modules.find(m => !state.completedModules[m.id]) || COURSE.modules[0];
+  return `
+    <section class="hero">
+      <div class="hero-eyebrow">✦ Бренд SkAi · Практический курс · Казахстан 2027</div>
+      <h1><span>Claude</span> для директоров и заместителей школы</h1>
+      <p>Системный практический курс для первых руководителей и завучей общеобразовательных школ (ОСО) РК. Автоматизируйте приказы, планы ВШК, аналитику СОР/СОЧ, МОДО, ЕНТ и PISA, выстройте цифровую безопасность и уверенно подготовьтесь к ОЗП 2027.</p>
+      <div class="hero-stats">
+        <div class="stat-pill"><div class="stat-num">10</div><div class="stat-lbl">практических модулей</div></div>
+        <div class="stat-pill"><div class="stat-num">${COURSE.prompts.length}+</div><div class="stat-lbl">готовых промптов</div></div>
+        <div class="stat-pill"><div class="stat-num">40</div><div class="stat-lbl">тестовых вопросов</div></div>
+        <div class="stat-pill"><div class="stat-num">100%</div><div class="stat-lbl">под реалии ОСО РК</div></div>
+      </div>
+      <div class="btn-row">
+        <button class="btn btn-gold" onclick="openView('module-${nextMod.id}')">${doneCount ? 'Продолжить: Модуль ' + nextMod.id : 'Начать с Модуля 1'} →</button>
+        <button class="btn btn-outline" onclick="openView('prompts')">⚡ Библиотека 48 промптов</button>
+        <button class="btn btn-ghost" onclick="openView('certificate')">🏆 Шаблон сертификата</button>
+      </div>
+    </section>
+
+    <div class="guide-box">
+      <div class="guide-tag">✦ Ваш проводник по курсу — Скай и робот ИИ (SkAi)</div>
+      <p>Добро пожаловать! Этот курс создан без сложного IT-жаргона: каждый модуль состоит из короткой теории, пошаговой практики на реальной задаче школы Казахстана, готовых промптов (копируются в 1 клик), мини-квиза с автопроверкой и чек-листа. Весь ваш прогресс сохраняется прямо в браузере.</p>
+    </div>
+
+    <div class="card">
+      <h2>📚 Программа курса (10 модулей)</h2>
+      <div class="module-grid">
+        ${COURSE.modules.map(m => {
+          const isDone = !!state.completedModules[m.id];
+          return `<div class="mod-tile" onclick="openView('module-${m.id}')">
+            <div class="mod-tile-top">
+              <span class="badge">${escHtml(m.code)} · ${escHtml(m.duration)}</span>
+              <span class="badge ${isDone ? 'badge-done' : 'badge-cyan'}">${isDone ? '✓ Пройден' : escHtml(m.badge)}</span>
+            </div>
+            <h3>${escHtml(m.title)}</h3>
+            <p>${escHtml(m.goal)}</p>
+          </div>`;
+        }).join('')}
+      </div>
+    </div>
+  `;
+}
+
+function renderMediaBlock(mid) {
+  const m = COURSE.media[mid];
+  if (!m) return '';
+  const safePrompt = escHtml(m.en_prompt);
+  return `
+    <div class="media-placeholder">
+      <div class="mp-head">
+        <span class="mp-badge">${escHtml(m.badge)}</span>
+        <span class="mp-id">ID: ${escHtml(m.id)}</span>
+      </div>
+      <div class="mp-title">${escHtml(m.title)}</div>
+      <div class="mp-note">${escHtml(m.ru_note)}</div>
+      <div class="mp-prompt">${safePrompt}</div>
+      <button class="copy-btn" onclick="copyText(COURSE.media['${m.id}'].en_prompt)">📋 Скопировать промпт / инструкцию (${m.id})</button>
+    </div>
+  `;
+}
+
+function renderModule(id) {
+  const m = COURSE.modules.find(x => x.id === id);
+  if (!m) return renderHome();
+  const isDone = !!state.completedModules[m.id];
+  const prevId = id > 1 ? id - 1 : null;
+  const nextId = id < COURSE.modules.length ? id + 1 : null;
+
+  const theoryHtml = m.theory.map(t => `<h3>${escHtml(t.heading)}</h3><p>${escHtml(t.body)}</p>`).join('');
+  const tableHtml = m.table ? `
+    <div class="table-wrap">
+      <table>
+        <thead><tr>${m.table.headers.map(h => `<th>${escHtml(h)}</th>`).join('')}</tr></thead>
+        <tbody>${m.table.rows.map(r => `<tr>${r.map(c => `<td>${escHtml(c)}</td>`).join('')}</tr>`).join('')}</tbody>
+      </table>
+    </div>
+  ` : '';
+
+  const mediaHtml = (m.media_ids || []).map(renderMediaBlock).join('');
+
+  const promptsHtml = m.prompts.map((p, idx) => `
+    <div class="prompt-box">
+      <div class="prompt-head">
+        <div class="prompt-title">⚡ ${escHtml(p.title)}</div>
+        <button class="copy-btn" onclick="copyText(COURSE.modules[${id - 1}].prompts[${idx}].text)">📋 Копировать промпт</button>
+      </div>
+      <div class="prompt-text">${escHtml(p.text)}</div>
+    </div>
+  `).join('');
+
+  const quizHtml = m.quiz.map((q, qi) => {
+    const key = `${id}_${qi}`;
+    const chosen = state.quizAnswers[key];
+    const answered = chosen !== undefined;
+    return `
+      <div class="quiz-item">
+        <div class="quiz-q">${qi + 1}. ${escHtml(q.q)}</div>
+        <div class="quiz-opts">
+          ${q.options.map((opt, oi) => {
+            let cls = 'quiz-opt';
+            if (answered) {
+              if (oi === q.correct) cls += ' correct';
+              else if (oi === chosen) cls += ' wrong';
+            }
+            return `<button class="${cls}" onclick="answerQuiz(${id}, ${qi}, ${oi})">${String.fromCharCode(65 + oi)}. ${escHtml(opt)}</button>`;
+          }).join('')}
+        </div>
+        ${answered ? `<div class="quiz-explain">${chosen === q.correct ? '✅ Верно! ' : '❌ Не совсем. '}${escHtml(q.explain)}</div>` : ''}
+      </div>
+    `;
+  }).join('');
+
+  const chkHtml = m.checklist.map((item, ci) => {
+    const key = `${id}_${ci}`;
+    const checked = !!state.checklists[key];
+    return `
+      <label class="chk-row ${checked ? 'checked' : ''}">
+        <input type="checkbox" ${checked ? 'checked' : ''} onchange="toggleCheck(${id}, ${ci}, this.checked)">
+        <span>${escHtml(item)}</span>
+      </label>
+    `;
+  }).join('');
+
+  return `
+    <div class="hero" style="padding:28px 30px;">
+      <div class="hero-eyebrow">${escHtml(m.code)} · ⏱ ${escHtml(m.duration)} · ${escHtml(m.badge)}</div>
+      <h1 style="font-size:clamp(22px,2.8vw,31px);">${escHtml(m.title)}</h1>
+      <p style="margin-bottom:0;"><strong style="color:var(--gold-300);">Цель модуля:</strong> ${escHtml(m.goal)}</p>
+    </div>
+
+    <div class="guide-box">
+      <div class="guide-tag">✦ Скай (гид курса SkAi):</div>
+      <p>${escHtml(m.guide_note)}</p>
+    </div>
+
+    <div class="card">
+      <h2>📘 Короткая теория</h2>
+      ${theoryHtml}
+      ${tableHtml}
+    </div>
+
+    ${mediaHtml ? `<div class="card"><h2>🎬 Медиа-блоки модуля (плейсхолдеры для вставки)</h2>${mediaHtml}</div>` : ''}
+
+    <div class="card card-cyan">
+      <h2>🛠 ${escHtml(m.practice.title)}</h2>
+      <ol class="step-list">
+        ${m.practice.steps.map(s => `<li><span>${escHtml(s)}</span></li>`).join('')}
+      </ol>
+    </div>
+
+    <div class="card">
+      <h2>⚡ Готовые промпты модуля</h2>
+      ${promptsHtml}
+    </div>
+
+    <div class="card">
+      <h2>🧠 Мини-квиз (автопроверка)</h2>
+      ${quizHtml}
+    </div>
+
+    <div class="card card-cyan">
+      <h2>📝 Домашнее задание</h2>
+      <p>${escHtml(m.homework)}</p>
+    </div>
+
+    <div class="card">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:14px;">
+        <h2 style="margin:0;">✅ Чек-лист модуля</h2>
+        <button class="btn btn-ghost" style="padding:7px 13px;font-size:12.5px;" onclick="window.print()">🖨 Печать чек-листа</button>
+      </div>
+      <div class="checklist">${chkHtml}</div>
+      <div style="margin-top:18px;display:flex;align-items:center;gap:12px;flex-wrap:wrap;">
+        <button class="btn ${isDone ? 'btn-outline' : 'btn-gold'}" onclick="toggleModuleDone(${id})">
+          ${isDone ? '✓ Модуль отмечен как пройденный (снять отметку)' : '✓ Отметить модуль как пройденный'}
+        </button>
+      </div>
+    </div>
+
+    <div class="mod-footer-nav">
+      ${prevId ? `<button class="btn btn-ghost" onclick="openView('module-${prevId}')">← Модуль ${prevId}</button>` : `<button class="btn btn-ghost" onclick="openView('home')">← На главную</button>`}
+      ${nextId ? `<button class="btn btn-gold" onclick="openView('module-${nextId}')">Далее: Модуль ${nextId} →</button>` : `<button class="btn btn-gold" onclick="openView('certificate')">Перейти к сертификату 🏆 →</button>`}
+    </div>
+  `;
+}
+
+function answerQuiz(modId, qi, oi) {
+  state.quizAnswers[`${modId}_${qi}`] = oi;
+  saveState();
+  const y = window.scrollY;
+  document.getElementById('mainContent').innerHTML = renderModule(modId);
+  window.scrollTo(0, y);
+}
+
+function toggleCheck(modId, ci, val) {
+  state.checklists[`${modId}_${ci}`] = val;
+  saveState();
+  const y = window.scrollY;
+  document.getElementById('mainContent').innerHTML = renderModule(modId);
+  window.scrollTo(0, y);
+}
+
+function toggleModuleDone(modId) {
+  state.completedModules[modId] = !state.completedModules[modId];
+  saveState();
+  updateProgressUI();
+  const y = window.scrollY;
+  document.getElementById('mainContent').innerHTML = renderModule(modId);
+  window.scrollTo(0, y);
+  showToast(state.completedModules[modId] ? 'Модуль отмечен как пройденный!' : 'Отметка снята');
+}
+
+let activePromptCat = 'Все';
+let activePromptSearch = '';
+
+function renderPromptsView() {
+  const cats = ['Все', ...Array.from(new Set(COURSE.prompts.map(p => p.category)))];
+  return `
+    <div class="hero" style="padding:28px 30px;">
+      <div class="hero-eyebrow">⚡ Библиотека SkAi</div>
+      <h1 style="font-size:30px;">${COURSE.prompts.length} готовых промптов для руководителя школы РК</h1>
+      <p style="margin-bottom:0;">Выбирайте категорию или ищите по ключевому слову. Нажимайте «Копировать», подставляйте обезличенные данные в квадратные скобки [ ] и вставляйте в Claude.</p>
+    </div>
+    <div class="card">
+      <div class="filter-bar">
+        <input class="search-input" id="promptSearch" type="text" placeholder="Поиск промпта (например: ВШК, ОЗП, СОР, приказ, расписание, родители)..." value="${escHtml(activePromptSearch)}">
+      </div>
+      <div class="cat-chips" id="catChips">
+        ${cats.map(c => `<button class="chip ${c === activePromptCat ? 'active' : ''}" data-cat="${escHtml(c)}">${escHtml(c)}</button>`).join('')}
+      </div>
+      <div id="promptCardsList"></div>
+    </div>
+  `;
+}
+
+function bindPromptFilters() {
+  const inp = document.getElementById('promptSearch');
+  inp.addEventListener('input', e => { activePromptSearch = e.target.value; renderPromptCards(); });
+  document.querySelectorAll('#catChips .chip').forEach(btn => {
+    btn.addEventListener('click', () => {
+      activePromptCat = btn.dataset.cat;
+      document.querySelectorAll('#catChips .chip').forEach(b => b.classList.toggle('active', b === btn));
+      renderPromptCards();
+    });
+  });
+  renderPromptCards();
+}
+
+function renderPromptCards() {
+  const q = activePromptSearch.trim().toLowerCase();
+  const list = COURSE.prompts.filter(p => {
+    const okCat = activePromptCat === 'Все' || p.category === activePromptCat;
+    const okQ = !q || p.title.toLowerCase().includes(q) || p.text.toLowerCase().includes(q) || p.category.toLowerCase().includes(q);
+    return okCat && okQ;
+  });
+  const container = document.getElementById('promptCardsList');
+  if (!list.length) {
+    container.innerHTML = '<p style="color:var(--text-muted);">Ничего не найдено. Попробуйте изменить запрос.</p>';
+    return;
+  }
+  container.innerHTML = list.map(p => `
+    <div class="prompt-box">
+      <div class="prompt-head">
+        <div>
+          <span class="badge" style="margin-right:8px;">${escHtml(p.id)}</span>
+          <span class="badge badge-cyan" style="margin-right:8px;">${escHtml(p.category)}</span>
+          <span class="prompt-title">${escHtml(p.title)}</span>
+        </div>
+        <button class="copy-btn" onclick="copyText(COURSE.prompts.find(x => x.id === '${p.id}').text)">📋 Копировать</button>
+      </div>
+      <div class="prompt-text">${escHtml(p.text)}</div>
+    </div>
+  `).join('');
+}
+
+function renderGlossary() {
+  return `
+    <div class="hero" style="padding:28px 30px;">
+      <div class="hero-eyebrow">📖 Словарь руководителя</div>
+      <h1 style="font-size:30px;">Глоссарий терминов Claude и ИИ</h1>
+      <p style="margin-bottom:0;">20 ключевых понятий простым языком — без сложного программирования.</p>
+    </div>
+    <div class="card">
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th style="width:28%;">Термин</th><th>Понятное объяснение</th></tr></thead>
+          <tbody>
+            ${COURSE.glossary.map(g => `<tr><td><strong style="color:var(--gold-300);">${escHtml(g.term)}</strong></td><td>${escHtml(g.def)}</td></tr>`).join('')}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  `;
+}
+
+function renderFAQ() {
+  return `
+    <div class="hero" style="padding:28px 30px;">
+      <div class="hero-eyebrow">❓ Ответы на главные вопросы</div>
+      <h1 style="font-size:30px;">FAQ — Частые вопросы руководителей школ РК</h1>
+      <p style="margin-bottom:0;">Доступность в Казахстане, тарифы, безопасность персональных данных, ОЗП и командная работа.</p>
+    </div>
+    <div class="card">
+      ${COURSE.faq.map((f, i) => `
+        <div class="faq-item ${i === 0 ? 'open' : ''}" id="faq-${i}">
+          <button class="faq-q" onclick="document.getElementById('faq-${i}').classList.toggle('open')">
+            <span>${i + 1}. ${escHtml(f.q)}</span><span>▾</span>
+          </button>
+          <div class="faq-a">${escHtml(f.a)}</div>
+        </div>
+      `).join('')}
+    </div>
+  `;
+}
+
+function renderMediaMap() {
+  const keys = Object.keys(COURSE.media).sort();
+  return `
+    <div class="hero" style="padding:28px 30px;">
+      <div class="hero-eyebrow">🎬 Карта медиа-материалов</div>
+      <h1 style="font-size:30px;">Все ${keys.length} медиа-плейсхолдеров курса</h1>
+      <p style="margin-bottom:0;">Единый список промптов для генерации изображений, видео, презентаций (Gamma/Canva/NotebookLM) и инструкций по скриншотам интерфейса Claude. Полная копия также сохранена в файле prompts_for_media.md.</p>
+    </div>
+    <div class="card">
+      ${keys.map(k => renderMediaBlock(k)).join('')}
+    </div>
+  `;
+}
+
+function renderCertificate() {
+  const c = state.cert;
+  const doneCount = Object.values(state.completedModules).filter(Boolean).length;
+  return `
+    <div class="hero" style="padding:28px 30px;">
+      <div class="hero-eyebrow">🏆 Итоговый документ</div>
+      <h1 style="font-size:30px;">Шаблон сертификата курса SkAi</h1>
+      <p style="margin-bottom:0;">Заполните свои данные ниже, чтобы сформировать именной сертификат и сохранить его в PDF через кнопку печати. Пройдено модулей: ${doneCount} из 10.</p>
+    </div>
+    <div class="card">
+      <div class="cert-form">
+        <div class="cert-field"><label>ФИО слушателя</label><input id="cName" value="${escHtml(c.name)}" placeholder="Например: Ахметова Айгуль Сериковна" oninput="updateCert()"></div>
+        <div class="cert-field"><label>Должность</label><input id="cRole" value="${escHtml(c.role)}" placeholder="Директор / Зам. директора по УВР" oninput="updateCert()"></div>
+        <div class="cert-field"><label>Организация / город</label><input id="cOrg" value="${escHtml(c.org)}" placeholder="ОСО № ..., г. ..." oninput="updateCert()"></div>
+        <div class="cert-field"><label>Дата выдачи</label><input id="cDate" value="${escHtml(c.date)}" oninput="updateCert()"></div>
+        <div class="cert-field"><label>Номер сертификата</label><input id="cNum" value="${escHtml(c.num)}" oninput="updateCert()"></div>
+      </div>
+
+      <div class="cert-preview" id="certPreview">
+        <div class="cert-brand">✦ SkAi · Академия практического ИИ ✦</div>
+        <div class="cert-heading">СЕРТИФИКАТ</div>
+        <div class="cert-sub">подтверждает успешное прохождение практического курса</div>
+        <div class="cert-name" id="pName">${escHtml(c.name || '[ФИО слушателя]')}</div>
+        <div class="cert-role" id="pRole">${escHtml(c.role || '[Должность]')}${c.org ? ' · ' + escHtml(c.org) : ''}</div>
+        <div class="cert-body">
+          успешно освоил(а) программу практического курса <strong>«Claude для директоров и заместителей школы»</strong> (10 модулей: школьная документация, планирование и ВШК, аналитика СОР/СОЧ, МОДО, ЕНТ и PISA, подготовка к ОЗП, цифровая безопасность и защита персональных данных, создание личного рабочего Проекта в Claude).
+        </div>
+        <div class="cert-foot">
+          <span>Бренд: <strong>SkAi</strong> · @skaibynadezhda</span>
+          <span>Дата выдачи: <strong id="pDate">${escHtml(c.date)}</strong></span>
+          <span>№ <strong id="pNum">${escHtml(c.num)}</strong></span>
+        </div>
+      </div>
+
+      <div class="btn-row" style="margin-top:20px;">
+        <button class="btn btn-gold" onclick="window.print()">🖨 Печать / Сохранить PDF</button>
+      </div>
+    </div>
+  `;
+}
+
+function updateCert() {
+  state.cert = {
+    name: document.getElementById('cName').value,
+    role: document.getElementById('cRole').value,
+    org: document.getElementById('cOrg').value,
+    date: document.getElementById('cDate').value,
+    num: document.getElementById('cNum').value
+  };
+  saveState();
+  document.getElementById('pName').textContent = state.cert.name || '[ФИО слушателя]';
+  document.getElementById('pRole').textContent = (state.cert.role || '[Должность]') + (state.cert.org ? ' · ' + state.cert.org : '');
+  document.getElementById('pDate').textContent = state.cert.date;
+  document.getElementById('pNum').textContent = state.cert.num;
+}
+
+updateProgressUI();
+openView(state.view || 'home');
+</script>
+</body>
+</html>
