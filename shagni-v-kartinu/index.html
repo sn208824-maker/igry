@@ -554,6 +554,248 @@ button, input, select, textarea { font-family: inherit; }
 }
 
 
+
+/* === Quest mode === */
+.quest-shell { gap: 12px; }
+.quest-viewport { cursor: crosshair; }
+.quest-prompt, .quest-progress {
+  background: linear-gradient(135deg, rgba(13,65,76,.91), rgba(11,25,46,.93) 65%, rgba(35,30,75,.92));
+  border: 1px solid rgba(253,230,138,.38);
+  border-radius: 20px;
+  box-shadow: 0 14px 32px rgba(0,0,0,.32), inset 0 1px 0 rgba(255,255,255,.16);
+  backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+}
+.quest-prompt {
+  position: relative; z-index: 10; padding: 18px;
+  display: flex; flex-direction: column; gap: 12px;
+  color: #fff;
+}
+.quest-prompt::before {
+  content: ""; display: block; flex: 0 0 4px; border-radius: 4px;
+  background: repeating-linear-gradient(90deg, #eab308 0 18px, #14b8a6 18px 23px, #eab308 23px 28px, rgba(255,255,255,.18) 28px 34px);
+}
+.quest-prompt-head { display: flex; align-items: center; gap: 12px; }
+.quest-guide {
+  width: 58px; height: 66px; object-fit: contain; object-position: center top;
+  filter: drop-shadow(0 5px 8px rgba(0,0,0,.4)); flex-shrink: 0;
+}
+.quest-kicker { color: #fde047; font-size: 1rem; font-weight: 900; }
+.quest-scene-name { color: #e2e8f0; font-size: .84rem; line-height: 1.35; margin-top: 3px; }
+.quest-riddle { margin: 0; font-size: 1.22rem; line-height: 1.45; font-weight: 750; color: #fff; overflow-wrap: anywhere; }
+.quest-note { margin: 0; font-size: .9rem; line-height: 1.45; color: #dbeafe; }
+.quest-feedback {
+  padding: 10px 12px; border-radius: 13px; font-size: .96rem; line-height: 1.4; font-weight: 700;
+  background: rgba(255,255,255,.09); border: 1px solid rgba(255,255,255,.15); color: #f1f5f9;
+}
+.quest-feedback.hot { background: rgba(154,52,18,.65); border-color: #fdba74; }
+.quest-feedback.warm { background: rgba(113,78,10,.68); border-color: #fde047; }
+.quest-feedback.cool { background: rgba(15,85,105,.72); border-color: #67e8f9; }
+.quest-feedback.cold { background: rgba(30,58,138,.72); border-color: #93c5fd; }
+.quest-miss-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+.quest-miss-row:not(:empty) { margin-top: 10px; }
+.quest-misses { color: #e2e8f0; font-size: .88rem; font-weight: 700; }
+.quest-hint-btn { min-height: 44px; padding: 9px 18px; }
+.quest-teacher-pick { min-height: 44px; }
+.quest-progress { display: block; padding: 14px; }
+.quest-progress-title { font-size: 1rem; font-weight: 800; margin-bottom: 10px; color: #fff; }
+.quest-progress-title b { color: #fde047; }
+.quest-cards { display: flex; flex-wrap: wrap; gap: 8px; }
+.quest-card {
+  position: relative; min-width: 62px; min-height: 46px; max-width: 100%;
+  padding: 6px 10px; border-radius: 12px;
+  display: inline-flex; align-items: center; justify-content: center; gap: 7px;
+  background: linear-gradient(145deg, rgba(40,75,125,.9), rgba(17,35,68,.95));
+  border: 1px solid rgba(165,180,252,.4); color: #fff;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.15), 0 4px 8px rgba(0,0,0,.22);
+  font-size: .86rem; font-weight: 800; text-align: left; overflow-wrap: anywhere;
+}
+button.quest-card { cursor: pointer; }
+.quest-card.active { border-color: #fde047; box-shadow: 0 0 0 2px rgba(234,179,8,.3), 0 0 16px rgba(234,179,8,.22); }
+.quest-card.found {
+  background: linear-gradient(145deg, rgba(6,110,95,.95), rgba(8,70,75,.95));
+  border-color: #6ee7b7; color: #ecfdf5;
+  animation: questCardIn .4s ease-out both;
+}
+.quest-card-num { color: #e2e8f0; font-size: .75rem; opacity: .9; }
+.quest-question { color: #fde047; font-size: 1.2rem; line-height: 1; font-weight: 900; }
+.quest-overlays { position: absolute; inset: 0; pointer-events: none; z-index: 3; }
+.quest-zone, .ed-quest-zone {
+  position: absolute; transform: translate(-50%,-50%);
+  border-radius: 50%; pointer-events: none;
+}
+.quest-zone.found {
+  border: 2px solid rgba(167,243,208,.85);
+  background: radial-gradient(circle, rgba(52,211,153,.08) 35%, rgba(52,211,153,.25) 100%);
+  box-shadow: 0 0 14px rgba(52,211,153,.35);
+}
+.quest-zone.revealing { animation: questReveal .85s ease-out both; }
+.quest-zone.hint {
+  border: 3px solid #fef08a;
+  background: radial-gradient(circle, rgba(253,224,71,.16) 0%, rgba(253,224,71,.38) 70%, rgba(250,204,21,.6) 100%);
+  animation: questHint 1.25s ease-in-out infinite;
+}
+.quest-shell .quest-found-pin { pointer-events: none; }
+.quest-found-pin.revealing { animation: questPinIn .7s cubic-bezier(.2,1.5,.4,1) both; }
+.quest-ripple {
+  position: absolute; width: 34px; height: 34px; border-radius: 50%;
+  border: 3px solid #fff; transform: translate(-50%,-50%);
+  animation: questRipple .9s ease-out forwards;
+}
+@keyframes questReveal {
+  0% { opacity: 0; transform: translate(-50%,-50%) scale(.25); box-shadow: 0 0 0 0 rgba(253,224,71,.9); }
+  55% { opacity: 1; transform: translate(-50%,-50%) scale(1.18); box-shadow: 0 0 32px 14px rgba(253,224,71,.65); }
+  100% { opacity: 1; transform: translate(-50%,-50%) scale(1); }
+}
+@keyframes questPinIn { from { opacity: 0; } to { opacity: 1; } }
+@keyframes questCardIn { from { opacity: .3; transform: scale(.9); } to { opacity: 1; transform: scale(1); } }
+@keyframes questHint {
+  0%,100% { box-shadow: 0 0 12px 3px rgba(253,224,71,.65), 0 0 0 3px rgba(120,53,15,.45); }
+  50% { box-shadow: 0 0 26px 10px rgba(253,224,71,.85), 0 0 0 6px rgba(254,240,138,.35); }
+}
+@keyframes questRipple {
+  0% { opacity: 1; transform: translate(-50%,-50%) scale(.45); }
+  100% { opacity: 0; transform: translate(-50%,-50%) scale(1.7); }
+}
+
+.quest-editor-settings, .quest-editor-fields {
+  margin: 10px 0 12px; padding: 12px;
+  border-radius: 14px;
+  background: linear-gradient(135deg, rgba(15,118,110,.23), rgba(15,35,65,.65));
+  border: 1px solid rgba(94,234,212,.3);
+}
+.quest-editor-settings.choose-new { border-color: #fde047; box-shadow: 0 0 0 2px rgba(234,179,8,.2); }
+.quest-editor-line { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+.quest-editor-settings .pill-row, .quest-editor-fields .pill-row { margin-bottom: 0; }
+.quest-mode-btn, .quest-radius-btn { min-height: 44px; padding: 8px 16px; }
+.quest-order-field { margin-top: 10px; }
+.quest-editor-note { margin: 0 0 10px; color: #e2e8f0; font-size: .88rem; line-height: 1.45; overflow-wrap: anywhere; }
+.quest-editor-fields .ed-grid { margin-top: 12px; }
+.quest-editor-fields .quest-reorder { margin-top: 10px; }
+.quest-reorder .btn-pill:disabled { opacity: .4; cursor: default; }
+.ed-quest-zone { background: rgba(56,189,248,.10); border: 1px dashed rgba(186,230,253,.75); z-index: 1; }
+.ed-quest-zone.active {
+  background: radial-gradient(circle, rgba(253,224,71,.15), rgba(250,204,21,.36));
+  border: 3px solid #fde047; box-shadow: 0 0 0 2px rgba(120,53,15,.65), 0 0 18px rgba(253,224,71,.55);
+  z-index: 2;
+}
+.quest-editor-map .ed-pin { z-index: 3; }
+.quest-editor-map { container-type: inline-size; }
+.ed-map-preview.quest-editor-map { max-width: 760px; }
+.quest-live-choice { margin-top: 12px; }
+.quest-live-choice .pill-row { margin-top: 8px; }
+
+@media (min-width: 1000px) {
+  .quest-shell {
+    display: grid;
+    grid-template-columns: minmax(0,1fr) 310px;
+    grid-template-rows: auto auto 1fr;
+    gap: 12px;
+    align-items: stretch;
+  }
+  .quest-hud { grid-column: 1 / -1; grid-row: 1; }
+  .quest-viewport { grid-column: 1; grid-row: 2; align-self: center; justify-self: center; }
+  .quest-shell > .pano-toolbar { grid-column: 1; grid-row: 3; align-self: start; }
+  .quest-prompt { grid-column: 2; grid-row: 2; align-self: stretch; justify-content: center; }
+  .quest-progress { grid-column: 2; grid-row: 3; }
+}
+@media (min-width: 1200px) {
+  .quest-shell { grid-template-columns: minmax(0,1fr) 350px; }
+}
+@media (max-width: 640px) {
+  .quest-shell { gap: 9px; }
+  .quest-prompt { padding: 12px; gap: 8px; border-radius: 16px; }
+  .quest-prompt::before { display: none; }
+  .quest-guide { width: 34px; height: 38px; }
+  .quest-prompt-head { gap: 8px; }
+  .quest-scene-name { display: none; }
+  .quest-kicker { font-size: .9rem; }
+  .quest-riddle { font-size: 1.02rem; line-height: 1.4; }
+  .quest-feedback { padding: 8px 10px; font-size: .88rem; }
+  .quest-miss-row:not(:empty) { margin-top: 7px; }
+  .quest-progress { padding: 10px; }
+  .quest-card { min-width: 44px; min-height: 44px; padding: 5px 8px; font-size: .8rem; }
+  .quest-editor-map .ed-pin { width: 28px; height: 28px; }
+  .quest-shell .pano-hint { display: none; }
+  .quest-shell .hud-chip { padding: 5px 8px; font-size: .78rem; }
+  .quest-shell .explore-hud { padding: 7px; gap: 6px; }
+  .quest-shell .hud-group { gap: 5px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .quest-zone, .quest-found-pin, .quest-card, .quest-ripple { animation: none !important; }
+}
+
+.quest-side { display: contents; }
+.quest-message { min-width: 0; }
+.quest-message:empty { display: none; }
+.quest-message .quest-feedback {
+ background: linear-gradient(135deg, rgba(13,65,76,.94), rgba(11,25,46,.94));
+ backdrop-filter: blur(14px);
+}
+.quest-message .quest-feedback.hot { background: rgba(154,52,18,.94); }
+.quest-message .quest-feedback.warm { background: rgba(113,78,10,.96); }
+.quest-message .quest-feedback.cool { background: rgba(15,85,105,.96); }
+.quest-message .quest-feedback.cold { background: rgba(30,58,138,.96); }
+.quest-message .quest-miss-row:not(:empty) {
+ padding: 6px 10px; border-radius: 12px; background: rgba(11,25,46,.92);
+}
+@media (min-width: 1000px) {
+ .quest-side {
+   display: flex; flex-direction: column; gap: 12px;
+   grid-column: 2; grid-row: 2;
+ }
+ .quest-side .quest-prompt { flex: 1; }
+}
+@media (max-width: 999px) {
+ .quest-hud { order: 0; }
+ .quest-prompt { order: 1; }
+ .quest-viewport { order: 2; }
+ .quest-message { order: 3; }
+ .quest-progress { order: 4; }
+ .quest-shell > .pano-toolbar { order: 5; }
+}
+@media (max-width: 640px) {
+ .quest-topbar { padding: 6px 8px; margin-bottom: 8px; gap: 6px; flex-wrap: nowrap; }
+ .quest-topbar .brand-left > div:last-child { display: none; }
+ .quest-topbar .brand-logo { width: 36px; height: 36px; }
+ .quest-topbar .brand-logo > span { font-size: .7rem !important; }
+ .quest-topbar .topbar-actions { flex-wrap: nowrap; gap: 4px; justify-content: flex-end; flex: 1; }
+ .quest-topbar .btn-pill { padding: 6px 7px; font-size: .72rem; min-height: 36px; white-space: nowrap; }
+ .quest-topbar .lang-btn { padding: 5px 6px; }
+ .quest-hud-secondary { display: none; }
+ .quest-message:has(.quest-feedback.initial) { display: none; }
+ .quest-shell { gap: 7px; }
+ .quest-prompt { padding: 10px 12px; gap: 5px; }
+ .quest-guide { width: 26px; height: 30px; }
+ .quest-riddle { font-size: 1rem; line-height: 1.35; }
+ .quest-shell .explore-hud { padding: 5px 7px; }
+}
+.quest-card.found { animation: none; opacity: 1; }
+
+.brand-logo { width: 49px; letter-spacing: 0; }
+.brand-logo > span { white-space: nowrap; font-size: .8rem !important; line-height: 1; }
+.main-wrap:has(> .quest-shell) { justify-content: flex-start; }
+@media (min-width: 1000px) {
+ .quest-side {
+   gap: 10px; justify-content: center;
+   padding: 0 0 12px;
+   border-radius: 20px;
+   background: linear-gradient(135deg, rgba(13,65,76,.91), rgba(11,25,46,.93) 65%, rgba(35,30,75,.92));
+   border: 1px solid rgba(253,230,138,.38);
+   box-shadow: 0 14px 32px rgba(0,0,0,.32), inset 0 1px 0 rgba(255,255,255,.16);
+   backdrop-filter: blur(16px);
+ }
+ .quest-side .quest-prompt { background: none; border: 0; box-shadow: none; backdrop-filter: none; flex: 0 0 auto; padding-bottom: 0; }
+ .quest-side .quest-message { padding: 0 18px; }
+ .quest-guide { width: 76px; height: 90px; }
+}
+@media (max-width:640px) {
+ .quest-topbar .brand-logo { width: 36px; }
+ .quest-topbar .brand-logo > span { font-size: .62rem !important; }
+ .quest-shell .hud-group { gap: 3px; }
+ .quest-shell .hud-chip { padding: 5px 5px; font-size: .7rem; white-space: nowrap; }
+ .quest-shell .explore-hud .btn-pill { padding: 6px 7px; font-size: .72rem; }
+}
+
 </style>
 </head>
 <body>
@@ -1387,6 +1629,8 @@ const DEFAULT_CONFIG = {
 
   /* --- Helpers --- */
   function T(key) {
+    if (key === "savedOk") key = "savedToast";
+    if (key === "needName") key = "noNameAlert";
     const dict = UI_TEXT[STATE.lang] || UI_TEXT.ru;
     return dict[key] !== undefined ? dict[key] : (UI_TEXT.ru[key] || key);
   }
@@ -1463,7 +1707,7 @@ const DEFAULT_CONFIG = {
     if (!t) {
       t = document.createElement("div");
       t.id = "skai-toast";
-      t.style.cssText = "position:fixed;bottom:18px;left:50%;transform:translateX(-50%);z-index:200;background:rgba(15,31,58,0.96);border:1.5px solid var(--accent);color:#fff;padding:10px 18px;border-radius:14px;font-weight:800;font-size:0.9rem;box-shadow:0 12px 30px rgba(0,0,0,0.45);max-width:92vw;text-align:center;";
+      t.style.cssText = "position:fixed;bottom:18px;left:50%;transform:translateX(-50%);z-index:200;background:rgba(15,31,58,0.96);border:1.5px solid var(--accent);color:#fff;padding:10px 18px;border-radius:14px;font-weight:800;font-size:0.9rem;box-shadow:0 12px 30px rgba(0,0,0,0.45);max-width:92vw;text-align:center;pointer-events:none;";
       document.body.appendChild(t);
     }
     t.textContent = msg;
@@ -1481,7 +1725,7 @@ const DEFAULT_CONFIG = {
       : '<span style="font-weight:900;font-size:0.95rem;">SkAi</span>';
 
     return (
-      '<header class="topbar">' +
+      '<header class="topbar' + (STATE.screen === "explore" && isQuest(CONFIG.scenes[STATE.sceneIndex]) ? " quest-topbar" : "") + '">' +
         '<div class="brand-left">' +
           '<div class="brand-logo">' + logoHtml + '</div>' +
           '<div>' +
@@ -1575,6 +1819,7 @@ const DEFAULT_CONFIG = {
             '<div class="painting-title">' + esc(L(sc, "titleRu", "titleKz")) + '</div>' +
             '<div class="painting-sub">' + esc(L(sc, "subtitleRu", "subtitleKz")) + '</div>' +
             '<div class="painting-tags">' +
+              (isQuest(sc) ? '<span class="tag-chip">' + esc(QT("quest")) + '</span>' : '') +
               '<span class="tag-chip">' + count + ' ' + esc(T("objectsCount")) + '</span>' +
               '<span class="tag-chip">' + qCount + ' ' + esc(T("quizCount")) + '</span>' +
             '</div>' +
@@ -1650,7 +1895,637 @@ const DEFAULT_CONFIG = {
     "SSD / қатты диск (тұрақты жад)": "SSD / қатты диск"
 };
 
+
+  /* --- Quest mode: hidden objects and riddles --- */
+  const QUEST_TEXT = {
+    ru: {
+      quest: "Квест", normal: "Обычная экскурсия", sceneMode: "Режим сцены",
+      newChoice: "Выберите режим новой сцены. Можно сфотографировать свой кабинет и сделать по фотографии квест.",
+      order: "Порядок загадок", sequential: "По порядку", teacherOrder: "На выбор учителя", freeOrder: "На выбор ученика",
+      orderHelp: "Изменить порядок можно кнопками «Загадка выше» и «Загадка ниже».",
+      radius: "Радиус зоны предмета", small: "Маленький", medium: "Средний", large: "Большой",
+      riddleRu: "Загадка (RU)", riddleKz: "Загадка (KZ)",
+      riddlePh: "Опишите предмет, не называя его",
+      editorHelp: "Выберите предмет и коснитесь нужного места на фотографии или перетащите метку. Круг показывает зону, в которую нужно попасть.",
+      factRu: "Факт или подсказка в карточке (RU)", factKz: "Факт или подсказка в карточке (KZ)",
+      up: "Загадка выше", down: "Загадка ниже",
+      found: "Найдено", riddle: "Загадка", hidden: "Скрытый предмет",
+      tap: "Прочитай загадку и нажми на нужный предмет на картинке.",
+      view: "Картинку можно увеличить и передвинуть кнопками обзора или перетаскиванием.",
+      hot: "Горячо! Ты совсем рядом.",
+      warm: "Тепло! Предмет где-то неподалёку.",
+      cool: "Прохладно. Попробуй поискать в другом месте.",
+      cold: "Холодно. Предмет далеко от этого места.",
+      already: "Этот предмет уже найден. Поищи предмет из текущей загадки.",
+      hint: "Подсказка", hintShown: "Посмотри на подсвеченную область и нажми на предмет.",
+      misses: "Промахи", done: "Все предметы найдены!",
+      doneText: "Ты разгадал все загадки. Можно переходить к завершению квеста.",
+      empty: "В этом квесте пока нет предметов. Учитель может добавить их в редакторе.",
+      noRiddle: "Учитель ещё не написал загадку для этого предмета.",
+      next: "Следующая загадка", finish: "Завершить квест",
+      toQuiz: "К викторине", diploma: "Получить грамоту",
+      discovered: "Предмет найден!", choose: "Выбери загадку среди закрытых карточек.",
+      teacherChoose: "Выбрать загадку", teacherChooseTitle: "Выбор загадки для класса",
+      current: "Текущая загадка", missing: "Сохранено. У некоторых предметов ещё не написана загадка.",
+      saveFail: "Не удалось сохранить: недостаточно места в браузере. Скачайте набор через «Экспорт в JSON».",
+      uploadFail: "Не удалось открыть изображение. Выберите другой файл.",
+      demo: "Демо-квест загружается через «Импорт из JSON»: выберите файл demo_kvest_kabinet_informatiki.json.",
+      progressHint: "Найденный предмет можно открыть повторно."
+    },
+    kz: {
+      quest: "Квест", normal: "Қалыпты экскурсия", sceneMode: "Сурет режимі",
+      newChoice: "Жаңа суреттің режимін таңдаңыз. Өз кабинетіңізді суретке түсіріп, сол фотосурет бойынша квест жасауға болады.",
+      order: "Жұмбақтар реті", sequential: "Ретімен", teacherOrder: "Мұғалімнің таңдауымен", freeOrder: "Оқушының таңдауымен",
+      orderHelp: "Ретін «Жұмбақты жоғары жылжыту» және «Жұмбақты төмен жылжыту» батырмаларымен өзгертуге болады.",
+      radius: "Зат аймағының радиусы", small: "Кіші", medium: "Орташа", large: "Үлкен",
+      riddleRu: "Жұмбақ (RU)", riddleKz: "Жұмбақ (KZ)",
+      riddlePh: "Заттың атын атамай, оны сипаттаңыз",
+      editorHelp: "Затты таңдап, фотосуреттегі қажетті орынды түртіңіз немесе белгіні сүйреңіз. Шеңбер затты табу үшін басу керек аймақты көрсетеді.",
+      factRu: "Карточкадағы дерек немесе кеңес (RU)", factKz: "Карточкадағы дерек немесе кеңес (KZ)",
+      up: "Жұмбақты жоғары жылжыту", down: "Жұмбақты төмен жылжыту",
+      found: "Табылды", riddle: "Жұмбақ", hidden: "Жасырын зат",
+      tap: "Жұмбақты оқып, суреттегі қажетті затты бас.",
+      view: "Суретті үлкейтуге және қарау батырмаларымен немесе сүйреу арқылы жылжытуға болады.",
+      hot: "Ыстық! Сен өте жақынсың.",
+      warm: "Жылы! Зат осы маңда орналасқан.",
+      cool: "Салқын. Басқа жерден іздеп көр.",
+      cold: "Суық. Зат бұл жерден алыс.",
+      already: "Бұл зат табылған. Қазіргі жұмбақтағы затты ізде.",
+      hint: "Кеңес", hintShown: "Жарықпен белгіленген аймаққа қарап, затты бас.",
+      misses: "Қателер", done: "Барлық заттар табылды!",
+      doneText: "Сен барлық жұмбақтарды шештің. Енді квестті аяқтауға болады.",
+      empty: "Бұл квестте әзірге заттар жоқ. Мұғалім оларды конструкторда қоса алады.",
+      noRiddle: "Мұғалім бұл затқа әлі жұмбақ жазған жоқ.",
+      next: "Келесі жұмбақ", finish: "Квестті аяқтау",
+      toQuiz: "Викторинаға", diploma: "Мадақтама алу",
+      discovered: "Зат табылды!", choose: "Жабық карточкалардың ішінен жұмбақты таңда.",
+      teacherChoose: "Жұмбақты таңдау", teacherChooseTitle: "Сыныпқа арналған жұмбақты таңдау",
+      current: "Қазіргі жұмбақ", missing: "Сақталды. Кейбір заттарға әлі жұмбақ жазылмаған.",
+      saveFail: "Сақтау мүмкін болмады: браузерде орын жеткіліксіз. «JSON экспорттау» арқылы жинақты жүктеп алыңыз.",
+      uploadFail: "Суретті ашу мүмкін болмады. Басқа файлды таңдаңыз.",
+      demo: "Демо-квест «JSON импорттау» арқылы жүктеледі: demo_kvest_kabinet_informatiki.json файлын таңдаңыз.",
+      progressHint: "Табылған затты қайта ашуға болады."
+    }
+  };
+
+  function QT(key) {
+    const d = QUEST_TEXT[STATE.lang] || QUEST_TEXT.ru;
+    return d[key] !== undefined ? d[key] : (QUEST_TEXT.ru[key] || key);
+  }
+  function isQuest(sc) { return !!sc && sc.sceneMode === "quest"; }
+  function questRadius(h) {
+    return ({ small: 0.075, medium: 0.115, large: 0.18 })[h && h.radius] || 0.115;
+  }
+  function questKey(sc) {
+    return sc ? String(sc.id || STATE.sceneIndex) : "";
+  }
+  function initialQuestState(sc) {
+    return { key: questKey(sc), current: null, misses: {}, hints: {}, feedback: "", tone: "", lastClick: null, reveal: null, turnPending: false };
+  }
+  function cancelQuestTimer() {
+    if (questTimer) { clearTimeout(questTimer); questTimer = null; }
+  }
+  let questTimer = null;
+  function getQuest(sc) {
+    if (!STATE.quest || STATE.quest.key !== questKey(sc)) {
+      cancelQuestTimer();
+      STATE.quest = initialQuestState(sc);
+    }
+    return STATE.quest;
+  }
+  function currentQuestItem(sc) {
+    const q = getQuest(sc);
+    const list = sc.hotspots || [];
+    let cur = list.find(h => h.id === q.current && !STATE.foundIds.has(h.id));
+    if (!cur) {
+      cur = list.find(h => !STATE.foundIds.has(h.id)) || null;
+      q.current = cur ? cur.id : null;
+    }
+    return cur;
+  }
+  function questDistance(x, y, h, w, ht) {
+    return Math.hypot((x - Number(h.x)) / 100 * w, (y - Number(h.y)) / 100 * ht) / Math.min(w, ht);
+  }
+
+  function questFeedbackHtml(sc) {
+    const q = getQuest(sc);
+    const cur = currentQuestItem(sc);
+    if (!cur) return "";
+    const misses = q.misses[cur.id] || 0;
+    let msg = q.feedback || QT("tap");
+    if (q.hints[cur.id]) msg = q.feedback && q.tone !== "hint" ? q.feedback + " " + QT("hintShown") : QT("hintShown");
+    return '<div class="quest-feedback ' + (!q.feedback && !q.hints[cur.id] ? "initial " : "") + esc(q.tone || "") + '" role="status" aria-live="polite">' + esc(msg) + '</div>' +
+      '<div class="quest-miss-row">' +
+        (misses ? '<span class="quest-misses">' + esc(QT("misses")) + ': ' + misses + '</span>' : '') +
+        (misses >= 3 && !q.hints[cur.id] ? '<button type="button" class="btn-primary quest-hint-btn" id="quest-hint-btn">' + esc(QT("hint")) + '</button>' : '') +
+      '</div>';
+  }
+
+  function questPromptHtml(sc) {
+    const list = sc.hotspots || [];
+    const cur = currentQuestItem(sc);
+    if (!list.length) return '<div class="quest-prompt"><p class="quest-riddle">' + esc(QT("empty")) + '</p></div>';
+    if (!cur) {
+      return '<div class="quest-prompt"><div class="quest-kicker">' + esc(QT("quest")) + '</div>' +
+        '<h2 class="quest-riddle">' + esc(QT("done")) + '</h2>' +
+        '<p class="quest-note">' + esc(QT("doneText")) + '</p>' +
+        '<button type="button" class="btn-primary" id="quest-finish">' + esc((sc.quiz || []).length ? QT("toQuiz") : QT("diploma")) + ' →</button></div>';
+    }
+    const revealing = getQuest(sc).reveal;
+    if (revealing) {
+      return '<div class="quest-prompt"><div class="quest-kicker">' + esc(QT("quest")) + '</div><h2 class="quest-riddle">' + esc(QT("discovered")) + '</h2></div>';
+    }
+    const idx = list.indexOf(cur);
+    const guide = getGuideImage();
+    const teacherControl = sc.questOrder === "teacher"
+      ? '<button type="button" class="btn-pill quest-teacher-pick" id="quest-teacher-pick">' + esc(QT("teacherChoose")) + '</button>' : '';
+    return '<div class="quest-prompt">' +
+      '<div class="quest-prompt-head"><img class="quest-guide" src="' + guide + '" alt="">' +
+        '<div><div class="quest-kicker">' + esc(QT("riddle")) + ' ' + (idx + 1) + ' / ' + list.length + '</div>' +
+        '<div class="quest-scene-name">' + esc(L(sc, "titleRu", "titleKz")) + '</div></div></div>' +
+      '<p class="quest-riddle" id="quest-riddle">' + esc(L(cur, "riddleRu", "riddleKz") || QT("noRiddle")) + '</p>' +
+      
+      teacherControl +
+      (sc.questOrder === "free" ? '<div class="quest-note">' + esc(QT("choose")) + '</div>' : '') +
+      '</div>';
+  }
+
+  function questOverlaysHtml(sc) {
+    const q = getQuest(sc);
+    const cur = currentQuestItem(sc);
+    let out = "";
+    (sc.hotspots || []).forEach((h, i) => {
+      let kind = "";
+      if (STATE.foundIds.has(h.id)) kind = "found";
+      else if (cur && cur.id === h.id && q.hints[h.id]) kind = "hint";
+      if (!kind) return;
+      out += '<div class="quest-zone ' + kind + (q.reveal === h.id ? " revealing" : "") + '" data-quest-zone="' + esc(h.id) + '" style="left:' + Number(h.x) + '%;top:' + Number(h.y) + '%;"></div>';
+    });
+    return out;
+  }
+
+  function questProgressHtml(sc) {
+    const q = getQuest(sc);
+    const cur = currentQuestItem(sc);
+    const list = sc.hotspots || [];
+    return '<div class="objects-bar quest-progress">' +
+      '<div class="quest-progress-title" id="quest-progress-title">' + esc(QT("found")) + ' <b>' + STATE.foundIds.size + ' / ' + list.length + '</b></div>' +
+      '<div class="quest-cards">' + list.map((h, i) => {
+        const f = STATE.foundIds.has(h.id);
+        const active = cur && cur.id === h.id;
+        const selectable = f || sc.questOrder === "free";
+        const label = f ? esc(L(h, "titleRu", "titleKz")) : '<span class="quest-question">?</span>';
+        const aria = f ? L(h, "titleRu", "titleKz") : QT("riddle") + " " + (i + 1) + ": " + QT("hidden");
+        return '<' + (selectable ? "button" : "div") + (selectable ? ' type="button"' : '') +
+          ' class="quest-card ' + (f ? "found" : "hidden-card") + (active ? " active" : "") + '"' +
+          (f ? ' data-quest-open="' + esc(h.id) + '"' : (selectable ? ' data-quest-pick="' + esc(h.id) + '"' : '')) +
+          ' aria-label="' + esc(aria) + '">' +
+          '<span class="quest-card-num">' + (i + 1) + '</span>' + label +
+          '</' + (selectable ? "button" : "div") + '>';
+      }).join("") + '</div></div>';
+  }
+
+  function renderQuestExplore() {
+    const sc = CONFIG.scenes[STATE.sceneIndex] || CONFIG.scenes[0];
+    const img = getSceneImage(sc);
+    const q = getQuest(sc);
+    const total = (sc.hotspots || []).length;
+    const allFound = total > 0 && STATE.foundIds.size >= total;
+    const teams = STATE.mode === "board" && STATE.boardType === "teams";
+    const teamBadges = teams
+      ? '<span class="hud-chip ' + (STATE.activeTeam === 0 ? "accent" : "") + '">' + esc(STATE.team1Name || T("team1Default")) + ': ' + STATE.teamScores[0] + '</span>' +
+        '<span class="hud-chip ' + (STATE.activeTeam === 1 ? "accent" : "") + '">' + esc(STATE.team2Name || T("team2Default")) + ': ' + STATE.teamScores[1] + '</span>'
+      : '<span class="hud-chip accent">' + esc(T("scoreLabel")) + ': ' + STATE.score + '</span>';
+    const phoneBadges = STATE.mode === "phone"
+      ? '<span class="hud-chip">' + esc(T("timerLabel")) + ': <b id="hud-timer">' + formatTime(STATE.timerSec) + '</b></span>' +
+        '<span class="hud-chip">' + esc(T("leavesLabel")) + ': <b id="hud-leaves">' + STATE.leaves + '</b></span>' : '';
+
+    const pins = (sc.hotspots || []).map((h) => {
+      if (!STATE.foundIds.has(h.id)) return "";
+      return '<div class="hotspot-pin found quest-found-pin ' + (q.reveal === h.id ? "revealing" : "") + '" data-quest-found="' + esc(h.id) + '">' +
+        '<span class="hotspot-num">✓</span><span class="hotspot-label">' + esc(SHORT_LABELS[L(h, "titleRu", "titleKz")] || L(h, "titleRu", "titleKz")) + '</span></div>';
+    }).join("");
+
+    return '<main class="main-wrap"><section class="explore-shell quest-shell">' +
+      '<div class="explore-hud quest-hud"><div class="hud-group">' +
+        '<button class="btn-pill" id="btn-exit-painting">← ' + esc(T("exitPainting")) + '</button>' +
+        '<span class="hud-chip quest-hud-secondary">' + esc(QT("found")) + ': <b>' + STATE.foundIds.size + ' / ' + total + '</b></span>' +
+        teamBadges + phoneBadges +
+      '</div><div class="hud-group">' +
+        (allFound ? '<button class="btn-primary" id="btn-go-quiz">' + esc((sc.quiz || []).length ? QT("toQuiz") : QT("diploma")) + ' →</button>' : '<span class="hud-chip accent quest-hud-secondary">' + esc(QT("quest")) + '</span>') +
+      '</div></div>' +
+      '<aside class="quest-side">' + questPromptHtml(sc) +
+      '<div class="quest-message" id="quest-feedback-wrap">' + questFeedbackHtml(sc) + '</div></aside>' +
+      '<div class="panorama-viewport quest-viewport" id="pano-viewport">' +
+        '<img class="panorama-backdrop" src="' + img + '" alt="" aria-hidden="true" draggable="false">' +
+        '<div class="panorama-plane" id="pano-plane"><img class="panorama-img" src="' + img + '" alt="' + esc(L(sc, "titleRu", "titleKz")) + '" draggable="false">' +
+          '<div id="quest-overlays" class="quest-overlays">' + questOverlaysHtml(sc) + '</div>' +
+        '</div>' +
+        '<div class="pano-pin-layer">' + pins + '</div>' +
+        '<canvas class="pano-particles" id="pano-particles"></canvas>' +
+      '</div>' +
+      '<div class="pano-toolbar"><div class="pano-hint">' + esc(QT("view")) + '</div><div class="pano-controls">' +
+        '<button type="button" class="pano-btn" data-pan="left" aria-label="' + (STATE.lang === "kz" ? "Солға" : "Влево") + '">◀</button>' +
+        '<button type="button" class="pano-btn" data-pan="up" aria-label="' + (STATE.lang === "kz" ? "Жоғары" : "Вверх") + '">▲</button>' +
+        '<button type="button" class="pano-btn" data-pan="down" aria-label="' + (STATE.lang === "kz" ? "Төмен" : "Вниз") + '">▼</button>' +
+        '<button type="button" class="pano-btn" data-pan="right" aria-label="' + (STATE.lang === "kz" ? "Оңға" : "Вправо") + '">▶</button>' +
+        '<button type="button" class="pano-btn" data-pan="zin" aria-label="' + (STATE.lang === "kz" ? "Үлкейту" : "Увеличить") + '">+</button>' +
+        '<button type="button" class="pano-btn" data-pan="zout" aria-label="' + (STATE.lang === "kz" ? "Кішірейту" : "Уменьшить") + '">−</button>' +
+      '</div></div>' +
+      questProgressHtml(sc) +
+    '</section></main>';
+  }
+
+  function updateQuestZones(im, iw, ih) {
+    if (!im || !im.naturalWidth) return;
+    const sc = CONFIG.scenes[STATE.sceneIndex] || CONFIG.scenes[0];
+    document.querySelectorAll("[data-quest-zone]").forEach(el => {
+      const h = (sc.hotspots || []).find(x => String(x.id) === el.getAttribute("data-quest-zone"));
+      if (!h) return;
+      const d = 2 * questRadius(h) * Math.min(im.naturalWidth, im.naturalHeight);
+      el.style.width = (d / im.naturalWidth * 100) + "%";
+      el.style.height = (d / im.naturalHeight * 100) + "%";
+    });
+  }
+
+  function selectQuestItem(sc, id) {
+    const q = getQuest(sc);
+    if (q.reveal || STATE.foundIds.has(id)) return;
+    if (!(sc.hotspots || []).some(h => h.id === id)) return;
+    q.current = id;
+    q.feedback = "";
+    q.tone = "";
+    render();
+  }
+
+  function refreshQuestFeedback(sc) {
+    const wrap = document.getElementById("quest-feedback-wrap");
+    if (wrap) wrap.innerHTML = questFeedbackHtml(sc);
+    bindQuestHint(sc);
+  }
+
+  function bindQuestHint(sc) {
+    const b = document.getElementById("quest-hint-btn");
+    if (!b) return;
+    b.addEventListener("click", () => {
+      const cur = currentQuestItem(sc);
+      const q = getQuest(sc);
+      if (!cur || q.reveal || (q.misses[cur.id] || 0) < 3) return;
+      q.hints[cur.id] = true;
+      q.feedback = "";
+      q.tone = "hint";
+      const plane = document.getElementById("pano-plane");
+      const vp = document.getElementById("pano-viewport");
+      if (plane && vp) {
+        const iw = parseFloat(plane.style.width) || vp.clientWidth;
+        const ih = parseFloat(plane.style.height) || vp.clientHeight;
+        const ix = parseFloat(plane.style.left) || 0;
+        const iy = parseFloat(plane.style.top) || 0;
+        const px = ix + Number(cur.x) / 100 * iw;
+        const py = iy + Number(cur.y) / 100 * ih;
+        if (px < 15 || px > vp.clientWidth - 15) STATE.panX = iw > vp.clientWidth ? (vp.clientWidth / 2 - ((vp.clientWidth - iw) / 2 + Number(cur.x) / 100 * iw)) / -((iw - vp.clientWidth) / 2) : 0;
+        if (py < 15 || py > vp.clientHeight - 15) STATE.panY = ih > vp.clientHeight ? (vp.clientHeight / 2 - ((vp.clientHeight - ih) / 2 + Number(cur.y) / 100 * ih)) / -((ih - vp.clientHeight) / 2) : 0;
+      }
+      SFX.click();
+      const ov = document.getElementById("quest-overlays");
+      if (ov) ov.innerHTML = questOverlaysHtml(sc);
+      updatePanoTransform();
+      refreshQuestFeedback(sc);
+    });
+  }
+
+  function handleQuestTap(clientX, clientY) {
+    const sc = CONFIG.scenes[STATE.sceneIndex] || CONFIG.scenes[0];
+    if (!isQuest(sc) || STATE.screen !== "explore" || STATE.activeHotspot || STATE.teacherModalOpen) return;
+    const q = getQuest(sc);
+    if (q.reveal) return;
+    const cur = currentQuestItem(sc);
+    if (!cur) return;
+    const im = document.querySelector("#pano-plane .panorama-img");
+    if (!im || !im.naturalWidth) return;
+    const rect = im.getBoundingClientRect();
+    if (!rect.width || !rect.height) return;
+    const x = (clientX - rect.left) / rect.width * 100;
+    const y = (clientY - rect.top) / rect.height * 100;
+    if (x < 0 || x > 100 || y < 0 || y > 100) return;
+
+    const dist = questDistance(x, y, cur, im.naturalWidth, im.naturalHeight);
+    const radius = questRadius(cur);
+    if (dist <= radius) {
+      STATE.foundIds.add(cur.id);
+      addPoints(10);
+      q.reveal = cur.id;
+      q.feedback = "";
+      q.tone = "";
+      q.turnPending = STATE.mode === "board" && STATE.boardType === "teams";
+      SFX.discover();
+      playTone(1046.5, 0.35, "sine", 0.09, 0.18);
+      const scrollY = window.scrollY;
+      render();
+      window.scrollTo(0, scrollY);
+      cancelQuestTimer();
+      questTimer = setTimeout(() => {
+        questTimer = null;
+        if (STATE.quest !== q) return;
+        q.reveal = null;
+        currentQuestItem(sc);
+        if (STATE.screen === "explore" && CONFIG.scenes[STATE.sceneIndex] === sc) {
+          STATE.activeHotspot = cur;
+          render();
+          window.scrollTo(0, scrollY);
+        } else if (q.turnPending) {
+          STATE.activeTeam = STATE.activeTeam === 0 ? 1 : 0;
+          q.turnPending = false;
+        }
+      }, 850);
+      return;
+    }
+
+    const previous = (sc.hotspots || []).find(h => STATE.foundIds.has(h.id) && questDistance(x, y, h, im.naturalWidth, im.naturalHeight) <= questRadius(h));
+    q.misses[cur.id] = (q.misses[cur.id] || 0) + 1;
+    let tone;
+    if (dist <= Math.max(0.20, radius * 1.65)) tone = "hot";
+    else if (dist <= Math.max(0.36, radius * 2.3)) tone = "warm";
+    else if (dist <= 0.60) tone = "cool";
+    else tone = "cold";
+    q.tone = tone;
+    q.feedback = QT(tone);
+    if (previous) q.feedback = QT("already") + " " + q.feedback;
+    playTone(tone === "hot" ? 440 : 320, 0.14, "sine", 0.06, 0);
+
+    const ov = document.getElementById("quest-overlays");
+    if (ov) {
+      ov.querySelectorAll(".quest-ripple").forEach(el => el.remove());
+      const ripple = document.createElement("div");
+      ripple.className = "quest-ripple " + tone;
+      ripple.style.left = x + "%";
+      ripple.style.top = y + "%";
+      ov.appendChild(ripple);
+      setTimeout(() => ripple.remove(), 1000);
+    }
+    refreshQuestFeedback(sc);
+  }
+
+  function finishQuestTeamTurn(sc) {
+    if (!isQuest(sc)) return;
+    const q = getQuest(sc);
+    if (q.turnPending) {
+      STATE.activeTeam = STATE.activeTeam === 0 ? 1 : 0;
+      q.turnPending = false;
+    }
+  }
+
+  function openQuestFact(sc, id) {
+    const q = getQuest(sc);
+    if (q.reveal) return;
+    const h = (sc.hotspots || []).find(x => x.id === id);
+    if (!h || !STATE.foundIds.has(h.id)) return;
+    STATE.activeHotspot = h;
+    SFX.click();
+    render();
+  }
+
+  function bindQuestEvents() {
+    const sc = CONFIG.scenes[STATE.sceneIndex] || CONFIG.scenes[0];
+    if (STATE.screen !== "explore" || !isQuest(sc)) return;
+    const vp = document.getElementById("pano-viewport");
+    if (vp) {
+      let tap = null;
+      vp.addEventListener("pointerdown", e => {
+        if (!e.isPrimary || (e.pointerType === "mouse" && e.button !== 0)) { tap = null; return; }
+        tap = { id: e.pointerId, x: e.clientX, y: e.clientY, moved: false };
+      });
+      vp.addEventListener("pointermove", e => {
+        if (tap && e.pointerId === tap.id && Math.hypot(e.clientX - tap.x, e.clientY - tap.y) > 10) tap.moved = true;
+      });
+      vp.addEventListener("pointercancel", () => { tap = null; });
+      vp.addEventListener("pointerup", e => {
+        if (!tap || e.pointerId !== tap.id) return;
+        const t = tap;
+        tap = null;
+        if (!t.moved && Math.hypot(e.clientX - t.x, e.clientY - t.y) <= 10) handleQuestTap(e.clientX, e.clientY);
+      });
+    }
+    bindQuestHint(sc);
+    document.querySelectorAll("[data-quest-open]").forEach(b => b.addEventListener("click", () => openQuestFact(sc, b.getAttribute("data-quest-open"))));
+    document.querySelectorAll("[data-quest-pick]").forEach(b => b.addEventListener("click", () => {
+      if (sc.questOrder === "free") selectQuestItem(sc, b.getAttribute("data-quest-pick"));
+    }));
+    const finish = document.getElementById("quest-finish");
+    if (finish) finish.addEventListener("click", () => {
+      const main = document.getElementById("btn-go-quiz");
+      if (main) main.click();
+    });
+    const pick = document.getElementById("quest-teacher-pick");
+    if (pick) pick.addEventListener("click", () => {
+      const entered = window.prompt(T("pinPrompt"));
+      if (entered === null) return;
+      if (entered.trim() !== String(CONFIG.pin || "1234")) { showToast(T("pinWrong")); return; }
+      STATE.teacherUnlocked = true;
+      STATE.teacherModalOpen = true;
+      STATE.teacherTab = "scenes";
+      STATE.edSceneIdx = STATE.sceneIndex;
+      STATE.edHotspotIdx = 0;
+      render();
+    });
+  }
+
+  /* Quest editor */
+  function questEditorSettings(sc) {
+    const quest = isQuest(sc);
+    const qMode = sc.questOrder || "sequential";
+    let live = "";
+    if (quest && STATE.screen === "explore" && CONFIG.scenes[STATE.sceneIndex] === sc && sc.questOrder === "teacher") {
+      const cur = currentQuestItem(sc);
+      live = '<div class="quest-live-choice"><b>' + esc(QT("teacherChooseTitle")) + '</b><div class="pill-row">' +
+        (sc.hotspots || []).map((h, i) => STATE.foundIds.has(h.id) ? "" :
+          '<button type="button" class="pill-opt ' + (cur && cur.id === h.id ? "active" : "") + '" data-live-quest="' + esc(h.id) + '">' +
+          (i + 1) + '. ' + esc(L(h, "titleRu", "titleKz")) + '</button>').join("") +
+        '</div></div>';
+    }
+    return '<div class="quest-editor-settings' + (STATE.newSceneChoice === sc.id ? " choose-new" : "") + '">' +
+      (STATE.newSceneChoice === sc.id ? '<p class="quest-editor-note"><b>' + esc(QT("newChoice")) + '</b></p>' : '') +
+      '<div class="quest-editor-line"><b>' + esc(QT("sceneMode")) + '</b>' +
+        '<div class="pill-row" role="group" aria-label="' + esc(QT("sceneMode")) + '">' +
+          '<button type="button" class="pill-opt quest-mode-btn ' + (!quest ? "active" : "") + '" data-scene-mode="normal" aria-pressed="' + (!quest) + '">' + esc(QT("normal")) + '</button>' +
+          '<button type="button" class="pill-opt quest-mode-btn ' + (quest ? "active" : "") + '" data-scene-mode="quest" aria-pressed="' + quest + '">' + esc(QT("quest")) + '</button>' +
+        '</div></div>' +
+      (quest ? '<div class="ed-field quest-order-field"><label for="ed-quest-order">' + esc(QT("order")) + '</label>' +
+        '<select class="ed-select" id="ed-quest-order">' +
+        [["sequential","sequential"],["teacher","teacherOrder"],["free","freeOrder"]].map(o =>
+          '<option value="' + o[0] + '" ' + (qMode === o[0] ? "selected" : "") + '>' + esc(QT(o[1])) + '</option>').join("") +
+        '</select></div>' : '') +
+      live + '</div>';
+  }
+
+  function questEditorZones(sc) {
+    if (!isQuest(sc)) return "";
+    return '<p class="quest-editor-note">' + esc(QT("editorHelp")) + '</p>';
+  }
+
+  function questEditorCircles(sc) {
+    if (!isQuest(sc)) return "";
+    return (sc.hotspots || []).map((h, i) =>
+      '<div class="ed-quest-zone ' + (i === STATE.edHotspotIdx ? "active" : "") + '" data-ed-zone="' + i + '" style="left:' + Number(h.x) + '%;top:' + Number(h.y) + '%;"></div>'
+    ).join("");
+  }
+
+  function questEditorFields(sc, hs) {
+    if (!isQuest(sc) || !hs) return "";
+    const r = ["small", "medium", "large"].includes(hs.radius) ? hs.radius : "medium";
+    const i = STATE.edHotspotIdx;
+    return '<div class="quest-editor-fields">' +
+      '<div class="ed-field"><label>' + esc(QT("radius")) + '</label><div class="pill-row">' +
+      ["small","medium","large"].map(k =>
+        '<button type="button" class="pill-opt quest-radius-btn ' + (r === k ? "active" : "") + '" data-quest-radius="' + k + '" aria-pressed="' + (r === k) + '">' + esc(QT(k)) + '</button>'
+      ).join("") + '</div></div>' +
+      '<div class="ed-grid">' +
+        '<div class="ed-field"><label for="ed-hs-rru">' + esc(QT("riddleRu")) + '</label><textarea class="ed-textarea" id="ed-hs-rru" placeholder="' + esc(QT("riddlePh")) + '">' + esc(hs.riddleRu || "") + '</textarea></div>' +
+        '<div class="ed-field"><label for="ed-hs-rkz">' + esc(QT("riddleKz")) + '</label><textarea class="ed-textarea" id="ed-hs-rkz" placeholder="' + esc(QT("riddlePh")) + '">' + esc(hs.riddleKz || "") + '</textarea></div>' +
+      '</div>' +
+      '<div class="pill-row quest-reorder">' +
+        '<button type="button" class="btn-pill" data-quest-move="-1" ' + (i <= 0 ? "disabled" : "") + '>↑ ' + esc(QT("up")) + '</button>' +
+        '<button type="button" class="btn-pill" data-quest-move="1" ' + (i >= sc.hotspots.length - 1 ? "disabled" : "") + '>↓ ' + esc(QT("down")) + '</button>' +
+      '</div></div>';
+  }
+
+  function updateEditorZones(sc) {
+    const map = document.getElementById("ed-map-preview");
+    if (!map || !sc || !isQuest(sc)) return;
+    const im = map.querySelector("img");
+    if (!im || !im.naturalWidth) return;
+    map.querySelectorAll("[data-ed-zone]").forEach(el => {
+      const h = sc.hotspots[Number(el.getAttribute("data-ed-zone"))];
+      if (!h) return;
+      const d = 2 * questRadius(h) * Math.min(im.naturalWidth, im.naturalHeight);
+      el.style.left = Number(h.x) + "%";
+      el.style.top = Number(h.y) + "%";
+      el.style.width = (d / im.naturalWidth * 100) + "%";
+      el.style.height = (d / im.naturalHeight * 100) + "%";
+    });
+  }
+
+  function renderKeepEditorScroll() {
+    const modal = document.querySelector("#teacher-modal-bg .modal-card");
+    const back = document.getElementById("teacher-modal-bg");
+    const a = modal ? modal.scrollTop : 0;
+    const b = back ? back.scrollTop : 0;
+    const y = window.scrollY;
+    render();
+    const modal2 = document.querySelector("#teacher-modal-bg .modal-card");
+    const back2 = document.getElementById("teacher-modal-bg");
+    if (modal2) modal2.scrollTop = a;
+    if (back2) back2.scrollTop = b;
+    window.scrollTo(0, y);
+  }
+
+  function bindQuestEditor(sc) {
+    if (!sc || STATE.teacherTab !== "scenes") return;
+    document.querySelectorAll("[data-scene-mode]").forEach(b => b.addEventListener("click", () => {
+      const mode = b.getAttribute("data-scene-mode");
+      const isNew = STATE.newSceneChoice === sc.id;
+      if (mode === "quest") {
+        sc.sceneMode = "quest";
+        if (!sc.questOrder) sc.questOrder = "sequential";
+        (sc.hotspots || []).forEach(h => {
+          if (!h.radius) h.radius = "medium";
+          if (isNew) {
+            h.riddleRu = h.riddleRu || "";
+            h.riddleKz = h.riddleKz || "";
+            if (h.miniQ && h.miniQ.qRu === "Мини-вопрос по предмету?") {
+              h.miniQ = { qRu: "", qKz: "", optsRu: ["", "", ""], optsKz: ["", "", ""], correct: 0 };
+            }
+          }
+        });
+        if (isNew && (sc.quiz || []).length === 1 && sc.quiz[0].qRu === "Итоговый вопрос по картине?") sc.quiz = [];
+      } else if (isQuest(sc)) {
+        sc.sceneMode = "normal";
+      }
+      STATE.newSceneChoice = null;
+      SFX.click();
+      renderKeepEditorScroll();
+    }));
+
+    const order = document.getElementById("ed-quest-order");
+    if (order) order.addEventListener("change", () => {
+      sc.questOrder = order.value;
+      renderKeepEditorScroll();
+    });
+    document.querySelectorAll("[data-live-quest]").forEach(b => b.addEventListener("click", () => {
+      const id = b.getAttribute("data-live-quest");
+      STATE.teacherModalOpen = false;
+      selectQuestItem(sc, id);
+      if (STATE.screen !== "explore") render();
+    }));
+
+    if (!isQuest(sc)) return;
+    const map = document.getElementById("ed-map-preview");
+    if (map) {
+      const im = map.querySelector("img");
+      if (im && !im.complete) im.addEventListener("load", () => updateEditorZones(sc), {once:true});
+      updateEditorZones(sc);
+    }
+    const hs = sc.hotspots[STATE.edHotspotIdx];
+    if (!hs) return;
+    [["ed-hs-rru","riddleRu"],["ed-hs-rkz","riddleKz"]].forEach(pair => {
+      const el = document.getElementById(pair[0]);
+      if (el) el.addEventListener("input", () => { hs[pair[1]] = el.value; });
+    });
+    document.querySelectorAll("[data-quest-radius]").forEach(b => b.addEventListener("click", () => {
+      hs.radius = b.getAttribute("data-quest-radius");
+      document.querySelectorAll("[data-quest-radius]").forEach(x => {
+        const active = x === b;
+        x.classList.toggle("active", active);
+        x.setAttribute("aria-pressed", String(active));
+      });
+      updateEditorZones(sc);
+      SFX.click();
+    }));
+    document.querySelectorAll("[data-quest-move]").forEach(b => b.addEventListener("click", () => {
+      const i = STATE.edHotspotIdx;
+      const j = i + Number(b.getAttribute("data-quest-move"));
+      if (j < 0 || j >= sc.hotspots.length) return;
+      [sc.hotspots[i], sc.hotspots[j]] = [sc.hotspots[j], sc.hotspots[i]];
+      STATE.edHotspotIdx = j;
+      renderKeepEditorScroll();
+    }));
+
+    // Compress large photos so they fit into browser storage.
+    const upload = document.getElementById("ed-sc-upload");
+    if (upload) upload.addEventListener("change", () => {
+      const file = upload.files && upload.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onerror = () => showToast(QT("uploadFail"));
+      reader.onload = () => {
+        const im = new Image();
+        im.onerror = () => showToast(QT("uploadFail"));
+        im.onload = () => {
+          let result = reader.result;
+          const maxSide = 1600;
+          if (file.size > 700000 || Math.max(im.naturalWidth, im.naturalHeight) > maxSide) {
+            const scale = Math.min(1, maxSide / Math.max(im.naturalWidth, im.naturalHeight));
+            const c = document.createElement("canvas");
+            c.width = Math.max(1, Math.round(im.naturalWidth * scale));
+            c.height = Math.max(1, Math.round(im.naturalHeight * scale));
+            const ctx = c.getContext("2d");
+            ctx.fillStyle = "#ffffff";
+            ctx.fillRect(0, 0, c.width, c.height);
+            ctx.drawImage(im, 0, 0, c.width, c.height);
+            result = c.toDataURL("image/jpeg", 0.86);
+          }
+          sc.customImage = result;
+          renderKeepEditorScroll();
+        };
+        im.src = reader.result;
+      };
+      reader.readAsDataURL(file);
+    });
+  }
+
+
   function renderExplore() {
+    if (isQuest(CONFIG.scenes[STATE.sceneIndex] || CONFIG.scenes[0])) return renderQuestExplore();
     const sc = CONFIG.scenes[STATE.sceneIndex] || CONFIG.scenes[0];
     const img = getSceneImage(sc);
     const total = (sc.hotspots || []).length;
@@ -1731,6 +2606,12 @@ const DEFAULT_CONFIG = {
     );
   }
 
+  function questContinueLabel() {
+    const sc = CONFIG.scenes[STATE.sceneIndex];
+    if ((sc.hotspots || []).every(h => STATE.foundIds.has(h.id))) return QT("finish");
+    return QT("next");
+  }
+
   /* --- Fact Card Modal --- */
   function renderFactModal() {
     const hs = STATE.activeHotspot;
@@ -1769,7 +2650,7 @@ const DEFAULT_CONFIG = {
           '</div>' +
           miniHtml +
           '<div style="display:flex;justify-content:flex-end;margin-top:14px;">' +
-            '<button type="button" class="btn-primary" id="btn-continue-explore">' + esc(T("continueExplore")) + '</button>' +
+            '<button type="button" class="btn-primary" id="btn-continue-explore">' + esc(isQuest(CONFIG.scenes[STATE.sceneIndex]) ? questContinueLabel() : T("continueExplore")) + '</button>' +
           '</div>' +
         '</div>' +
       '</div>'
@@ -1781,6 +2662,7 @@ const DEFAULT_CONFIG = {
     const sc = CONFIG.scenes[STATE.sceneIndex] || CONFIG.scenes[0];
     const list = sc.quiz || [];
     if (!list.length) {
+      if (isQuest(sc)) stopTimer();
       STATE.screen = "final";
       return renderFinal();
     }
@@ -2023,7 +2905,7 @@ const DEFAULT_CONFIG = {
         '</option>'
       ).join("");
 
-      const builtInOpts = BUILTIN_SCENES_IMG.map(b =>
+      const builtInOpts = (isQuest(sc) && sc.customImage ? '<option value="" selected disabled>' + (isKz ? "Жүктелген фотосурет" : "Загруженная фотография") + '</option>' : '') + BUILTIN_SCENES_IMG.map(b =>
         '<option value="' + b.id + '" ' + (!sc.customImage && sc.imageKey === b.id ? "selected" : "") + '>' +
           esc(isKz ? b.nameKz : b.nameRu) +
         '</option>'
@@ -2073,6 +2955,7 @@ const DEFAULT_CONFIG = {
             '<button type="button" class="btn-pill" id="ed-move-down" title="Down">▼</button>' +
             (CONFIG.scenes.length > 1 ? '<button type="button" class="btn-pill" id="ed-del-scene">' + (isKz ? "Жою" : "Удалить") + '</button>' : '') +
           '</div>' +
+          questEditorSettings(sc) +
           '<div class="ed-grid">' +
             '<div class="ed-field"><label>' + (isKz ? "Атауы (RU)" : "Название картины (RU)") + '</label><input class="ed-input" id="ed-sc-tru" value="' + esc(sc.titleRu || "") + '"></div>' +
             '<div class="ed-field"><label>' + (isKz ? "Атауы (KZ)" : "Название картины (KZ)") + '</label><input class="ed-input" id="ed-sc-tkz" value="' + esc(sc.titleKz || "") + '"></div>' +
@@ -2088,19 +2971,22 @@ const DEFAULT_CONFIG = {
             '<b>' + (isKz ? "Суреттегі заттар: түрту не сүйреу арқылы орналастырыңыз" : "Предметы на картине: коснитесь картины или перетащите метку") + '</b>' +
             '<button type="button" class="btn-pill gold" id="ed-add-hs">+ ' + (isKz ? "Зат қосу" : "Добавить предмет") + '</button>' +
           '</div>' +
-          '<div class="ed-map-preview" id="ed-map-preview">' +
+          questEditorZones(sc) +
+          '<div class="ed-map-preview' + (isQuest(sc) ? ' quest-editor-map' : '') + '" id="ed-map-preview">' +
             '<img src="' + img + '" alt="Preview" draggable="false">' +
+            questEditorCircles(sc) +
             pinsPreview +
           '</div>' +
           '<div class="pill-row" style="margin:10px 0;">' + hsListBtns + '</div>' +
+          questEditorFields(sc, hs) +
           (hs
             ? '<div class="ed-grid">' +
                 '<div class="ed-field"><label>' + (isKz ? "Зат атауы (RU)" : "Название предмета (RU)") + '</label><input class="ed-input" id="ed-hs-tru" value="' + esc(hs.titleRu || "") + '"></div>' +
                 '<div class="ed-field"><label>' + (isKz ? "Зат атауы (KZ)" : "Название предмета (KZ)") + '</label><input class="ed-input" id="ed-hs-tkz" value="' + esc(hs.titleKz || "") + '"></div>' +
                 '<div class="ed-field"><label>X (%)</label><input type="number" min="4" max="96" class="ed-input" id="ed-hs-x" value="' + Math.round(hs.x) + '"></div>' +
                 '<div class="ed-field"><label>Y (%)</label><input type="number" min="4" max="96" class="ed-input" id="ed-hs-y" value="' + Math.round(hs.y) + '"></div>' +
-                '<div class="ed-field"><label>' + (isKz ? "Факт карточкасы (RU)" : "Карточка-факт (RU)") + '</label><textarea class="ed-textarea" id="ed-hs-fru">' + esc(hs.factRu || "") + '</textarea></div>' +
-                '<div class="ed-field"><label>' + (isKz ? "Факт карточкасы (KZ)" : "Карточка-факт (KZ)") + '</label><textarea class="ed-textarea" id="ed-hs-fkz">' + esc(hs.factKz || "") + '</textarea></div>' +
+                '<div class="ed-field"><label>' + (isQuest(sc) ? QT("factRu") : (isKz ? "Факт карточкасы (RU)" : "Карточка-факт (RU)")) + '</label><textarea class="ed-textarea" id="ed-hs-fru">' + esc(hs.factRu || "") + '</textarea></div>' +
+                '<div class="ed-field"><label>' + (isQuest(sc) ? QT("factKz") : (isKz ? "Факт карточкасы (KZ)" : "Карточка-факт (KZ)")) + '</label><textarea class="ed-textarea" id="ed-hs-fkz">' + esc(hs.factKz || "") + '</textarea></div>' +
                 '<div class="ed-field"><label>' + (isKz ? "Мини-сұрақ (RU)" : "Мини-вопрос (RU)") + '</label><input class="ed-input" id="ed-hs-qru" value="' + esc((hs.miniQ && hs.miniQ.qRu) || "") + '"></div>' +
                 '<div class="ed-field"><label>' + (isKz ? "Мини-сұрақ (KZ)" : "Мини-вопрос (KZ)") + '</label><input class="ed-input" id="ed-hs-qkz" value="' + esc((hs.miniQ && hs.miniQ.qKz) || "") + '"></div>' +
                 '<div class="ed-field"><label>' + (isKz ? "3 жауап нұсқасы, үтір арқылы (RU, 1-шісі дұрыс)" : "3 варианта через ; (RU, 1-й — верный)") + '</label><input class="ed-input" id="ed-hs-oru" value="' + esc(((hs.miniQ && hs.miniQ.optsRu) || []).join("; ")) + '"></div>' +
@@ -2172,6 +3058,7 @@ const DEFAULT_CONFIG = {
             '<button type="button" class="btn-pill gold" id="ed-demo-all">' + (isKz ? "Демо 1: Барлық 3 сурет (Киіз үй, Жібек жолы, Компьютер)" : "Демо 1: Все 3 картины (Юрта, Шёлковый путь, Компьютер)") + '</button>' +
             '<button type="button" class="btn-pill" id="ed-demo-pc">' + (isKz ? "Демо 2: Информатика — Компьютердің ішкі құрылысы" : "Демо 2: Информатика — Внутри компьютера") + '</button>' +
           '</div>' +
+          '<p class="quest-editor-note">' + esc(QT("demo")) + '</p>' +
           '<div style="display:flex;gap:10px;flex-wrap:wrap;">' +
             '<button type="button" class="btn-primary" id="ed-export-json">' + (isKz ? "JSON экспорттау" : "Экспорт в JSON") + '</button>' +
             '<label class="btn-secondary" style="cursor:pointer;display:inline-flex;align-items:center;">' +
@@ -2204,6 +3091,7 @@ const DEFAULT_CONFIG = {
 
   /* --- Panoramic Transform & Ambient Light Particles --- */
   let panoObserver = null;
+  function sideQuestWidth(w) { return w >= 1200 ? 350 : 310; }
 
   function updatePanoTransform(immediate) {
     const plane = document.getElementById("pano-plane");
@@ -2214,10 +3102,17 @@ const DEFAULT_CONFIG = {
     const ratio = im && im.naturalWidth && im.naturalHeight ? im.naturalWidth / im.naturalHeight : 16 / 9;
     const mobile = window.innerWidth <= 640;
     const parentW = vp.parentElement.clientWidth;
+    const quest = isQuest(sc);
 
     // Show the complete picture at the initial zoom.
     let targetW, targetH;
-    if (mobile) {
+    if (quest) {
+      const wide = window.innerWidth >= 1000;
+      const availW = wide ? parentW - sideQuestWidth(window.innerWidth) - 12 : parentW;
+      const maxQ = mobile ? Math.round(window.innerHeight * .58) : Math.max(300, window.innerHeight - 285);
+      targetW = Math.min(availW, Math.max(240, maxQ) * ratio);
+      targetH = targetW / ratio;
+    } else if (mobile) {
       targetW = parentW;
       targetH = Math.max(300, Math.min(420, Math.round(parentW * 0.90)));
     } else {
@@ -2235,7 +3130,7 @@ const DEFAULT_CONFIG = {
 
     let baseW = Math.min(W, H * ratio);
     let baseH = baseW / ratio;
-    if (mobile) {
+    if (mobile && !quest) {
       baseW = Math.max(W, H * ratio);
       baseH = baseW / ratio;
     }
@@ -2254,6 +3149,7 @@ const DEFAULT_CONFIG = {
     plane.style.width = iw + "px";
     plane.style.height = ih + "px";
 
+    if (quest) updateQuestZones(im, iw, ih);
     const pins = Array.from(vp.querySelectorAll(".hotspot-pin"));
     const marginX = W * 0.08 + 2;
     const marginY = H * 0.08 + 2;
@@ -2266,7 +3162,7 @@ const DEFAULT_CONFIG = {
     }
 
     pins.forEach((pin, idx) => {
-      const hs = (sc.hotspots || [])[idx];
+      const hs = quest ? (sc.hotspots || []).find(h => String(h.id) === pin.getAttribute("data-quest-found")) : (sc.hotspots || [])[idx];
       if (!hs) return;
       pin.style.maxWidth = (mobile ? Math.min(142, (W - 2 * marginX) * 0.49) : Math.min(230, W - 2 * marginX)) + "px";
       const w = pin.offsetWidth, h = pin.offsetHeight;
@@ -2279,7 +3175,10 @@ const DEFAULT_CONFIG = {
       const clampY = y => Math.max(minY, Math.min(maxY, y));
 
       let dx, dy;
-      if (mobile) {
+      if (mobile && quest) {
+        dx = clampX(ax - 16);
+        dy = clampY(ay + 8);
+      } else if (mobile) {
         dx = clampX(ax - (num.offsetWidth / 2) - 3);
         // Center the compact label near the object rather than extending only to the right.
         dx = clampX(ax - w / 2);
@@ -2549,6 +3448,7 @@ const DEFAULT_CONFIG = {
       });
       vp.addEventListener("pointermove", e => {
         if (!STATE.dragging) return;
+        if (isQuest(CONFIG.scenes[STATE.sceneIndex]) && Math.hypot(e.clientX - STATE.dragStartX, e.clientY - STATE.dragStartY) <= 10) return;
         const dx = (e.clientX - STATE.dragStartX) / (vp.clientWidth * 0.45);
         const dy = (e.clientY - STATE.dragStartY) / (vp.clientHeight * 0.45);
         STATE.panX = STATE.dragOrigPanX - dx;
@@ -2613,11 +3513,24 @@ const DEFAULT_CONFIG = {
     });
 
     // Fact Modal
-    const closeFact = () => { STATE.activeHotspot = null; render(); };
+    const closeFact = () => {
+      finishQuestTeamTurn(CONFIG.scenes[STATE.sceneIndex]);
+      const y = window.scrollY;
+      STATE.activeHotspot = null;
+      render();
+      if (isQuest(CONFIG.scenes[STATE.sceneIndex])) window.scrollTo(0, y);
+    };
     const btnCloseFact = document.getElementById("btn-close-fact");
     if (btnCloseFact) btnCloseFact.addEventListener("click", closeFact);
     const btnCont = document.getElementById("btn-continue-explore");
-    if (btnCont) btnCont.addEventListener("click", closeFact);
+    if (btnCont) btnCont.addEventListener("click", () => {
+      const sc = CONFIG.scenes[STATE.sceneIndex];
+      closeFact();
+      if (isQuest(sc) && (sc.hotspots || []).length && (sc.hotspots || []).every(h => STATE.foundIds.has(h.id))) {
+        const b = document.getElementById("btn-go-quiz");
+        if (b) b.click();
+      }
+    });
 
     document.querySelectorAll("[data-mini-opt]").forEach(btn => {
       btn.addEventListener("click", () => {
@@ -2717,6 +3630,9 @@ const DEFAULT_CONFIG = {
     const btnWa = document.getElementById("btn-wa-send");
     if (btnWa) btnWa.addEventListener("click", () => { SFX.click(); sendWhatsApp(); });
 
+    // Quest events
+    bindQuestEvents();
+
     // Teacher Modal Events
     bindTeacherEvents();
   }
@@ -2730,6 +3646,8 @@ const DEFAULT_CONFIG = {
   }
 
   function resetSceneProgress() {
+    cancelQuestTimer();
+    STATE.quest = null;
     STATE.foundIds = new Set();
     STATE.miniAnswered = new Set();
     STATE.score = 0;
@@ -2784,9 +3702,21 @@ const DEFAULT_CONFIG = {
     const btnSave = document.getElementById("btn-save-teacher");
     if (btnSave) btnSave.addEventListener("click", () => {
       SFX.good();
-      saveConfig(CONFIG);
-      showToast(T("savedOk"));
+      const saved = saveConfig(CONFIG);
+      const questScenes = CONFIG.scenes.filter(isQuest);
+      if (!saved && questScenes.length) {
+        showToast(QT("saveFail"));
+        return;
+      }
+      const missingRiddle = questScenes.some(scq => (scq.hotspots || []).some(h => !String(h.riddleRu || "").trim() && !String(h.riddleKz || "").trim()));
+      showToast(missingRiddle ? QT("missing") : T("savedOk"));
       STATE.teacherModalOpen = false;
+      STATE.newSceneChoice = null;
+      const activeScene = CONFIG.scenes[STATE.sceneIndex];
+      if (STATE.screen === "explore" && activeScene && isQuest(activeScene)) {
+        const ids = new Set((activeScene.hotspots || []).map(h => h.id));
+        STATE.foundIds = new Set([...STATE.foundIds].filter(id => ids.has(id)));
+      }
       render();
     });
 
@@ -2839,6 +3769,7 @@ const DEFAULT_CONFIG = {
       });
       STATE.edSceneIdx = CONFIG.scenes.length - 1;
       STATE.edHotspotIdx = 0;
+      STATE.newSceneChoice = CONFIG.scenes[STATE.edSceneIdx].id;
       render();
     });
 
@@ -2902,6 +3833,7 @@ const DEFAULT_CONFIG = {
       if (upImg) upImg.addEventListener("change", () => {
         const file = upImg.files && upImg.files[0];
         if (!file) return;
+        if (isQuest(sc)) return;
         const reader = new FileReader();
         reader.onload = () => {
           sc.customImage = reader.result;
@@ -2914,7 +3846,7 @@ const DEFAULT_CONFIG = {
       const mapEl = document.getElementById("ed-map-preview");
       if (mapEl) {
         const setPinPosFromEvent = (pinIdx, e) => {
-          const rect = mapEl.getBoundingClientRect();
+          const rect = isQuest(sc) ? mapEl.querySelector("img").getBoundingClientRect() : mapEl.getBoundingClientRect();
           const x = Math.max(4, Math.min(96, Math.round(((e.clientX - rect.left) / rect.width) * 100)));
           const y = Math.max(4, Math.min(96, Math.round(((e.clientY - rect.top) / rect.height) * 100)));
           const h = sc.hotspots[pinIdx];
@@ -2923,6 +3855,7 @@ const DEFAULT_CONFIG = {
           h.y = y;
           const pinDom = mapEl.querySelector('[data-edpin="' + pinIdx + '"]');
           if (pinDom) { pinDom.style.left = x + "%"; pinDom.style.top = y + "%"; }
+          if (isQuest(sc)) updateEditorZones(sc);
           if (pinIdx === STATE.edHotspotIdx) {
             const ix = document.getElementById("ed-hs-x");
             const iy = document.getElementById("ed-hs-y");
@@ -2968,7 +3901,7 @@ const DEFAULT_CONFIG = {
       const addHs = document.getElementById("ed-add-hs");
       if (addHs) addHs.addEventListener("click", () => {
         const n = sc.hotspots.length + 1;
-        sc.hotspots.push({
+        const added = {
           id: "h_" + Date.now(),
           x: 20 + ((n * 13) % 60),
           y: 25 + ((n * 17) % 50),
@@ -2977,7 +3910,13 @@ const DEFAULT_CONFIG = {
           factRu: "Факт о предмете.",
           factKz: "Зат туралы дерек.",
           miniQ: { qRu: "", qKz: "", optsRu: ["Верный", "Вариант 2", "Вариант 3"], optsKz: ["Дұрыс", "2-нұсқа", "3-нұсқа"], correct: 0 }
-        });
+        };
+        if (isQuest(sc)) {
+          added.radius = "medium";
+          added.riddleRu = "";
+          added.riddleKz = "";
+        }
+        sc.hotspots.push(added);
         STATE.edHotspotIdx = sc.hotspots.length - 1;
         render();
       });
@@ -2994,8 +3933,8 @@ const DEFAULT_CONFIG = {
         if (!hs.miniQ) hs.miniQ = { qRu: "", qKz: "", optsRu: ["", "", ""], optsKz: ["", "", ""], correct: 0 };
         bindVal("ed-hs-tru", v => hs.titleRu = v);
         bindVal("ed-hs-tkz", v => hs.titleKz = v);
-        bindVal("ed-hs-x", v => { hs.x = Math.max(4, Math.min(96, Number(v) || 50)); const p = document.querySelector('[data-edpin="' + STATE.edHotspotIdx + '"]'); if (p) p.style.left = hs.x + "%"; });
-        bindVal("ed-hs-y", v => { hs.y = Math.max(4, Math.min(96, Number(v) || 50)); const p = document.querySelector('[data-edpin="' + STATE.edHotspotIdx + '"]'); if (p) p.style.top = hs.y + "%"; });
+        bindVal("ed-hs-x", v => { hs.x = Math.max(4, Math.min(96, Number(v) || 50)); updateEditorZones(sc); const p = document.querySelector('[data-edpin="' + STATE.edHotspotIdx + '"]'); if (p) p.style.left = hs.x + "%"; });
+        bindVal("ed-hs-y", v => { hs.y = Math.max(4, Math.min(96, Number(v) || 50)); updateEditorZones(sc); const p = document.querySelector('[data-edpin="' + STATE.edHotspotIdx + '"]'); if (p) p.style.top = hs.y + "%"; });
         bindVal("ed-hs-fru", v => hs.factRu = v);
         bindVal("ed-hs-fkz", v => hs.factKz = v);
         bindVal("ed-hs-qru", v => hs.miniQ.qRu = v);
@@ -3003,6 +3942,8 @@ const DEFAULT_CONFIG = {
         bindVal("ed-hs-oru", v => { hs.miniQ.optsRu = v.split(";").map(s => s.trim()).filter(Boolean); hs.miniQ.correct = 0; });
         bindVal("ed-hs-okz", v => { hs.miniQ.optsKz = v.split(";").map(s => s.trim()).filter(Boolean); hs.miniQ.correct = 0; });
       }
+
+      bindQuestEditor(sc);
 
       // Quiz CRUD
       const addQ = document.getElementById("ed-add-q");
@@ -3117,10 +4058,16 @@ const DEFAULT_CONFIG = {
             const parsed = JSON.parse(r.result);
             if (!parsed || !Array.isArray(parsed.scenes) || !parsed.scenes.length) throw new Error("bad");
             CONFIG = migrateConfig(Object.assign(deepClone(DEFAULT_CONFIG), parsed));
-            saveConfig(CONFIG);
+            const importedSaved = saveConfig(CONFIG);
+            if (STATE.screen === "explore" || STATE.screen === "frame") {
+              STATE.sceneIndex = 0;
+              resetSceneProgress();
+              stopTimer();
+              STATE.screen = "gallery";
+            }
             STATE.edSceneIdx = 0;
             STATE.edHotspotIdx = 0;
-            showToast(T("savedOk"));
+            showToast(!importedSaved && CONFIG.scenes.some(isQuest) ? QT("saveFail") : T("savedOk"));
             render();
           } catch (e) {
             showToast("JSON error");
