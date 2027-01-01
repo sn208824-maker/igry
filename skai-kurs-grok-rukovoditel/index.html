@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SkAi — Grok для директоров и заместителей школы</title>
+  <meta name="description" content="Практический курс SkAi по работе с Grok (xAI) для директоров и заместителей общеобразовательных школ РК: ВШК, приказы, аналитика СОР/СОЧ/МОДО/ЕНТ/PISA, подготовка к ОЗП." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Fira+Code:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="ornament-strip"></div>
+
+  <header class="mobile-topbar">
+    <div class="brand-badge">SkAi <span class="brand-pill">Grok</span></div>
+    <button id="menuToggle" class="menu-toggle" type="button" aria-label="Открыть меню курса">☰ Меню курса</button>
+  </header>
+
+  <div id="sidebarBackdrop" class="sidebar-backdrop"></div>
+
+  <div class="app-shell">
+    <aside id="sidebar" class="sidebar" aria-label="Навигация по курсу">
+      <div class="sidebar-brand">
+        <div class="brand-badge">SkAi <span class="brand-pill">Grok 2027</span></div>
+        <div class="brand-sub">Grok для директоров и заместителей школы РК</div>
+      </div>
+
+      <div class="progress-box">
+        <div class="progress-header">
+          <span>Ваш прогресс</span>
+          <span id="progressPercent">0%</span>
+        </div>
+        <div class="progress-track">
+          <div id="progressFill" class="progress-fill"></div>
+        </div>
+        <div id="progressMeta" class="progress-meta">0 из 9 модулей завершено</div>
+      </div>
+
+      <div class="nav-section-title">Обзор</div>
+      <ul class="nav-list">
+        <li>
+          <button class="nav-btn active" data-view="home" type="button">
+            <span class="nav-num">★</span>
+            <span>Главная и программа</span>
+          </button>
+        </li>
+      </ul>
+
+      <div class="nav-section-title">Модули курса (9)</div>
+      <ul id="moduleNavList" class="nav-list"></ul>
+
+      <div class="nav-section-title">Справочник и инструменты</div>
+      <ul class="nav-list">
+        <li>
+          <button class="nav-btn" data-view="prompts" type="button">
+            <span class="nav-num">48</span>
+            <span>Библиотека промтов</span>
+          </button>
+        </li>
+        <li>
+          <button class="nav-btn" data-view="comparison" type="button">
+            <span class="nav-num">⇄</span>
+            <span>Grok vs другой ИИ</span>
+          </button>
+        </li>
+        <li>
+          <button class="nav-btn" data-view="glossary" type="button">
+            <span class="nav-num">А-Я</span>
+            <span>Глоссарий терминов</span>
+          </button>
+        </li>
+        <li>
+          <button class="nav-btn" data-view="faq" type="button">
+            <span class="nav-num">?</span>
+            <span>Частые вопросы (FAQ)</span>
+          </button>
+        </li>
+        <li>
+          <button class="nav-btn" data-view="certificate" type="button">
+            <span class="nav-num">✦</span>
+            <span>Сертификат SkAi</span>
+          </button>
+        </li>
+      </ul>
+
+      <div class="sidebar-footer">
+        <div>Бренд <strong>SkAi</strong> • Редакция январь 2027</div>
+        <div style="margin-top:6px;">
+          Instagram: <a href="https://instagram.com/skaibynadezhda" target="_blank" rel="noopener">@skaibynadezhda</a><br />
+          WhatsApp: <a href="https://wa.me/77760221292" target="_blank" rel="noopener">+7 776 022 12 92</a>
+        </div>
+      </div>
+    </aside>
+
+    <main id="mainContent" class="main-content" tabindex="-1"></main>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite">Скопировано в буфер обмена</div>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
