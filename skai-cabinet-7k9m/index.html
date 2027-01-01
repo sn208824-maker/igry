@@ -129,6 +129,11 @@ footer.author a:hover{color:var(--teal2)}
 .card[data-id="repo/gayd-30-promptov-skai"] .cover img{object-fit:contain}
 .card[data-id="repo/gayd-30-promptov-skai"] .cover img,.card[data-id="repo/gayd-30-promptov-skai"]:hover .cover img{transform:none}
 .card[data-id="repo/gayd-30-promptov-skai"] .cover.has-img:after{background:none}
+/* Обложка «Книга класса»: без обрезки названия */
+.card[data-id="igry/kniga-klassa-skai"] .cover{height:auto;aspect-ratio:16/9;background:#062b3a}
+.card[data-id="igry/kniga-klassa-skai"] .cover img{object-fit:contain}
+.card[data-id="igry/kniga-klassa-skai"] .cover img,.card[data-id="igry/kniga-klassa-skai"]:hover .cover img{transform:none}
+.card[data-id="igry/kniga-klassa-skai"] .cover.has-img:after{background:none}
 </style>
 </head>
 <body>
@@ -238,6 +243,7 @@ var G = {
 function ig(slug) { return IGRY + slug + '/'; }
 
 var KNOWN = [
+  {id: 'igry/kniga-klassa-skai', url: ig('kniga-klassa-skai'), title: 'Книга класса — конструктор SkAi', desc: 'Офлайн-конструктор книги класса: каждый ученик — своя страница, 6 тем, печатный PDF A4 и HTML-флипбук, перенос в Book Creator. Для 1–11 классов.', cat: 'admin', lvl: '1–11 классы · Для педагогов', icon: '📖', g: 'teal', cover: '../covers/kniga-klassa-skai.webp', isNew: true},
   {id: 'igry/skai-kurs-claude-rukovoditel', url: ig('skai-kurs-claude-rukovoditel'), title: 'Курс «Claude для директоров и заместителей школы»', desc: 'Интерактивный курс SkAi из 10 модулей: безопасность данных, промпты, приказы и письма, ВШК, аналитика СОР/СОЧ/МОДО/ЕНТ, подготовка к ОЗП, итоговый проект и сертификат; 48 промптов, тесты, PDF-рабочая тетрадь на Диске.', cat: 'admin', lvl: 'Директора и замы · Курс', icon: '🎓', g: 'night', isNew: true},
   {id: 'igry/skai-kurs-grok-rukovoditel', url: ig('skai-kurs-grok-rukovoditel'), title: 'Курс «Grok для директоров и заместителей школы»', desc: 'Интерактивный курс SkAi из 9 модулей: режимы Grok, проверка фактов, документы, ВШК и педсоветы, аналитика, подготовка к ОЗП, живой поиск и автоматизации, сравнение ИИ, итоговый проект и сертификат; 48 промптов, тесты, PDF-рабочая тетрадь на Диске.', cat: 'admin', lvl: 'Директора и замы · Курс', icon: '🚀', g: 'night', isNew: true},
   {id: 'repo/baza-npa-shkola-2027', url: BASE + 'baza-npa-shkola-2027/', title: 'База НПА организаций образования РК (2026-2027)', desc: 'Двуязычный справочник SkAi (қазақша и русский) для Крымской общеобразовательной школы: 140 нормативных правовых актов в 24 разделах с прямыми ссылками на «Әділет». Поиск по документам и рабочим ситуациям, фильтр по 10 должностям и избранное.', cat: 'admin', lvl: 'Для администрации и педагогов', icon: '📚', g: 'sap', cover: '../covers/baza-npa-shkola-2027.webp', isNew: true},
