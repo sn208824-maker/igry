@@ -151,6 +151,11 @@ footer.author a:hover{color:var(--teal2)}
 .card[data-id="igry/zhivaya-step"] .cover img{object-fit:contain}
 .card[data-id="igry/zhivaya-step"] .cover img,.card[data-id="igry/zhivaya-step"]:hover .cover img{transform:none}
 .card[data-id="igry/zhivaya-step"] .cover.has-img:after{background:none}
+/* Обложка «Шагни в картину»: полное изображение без обрезки */
+.card[data-id="igry/shagni-v-kartinu"] .cover{height:auto;aspect-ratio:16/9;background:#062b3a}
+.card[data-id="igry/shagni-v-kartinu"] .cover img{object-fit:contain}
+.card[data-id="igry/shagni-v-kartinu"] .cover img,.card[data-id="igry/shagni-v-kartinu"]:hover .cover img{transform:none}
+.card[data-id="igry/shagni-v-kartinu"] .cover.has-img:after{background:none}
 </style>
 </head>
 <body>
@@ -261,6 +266,7 @@ var G = {
 function ig(slug) { return IGRY + slug + '/'; }
 
 var KNOWN = [
+  {id: 'igry/shagni-v-kartinu', url: ig('shagni-v-kartinu'), title: 'Шагни в картину SkAi', desc: 'Интерактивная 3D-экскурсия и конструктор сцен SkAi (RU/KZ): ученики входят внутрь картины, ищут спрятанные предметы, отвечают на вопросы и получают грамоту. Три готовые сцены: казахская юрта, Великий шёлковый путь и устройство компьютера. Қазақша: «Сурет әлеміне саяхат SkAi».', cat: 'info', lvl: 'Для разных предметов · Конструктор', icon: '🖼️', g: 'gold', cover: '../covers/shagni-v-kartinu.webp', isNew: true},
   {id: 'igry/stroim-kazakhstan-2027', url: ig('stroim-kazakhstan-2027'), title: 'Строим Казахстан — 2027', desc: 'Командная 3D-игра-квиз и конструктор SkAi (RU/KZ): за верные ответы вырастают школа, детский сад или посёлок. Режимы «На доске» и «На телефоне», грамота, инструкция, сценарий классного часа и плакат.', cat: 'admin', lvl: 'Классный час · Конструктор', icon: '🏗️', g: 'gold', cover: '../covers/stroim-kazakhstan-2027.webp', isNew: true},
   {id: 'igry/kubik-igra', url: ig('kubik-igra'), title: 'Кубик-игра SkAi', desc: '3D-конструктор кубиков SkAi (RU/KZ) для интерактивной доски: 9 готовых наборов, в том числе по информатике и робототехнике, и развёртки A4 для печати кубиков 5, 6 и 7 см.', cat: 'info', lvl: 'Информатика и робототехника', icon: '🎲', g: 'sap', cover: '../covers/kubik-igra.webp', isNew: true},
   {id: 'igry/professiya-budushchego', url: ig('professiya-budushchego'), title: 'Профессия будущего в Казахстане', desc: 'Интерактивный тренажёр и конструктор SkAi по профориентации (RU/KZ): ученики распределяют задачи профессий между ИИ и человеком, получают разбор и именной сертификат. 8 стартовых профессий и 64 карточки.', cat: 'info', lvl: '8–11 классы · Профориентация', icon: '🧭', g: 'night', cover: '../covers/professiya-budushchego.webp', isNew: true},
